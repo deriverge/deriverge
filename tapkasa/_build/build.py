@@ -23,7 +23,8 @@ TAP = os.path.dirname(HERE)
 ROOT = os.path.dirname(TAP)
 SITE = 'https://deriverge.com'
 BASE = SITE + '/tapkasa/'
-AS = 'https://apps.apple.com/app/id6807075649'  # no provider token in the repo, so no ?pt=&ct= campaign
+AS = 'https://apps.apple.com/app/id6807075649'
+AS_PT = '129332661'  # App Store Connect provider id: public, it only names the account in campaign links
 GP = 'https://play.google.com/store/apps/details?id=com.deriverge.tapkasa'
 MAIL = 'info@deriverge.com'
 ASSET_V = '1'  # bump when landing.css or landing.js change: the app's service worker caches same-folder files
@@ -93,6 +94,17 @@ def href(path):
     return '/tapkasa/' + path
 
 
+def as_campaign(campaign):
+    """App Analytics > Campaigns in App Store Connect: pt is the provider, ct the campaign (at most 40 characters)."""
+    ct = campaign.replace('tapkasa-', '', 1)
+    assert len(ct) <= 40 and re.fullmatch(r'[a-z0-9-]+', ct), ct
+    return f'pt={AS_PT}&ct={ct}'
+
+
+def as_link(campaign):
+    return f'{AS}?{as_campaign(campaign)}&mt=8'
+
+
 def gp_link(campaign, medium='landing'):
     return f'{GP}&referrer=utm_source%3Dweb%26utm_medium%3D{medium}%26utm_campaign%3D{campaign}'
 
@@ -106,7 +118,7 @@ def get_block(L, campaign):
     cs = L['gp_badge'].endswith('-cs.png')  # the Czech badge artwork has no side padding
     return f'''<div class="get">
         <div class="stores">
-          <a class="as" href="{AS}"><img src="/tapkasa/badge-appstore.svg" alt="{e(L["as_alt"])}" width="156" height="52"></a>
+          <a class="as" href="{e(as_link(campaign))}"><img src="/tapkasa/badge-appstore.svg" alt="{e(L["as_alt"])}" width="156" height="52"></a>
           <a class="gp{" cs" if cs else ""}" href="{e(gp_link(campaign))}"><img src="/tapkasa/{L["gp_badge"]}" alt="{e(L["gp_alt"])}" width="{175 if cs else 199}" height="{68 if cs else 77}"></a>
         </div>
         <a class="btn try" href="/tapkasa/">{e(L["try_btn"])}</a>
@@ -198,7 +210,7 @@ def page(code, topic):
 <link rel="canonical" href="{u}">{alt_html}
 <link rel="icon" type="image/png" sizes="192x192" href="/tapkasa/icon-192.png">
 <link rel="apple-touch-icon" href="/tapkasa/apple-touch-icon.png">
-<meta name="apple-itunes-app" content="app-id=6807075649">
+<meta name="apple-itunes-app" content="app-id=6807075649, affiliate-data={e(as_campaign(campaign + "-banner"))}">
 <meta name="theme-color" content="#FBFAF7">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Tapkasa">

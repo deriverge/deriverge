@@ -30,7 +30,8 @@ FIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(FIX)
 SITE = 'https://deriverge.com'
 BASE = SITE + '/fixbill/'
-AS = 'https://apps.apple.com/app/id6819481858'  # no provider token in the repo, so no ?pt=&ct= campaign
+AS = 'https://apps.apple.com/app/id6819481858'
+AS_PT = '129332661'  # App Store Connect provider id: public, it only names the account in campaign links
 GP = 'https://play.google.com/store/apps/details?id=com.deriverge.fixbill'
 MAIL = 'info@deriverge.com'
 LEGAL_DATE = '2026-10-06'
@@ -74,6 +75,17 @@ for i, P in enumerate(PAGES):
         PAGES[i] = fr_spaces(P)
 
 
+def as_campaign(campaign):
+    """App Analytics > Campaigns in App Store Connect: pt is the provider, ct the campaign (at most 40 characters)."""
+    ct = campaign.replace('fixbill-', '', 1)
+    assert len(ct) <= 40 and re.fullmatch(r'[a-z0-9-]+', ct), ct
+    return f'pt={AS_PT}&ct={ct}'
+
+
+def as_link(campaign):
+    return f'{AS}?{as_campaign(campaign)}&mt=8'
+
+
 def gp_link(campaign, medium='landing'):
     return f'{GP}&referrer=utm_source%3Dweb%26utm_medium%3D{medium}%26utm_campaign%3D{campaign}'
 
@@ -85,7 +97,7 @@ def badges(L, campaign, qr=True):
     code = (f'\n      <p class="dl-qr"><img src="/fixbill/qr-get.svg" alt="{e(L["qr_alt"])}" width="88" height="88" '
             f'loading="lazy"><span>{e(L["qr_text"])}</span></p>') if qr else ''
     return (f'<div class="badges">\n'
-            f'        <a class="s-as" href="{AS}"><img class="as" src="/fixbill/badge-appstore.svg" '
+            f'        <a class="s-as" href="{e(as_link(campaign))}"><img class="as" src="/fixbill/badge-appstore.svg" '
             f'alt="{e(L["as_alt"])}" width="144" height="48"></a>\n'
             f'        <a class="s-gp" href="{e(gp_link(campaign))}"><img class="{gp_cls}" '
             f'src="/fixbill/{L["gp_badge"]}" alt="{e(L["gp_alt"])}" width="{gp_w}" height="{gp_h}"></a>\n'
@@ -142,7 +154,8 @@ def offers(L):
 
 
 def head(*, lang, title, desc, url, og_title, og_desc, og_locale, alternates, extra_ld, page_lang=None,
-         scripts=()):
+         scripts=(), campaign=None):
+    banner = f', affiliate-data={e(as_campaign(campaign + "-banner"))}' if campaign else ''
     alt = ''.join(f'\n<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alternates)
     og_alt = ''
     if alternates:
@@ -162,7 +175,7 @@ def head(*, lang, title, desc, url, og_title, og_desc, og_locale, alternates, ex
 <link rel="canonical" href="{url}">{alt}
 <link rel="icon" type="image/png" sizes="192x192" href="/fixbill/icon-192.png">
 <link rel="apple-touch-icon" href="/fixbill/icon-192.png">
-<meta name="apple-itunes-app" content="app-id=6819481858">
+<meta name="apple-itunes-app" content="app-id=6819481858{banner}">
 <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0F18" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -275,7 +288,7 @@ def lang_page(L):
     cta_sub = e(L['cta_sub']).replace('{mail}', f'<a href="mailto:{MAIL}">{MAIL}</a>')
     out = head(lang=L['html_lang'], title=L['title'], desc=L['desc'], url=url, og_title=L['og_title'],
                og_desc=L['og_desc'], og_locale=L['og_locale'], alternates=alternates, extra_ld=ld(app_ld(L, url)),
-               page_lang=L['code'], scripts=['/fixbill/fixbill.js'])
+               page_lang=L['code'], scripts=['/fixbill/fixbill.js'], campaign=camp)
     out += f'''
 <body>
 {SPRITE}
@@ -464,14 +477,15 @@ def intent_page(P):
   </nav>
 '''
     out = head(lang=P['html_lang'], title=P['title'], desc=P['desc'], url=url, og_title=P['h1'], og_desc=P['desc'],
-               og_locale=L['og_locale'], alternates=[], extra_ld=ld(data), scripts=['/fixbill/gen.js'])
+               og_locale=L['og_locale'], alternates=[], extra_ld=ld(data), scripts=['/fixbill/gen.js'],
+               campaign=camp)
     out += f'''
 <body class="tpl">
 {SPRITE}
 <div class="page">
   <header class="top">
     {brand(L, "/fixbill/" + L["path"])}
-    <span class="top-apps"><a class="top-app d" href="#app">Fixbill App</a><a class="top-app i" href="{AS}">App Store</a><a class="top-app a" href="{e(gp_link(camp + '-top'))}">Google Play</a></span>
+    <span class="top-apps"><a class="top-app d" href="#app">Fixbill App</a><a class="top-app i" href="{e(as_link(camp + '-top'))}">App Store</a><a class="top-app a" href="{e(gp_link(camp + '-top'))}">Google Play</a></span>
   </header>
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/fixbill/{L["path"]}">{e(P["crumb"])}</a> &rsaquo; <span>{e(P["card"])}</span></nav>
@@ -560,7 +574,7 @@ def get_page():
 <meta name="apple-itunes-app" content="app-id=6819481858">
 <link rel="icon" type="image/png" sizes="192x192" href="/fixbill/icon-192.png">
 <link rel="stylesheet" href="/fixbill/fixbill.css?v={ASSET_V}">
-<script>(function(u){{if(/android/i.test(u))location.replace("{gp}");else if(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))location.replace("{AS}")}})(navigator.userAgent)</script>
+<script>(function(u){{if(/android/i.test(u))location.replace("{gp}");else if(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))location.replace("{as_link('get-qr')}")}})(navigator.userAgent)</script>
 </head>
 <body>
 <div class="page">
