@@ -102,6 +102,41 @@
     window.__kasaSaveFile = true;
   }
 
+  // Přihlášení k účtu deriverge (tapkasa/index.html, cloudApple a cloudBrowser).
+  // iOS: AuthPlugin.swift (Sign in with Apple, ASWebAuthenticationSession),
+  // Android: AuthPlugin.java (prohlížeč + návrat přes com.deriverge.tapkasa://auth).
+  //   window.__kasaAppleSignIn()     → Promise {identityToken, nonce, name} (jen iOS)
+  //   window.__kasaAuthBrowser(url)  → Promise {url} s adresou návratu
+  // Chyba má vždy code "cancelled" (zrušil uživatel) nebo "failed".
+  var Auth = null;
+  if (cap.Plugins && cap.Plugins.TapkasaAuth) {
+    Auth = cap.Plugins.TapkasaAuth;
+  } else if (typeof cap.registerPlugin === "function") {
+    try { Auth = cap.registerPlugin("TapkasaAuth"); } catch (e) {}
+  }
+  function authErr(e) {
+    var c = e && (e.code || e.message);
+    return { code: c === "cancelled" || c === "canceled" ? "cancelled" : "failed" };
+  }
+  if (Auth && (platform === "ios" || platform === "android")) {
+    window.__kasaAuthBrowser = function (url) {
+      try {
+        return Promise.resolve(Auth.browser({ url: String(url) })).catch(function (e) { throw authErr(e); });
+      } catch (e) {
+        return Promise.reject(authErr(e));
+      }
+    };
+    if (platform === "ios") {
+      window.__kasaAppleSignIn = function () {
+        try {
+          return Promise.resolve(Auth.apple()).catch(function (e) { throw authErr(e); });
+        } catch (e) {
+          return Promise.reject(authErr(e));
+        }
+      };
+    }
+  }
+
   if (!PeerLink) {
     dlog("modul PeerLink nenalezen; pluginy: " + (cap.Plugins ? Object.keys(cap.Plugins).join(", ") : "žádné"));
     return; // párování zůstane na internetovém přeposílači

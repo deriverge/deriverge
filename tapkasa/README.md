@@ -6,7 +6,7 @@ není potřeba; nepovinný účet se synchronizací viz kapitola Účet a synchr
 a Google Play (nativní obal je v `../mobile/`, podklady pro obchody v `../store/`).
 
 Webová verze běží na `https://www.deriverge.com/tapkasa/`. Aktuální verze
-aplikace: **1.3.1**.
+aplikace: **1.4.0**.
 
 ## První spuštění
 
