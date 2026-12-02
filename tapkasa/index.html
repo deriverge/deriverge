@@ -12061,6 +12061,9 @@
     o.google = p.google === true && (!nativeApp() || typeof window.__kasaAuthBrowser === "function");
     // pravidlo App Store: kde je Google, musí být i Apple
     if (ios && !o.apple) { o.google = false; }
+    // nikdy prázdná nabídka: e-mail zůstane, i když ho server zrovna neumí
+    // odeslat (důvod řekne hláška po odeslání adresy)
+    if (!o.apple && !o.google) { o.email = true; }
     return o;
   }
 
