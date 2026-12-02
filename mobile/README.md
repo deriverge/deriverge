@@ -158,3 +158,5 @@ aplikaci) tlačítka jen odkážou do aplikace.
 ## Podpora
 
 Kontakt: info@deriverge.com · Provozovatel: deriverge s.r.o.
+
+Sestavení pro iOS z jiné větve než `main`: Xcode Cloud novou větev v seznamu pro ruční spuštění dlouho nevidí; spolehlivější je dočasně přidat větev do podmínky spuštění pracovního postupu a pushnout do ní změnu v `mobile/` nebo `tapkasa/`.
