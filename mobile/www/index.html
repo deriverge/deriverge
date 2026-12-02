@@ -13116,8 +13116,9 @@
   // closedCount: kolik účtů měla právě uzavřená akce
   function maybeAskReview(closedCount) {
     if (typeof window.__kasaAskReview !== "function") { return; }
-    // první skutečná akce za sebou a ještě jsme se nikdy neptali
-    if (!state.rateAskedAt && (closedCount || 0) >= RATE_FIRST) {
+    // první skutečná akce za sebou a ještě jsme se nikdy neptali; ne ve
+    // chvíli, kdy člověk bez Pro právě vyčerpal dnešní platby zdarma
+    if (!state.rateAskedAt && (closedCount || 0) >= RATE_FIRST && !limitHit()) {
       state.rateAsked = Math.max(state.rateAsked || 0, state.rateN);
       askReviewNow();
       return;
