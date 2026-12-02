@@ -10197,8 +10197,9 @@
           if (ev.id !== target) { return; }
           var keep = ev.sales.filter(function (x) { return !older(x); });
           if (keep.length !== ev.sales.length) {
-            // uzávěrka na spárované kase: na účtu jsou tyto účtenky pryč
-            cloudGone("s", ev.sales.filter(older).map(function (x) { return x.id; }));
+            // uzávěrka na spárované kase: tady účtenky mizí bez archivu, na
+            // účtu je uzavře (nebo nechá) ta kasa; smazání se neposílá
+            cloudCleared(ev.sales.filter(older).map(function (x) { return x.id; }));
             setEventSales(ev.id, keep);
             if (!keep.length) {
               if (ev.id === state.evId) { state.nextNo = 1; } else { var pk0 = parkedById(ev.id); if (pk0) { pk0.nextNo = 1; } }
@@ -11121,7 +11122,9 @@
   }
 
   function ckNewMeta() {
-    return { since: 0, ack: {}, dt: {}, x: {}, wait: {}, skip: {}, full: false };
+    // cl = účtenky uzavřené spárovanou kasou (zpráva „clear“): tady zmizely,
+    // na účtu je uzavře ta kasa, pokud na něm je; stejnou verzi zpátky nebrat
+    return { since: 0, ack: {}, dt: {}, x: {}, wait: {}, skip: {}, cl: {}, full: false };
   }
 
   // Co poslat: změny proti potvrzenému stavu, v pořadí, které příjemce
@@ -11492,6 +11495,7 @@
       // Smazanou nebo uzavřenou účtenku zpátky nebereme; zařízení pak pošle
       // novější náhrobek nebo značku archivu (jako „drop“ u párování).
       if (inArch[r.id] || gone[r.id]) { M.ack[k] = [r.u, "o"]; return; }
+      if (M.cl && M.cl[r.id] !== undefined && r.u <= M.cl[r.id]) { return; }
       var into = cs.ev && evMap[cs.ev] ? evMap[cs.ev] : evMap[S.evId];
       cs.ev = into.id;
       cs.updatedAt = Math.max(cs.updatedAt || 0, r.u);
@@ -11971,7 +11975,9 @@
   // Výslovné smazání (archiv, akce, účtenky uzavřené na spárované kase):
   // jen tak se ze zařízení smí na server poslat, že něco zmizelo.
   function cloudGone(c, ids) {
-    if (!cm || !cm.uid) { return; }
+    if (!cm) { return; }
+    cmLoad();   // jiná karta mohla meta mezitím změnit
+    if (!cm.uid) { return; }
     var any = false;
     ids.forEach(function (id) {
       var k = ckKey(c, id);
@@ -11980,10 +11986,33 @@
     if (any) { cmSave(); }
   }
 
+  // Účtenky uzavřené spárovanou kasou (zpráva „clear“). Na účet se jako
+  // smazané neposílají: nebyly smazané, jen uzavřené jinde (jinak by jiná
+  // kasa účtu poslala do EET storno). Zařízení na ně zapomene a stejnou
+  // verzi ze serveru zpátky nevezme.
+  function cloudCleared(ids) {
+    if (!cm) { return; }
+    cmLoad();
+    if (!cm.uid) { return; }
+    var any = false;
+    ids.forEach(function (id) {
+      var k = ckKey("s", id);
+      if (cm.ack[k]) { cm.cl[id] = cm.ack[k][0]; delete cm.ack[k]; any = true; }
+    });
+    var keys = Object.keys(cm.cl);
+    if (keys.length > 4000) {
+      keys.sort(function (a, b) { return cm.cl[a] - cm.cl[b]; });
+      keys.slice(0, keys.length - 4000).forEach(function (k) { delete cm.cl[k]; });
+    }
+    if (any) { cmSave(); }
+  }
+
   // Obnova zálohy: nic se nemaže, záloha se s účtem sloučí jako při
   // prvním přihlášení (její menu a nastavení jsou novější, uložila se teď).
   function cloudRemerge() {
-    if (!cm || !cm.uid) { return; }
+    if (!cm) { return; }
+    cmLoad();
+    if (!cm.uid) { return; }
     cm.first = true;
     cmSave();
     cloudKick(500);

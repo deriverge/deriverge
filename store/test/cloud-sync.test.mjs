@@ -452,5 +452,27 @@ const dupFree = (d) => { const ids = d.allSaleIds(); return new Set(ids).size ==
   eq('párování: jiné id akce se neposílá sem a tam', [A.pushed, B.pushed], [0, 0]);
 }
 
+// ---------- 14. uzávěrka přes párování (clear) na kase účtu ----------
+{
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); const r1 = A.sell(), r2 = A.sell(); A.sync();
+  const B = new Device('B', srv); B.signIn(); B.sync();
+  // spárovaná kasa mimo účet uzavřela akci: B účtenky odebere bez archivu
+  const ids = B.S.sales.map((s) => s.id);
+  B.S.sales = [];
+  ids.forEach((id) => { B.M.cl[id] = B.M.ack['s:' + id][0]; delete B.M.ack['s:' + id]; });
+  B.sync();
+  eq('clear: B nic nemaže na serveru', [srv.get('s', r1.id).d, srv.get('s', r2.id).d, B.odd], [0, 0, 0]);
+  B.sync({ full: true });
+  eq('clear: ani úplné stažení je B nevrátí', B.openIds(), []);
+  A.sync();
+  eq('clear: A je má dál otevřené (žádné storno)', A.openIds(), [r1.id, r2.id].sort());
+  A.serve(r1.id); A.sync(); B.sync();
+  eq('clear: novější změna z účtu se na B vrátí', B.openIds(), [r1.id]);
+  A.close(); A.sync(); B.sync();
+  eq('clear: uzávěrka na A je na B v archivu', [B.openIds(), B.archIds().length], [[], 1]);
+}
+
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');
 if (fails) { process.exitCode = 1; }
