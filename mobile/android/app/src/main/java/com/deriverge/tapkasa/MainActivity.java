@@ -16,6 +16,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SpeakPlugin.class);
         registerPlugin(DocSharePlugin.class);
         registerPlugin(RateAppPlugin.class);
+        // přihlášení k účtu v prohlížeči (návrat přes com.deriverge.tapkasa://auth)
+        registerPlugin(AuthPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Tlačítko či gesto Zpět nejdřív zavře otevřený panel, dialog nebo

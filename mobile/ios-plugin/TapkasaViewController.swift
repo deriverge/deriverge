@@ -13,6 +13,8 @@ class TapkasaViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(PeerLinkPlugin())
         bridge?.registerPluginInstance(RateAppPlugin())
         bridge?.registerPluginInstance(DocSharePlugin())
+        // přihlášení k účtu: Sign in with Apple a přihlášení v prohlížeči
+        bridge?.registerPluginInstance(AuthPlugin())
         // Poděkování a čtení objednávek musí zaznít i s přepínačem ticha
         // (výdejní iPhone ho mívá zapnutý). Kategorie playback to umožní;
         // mixWithOthers nechá hrát hudbu stánku dál.
