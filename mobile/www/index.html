@@ -7264,7 +7264,7 @@
   // instalaci se pustí rezerva RESERVE plateb navíc na ten den.
   var NUDGE_AT = 7;
   var RESERVE = 10;
-  var APP_VERSION = "1.3.0";
+  var APP_VERSION = "1.3.1";
   var SUPPORT_MAIL = "info@deriverge.com";
 
   // Pro se získá jedině nákupem v obchodě. Výjimkou jsou instalace z doby
@@ -13089,7 +13089,9 @@
   }
 
   // ---------- žádost o hodnocení ----------
-  // Ptáme se lidí, kterým aplikace prokazatelně slouží: po druhé uzavřené
+  // Ptáme se lidí, kterým aplikace prokazatelně slouží: hned po první
+  // uzávěrce, která měla aspoň 10 účtů (většina stánků má jednu akci za
+  // sezonu a k druhé uzávěrce se nikdy nedostane), jinak po druhé uzavřené
   // akci (pak po desáté a padesáté) a po dni s aspoň 30 účty. Rušný den se
   // jen poznamená a zeptáme se až při příští uzávěrce nebo při dalším
   // spuštění jiný den, ne uprostřed fronty u stánku. Okno vyvolává systém
@@ -13098,6 +13100,7 @@
   // odstup 60 dní. Na webu hook není a nestane se nic.
   var RATE_AT = [2, 10, 50];
   var RATE_BUSY = 30;
+  var RATE_FIRST = 10;
   var RATE_GAP_MS = 60 * 86400000;
 
   function askReviewNow(delay) {
@@ -13110,8 +13113,15 @@
 
   function reviewTooSoon() { return Date.now() - (state.rateAskedAt || 0) < RATE_GAP_MS; }
 
-  function maybeAskReview() {
+  // closedCount: kolik účtů měla právě uzavřená akce
+  function maybeAskReview(closedCount) {
     if (typeof window.__kasaAskReview !== "function") { return; }
+    // první skutečná akce za sebou a ještě jsme se nikdy neptali
+    if (!state.rateAskedAt && (closedCount || 0) >= RATE_FIRST) {
+      state.rateAsked = Math.max(state.rateAsked || 0, state.rateN);
+      askReviewNow();
+      return;
+    }
     for (var i = 0; i < RATE_AT.length; i++) {
       if (state.rateN >= RATE_AT[i] && state.rateAsked < RATE_AT[i]) {
         state.rateAsked = state.rateN;
@@ -14914,7 +14924,7 @@
         // jiných otevřených akcí; ty mu hned pošleme znovu
         if (state.parked.length) { pushEverything(); }
         showToast(T("toastClosed"));
-        maybeAskReview();
+        maybeAskReview(s.count);
       });
       return;
     }
