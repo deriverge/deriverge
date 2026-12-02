@@ -1,8 +1,8 @@
 # Tapkasa, pokladna do kapsy
 
 Pokladna pro prodej na stánku, trhu nebo akci, barevné karty položek, platba
-hotově, kartou nebo QR převodem, fronta objednávek, přehled tržby. Jeden soubor, žádný backend,
-žádná registrace. Dřívější „Kasa na stánek“, rozšířená na produkt pro App Store
+hotově, kartou nebo QR převodem, fronta objednávek, přehled tržby. Jeden soubor, registrace
+není potřeba; nepovinný účet se synchronizací viz kapitola Účet a synchronizace. Dřívější „Kasa na stánek“, rozšířená na produkt pro App Store
 a Google Play (nativní obal je v `../mobile/`, podklady pro obchody v `../store/`).
 
 Webová verze běží na `https://www.deriverge.com/tapkasa/`. Aktuální verze
@@ -248,6 +248,42 @@ starší verze, stav z 1.0.5 se navíc jednou odloží do IndexedDB (`pre106`).
 Menu → **Záloha dat** vypíše/načte celý stav jako text nebo soubor. Licence,
 denní počítadlo a pas na akci při obnově zůstávají zařízení; pas se do
 zálohy ani nezapisuje.
+
+## Účet a synchronizace
+
+Nepovinný účet deriverge (e-mailový kód, Apple, Google podle `GET /v1/config`
+serveru `deriverge-cloud`, viz jeho README). Bez přihlášení se nic neposílá.
+Přihlášené zařízení drží data i na serveru (EU) a srovnává je s ostatními
+zařízeními účtu a webem: po změně do 2 s, po návratu do aplikace, po návratu
+signálu a každých 30 s. Nikdy neblokuje prodej, chyby jsou tiché, stav je
+v Menu → Účet a synchronizace. Výdej se nesynchronizuje (drží frontu cizí kasy).
+Párování kódem běží dál nezávisle; změny z účtu jdou na spárovaný výdej.
+
+- **Záznamy** (`{c, id, u, d, v}`): `cfg/main` (jazyk, měna, DPH, daň,
+  spropitné, zaokrouhlení, fronta, hlas), `seller/main`, `qr/main`,
+  `pass/main` (kredity a konec pasu, slučuje se, delší pas vyhrává),
+  `ev/<id>` otevřená akce (název, menu, založení; aktivní si drží zařízení),
+  `s/<id>` otevřená účtenka (`u` = `updatedAt`; uzavřená do archivu má
+  `{x: id archivu}`, smazaná je náhrobek), `ah/<id>` hlavička uzavřené akce
+  a `ac/<id>:<i>` její účtenky po kusech do 150 000 znaků. Archiv se složí,
+  jen když jsou všechny kusy téže verze a sedí počet účtenek.
+- **Zůstává zařízení**: licence, potvrzení Pro u párování, denní počítadla,
+  rezerva a proužky, hodnocení, průvodce, role a párovací kód, EET, rozpracovaný
+  účet a `held`.
+- **Potvrzený stav** je v `localStorage` `kavakasa.v1.cloud` (token, `since`,
+  `ack` = co server drží, čas zjištění změn, výslovná smazání). Zmizet ze
+  zařízení na serveru smí jen to, co má vysvětlení (smazaná účtenka v `gone`,
+  uzavřená v archivu, smazaný archiv nebo akce); cokoli jiného spustí úplné
+  stažení, nikdy mazání. Obnova zálohy se s účtem sloučí jako první přihlášení.
+- **První přihlášení**: čerstvá instalace (nic neprodáno, ukázkové nebo prázdné
+  menu) převezme data účtu a přeskočí úvod; zařízení s daty se sloučí
+  (účtenky a uzavřené akce obou stran, menu a nastavení novější strany podle
+  `savedAt`), aktivní akce se spojí s odpovídající akcí účtu. Zařízení
+  naposledy synchronizované s jiným účtem se před sloučením zeptá.
+- **Testy**: `node store/test/cloud-sync.test.mjs tapkasa/index.html` (jádro
+  mezi `CLOUD:CORE:START` a `CLOUD:CORE:END` proti serveru v paměti). Jiný
+  server: `window.__KASA_CLOUD__` nebo `localStorage` `kavakasa.v1.cloud.base`.
+- **Nákupy** jdou s účtem: most volá RevenueCat `logIn(id účtu)` (`__kasaAccount`).
 
 ## Offline
 
