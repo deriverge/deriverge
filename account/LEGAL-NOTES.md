@@ -19,7 +19,7 @@ Obecně: účet je volitelný, ale Apple chce uvést i data, která se sbírají
 K rozhodnutí:
 - **Financial Info → Other Financial Info**: synchronizují se bankovní údaje z profilu firmy a importované bankovní transakce. Navrhuji uvést (linked, App Functionality).
 - **Contact Info → Physical Address / Phone Number**: profil firmy obsahuje adresu (případně telefon) samotného uživatele. Pokud jde o údaje uživatele, spíš uvést.
-- **Purchases → Purchase History** (RevenueCat): pokud je už dnes uvedené jako „not linked“, s účtem se z něj stává „linked“ (app user ID = ID účtu).
+- **Purchases → Purchase History** (RevenueCat): pokud je už dnes uvedené jako „not linked“, s účtem se z něj stává „linked“. Potvrzeno: u přihlášeného uživatele je app user ID v RevenueCat sdílené ID účtu, takže nákupy obou aplikací jsou navázané na stejné ID účtu.
 
 ### Tapkasa
 
@@ -33,7 +33,13 @@ K rozhodnutí:
 K rozhodnutí:
 - **Contact Info → Phone Number / Physical Address**: údaje prodejce (adresa, telefon, e-mail) se synchronizují.
 - **Financial Info → Other Financial Info**: číslo účtu pro QR platby; tržby v účtenkách.
-- **Purchases → Purchase History**: totéž jako u Fixbill, s účtem „linked“.
+- **Purchases → Purchase History**: totéž jako u Fixbill, s účtem „linked“ (stejné sdílené ID účtu jako ve Fixbill).
+
+### Fixbill: bankovní výpisy a Fio banka (pro oba formuláře)
+
+- Výpisy se načítají ze souborů, které vybere uživatel, a čtou se v zařízení.
+- Volitelné připojení Fio banky: aplikace volá rozhraní Fio banky (fioapi.fio.cz) přímo ze zařízení s tokenem, který zadá uživatel. Token je jen v zabezpečeném úložišti zařízení (Keychain / Keystore), nikdy se neposílá k nám a nesynchronizuje se. Fio banka vidí požadavek a IP adresu zařízení.
+- Token tedy nesbíráme a do formulářů nepatří. Importované transakce a jejich párování s fakturami se u přihlášených synchronizují, proto návrh „Other Financial Info“ / „Other financial info“ výše.
 
 ## 2. Google Play: Data safety (návrh)
 
@@ -54,9 +60,9 @@ Typy dat:
 
 Návrh textu (anglicky, do App Review Information / Play App access):
 
-> Signing in is optional. Every feature of the app works without an account; the account only syncs the user's own data between their devices through our servers in the EU. Users can sign in with e-mail and a one-time code, with Sign in with Apple or with Google, and can delete the account in the app (Fixbill: Settings, Account and sync, Delete account; Tapkasa: Menu, Account, Delete account) or at https://www.deriverge.com/account/. A review account exists; its credentials are provided in these review notes.
+> Signing in is optional. Every feature of the app works without an account; the account only syncs the user's own data between their devices through our servers in the EU. Users can sign in with e-mail and a one-time code, with Sign in with Apple or with Google, and can delete the account in the app (Fixbill: Settings, Account and sync, Delete account; Tapkasa: Menu, Account, Delete account) or at https://www.deriverge.com/account/. A review account exists: sign in with the e-mail address appreview@deriverge.com and the fixed code given in these review notes (no e-mail needs to be opened).
 
-(Přihlašovací údaje kontrolního účtu doplní majitel. Pozor: přihlášení e-mailem posílá kód do schránky, kontrolor do ní nevidí. Je potřeba vyřešit, jak kontrolor kód získá, například pevným kódem pro kontrolní adresu na straně serveru.)
+(Kontrolní účet už na serveru existuje: adresa appreview@deriverge.com má pevný kód, který funguje bez jakéhokoli e-mailu. Samotný kód v repozitáři není, majitel ho vloží do poznámek pro kontrolu ručně.)
 
 ## 4. Další veřejné texty, které stále tvrdí „bez účtu / data jen v zařízení“
 

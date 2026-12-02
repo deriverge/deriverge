@@ -61,7 +61,7 @@
 
   <ul><li><strong>Signing in.</strong> With your e-mail address and a six-digit code that we send to it (there is no password), with Sign in with Apple, or with Sign in with Google (in your system browser). From Apple or Google we receive an identity token with their identifier for you, your e-mail address if you share it (Apple may give us a private relay address instead) and your name if you share it. We never receive or store a password.</li><li><strong>What syncs.</strong> Your business profile (name, IDs, address, bank details, logo, signature, stamp), clients (names, addresses, e-mail addresses, phone numbers, company and tax IDs of your customers), items and price list, quotes and invoices with their lines, payments, photos and signatures, imported bank transactions and their matching to invoices, and recurring documents. Each file can be up to 7.5 MB.</li><li><strong>Account data.</strong> We keep an internal account ID, your e-mail address (when we know it), your name (when Apple or Google provide it), which sign-in methods are linked, and for each signed-in device a session record with a short device label (for example “iPhone”, “Android” or “Chrome, Windows”), the app name, and the time of sign-in and of last use. On our servers the session token is stored only as a hash; on your device it is kept in the system keychain or keystore.</li><li><strong>Where the data is stored.</strong> On the infrastructure of Cloudflare, Inc. (Workers, D1 database, Durable Objects), set to the EU jurisdiction, so account records, synced data and files are stored in the European Union. Cloudflare acts as our processor. It is a US company; any transfer of data outside the EU is covered by the EU-US Data Privacy Framework and by the standard contractual clauses in Cloudflare's data processing addendum. Data is encrypted in transit (HTTPS) and encrypted at rest by Cloudflare.</li><li><strong>Not end-to-end encrypted.</strong> We are technically able to access the data in your account. We do so only when it is needed to run the service or when you ask us for help.</li><li><strong>Sign-in e-mails.</strong> E-mails with the sign-in code are sent through Resend (Resend, Inc., USA; sending region Ireland). Resend receives your e-mail address and the message with the code, and keeps delivery logs for 30 days. Nothing else goes through Resend.</li><li><strong>Protection against abuse.</strong> To limit repeated sign-in attempts, we keep a salted hash of the IP address for at most one hour. We do not store raw IP addresses. As with any internet service, Cloudflare processes IP addresses to deliver requests.</li><li><strong>Legal basis.</strong> Performance of a contract (Art. 6(1)(b) GDPR) for the account and sync; our legitimate interest in protecting the service against abuse (Art. 6(1)(f) GDPR) for the protection against abuse.</li></ul>
 
-  <p>How long the data is kept and how to delete the account is described in section 8.</p>
+  <p>How long the data is kept and how to delete the account is described in section 9.</p>
 
   <h2>3. Your customers' data</h2>
 
@@ -75,35 +75,39 @@
 
   <p>Nothing else is sent. As with any connection over the internet, the registry can see your device's IP address.</p>
 
-  <h2>5. Camera and photos</h2>
+  <h2>5. Bank statements and Fio banka</h2>
+
+  <ul><li>Bank statements are imported from files that you pick, and they are read on your device. The file itself is not sent to us.</li><li>Optionally, you can connect Fio banka. The app then calls the Fio banka API (fioapi.fio.cz) directly from your device, using a token that you enter. The token is kept only in your device's secure storage (Keychain or Keystore); it is never sent to us and is not synced. Fio banka sees the request and your device's IP address.</li><li>Imported transactions and their matching to invoices are stored with the rest of your data. If you have an account, they sync as described in section 2.</li></ul>
+
+  <h2>6. Camera and photos</h2>
 
   <p>Fixbill asks for access only when you use a feature that needs it: the camera to take photos of the job, and your photos to add a picture or your logo to a document. You can change this access any time in your device settings.</p>
 
-  <h2>6. What we do not collect</h2>
+  <h2>7. What we do not collect</h2>
 
   <ul><li>Without an account, we do not know your name, e-mail address or phone number. With an account, we have only the data described in section 2.</li><li>No analytics, no ads, no tracking, and no third-party tools that collect data, apart from the subscription check described below.</li><li>We do not sell any data and do not share data for advertising.</li><li>Apple and Google may give us anonymous, aggregated statistics and crash reports from people who allowed sharing with developers in their device settings. The app itself does not collect them.</li></ul>
 
-  <h2>7. Subscriptions (Fixbill Pro)</h2>
+  <h2>8. Subscriptions (Fixbill Pro)</h2>
 
   <p>Fixbill Pro is an auto-renewable subscription. Payments are processed by Apple (App Store) or Google (Google Play) under their own terms and privacy policies. We never see your payment details.</p>
 
   <p>To verify your subscription and restore it (for example after reinstalling the app or on a new phone), the app uses RevenueCat, a service of RevenueCat, Inc. RevenueCat receives only the store's purchase receipt or token and an app user ID. Without an account, this is a random, anonymous ID created by the app. If you are signed in, it is your internal account ID (a random string), so that your subscription follows your account to your other devices. RevenueCat receives no name, no e-mail address and no business data. RevenueCat, Inc. is based in the USA, so this data may be processed there. The legal basis is performance of a contract (Art. 6(1)(b) GDPR). More at <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 
-  <h2>8. How long data is kept</h2>
+  <h2>9. How long data is kept</h2>
 
   <ul><li>Data in the app stays on your device until you delete it. Uninstalling the app deletes it from the device. Without an account we cannot restore it, because we never have a copy, so keep a backup.</li><li>Backup files stay wherever you saved them until you delete them.</li><li>With an account, the account and the synced data are kept until you delete the account. A sign-in code is valid for 15 minutes. A session ends after 400 days without use or when you sign out. Signing out does not delete anything.</li><li>You can delete the account in the app (Settings, Account and sync, Delete account), on the web at <a href="https://www.deriverge.com/account/">www.deriverge.com/account</a>, or by e-mail to <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Deleting the account immediately removes the account, all synced data of both apps and all files from our servers. The data inside the apps on your devices stays there.</li><li>Resend keeps delivery logs of sign-in e-mails for 30 days. The salted hash of the IP address used for protection against abuse is kept for at most one hour.</li><li>RevenueCat keeps the purchase record as long as it is needed to verify and restore your subscription. You can ask us to delete it.</li><li>If you e-mail us, we keep your message only as long as needed to handle your request.</li></ul>
 
-  <h2>9. Children</h2>
+  <h2>10. Children</h2>
 
   <p>Fixbill is a tool for businesses and is not directed to children. We do not knowingly collect personal data from children.</p>
 
-  <h2>10. Your rights</h2>
+  <h2>11. Your rights</h2>
 
   <p>The controller of your personal data is deriverge s.r.o. (<a href="mailto:info@deriverge.com">info@deriverge.com</a>). Under the GDPR you have the right to access your personal data, to have it corrected or erased, to restrict or object to its processing, and to data portability. You can also lodge a complaint with a data protection authority, for example in your country or, in the Czech Republic, with the Office for Personal Data Protection (ÚOOÚ).</p>
 
-  <p>Without an account, your business data is only on your device, so you control it directly. With an account, you can delete the account and all its data yourself (see section 8). For anything else, including the purchase record at RevenueCat, write to <a href="mailto:info@deriverge.com">info@deriverge.com</a>. If you have an account, we identify you by its e-mail address. Otherwise we do not know who you are, so we may ask for details from your store receipt to find the right record.</p>
+  <p>Without an account, your business data is only on your device, so you control it directly. With an account, you can delete the account and all its data yourself (see section 9). For anything else, including the purchase record at RevenueCat, write to <a href="mailto:info@deriverge.com">info@deriverge.com</a>. If you have an account, we identify you by its e-mail address. Otherwise we do not know who you are, so we may ask for details from your store receipt to find the right record.</p>
 
-  <h2>11. Changes</h2>
+  <h2>12. Changes</h2>
 
   <p>If this policy changes, we will publish the new version on this page with a new effective date. See also the <a href="terms.html#en">terms of use</a>.</p>
   </section>
@@ -125,7 +129,7 @@
 
   <ul><li><strong>Přihlášení.</strong> E-mailovou adresou a šestimístným kódem, který vám na ni pošleme (žádné heslo neexistuje), přes Sign in with Apple, nebo přes Sign in with Google (v systémovém prohlížeči). Od Applu nebo Googlu dostaneme identifikační token s jejich identifikátorem vaší osoby, vaši e-mailovou adresu, pokud ji sdílíte (Apple může místo ní poskytnout soukromou přeposílací adresu), a vaše jméno, pokud ho sdílíte. Heslo nikdy nedostáváme ani neukládáme.</li><li><strong>Co se synchronizuje.</strong> Údaje o firmě (název, identifikační čísla, adresa, bankovní spojení, logo, podpis, razítko), klienti (jména, adresy, e-maily, telefonní čísla, IČO a DIČ vašich zákazníků), položky a ceník, nabídky a faktury s jejich řádky, platby, fotky a podpisy, importované bankovní transakce a jejich párování s fakturami a opakované doklady. Jeden soubor může mít nejvýše 7,5 MB.</li><li><strong>Údaje o účtu.</strong> Uchováváme interní identifikátor účtu, vaši e-mailovou adresu (pokud ji známe), vaše jméno (pokud ho poskytne Apple nebo Google), informaci, které způsoby přihlášení jsou propojené, a pro každé přihlášené zařízení záznam o relaci s krátkým označením zařízení (například „iPhone“, „Android“ nebo „Chrome, Windows“), názvem aplikace a časem přihlášení a posledního použití. Na našich serverech je token relace uložený jen jako hash; ve vašem zařízení je uložený v systémové klíčence (keychain nebo keystore).</li><li><strong>Kde jsou data uložená.</strong> Na infrastruktuře společnosti Cloudflare, Inc. (Workers, databáze D1, Durable Objects) nastavené na jurisdikci EU, takže záznamy o účtech, synchronizovaná data i soubory jsou uložené v Evropské unii. Cloudflare je náš zpracovatel. Jde o americkou společnost; případný přenos dat mimo EU je pokrytý rámcem EU-USA pro ochranu osobních údajů (Data Privacy Framework) a standardními smluvními doložkami v dodatku Cloudflare o zpracování údajů. Data jsou při přenosu šifrovaná (HTTPS) a Cloudflare je šifruje i při uložení.</li><li><strong>Bez koncového šifrování.</strong> K datům ve vašem účtu máme technicky přístup. Využíváme ho jen tehdy, když je to nutné pro provoz služby, nebo když nás požádáte o pomoc.</li><li><strong>E-maily pro přihlášení.</strong> E-maily s kódem pro přihlášení odesíláme přes službu Resend (Resend, Inc., USA; oblast odesílání Irsko). Resend dostane vaši e-mailovou adresu a zprávu s kódem a záznamy o doručení uchovává 30 dní. Nic jiného přes Resend nejde.</li><li><strong>Ochrana proti zneužití.</strong> Abychom omezili opakované pokusy o přihlášení, uchováváme nejvýše hodinu solený hash IP adresy. Samotné IP adresy neukládáme. Jako u každé internetové služby zpracovává Cloudflare IP adresy, aby mohl požadavky doručit.</li><li><strong>Právní základ.</strong> Pro účet a synchronizaci plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR); pro ochranu proti zneužití náš oprávněný zájem na ochraně služby (čl. 6 odst. 1 písm. f) GDPR).</li></ul>
 
-  <p>Jak dlouho data uchováváme a jak účet smazat, popisuje oddíl 8.</p>
+  <p>Jak dlouho data uchováváme a jak účet smazat, popisuje oddíl 9.</p>
 
   <h2>3. Údaje vašich zákazníků</h2>
 
@@ -139,35 +143,39 @@
 
   <p>Nic dalšího se neposílá. Jako u každého spojení přes internet vidí rejstřík IP adresu vašeho zařízení.</p>
 
-  <h2>5. Fotoaparát a fotky</h2>
+  <h2>5. Bankovní výpisy a Fio banka</h2>
+
+  <ul><li>Bankovní výpisy se načítají ze souborů, které sami vyberete, a zpracovávají se ve vašem zařízení. Samotný soubor se k nám neposílá.</li><li>Volitelně můžete připojit Fio banku. Aplikace pak volá rozhraní Fio banky (fioapi.fio.cz) přímo z vašeho zařízení s tokenem, který zadáte. Token je uložený jen v zabezpečeném úložišti zařízení (Keychain nebo Keystore); nikdy se k nám neposílá a nesynchronizuje se. Fio banka vidí požadavek a IP adresu vašeho zařízení.</li><li>Importované transakce a jejich párování s fakturami se ukládají spolu s ostatními vašimi daty. Pokud máte účet, synchronizují se podle oddílu 2.</li></ul>
+
+  <h2>6. Fotoaparát a fotky</h2>
 
   <p>Fixbill žádá o přístup, jen když použijete funkci, která ho potřebuje: fotoaparát, když fotíte zakázku, a fotky, když k dokladu přidáváte obrázek nebo logo. Přístup můžete kdykoli změnit v nastavení zařízení.</p>
 
-  <h2>6. Co neshromažďujeme</h2>
+  <h2>7. Co neshromažďujeme</h2>
 
   <ul><li>Bez účtu neznáme vaše jméno, e-mail ani telefonní číslo. S účtem máme jen údaje popsané v oddílu 2.</li><li>Žádná analytika, reklamy ani sledování a žádné nástroje třetích stran, které by sbíraly data, kromě ověření předplatného popsaného níže.</li><li>Žádná data neprodáváme a s nikým je nesdílíme pro reklamní účely.</li><li>Apple a Google nám mohou poskytovat anonymní souhrnné statistiky a hlášení o pádech od lidí, kteří sdílení s vývojáři povolili v nastavení svého zařízení. Aplikace sama je nesbírá.</li></ul>
 
-  <h2>7. Předplatné (Fixbill Pro)</h2>
+  <h2>8. Předplatné (Fixbill Pro)</h2>
 
   <p>Fixbill Pro je automaticky obnovované předplatné. Platby zpracovává Apple (App Store) nebo Google (Google Play) podle svých podmínek a zásad ochrany soukromí. Vaše platební údaje nikdy nevidíme.</p>
 
   <p>K ověření předplatného a jeho obnovení (například po přeinstalaci aplikace nebo v novém telefonu) aplikace používá službu RevenueCat společnosti RevenueCat, Inc. Ta dostává jen potvrzení nákupu (účtenku nebo token) z obchodu a identifikátor uživatele aplikace. Bez účtu je to náhodný anonymní identifikátor vytvořený aplikací. Pokud jste přihlášení, je to interní identifikátor vašeho účtu (náhodný řetězec znaků), aby předplatné šlo s vaším účtem i do dalších zařízení. RevenueCat nedostává žádné jméno, žádný e-mail ani data firmy. RevenueCat, Inc. sídlí v USA, data se proto mohou zpracovávat tam. Právním základem je plnění smlouvy podle čl. 6 odst. 1 písm. b) GDPR. Více na <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 
-  <h2>8. Jak dlouho data uchováváme</h2>
+  <h2>9. Jak dlouho data uchováváme</h2>
 
   <ul><li>Data v aplikaci zůstávají ve vašem zařízení, dokud je nesmažete. Odinstalováním aplikace se ze zařízení smažou. Bez účtu je obnovit nemůžeme, protože jejich kopii nikdy nemáme, proto si dělejte zálohy.</li><li>Soubory se zálohou zůstávají tam, kam jste je uložili, dokud je nesmažete.</li><li>S účtem uchováváme účet a synchronizovaná data, dokud účet nesmažete. Kód pro přihlášení platí 15 minut. Relace skončí po 400 dnech bez použití nebo odhlášením. Odhlášení nic nemaže.</li><li>Účet smažete v aplikaci (Nastavení, Účet a synchronizace, Smazat účet), na webu <a href="https://www.deriverge.com/account/">www.deriverge.com/account</a> nebo e-mailem na <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Smazáním účtu se z našich serverů okamžitě odstraní účet, všechna synchronizovaná data obou aplikací a všechny soubory. Data v aplikacích ve vašich zařízeních tam zůstanou.</li><li>Resend uchovává záznamy o doručení e-mailů pro přihlášení 30 dní. Solený hash IP adresy pro ochranu proti zneužití uchováváme nejvýše hodinu.</li><li>RevenueCat uchovává záznam o nákupu, dokud je potřeba k ověření a obnovení předplatného. O jeho smazání nás můžete požádat.</li><li>Pokud nám napíšete e-mail, uchováme ho jen po dobu nutnou k vyřízení vašeho dotazu.</li></ul>
 
-  <h2>9. Děti</h2>
+  <h2>10. Děti</h2>
 
   <p>Fixbill je nástroj pro podnikání a není určen dětem. Vědomě neshromažďujeme osobní údaje dětí.</p>
 
-  <h2>10. Vaše práva</h2>
+  <h2>11. Vaše práva</h2>
 
   <p>Správcem vašich osobních údajů je deriverge s.r.o. (<a href="mailto:info@deriverge.com">info@deriverge.com</a>). Podle GDPR máte právo na přístup ke svým osobním údajům, na jejich opravu nebo výmaz, na omezení zpracování, právo vznést námitku a právo na přenositelnost údajů. Můžete také podat stížnost u dozorového úřadu, například ve své zemi nebo u Úřadu pro ochranu osobních údajů (ÚOOÚ).</p>
 
-  <p>Bez účtu jsou data vaší firmy jen ve vašem zařízení, takže je máte přímo pod kontrolou. S účtem můžete účet i všechna jeho data sami smazat (viz oddíl 8). Se vším ostatním, včetně záznamu o nákupu u RevenueCat, se obraťte na <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Pokud máte účet, ověříme vás podle jeho e-mailové adresy. Jinak nevíme, kdo jste, a můžeme vás proto požádat o údaje z potvrzení nákupu z obchodu, abychom správný záznam našli.</p>
+  <p>Bez účtu jsou data vaší firmy jen ve vašem zařízení, takže je máte přímo pod kontrolou. S účtem můžete účet i všechna jeho data sami smazat (viz oddíl 9). Se vším ostatním, včetně záznamu o nákupu u RevenueCat, se obraťte na <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Pokud máte účet, ověříme vás podle jeho e-mailové adresy. Jinak nevíme, kdo jste, a můžeme vás proto požádat o údaje z potvrzení nákupu z obchodu, abychom správný záznam našli.</p>
 
-  <h2>11. Změny</h2>
+  <h2>12. Změny</h2>
 
   <p>Pokud se tyto zásady změní, zveřejníme novou verzi na této stránce s novým datem účinnosti. Přečtěte si také <a href="terms.html#cs">podmínky použití</a>.</p>
   </section>
@@ -189,7 +197,7 @@
 
   <ul><li><strong>Anmeldung.</strong> Mit Ihrer E-Mail-Adresse und einem sechsstelligen Code, den wir Ihnen dorthin senden (ein Passwort gibt es nicht), mit „Mit Apple anmelden“ oder mit „Über Google anmelden“ (im Systembrowser). Von Apple oder Google erhalten wir ein Identitätstoken mit deren Kennung für Sie, Ihre E-Mail-Adresse, wenn Sie sie freigeben (Apple kann stattdessen eine private Weiterleitungsadresse übermitteln), und Ihren Namen, wenn Sie ihn freigeben. Ein Passwort erhalten oder speichern wir nie.</li><li><strong>Was synchronisiert wird.</strong> Ihre Firmendaten (Name, Firmen- und Steuernummern, Adresse, Bankverbindung, Logo, Unterschrift, Stempel), Kunden (Namen, Adressen, E-Mail-Adressen, Telefonnummern, Firmen- und Steuernummern Ihrer Kunden), Positionen und Preisliste, Angebote und Rechnungen mit ihren Zeilen, Zahlungen, Fotos und Unterschriften, importierte Banktransaktionen und ihre Zuordnung zu Rechnungen sowie wiederkehrende Dokumente. Jede Datei darf bis zu 7,5 MB groß sein.</li><li><strong>Kontodaten.</strong> Wir speichern eine interne Konto-ID, Ihre E-Mail-Adresse (soweit bekannt), Ihren Namen (wenn Apple oder Google ihn übermitteln), welche Anmeldemethoden verknüpft sind, und für jedes angemeldete Gerät einen Sitzungseintrag mit einer kurzen Gerätebezeichnung (zum Beispiel „iPhone“, „Android“ oder „Chrome, Windows“), dem Namen der App sowie dem Zeitpunkt der Anmeldung und der letzten Nutzung. Auf unseren Servern wird das Sitzungstoken nur als Hash gespeichert; auf Ihrem Gerät liegt es im Schlüsselbund bzw. Keystore des Systems.</li><li><strong>Speicherort.</strong> Auf der Infrastruktur der Cloudflare, Inc. (Workers, D1-Datenbank, Durable Objects), eingestellt auf die EU-Jurisdiktion, sodass Kontodatensätze, synchronisierte Daten und Dateien in der Europäischen Union gespeichert werden. Cloudflare ist unser Auftragsverarbeiter. Es handelt sich um ein US-Unternehmen; eine etwaige Übermittlung außerhalb der EU ist durch das EU-US Data Privacy Framework und die Standardvertragsklauseln im Auftragsverarbeitungszusatz von Cloudflare abgedeckt. Die Daten werden bei der Übertragung verschlüsselt (HTTPS) und von Cloudflare verschlüsselt gespeichert.</li><li><strong>Keine Ende-zu-Ende-Verschlüsselung.</strong> Technisch können wir auf die Daten in Ihrem Konto zugreifen. Wir tun das nur, wenn es für den Betrieb des Dienstes nötig ist oder wenn Sie uns um Hilfe bitten.</li><li><strong>Anmelde-E-Mails.</strong> E-Mails mit dem Anmeldecode versenden wir über Resend (Resend, Inc., USA; Versandregion Irland). Resend erhält Ihre E-Mail-Adresse und die Nachricht mit dem Code und speichert Zustellprotokolle 30 Tage lang. Sonst läuft nichts über Resend.</li><li><strong>Schutz vor Missbrauch.</strong> Um wiederholte Anmeldeversuche zu begrenzen, speichern wir höchstens eine Stunde lang einen gesalzenen Hash der IP-Adresse. IP-Adressen selbst speichern wir nicht. Wie bei jedem Internetdienst verarbeitet Cloudflare IP-Adressen, um Anfragen zuzustellen.</li><li><strong>Rechtsgrundlage.</strong> Für Konto und Synchronisierung die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO); für den Schutz vor Missbrauch unser berechtigtes Interesse am Schutz des Dienstes (Art. 6 Abs. 1 lit. f DSGVO).</li></ul>
 
-  <p>Wie lange die Daten gespeichert werden und wie Sie das Konto löschen, steht in Abschnitt 8.</p>
+  <p>Wie lange die Daten gespeichert werden und wie Sie das Konto löschen, steht in Abschnitt 9.</p>
 
   <h2>3. Daten Ihrer Kunden</h2>
 
@@ -203,35 +211,39 @@
 
   <p>Sonst wird nichts gesendet. Wie bei jeder Verbindung über das Internet sieht das Register die IP-Adresse Ihres Geräts.</p>
 
-  <h2>5. Kamera und Fotos</h2>
+  <h2>5. Kontoauszüge und Fio banka</h2>
+
+  <ul><li>Kontoauszüge werden aus Dateien importiert, die Sie selbst auswählen, und auf Ihrem Gerät gelesen. Die Datei selbst wird nicht an uns gesendet.</li><li>Optional können Sie Fio banka verbinden. Die App ruft dann die Schnittstelle von Fio banka (fioapi.fio.cz) direkt von Ihrem Gerät aus auf, mit einem Token, das Sie eingeben. Das Token liegt nur im sicheren Speicher Ihres Geräts (Schlüsselbund bzw. Keystore); es wird nie an uns gesendet und nicht synchronisiert. Fio banka sieht die Anfrage und die IP-Adresse Ihres Geräts.</li><li>Importierte Transaktionen und ihre Zuordnung zu Rechnungen werden zusammen mit Ihren übrigen Daten gespeichert. Wenn Sie ein Konto haben, werden sie wie in Abschnitt 2 beschrieben synchronisiert.</li></ul>
+
+  <h2>6. Kamera und Fotos</h2>
 
   <p>Fixbill fragt nur dann nach Zugriff, wenn Sie eine Funktion nutzen, die ihn braucht: die Kamera für Fotos vom Auftrag und Ihre Fotos, wenn Sie einem Dokument ein Bild oder Ihr Logo hinzufügen. Sie können den Zugriff jederzeit in den Geräteeinstellungen ändern.</p>
 
-  <h2>6. Was wir nicht erheben</h2>
+  <h2>7. Was wir nicht erheben</h2>
 
   <ul><li>Ohne Konto kennen wir weder Ihren Namen noch Ihre E-Mail-Adresse oder Telefonnummer. Mit Konto haben wir nur die in Abschnitt 2 beschriebenen Daten.</li><li>Keine Analyse, keine Werbung, kein Tracking und keine Werkzeuge von Drittanbietern, die Daten erheben, abgesehen von der unten beschriebenen Abo-Prüfung.</li><li>Wir verkaufen keine Daten und geben keine Daten für Werbezwecke weiter.</li><li>Apple und Google stellen uns möglicherweise anonyme, zusammengefasste Statistiken und Absturzberichte von Personen bereit, die das Teilen mit Entwicklern in ihren Geräteeinstellungen erlaubt haben. Die App selbst erhebt diese nicht.</li></ul>
 
-  <h2>7. Abonnement (Fixbill Pro)</h2>
+  <h2>8. Abonnement (Fixbill Pro)</h2>
 
   <p>Fixbill Pro ist ein sich automatisch verlängerndes Abonnement. Die Zahlung wickelt Apple (App Store) oder Google (Google Play) nach eigenen Bedingungen und Datenschutzrichtlinien ab. Ihre Zahlungsdaten sehen wir nie.</p>
 
   <p>Um Ihr Abo zu prüfen und wiederherzustellen (etwa nach einer Neuinstallation oder auf einem neuen Handy), nutzt die App RevenueCat, einen Dienst der RevenueCat, Inc. RevenueCat erhält nur den Kaufbeleg bzw. das Kauf-Token des Stores und eine App-Nutzer-ID. Ohne Konto ist das eine zufällige, anonyme ID, die die App erzeugt. Wenn Sie angemeldet sind, ist es Ihre interne Konto-ID (eine zufällige Zeichenfolge), damit Ihr Abo Ihrem Konto auf Ihre anderen Geräte folgt. RevenueCat erhält keinen Namen, keine E-Mail-Adresse und keine Geschäftsdaten. RevenueCat, Inc. hat ihren Sitz in den USA, daher können diese Daten dort verarbeitet werden. Rechtsgrundlage ist die Vertragserfüllung nach Art. 6 Abs. 1 lit. b DSGVO. Mehr unter <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 
-  <h2>8. Speicherdauer</h2>
+  <h2>9. Speicherdauer</h2>
 
   <ul><li>Die Daten in der App bleiben auf Ihrem Gerät, bis Sie sie löschen. Beim Deinstallieren der App werden sie vom Gerät gelöscht. Ohne Konto können wir sie nicht wiederherstellen, weil wir nie eine Kopie haben. Legen Sie daher Sicherungen an.</li><li>Sicherungsdateien bleiben dort, wo Sie sie gespeichert haben, bis Sie sie löschen.</li><li>Mit Konto speichern wir das Konto und die synchronisierten Daten, bis Sie das Konto löschen. Ein Anmeldecode gilt 15 Minuten. Eine Sitzung endet nach 400 Tagen ohne Nutzung oder wenn Sie sich abmelden. Das Abmelden löscht nichts.</li><li>Sie können das Konto in der App löschen (Einstellungen, Konto und Synchronisierung, Konto löschen), im Web unter <a href="https://www.deriverge.com/account/">www.deriverge.com/account</a> oder per E-Mail an <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Mit dem Löschen des Kontos werden das Konto, alle synchronisierten Daten beider Apps und alle Dateien sofort von unseren Servern entfernt. Die Daten in den Apps auf Ihren Geräten bleiben dort erhalten.</li><li>Resend speichert Zustellprotokolle der Anmelde-E-Mails 30 Tage lang. Den gesalzenen Hash der IP-Adresse zum Schutz vor Missbrauch speichern wir höchstens eine Stunde.</li><li>RevenueCat bewahrt den Kaufdatensatz auf, solange er zum Prüfen und Wiederherstellen Ihres Abos nötig ist. Sie können uns um die Löschung bitten.</li><li>Wenn Sie uns schreiben, bewahren wir Ihre Nachricht nur so lange auf, wie es zur Bearbeitung Ihres Anliegens nötig ist.</li></ul>
 
-  <h2>9. Kinder</h2>
+  <h2>10. Kinder</h2>
 
   <p>Fixbill ist ein Werkzeug für Unternehmen und richtet sich nicht an Kinder. Wir erheben wissentlich keine personenbezogenen Daten von Kindern.</p>
 
-  <h2>10. Ihre Rechte</h2>
+  <h2>11. Ihre Rechte</h2>
 
   <p>Verantwortlicher für Ihre personenbezogenen Daten ist die deriverge s.r.o. (<a href="mailto:info@deriverge.com">info@deriverge.com</a>). Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung und Löschung, auf Einschränkung der Verarbeitung, auf Widerspruch und auf Datenübertragbarkeit. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, etwa in Ihrem Land oder bei der tschechischen Datenschutzbehörde (ÚOOÚ).</p>
 
-  <p>Ohne Konto liegen Ihre Geschäftsdaten nur auf Ihrem Gerät, Sie haben sie also direkt in der Hand. Mit Konto können Sie das Konto und alle seine Daten selbst löschen (siehe Abschnitt 8). Für alles andere, auch für den Kaufdatensatz bei RevenueCat, schreiben Sie an <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Wenn Sie ein Konto haben, erkennen wir Sie an dessen E-Mail-Adresse. Andernfalls wissen wir nicht, wer Sie sind, und bitten Sie eventuell um Angaben aus Ihrem Kaufbeleg, um den richtigen Datensatz zu finden.</p>
+  <p>Ohne Konto liegen Ihre Geschäftsdaten nur auf Ihrem Gerät, Sie haben sie also direkt in der Hand. Mit Konto können Sie das Konto und alle seine Daten selbst löschen (siehe Abschnitt 9). Für alles andere, auch für den Kaufdatensatz bei RevenueCat, schreiben Sie an <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Wenn Sie ein Konto haben, erkennen wir Sie an dessen E-Mail-Adresse. Andernfalls wissen wir nicht, wer Sie sind, und bitten Sie eventuell um Angaben aus Ihrem Kaufbeleg, um den richtigen Datensatz zu finden.</p>
 
-  <h2>11. Änderungen</h2>
+  <h2>12. Änderungen</h2>
 
   <p>Wenn sich diese Erklärung ändert, veröffentlichen wir die neue Fassung auf dieser Seite mit neuem Gültigkeitsdatum. Siehe auch die <a href="terms.html#de">Nutzungsbedingungen</a>.</p>
   </section>
@@ -253,7 +265,7 @@
 
   <ul><li><strong>Connexion.</strong> Avec votre adresse e-mail et un code à six chiffres que nous vous y envoyons (il n'existe pas de mot de passe), avec «&nbsp;Se connecter avec Apple&nbsp;», ou avec «&nbsp;Se connecter avec Google&nbsp;» (dans le navigateur du système). D'Apple ou de Google, nous recevons un jeton d'identité contenant leur identifiant vous concernant, votre adresse e-mail si vous la partagez (Apple peut nous transmettre à la place une adresse de relais privée) et votre nom si vous le partagez. Nous ne recevons ni ne conservons jamais de mot de passe.</li><li><strong>Ce qui est synchronisé.</strong> Le profil de votre entreprise (nom, identifiants, adresse, coordonnées bancaires, logo, signature, cachet), les clients (noms, adresses, adresses e-mail, numéros de téléphone, numéros d'entreprise et de TVA de vos clients), les articles et tarifs, les devis et factures avec leurs lignes, les paiements, les photos et signatures, les opérations bancaires importées et leur rapprochement avec les factures, ainsi que les documents récurrents. Chaque fichier peut peser jusqu'à 7,5&nbsp;Mo.</li><li><strong>Données du compte.</strong> Nous conservons un identifiant interne de compte, votre adresse e-mail (lorsque nous la connaissons), votre nom (lorsqu'Apple ou Google le fournissent), les méthodes de connexion associées et, pour chaque appareil connecté, un enregistrement de session avec un court libellé de l'appareil (par exemple «&nbsp;iPhone&nbsp;», «&nbsp;Android&nbsp;» ou «&nbsp;Chrome, Windows&nbsp;»), le nom de l'application ainsi que l'heure de connexion et de dernière utilisation. Sur nos serveurs, le jeton de session n'est conservé que sous forme de hachage&nbsp;; sur votre appareil, il est stocké dans le trousseau ou le keystore du système.</li><li><strong>Lieu de stockage.</strong> Sur l'infrastructure de Cloudflare, Inc. (Workers, base de données D1, Durable Objects), configurée sur la juridiction de l'UE&nbsp;: les enregistrements de compte, les données synchronisées et les fichiers sont donc stockés dans l'Union européenne. Cloudflare agit en tant que notre sous-traitant. Il s'agit d'une société américaine&nbsp;; tout éventuel transfert hors de l'UE est couvert par le cadre de protection des données UE-États-Unis (Data Privacy Framework) et par les clauses contractuelles types de l'avenant de Cloudflare relatif au traitement des données. Les données sont chiffrées en transit (HTTPS) et chiffrées au repos par Cloudflare.</li><li><strong>Pas de chiffrement de bout en bout.</strong> Nous sommes techniquement en mesure d'accéder aux données de votre compte. Nous ne le faisons que lorsque c'est nécessaire au fonctionnement du service ou lorsque vous nous demandez de l'aide.</li><li><strong>E-mails de connexion.</strong> Les e-mails contenant le code de connexion sont envoyés via Resend (Resend, Inc., États-Unis&nbsp;; région d'envoi Irlande). Resend reçoit votre adresse e-mail et le message contenant le code, et conserve les journaux de distribution pendant 30&nbsp;jours. Rien d'autre ne passe par Resend.</li><li><strong>Protection contre les abus.</strong> Pour limiter les tentatives de connexion répétées, nous conservons un hachage salé de l'adresse IP pendant une heure au plus. Nous ne conservons pas les adresses IP elles-mêmes. Comme pour tout service Internet, Cloudflare traite les adresses IP pour acheminer les requêtes.</li><li><strong>Base juridique.</strong> L'exécution d'un contrat (article 6, paragraphe 1, point b), du RGPD) pour le compte et la synchronisation&nbsp;; notre intérêt légitime à protéger le service contre les abus (article 6, paragraphe 1, point f), du RGPD) pour la protection contre les abus.</li></ul>
 
-  <p>La durée de conservation des données et la manière de supprimer le compte sont décrites à la section 8.</p>
+  <p>La durée de conservation des données et la manière de supprimer le compte sont décrites à la section 9.</p>
 
   <h2>3. Les données de vos clients</h2>
 
@@ -267,35 +279,39 @@
 
   <p>Rien d'autre n'est envoyé. Comme pour toute connexion à Internet, le registre voit l'adresse IP de votre appareil.</p>
 
-  <h2>5. Appareil photo et photos</h2>
+  <h2>5. Relevés bancaires et Fio banka</h2>
+
+  <ul><li>Les relevés bancaires sont importés à partir de fichiers que vous choisissez, et ils sont lus sur votre appareil. Le fichier lui-même ne nous est pas envoyé.</li><li>Vous pouvez, si vous le souhaitez, connecter Fio banka. L'application appelle alors l'API de Fio banka (fioapi.fio.cz) directement depuis votre appareil, avec un jeton que vous saisissez. Le jeton est conservé uniquement dans le stockage sécurisé de votre appareil (trousseau ou Keystore)&nbsp;; il ne nous est jamais envoyé et n'est pas synchronisé. Fio banka voit la requête et l'adresse IP de votre appareil.</li><li>Les opérations importées et leur rapprochement avec les factures sont enregistrés avec le reste de vos données. Si vous avez un compte, elles sont synchronisées comme décrit à la section 2.</li></ul>
+
+  <h2>6. Appareil photo et photos</h2>
 
   <p>Fixbill ne demande un accès que lorsque vous utilisez une fonction qui en a besoin&nbsp;: l'appareil photo pour photographier le chantier, et vos photos pour ajouter une image ou votre logo à un document. Vous pouvez modifier cet accès à tout moment dans les réglages de votre appareil.</p>
 
-  <h2>6. Ce que nous ne collectons pas</h2>
+  <h2>7. Ce que nous ne collectons pas</h2>
 
   <ul><li>Sans compte, nous ne connaissons ni votre nom, ni votre adresse e-mail, ni votre numéro de téléphone. Avec un compte, nous disposons uniquement des données décrites à la section 2.</li><li>Aucune analytique, aucune publicité, aucun suivi, et aucun outil tiers qui collecte des données, à part la vérification d'abonnement décrite ci-dessous.</li><li>Nous ne vendons aucune donnée et n'en partageons aucune à des fins publicitaires.</li><li>Apple et Google peuvent nous fournir des statistiques anonymes et agrégées ainsi que des rapports de plantage provenant des personnes qui ont autorisé le partage avec les développeurs dans les réglages de leur appareil. L'application elle-même ne les collecte pas.</li></ul>
 
-  <h2>7. Abonnement (Fixbill Pro)</h2>
+  <h2>8. Abonnement (Fixbill Pro)</h2>
 
   <p>Fixbill Pro est un abonnement à renouvellement automatique. Le paiement est traité par Apple (App Store) ou Google (Google Play) selon leurs propres conditions et politiques de confidentialité. Nous ne voyons jamais vos données de paiement.</p>
 
   <p>Pour vérifier votre abonnement et le restaurer (par exemple après une réinstallation ou sur un nouveau téléphone), l'application utilise RevenueCat, un service de RevenueCat, Inc. RevenueCat reçoit uniquement le reçu ou le jeton d'achat de la boutique et un identifiant utilisateur de l'application. Sans compte, il s'agit d'un identifiant anonyme et aléatoire créé par l'application. Si vous êtes connecté, il s'agit de votre identifiant interne de compte (une chaîne aléatoire), afin que votre abonnement suive votre compte sur vos autres appareils. RevenueCat ne reçoit ni nom, ni adresse e-mail, ni données d'entreprise. RevenueCat, Inc. est établie aux États-Unis, ces données peuvent donc y être traitées. La base juridique est l'exécution d'un contrat, au sens de l'article 6, paragraphe 1, point b), du RGPD. Plus d'informations&nbsp;: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 
-  <h2>8. Durée de conservation</h2>
+  <h2>9. Durée de conservation</h2>
 
   <ul><li>Les données de l'application restent sur votre appareil jusqu'à ce que vous les supprimiez. La désinstallation de l'application les supprime de l'appareil. Sans compte, nous ne pouvons pas les restaurer, car nous n'en avons jamais de copie&nbsp;: faites donc des sauvegardes.</li><li>Les fichiers de sauvegarde restent là où vous les avez enregistrés jusqu'à ce que vous les supprimiez.</li><li>Avec un compte, le compte et les données synchronisées sont conservés jusqu'à ce que vous supprimiez le compte. Un code de connexion est valable 15&nbsp;minutes. Une session prend fin après 400&nbsp;jours sans utilisation ou lorsque vous vous déconnectez. La déconnexion ne supprime rien.</li><li>Vous pouvez supprimer le compte dans l'application (Paramètres, Compte et synchronisation, Supprimer le compte), sur le web à l'adresse <a href="https://www.deriverge.com/account/">www.deriverge.com/account</a> ou par e-mail à <a href="mailto:info@deriverge.com">info@deriverge.com</a>. La suppression du compte efface immédiatement de nos serveurs le compte, toutes les données synchronisées des deux applications et tous les fichiers. Les données présentes dans les applications sur vos appareils y restent.</li><li>Resend conserve les journaux de distribution des e-mails de connexion pendant 30&nbsp;jours. Le hachage salé de l'adresse IP utilisé pour la protection contre les abus est conservé une heure au plus.</li><li>RevenueCat conserve l'enregistrement d'achat aussi longtemps que nécessaire pour vérifier et restaurer votre abonnement. Vous pouvez nous demander de le supprimer.</li><li>Si vous nous écrivez, nous conservons votre message uniquement le temps nécessaire pour traiter votre demande.</li></ul>
 
-  <h2>9. Enfants</h2>
+  <h2>10. Enfants</h2>
 
   <p>Fixbill est un outil destiné aux professionnels et ne s'adresse pas aux enfants. Nous ne collectons pas sciemment de données personnelles concernant des enfants.</p>
 
-  <h2>10. Vos droits</h2>
+  <h2>11. Vos droits</h2>
 
   <p>Le responsable du traitement de vos données personnelles est deriverge s.r.o. (<a href="mailto:info@deriverge.com">info@deriverge.com</a>). Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et d'effacement, d'un droit à la limitation du traitement, d'un droit d'opposition et d'un droit à la portabilité des données. Vous pouvez aussi introduire une réclamation auprès d'une autorité de protection des données, par exemple celle de votre pays (en France, la CNIL) ou l'autorité tchèque (ÚOOÚ).</p>
 
-  <p>Sans compte, les données de votre entreprise se trouvent uniquement sur votre appareil&nbsp;: vous les maîtrisez directement. Avec un compte, vous pouvez supprimer vous-même le compte et toutes ses données (voir la section 8). Pour tout le reste, y compris l'enregistrement d'achat chez RevenueCat, écrivez à <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Si vous avez un compte, nous vous identifions par son adresse e-mail. Sinon, nous ne savons pas qui vous êtes et pourrons vous demander des informations figurant sur votre reçu d'achat pour retrouver le bon enregistrement.</p>
+  <p>Sans compte, les données de votre entreprise se trouvent uniquement sur votre appareil&nbsp;: vous les maîtrisez directement. Avec un compte, vous pouvez supprimer vous-même le compte et toutes ses données (voir la section 9). Pour tout le reste, y compris l'enregistrement d'achat chez RevenueCat, écrivez à <a href="mailto:info@deriverge.com">info@deriverge.com</a>. Si vous avez un compte, nous vous identifions par son adresse e-mail. Sinon, nous ne savons pas qui vous êtes et pourrons vous demander des informations figurant sur votre reçu d'achat pour retrouver le bon enregistrement.</p>
 
-  <h2>11. Modifications</h2>
+  <h2>12. Modifications</h2>
 
   <p>Si cette politique change, nous publierons la nouvelle version sur cette page avec une nouvelle date d'entrée en vigueur. Voir aussi les <a href="terms.html#fr">conditions d'utilisation</a>.</p>
   </section>
