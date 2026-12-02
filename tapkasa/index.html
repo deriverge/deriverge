@@ -10803,7 +10803,9 @@
         return;
       }
       if (M.dt[k] === undefined) { M.dt[k] = now; }
-      g.cfg.push({ c: r.c, id: r.id, u: after(k, M.dt[k]), d: 0, v: r.v, h: r.h });
+      // dt 0 = čerstvá instalace při prvním přihlášení: účet nic takového
+      // nemá, takže se pošle s dnešním časem
+      g.cfg.push({ c: r.c, id: r.id, u: after(k, M.dt[k] || now), d: 0, v: r.v, h: r.h });
     });
 
     Object.keys(ack).forEach(function (k) {
@@ -11584,8 +11586,10 @@
       ckUnlock();
       if (wasFirst && sheet && sheet.step === "acct" && sheet.ph === "wait") {
         if (ck.st === "ok") { sheet = null; } else { sheet.err = ckStatus().t; }
+        render();
+      } else {
+        paintAcct();
       }
-      paintAcct();
       if (ck.again) { ck.again = false; cloudKick(1000); }
     });
   }
