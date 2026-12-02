@@ -56,6 +56,16 @@ esc = html.escape
 _actor_cache = {}
 
 
+def _curl_json(url):
+    """Second way to the same public address: Python's HTTP client loses some answers behind a proxy, curl does not."""
+    import subprocess
+    try:
+        out = subprocess.run(['curl', '-s', '--compressed', '--max-time', '60', url], capture_output=True).stdout
+        return json.loads(out)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def actor(slug):
     """{'public': bool, 'price': USD per event on the Free plan or None, 'title': str|None}."""
     if slug in _actor_cache:
@@ -74,6 +84,10 @@ def actor(slug):
             break
         except Exception as ex:  # connection reset, timeout: the API sometimes drops a request
             print(f'  {slug}: attempt {attempt + 1} failed ({ex!r})', file=sys.stderr)
+            got = _curl_json(f'https://api.apify.com/v2/acts/{APIFY_USER}~{slug}')
+            if got is not None and ('data' in got or (got.get('error') or {}).get('type') == 'record-not-found'):
+                d = got.get('data')
+                break
     else:
         raise SystemExit(f'The Apify API did not answer for {slug}; run the build again.')
     try:
@@ -1440,7 +1454,9 @@ def page_job_feed():
         with urllib.request.urlopen('https://api.apify.com/v2/key-value-stores/jletghbJMlxiI0vnm/records/meta.json', timeout=60) as r:
             meta = json.load(r)
     except Exception as e:  # noqa: BLE001
-        raise SystemExit(f'job index meta.json not readable: {e}')
+        meta = _curl_json('https://api.apify.com/v2/key-value-stores/jletghbJMlxiI0vnm/records/meta.json')
+        if not meta or 'jobs' not in meta:
+            raise SystemExit(f'job index meta.json not readable: {e}')
     jobs, comps, totals = meta['jobs'], meta['companies'], meta['totals']
     built = fmt_date(meta['generatedAt'][:10])
     j, c = f'{floor_round(jobs):,}', f'{floor_round(comps):,}'
