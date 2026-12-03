@@ -12,20 +12,21 @@ const tail = code.lastIndexOf('})();');
 code = code.slice(0, tail) +
   'window.__T = { render: render, renderStats: renderHistory, ckStatus: ckStatus, acctBlock: acctBlock,' +
   ' acoutSheet: acoutSheet, acswitchSheet: acswitchSheet, cloudAction: cloudAction, docBody: docBody, cloudBase: cloudBase,' +
-  ' st: function () { return state; }, setSheet: function (s) { sheet = s; }, ckHoldFor: ckHoldFor, ckApply: ckApply, cm: function () { return cm; } };\n' +
+  ' st: function () { return state; }, setSheet: function (s) { sheet = s; }, getSheet: function () { return sheet; }, ckHoldFor: ckHoldFor, ckApply: ckApply, cm: function () { return cm; },' +
+  ' acctSheet: acctSheet, cloudMailAdded: cloudMailAdded, ckErrText: ckErrText, ckFail: ckFail };\n' +
   code.slice(tail);
 
 let fails = 0, oks = 0;
 const ok = (name, cond, info) => { if (cond) { oks++; console.log('OK  ', name); } else { fails++; console.log('FAIL', name, info === undefined ? '' : String(info).slice(0, 300)); } };
 
-function boot(store, loc) {
+function boot(store, loc, extra) {
   const html = { last: '' };
   const el = () => new Proxy(function () {}, {
     get(t, k) {
       if (k === 'innerHTML') { return html.last; }
       if (k === 'style' || k === 'dataset' || k === 'classList') { return new Proxy({}, { get: (o, kk) => (kk === 'contains' ? () => false : typeof kk === 'string' && /^(add|remove|toggle|setProperty)$/.test(kk) ? () => {} : o[kk]), set: () => true }); }
       if (k === 'children' || k === 'childNodes') { return []; }
-      if (k === 'firstChild' || k === 'parentNode' || k === 'nextSibling' || k === 'offsetParent') { return null; }
+      if (k === 'firstChild' || k === 'firstElementChild' || k === 'lastElementChild' || k === 'parentNode' || k === 'nextSibling' || k === 'offsetParent') { return null; }
       if (k === 'value' || k === 'textContent') { return ''; }
       if (k === 'getBoundingClientRect') { return () => ({ top: 0, left: 0, width: 100, height: 100, right: 100, bottom: 100 }); }
       if (k === 'querySelectorAll' || k === 'getElementsByTagName' || k === 'getElementsByClassName') { return () => []; }
@@ -68,6 +69,7 @@ function boot(store, loc) {
     crypto: globalThis.crypto, TextEncoder, URLSearchParams, Intl, Date, Math, JSON, Promise, console,
     speechSynthesis: undefined, indexedDB: undefined, Capacitor: undefined
   };
+  Object.assign(win, extra || {});
   win.window = win; win.self = win; win.globalThis = win;
   const ctx = vm.createContext(win);
   vm.runInContext(code, ctx, { filename: 'tapkasa-app.js' });
@@ -113,7 +115,7 @@ const LOC = { protocol: 'https:', hostname: 'tapkasa.deriverge.com', host: 'tapk
     ok('doklad z uzavřené akce bez chyby', !e3 && d && typeof d.text === 'string', e3 && e3.stack);
     let st2 = null;
     try { st2 = T.ckStatus(); } catch (e) { st2 = e; }
-    ok('stav účtu po limitu 429: klidná zpráva', st2 && typeof st2.t === 'string' && /později/.test(st2.t) && /Naposledy/.test(st2.t), st2 && (st2.t || st2.stack));
+    ok('stav účtu po limitu 429: klidná zpráva jako běžný stav', st2 && st2.on === true && /později/.test(st2.t) && /Naposledy/.test(st2.t) && !/nepovedla|chyb/i.test(st2.t), st2 && (st2.t || st2.stack));
     let ab = '';
     try { ab = T.acctBlock(); } catch (e) { ab = 'ERR ' + e.stack; }
     ok('blok účtu: e-mail ze serveru escapovaný', ab.indexOf('<img') < 0 && ab.indexOf('ERR') !== 0, ab.slice(0, 300));
@@ -139,6 +141,65 @@ const LOC = { protocol: 'https:', hostname: 'tapkasa.deriverge.com', host: 'tapk
   store2.set('kavakasa.v1.cloud.base', 'http://127.0.0.1:8787');
   const b2 = boot(store2, { protocol: 'https:', hostname: 'localhost', host: 'localhost', origin: 'https://localhost', pathname: '/', search: '', hash: '', href: 'https://localhost/' });
   ok('adresa serveru: v aplikaci (https://localhost) ne', b2.win.__T.cloudBase() === 'https://deriverge-cloud.deriverge-gateway.workers.dev', b2.win.__T.cloudBase());
+}
+
+// 4. odhlášení RevenueCat neodhlašuje; přidání e-mailu k účtu
+const signedIn = (user, extra) => {
+  const store = new Map();
+  store.set('kavakasa.v1', JSON.stringify({ v: 3, event: 'Trh', evId: 'e1', items: [{ id: 'i1', name: 'Káva', price: 50, color: 'cervena' }], sales: [], archives: [], parked: [],
+    setup: true, tourDone: true, lang: 'cs', currency: 'CZK', mode: 'kasa', savedAt: 1 }));
+  store.set('kavakasa.v1.cloud', JSON.stringify({ since: 0, ack: {}, dt: {}, x: {}, wait: {}, skip: {}, cl: {}, full: false, tok: 't', uid: 'uAbc',
+    user, at: Date.now() - 60000, skew: 0 }));
+  return boot(store, LOC, extra);
+};
+{
+  let outs = 0;
+  const b = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email'] }, { __kasaAccountOut: () => { outs++; }, __kasaAccount: () => {} });
+  b.win.__T.cloudAction('out');
+  // nic ještě nebylo odesláno: nejdřív nabídka synchronizace, pak „Přesto se odhlásit“
+  ok('odhlášení: s neodeslanými změnami nejdřív otázka', b.win.__T.getSheet() && b.win.__T.getSheet().step === 'acout');
+  b.win.__T.cloudAction('leave');
+  ok('odhlášení: hotovo, data zůstala', !b.win.__T.cm().tok && b.win.__T.st().items.length === 1);
+  ok('odhlášení: RevenueCat se neodhlašuje', outs === 0 && b.win.__KASA_ACCOUNT_ID__ === '');
+  const billing = fs.readFileSync(new URL('../../mobile/billing.js', import.meta.url), 'utf8');
+  ok('most: billing.js nevolá logOut ani __kasaAccountOut', !/logOut|__kasaAccountOut/.test(billing) && !/__kasaAccountOut/.test(src));
+}
+{
+  const evil = '<b>x</b>@privaterelay.appleid.com';
+  const b = signedIn({ id: 'uAbc', email: evil, providers: ['apple'] });
+  const T = b.win.__T;
+  const ab = T.acctBlock();
+  ok('účet přes Apple: ukazuje cestu přihlášení a nabídku e-mailu', /Přihlašování: Apple/.test(ab) && /data-ac="addmail"/.test(ab) && ab.indexOf('<b>x') < 0, ab);
+  T.cloudAction('addmail');
+  const sh = T.getSheet();
+  ok('přidání e-mailu: krok s adresou', sh && sh.step === 'acct' && sh.add === true && /id="acMail"/.test(T.acctSheet()), JSON.stringify(sh));
+  ok('přidání e-mailu: obsazená adresa srozumitelně', /vlastní účet/.test(T.ckErrText({ code: 'email_taken', status: 409 })));
+  sh.mail = 'novy@example.com';
+  T.cloudMailAdded({ user: { id: 'uAbc', email: 'novy@example.com', providers: ['apple', 'email', '<x>'] } });
+  ok('přidání e-mailu: uživatel uložený s adresou a cestami', T.cm().user.email === 'novy@example.com' && T.cm().user.providers.join() === 'email,apple' && T.getSheet() === null,
+    JSON.stringify(T.cm().user));
+  const ab2 = T.acctBlock();
+  ok('po přidání: adresa vidět, nabídka zmizí', /novy@example.com/.test(ab2) && /Přihlašování: e-mail, Apple/.test(ab2) && !/data-ac="addmail"/.test(ab2), ab2);
+  let bad = null;
+  try { T.cloudMailAdded({ user: { id: 'cizi', email: 'x@y.cz' } }); } catch (e) { bad = e; }
+  ok('přidání e-mailu: odpověď pro jiného uživatele se nepoužije', bad && T.cm().user.email === 'novy@example.com');
+  const b2 = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email', 'google'] });
+  ok('účet s e-mailem: žádná nabídka', !/data-ac="addmail"/.test(b2.win.__T.acctBlock()));
+}
+{
+  // limit odesílání po přihlášení: běžný stav, ne chyba
+  const b = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email'] });
+  const T = b.win.__T;
+  T.ckFail({ code: 'slow_down', status: 429, data: { retry_after: 3600 } });
+  const st = T.ckStatus();
+  ok('429 po přihlášení: zelený stav a klidný text', st.on === true && /zbytek se nahraje později/.test(st.t) && !/nepovedla/.test(st.t), st.t);
+}
+{
+  // nápověda pro Apple: na webu ano, v aplikaci pro iPhone ne
+  const web = boot(new Map(), LOC).win.__T.acctBlock();
+  ok('odhlášeno na webu: nápověda pro Apple z iPhonu', /přidejte e-mail/.test(web), web);
+  const ios = boot(new Map(), LOC, { Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' } }).win.__T.acctBlock();
+  ok('odhlášeno v aplikaci pro iPhone: bez nápovědy', !/přidejte e-mail/.test(ios));
 }
 
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');
