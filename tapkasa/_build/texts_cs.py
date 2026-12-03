@@ -11,7 +11,7 @@ T = dict(
     note='Zdarma 10 zaplacených účtů denně. Bez registrace.',
     sticky='Pokladna do kapsy',
     ld_desc='Pokladna do mobilu pro stánky, trhy, jarmarky a spolkové akce. Počítá vrácení, řadí objednávky do '
-            'fronty, eviduje vratné zálohy a funguje bez internetu. Data zůstávají v zařízení.',
+            'fronty, eviduje vratné zálohy a funguje bez internetu i bez účtu.',
     offer='Zdarma 10 zaplacených účtů denně. Tapkasa Pro je předplatné v aplikaci (měsíční nebo roční).',
     h_how='Jak to funguje',
     how=[
@@ -30,7 +30,8 @@ T = dict(
         ('Funguje bez internetu', 'Všechno běží v telefonu. Dva iPhony nebo dva telefony s Androidem se spojí i bez '
                                   'signálu.'),
         ('Vratné zálohy', 'Záloha na hrnek nebo kelímek a její vrácení jako samostatné položky, v přehledu zvlášť.'),
-        ('Data zůstávají u vás', 'Žádný účet ani cloud. Zálohu dat si uložíte do souboru, kam chcete.'),
+        ('Data zůstávají u vás', 'Účet není potřeba. Zálohu dat si uložíte do souboru, kam chcete, nebo se '
+                                 'přihlásíte a zařízení se synchronizují sama.'),
     ],
     h_shots='Jak Tapkasa vypadá',
     shot_alts=['Prodejní obrazovka Tapkasy: barevné karty položek s cenami a částka k zaplacení',
@@ -63,8 +64,9 @@ T = dict(
          'Ne. Tapkasa prodeje počítá a zaznamenává, ale není certifikovaná pokladna, neposílá data úřadům a '
          'nevystavuje daňové doklady.'),
         ('Kde jsou moje data?',
-         'Jen ve vašem zařízení. Tapkasa nemá účty ani cloud. Zálohu si uložíte do souboru a na novém telefonu ji '
-         'načtete.'),
+         'Ve vašem zařízení. Tapkasa funguje bez účtu: zálohu si uložíte do souboru a na novém telefonu ji '
+         'načtete. Když se přihlásíte, což je dobrovolné, ukládají se data i na naše servery v EU, aby se vaše '
+         'zařízení synchronizovala.'),
         ('V jakých jazycích a měnách funguje?',
          'V devíti jazycích (čeština, slovenština, angličtina, němčina, polština, francouzština, italština, '
          'španělština a portugalština) a ve 33 měnách včetně korun a eur.'),
@@ -166,9 +168,9 @@ T = dict(
                  '<p>Přehled ukáže tržbu celkem, hotovost a karty zvlášť a kolik se čeho prodalo. Souhrn tržeb '
                  'pošlete jako PDF pokladníkovi nebo výboru. Po akci zvolíte Uzavřít akci, tržba se uloží do '
                  'archivu a příště začínáte od nuly.</p>'),
-                ('Bez účtu, bez ověřování, bez poplatků',
+                ('Bez registrace, bez ověřování, bez poplatků',
                  '<p>Tapkasa nechce registraci, IČO ani bankovní účet a z tržby si nic nebere. Peníze jdou do vaší '
-                 'kasičky. Data zůstávají v telefonu, který u kasy používáte.</p>'),
+                 'kasičky. Bez přihlášení data zůstávají v telefonu, který u kasy používáte.</p>'),
                 ('Větší akce: bar a kuchyň zvlášť',
                  '<p>Na plese nebo hasičské zábavě může jeden telefon účtovat u baru a druhý ukazovat objednávky '
                  'v kuchyni. Stačí na to jedno předplatné Tapkasa Pro, které mají noví předplatitelé 14 dní na '
@@ -179,7 +181,7 @@ T = dict(
                  'Na menší akci ano: zdarma je 10 zaplacených účtů denně. Když čekáte víc zákazníků, zapněte si '
                  'předem Tapkasa Pro, noví předplatitelé mají 14 dní na zkoušku zdarma.'),
                 ('Potřebuje spolek registraci nebo ověření?',
-                 'Ne. Tapkasu jen stáhnete a otevřete. Nezakládá se žádný účet a nic se neověřuje.'),
+                 'Ne. Tapkasu jen stáhnete a otevřete. Účet zakládat nemusíte a nic se neověřuje.'),
             ],
         ),
         festival=dict(

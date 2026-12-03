@@ -13,7 +13,7 @@ T = dict(
     sticky='La caisse de poche',
     ld_desc="Une caisse simple sur téléphone pour les stands de marché, marchés de Noël, kermesses et fêtes "
             "d'association. Elle calcule la monnaie à rendre, numérote les commandes, gère les consignes et "
-            "fonctionne sans internet. Les données restent sur l'appareil.",
+            "fonctionne sans internet et sans compte.",
     offer="Gratuit pour 10 notes payées par jour. Tapkasa Pro est un abonnement dans l'application (mensuel ou "
           "annuel).",
     h_how='Comment ça marche',
@@ -36,8 +36,9 @@ T = dict(
                                    'même sans internet.'),
         ('Consignes', 'La consigne du gobelet ou de la tasse et son retour sont des articles à part, séparés des '
                       'ventes dans le récapitulatif.'),
-        ('Vos données restent chez vous', 'Ni compte ni cloud. Vous enregistrez une sauvegarde dans un fichier, où '
-                                          'vous voulez.'),
+        ('Vos données restent chez vous', 'Pas de compte obligatoire. Vous enregistrez une sauvegarde dans un '
+                                          'fichier, où vous voulez, ou vous vous connectez et vos appareils se '
+                                          'synchronisent tout seuls.'),
     ],
     h_shots='À quoi ressemble Tapkasa',
     shot_alts=["Écran de vente de Tapkasa : cartes d'articles en couleur avec les prix et le montant à payer",
@@ -75,8 +76,9 @@ T = dict(
          "Non. Tapkasa compte et enregistre vos ventes, mais ce n'est pas un logiciel de caisse certifié, il ne "
          "transmet rien à l'administration et n'émet ni tickets ni factures."),
         ('Où sont mes données ?',
-         "Uniquement sur votre appareil. Tapkasa n'a ni comptes ni cloud. Vous pouvez enregistrer une sauvegarde "
-         "dans un fichier et la charger sur un nouveau téléphone."),
+         "Sur votre appareil. Tapkasa fonctionne sans compte : vous pouvez enregistrer une sauvegarde dans un "
+         "fichier et la charger sur un nouveau téléphone. Si vous vous connectez, ce qui est facultatif, les "
+         "données sont aussi conservées sur nos serveurs dans l'UE pour que vos appareils restent synchronisés."),
         ('Quelles langues et quelles devises ?',
          'Neuf langues (français, anglais, allemand, espagnol, italien, portugais, polonais, tchèque et slovaque) et '
          "33 devises, dont l'euro et le franc suisse."),
@@ -188,9 +190,9 @@ T = dict(
                  "d'articles vendus. Envoyez-le en PDF au trésorier ou au bureau. Après la fête, choisissez "
                  "« Clôturer l’événement » : la recette part dans les archives et vous repartez de zéro la fois "
                  "suivante.</p>"),
-                ('Ni compte, ni vérification, ni commission',
+                ('Ni inscription, ni vérification, ni commission',
                  "<p>Tapkasa ne demande ni inscription, ni numéro d'association, ni coordonnées bancaires, et ne "
-                 "prélève rien sur la recette. L'argent va dans votre caisse. Les données restent sur le téléphone "
+                 "prélève rien sur la recette. L'argent va dans votre caisse. Sans compte, les données restent sur le téléphone "
                  "utilisé à la buvette.</p>"),
                 ('Grande fête : buvette et cuisine séparées',
                  "<p>Pour un bal ou une fête de village, un téléphone peut encaisser à la buvette pendant qu'un "
@@ -202,7 +204,7 @@ T = dict(
                  "Pour une petite fête, oui : 10 notes payées par jour sont gratuites. Si vous attendez plus de "
                  "monde, activez Tapkasa Pro à l'avance ; les nouveaux abonnés ont 14 jours d'essai gratuit."),
                 ("L'association doit-elle s'inscrire ?",
-                 "Non. Vous téléchargez Tapkasa et vous l'ouvrez. Aucun compte n'est créé et rien n'est vérifié."),
+                 "Non. Vous téléchargez Tapkasa et vous l'ouvrez. Vous n'avez aucun compte à créer et rien n'est vérifié."),
             ],
         ),
     ),

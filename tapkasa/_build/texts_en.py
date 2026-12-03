@@ -11,7 +11,7 @@ T = dict(
     note='Free for 10 paid bills a day. No sign-up.',
     sticky='Pocket POS for stalls',
     ld_desc='A simple point of sale on your phone for market stalls, craft fairs, school events and fundraisers. It '
-            'works out change, queues orders, tracks cup deposits and works offline. Data stays on the device.',
+            'works out change, queues orders, tracks cup deposits and works offline. No account needed.',
     offer='Free for 10 paid bills a day. Tapkasa Pro is an in-app subscription (monthly or yearly).',
     h_how='How it works',
     how=[
@@ -31,7 +31,8 @@ T = dict(
                                  'without internet.'),
         ('Refundable deposits', 'A cup or mug deposit and its return as separate items, kept apart from your sales in '
                                 'the totals.'),
-        ('Your data stays with you', 'No account and no cloud. Save a backup file wherever you like.'),
+        ('Your data stays with you', 'No account needed. Save a backup file wherever you like, or sign in and your '
+                                     'devices stay in sync.'),
     ],
     h_shots='What Tapkasa looks like',
     shot_alts=['Tapkasa selling screen: coloured item cards with prices and the amount due',
@@ -64,8 +65,9 @@ T = dict(
          'No. Tapkasa counts and records your sales, but it is not a certified register, sends nothing to tax '
          'authorities and does not issue tax invoices.'),
         ('Where is my data?',
-         'Only on your device. Tapkasa has no accounts and no cloud. You can save a backup file and load it on a new '
-         'phone.'),
+         'On your device. Tapkasa works without an account: you can save a backup file and load it on a new phone. '
+         'If you sign in, which is optional, your data is also stored on our servers in the EU so that your '
+         'devices stay in sync.'),
         ('Which languages and currencies does it support?',
          'Nine languages (English, German, French, Spanish, Italian, Portuguese, Polish, Czech and Slovak) and 33 '
          'currencies, each with its own notes for working out change.'),
@@ -171,9 +173,9 @@ T = dict(
                  '<p>The overview shows total sales, cash and card separately, and how many of each item were sold. '
                  'Send the sales summary to the treasurer or the committee as a PDF. After the event, tap Close '
                  'event: the takings go to the archive and next time you start from zero.</p>'),
-                ('No account, no verification, no fees',
+                ('No sign-up, no verification, no fees',
                  '<p>Tapkasa asks for no registration, no charity number and no bank details, and it takes no cut '
-                 'of what you raise. The money goes into your cash box. The data stays on the phone you use at the '
+                 'of what you raise. The money goes into your cash box. Unless you sign in, the data stays on the phone you use at the '
                  'table.</p>'),
                 ('Bigger events: bar and kitchen',
                  '<p>At a dance or a summer fair one phone can take payments at the bar while another shows the '
@@ -185,7 +187,7 @@ T = dict(
                  'For a small sale, yes: 10 paid bills a day are free. If you expect more customers, start Tapkasa '
                  'Pro beforehand; new subscribers get a 14-day free trial.'),
                 ('Does our club or PTA need to register?',
-                 'No. You download Tapkasa and open it. There is no account to create and nothing to verify.'),
+                 'No. You download Tapkasa and open it. You do not have to create an account and nothing is verified.'),
             ],
         ),
         festival=dict(
