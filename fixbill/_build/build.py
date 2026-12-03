@@ -270,6 +270,7 @@ def lang_page(L):
     plans = '\n'.join(f'    <div class="plan{" hi" if hi else ""}"><p class="k">{e(k)}</p><h3>{e(h)}</h3><p>{e(p)}</p>'
                       f'</div>' for k, h, p, hi in L['plans'])
     checks = '\n'.join(f'      <li>{e(c)}</li>' for c in L['checks'])
+    sync_checks = '\n'.join(f'      <li>{e(c)}</li>' for c in L['sync_checks'])
     tpls = templates_for(L)
     tpl_html = ''
     if tpls and L['h_tpl']:
@@ -324,6 +325,17 @@ def lang_page(L):
   <div class="grid">
 {chr(10).join(cards)}
   </div>
+
+  <section class="private">
+    <div>
+      <h2>{e(L["sync_h"])}</h2>
+      <p>{e(L["sync_p"])}</p>
+      <p><a href="/fixbill/app/">{e(L["sync_link"])}</a></p>
+    </div>
+    <ul class="checks">
+{sync_checks}
+    </ul>
+  </section>
 {tpl_html}
   <h2>{e(L["h_price"])}</h2>
   <p class="sub">{e(L["price_sub"])}</p>

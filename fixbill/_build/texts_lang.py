@@ -71,6 +71,15 @@ EN = dict(
            'and a new phone picks up where the old one left off. You can delete the account and everything '
            'stored with it at any time.',
     priv_link='Read the privacy policy',
+    sync_h='On your phone, your tablet and in your browser',
+    sync_p='Sign in, no password needed, and your estimates, invoices, clients and price list stay in sync on all your devices. A new phone has everything back as soon as you sign in. The account is optional and sync is free, on the free plan too.',
+    sync_link='Open Fixbill in your browser',
+    sync_checks=[
+        'Works with no signal: documents are saved on the device and sync once you are back online.',
+        'No password to remember.',
+        'Your documents stay readable on your phone and can be exported even if you stop paying.',
+        'Delete the account and its cloud copy at any time, in the app or on the web.',
+    ],
     checks=['No analytics, no ads, no tracking. The account is optional.',
             'Without an account, documents leave your phone only when you share them, to the app or service you pick.',
             'Backups are files you save wherever you choose.',
@@ -86,6 +95,7 @@ EN = dict(
 
 EN_GB = dict(EN)
 EN_GB.update(
+    sync_p='Sign in, no password needed, and your quotes, invoices, customers and price list stay in sync on all your devices. A new phone has everything back as soon as you sign in. The account is optional and sync is free, on the free plan too.',
     code='en-gb', path='en-gb/', hreflang='en-GB', html_lang='en-GB', og_locale='en_GB', name='English (UK)',
     currency='GBP',
     title='Quote and Invoice App for Tradesmen and Sole Traders | Fixbill',
@@ -204,6 +214,15 @@ CS = dict(
            'ukládají se i na naše servery v EU, aby se vaše zařízení synchronizovala a nový telefon navázal '
            'tam, kde starý skončil. Účet i všechno, co je s ním uložené, můžete kdykoli smazat.',
     priv_link='Přečtěte si zásady ochrany soukromí',
+    sync_h='V telefonu, v tabletu i v prohlížeči',
+    sync_p='Přihlaste se bez hesla a nabídky, faktury, klienti i ceník se vám srovnají na všech zařízeních. Nový telefon má po přihlášení všechno zpátky. Účet je dobrovolný a synchronizace je zdarma, i v bezplatné verzi.',
+    sync_link='Otevřít Fixbill v prohlížeči',
+    sync_checks=[
+        'Funguje i bez signálu: doklady se uloží v zařízení a srovnají se, až budete zase online.',
+        'Žádné heslo k zapamatování.',
+        'Doklady si v telefonu přečtete a vyexportujete, i když přestanete platit.',
+        'Účet i jeho kopii v cloudu smažete kdykoli, v aplikaci nebo na webu.',
+    ],
     checks=['Žádná analytika, reklamy ani sledování. Účet je dobrovolný.',
             'Bez účtu doklady opustí telefon, jen když je sami sdílíte, a to do aplikace nebo služby, kterou vyberete.',
             'Zálohy jsou soubory, které uložíte, kam chcete.',
@@ -276,6 +295,15 @@ SK = dict(
            'ukladajú sa aj na naše servery v EÚ, aby sa vaše zariadenia synchronizovali a nový telefón '
            'nadviazal tam, kde starý skončil. Účet aj všetko, čo je s ním uložené, môžete kedykoľvek zmazať.',
     priv_link='Zásady ochrany súkromia (v angličtine)',
+    sync_h='V telefóne, v tablete aj v prehliadači',
+    sync_p='Prihláste sa bez hesla a ponuky, faktúry, klienti aj cenník sa vám zosynchronizujú na všetkých zariadeniach. Nový telefón má po prihlásení všetko späť. Účet je dobrovoľný a synchronizácia je zadarmo, aj v bezplatnej verzii.',
+    sync_link='Otvoriť Fixbill v prehliadači',
+    sync_checks=[
+        'Funguje aj bez signálu: doklady sa uložia v zariadení a zosynchronizujú sa, keď budete znova online.',
+        'Žiadne heslo na zapamätanie.',
+        'Doklady si v telefóne prečítate a vyexportujete, aj keď prestanete platiť.',
+        'Účet aj jeho kópiu v cloude zmažete kedykoľvek, v aplikácii alebo na webe.',
+    ],
     checks=['Žiadna analytika, reklamy ani sledovanie. Účet je dobrovoľný.',
             'Bez účtu doklady opustia telefón, len keď ich sami zdieľate, a to do aplikácie alebo služby, ktorú vyberiete.',
             'Zálohy sú súbory, ktoré uložíte, kam chcete.',
@@ -355,6 +383,15 @@ DE = dict(
            'Geräte synchron bleiben und ein neues Handy dort weitermacht, wo das alte aufgehört hat. Das Konto '
            'und alles, was damit gespeichert ist, können Sie jederzeit löschen.',
     priv_link='Zur Datenschutzerklärung',
+    sync_h='Auf dem Handy, dem Tablet und im Browser',
+    sync_p='Melden Sie sich ohne Passwort an, und Angebote, Rechnungen, Kunden und Preisliste bleiben auf allen Ihren Geräten auf demselben Stand. Auf einem neuen Handy ist nach der Anmeldung alles wieder da. Das Konto ist freiwillig und die Synchronisierung kostenlos, auch in der Gratisversion.',
+    sync_link='Fixbill im Browser öffnen',
+    sync_checks=[
+        'Funktioniert ohne Netz: Dokumente werden auf dem Gerät gespeichert und abgeglichen, sobald Sie wieder online sind.',
+        'Kein Passwort, das man sich merken muss.',
+        'Ihre Dokumente bleiben auf dem Handy lesbar und exportierbar, auch wenn Sie nicht mehr zahlen.',
+        'Konto und Cloud-Kopie löschen Sie jederzeit, in der App oder im Web.',
+    ],
     checks=['Keine Analyse, keine Werbung, kein Tracking. Das Konto ist freiwillig.',
             'Ohne Konto verlassen Dokumente Ihr Handy nur, wenn Sie sie teilen, und zwar an die App oder den Dienst Ihrer Wahl.',
             'Sicherungen sind Dateien, die Sie speichern, wo Sie möchten.',
@@ -433,6 +470,15 @@ FR = dict(
            "que vos appareils restent synchronisés et qu'un nouveau téléphone reprenne là où l'ancien s'est "
            "arrêté. Vous pouvez supprimer le compte et tout ce qui y est enregistré à tout moment.",
     priv_link='Lire la politique de confidentialité',
+    sync_h='Sur votre téléphone, votre tablette et dans votre navigateur',
+    sync_p='Connectez-vous sans mot de passe : vos devis, factures, clients et tarifs restent synchronisés sur tous vos appareils. Sur un nouveau téléphone, tout revient dès la connexion. Le compte est facultatif et la synchronisation est gratuite, y compris dans la version gratuite.',
+    sync_link='Ouvrir Fixbill dans le navigateur',
+    sync_checks=[
+        "Fonctionne sans réseau : les documents sont enregistrés sur l'appareil et synchronisés dès que vous êtes de nouveau en ligne.",
+        'Aucun mot de passe à retenir.',
+        'Vos documents restent lisibles et exportables sur votre téléphone, même si vous arrêtez de payer.',
+        "Supprimez le compte et sa copie dans le cloud à tout moment, dans l'application ou sur le web.",
+    ],
     checks=["Pas d'analytique, pas de publicité, pas de suivi. Le compte est facultatif.",
             "Sans compte, un document ne quitte votre téléphone que si vous le partagez, vers l'application ou le service de votre "
             "choix.",
@@ -512,6 +558,15 @@ ES = dict(
            'dispositivos estén sincronizados y un móvil nuevo siga donde lo dejó el anterior. Puedes eliminar '
            'la cuenta y todo lo guardado en ella cuando quieras.',
     priv_link='Política de privacidad (en inglés)',
+    sync_h='En el móvil, en la tableta y en el navegador',
+    sync_p='Inicia sesión sin contraseña y tus presupuestos, facturas, clientes y lista de precios se mantienen sincronizados en todos tus dispositivos. En un móvil nuevo lo recuperas todo al iniciar sesión. La cuenta es opcional y la sincronización es gratis, también en la versión gratuita.',
+    sync_link='Abrir Fixbill en el navegador',
+    sync_checks=[
+        'Funciona sin cobertura: los documentos se guardan en el dispositivo y se sincronizan cuando vuelves a tener conexión.',
+        'Sin contraseña que recordar.',
+        'Tus documentos se pueden leer y exportar en el móvil aunque dejes de pagar.',
+        'Elimina la cuenta y su copia en la nube cuando quieras, en la app o en la web.',
+    ],
     checks=['Sin analítica, sin anuncios y sin seguimiento. La cuenta es opcional.',
             'Sin cuenta, los documentos solo salen del móvil cuando tú los compartes, con la app o el servicio que elijas.',
             'Las copias de seguridad son archivos que guardas donde quieras.',
@@ -587,6 +642,15 @@ IT = dict(
            "riparte da dove si era fermato il vecchio. Puoi eliminare l'account e tutto ciò che vi è salvato "
            "in qualsiasi momento.",
     priv_link='Informativa sulla privacy (in inglese)',
+    sync_h='Sul telefono, sul tablet e nel browser',
+    sync_p="Accedi senza password e preventivi, clienti e listino restano sincronizzati su tutti i tuoi dispositivi. Su un telefono nuovo ritrovi tutto appena accedi. L'account è facoltativo e la sincronizzazione è gratuita, anche nella versione gratuita.",
+    sync_link='Apri Fixbill nel browser',
+    sync_checks=[
+        'Funziona senza rete: i documenti vengono salvati sul dispositivo e sincronizzati quando torni online.',
+        'Nessuna password da ricordare.',
+        'I documenti restano leggibili ed esportabili sul telefono anche se smetti di pagare.',
+        "Puoi eliminare l'account e la sua copia nel cloud in qualsiasi momento, nell'app o sul web.",
+    ],
     checks=["Nessuna analisi, niente pubblicità né tracciamento. L'account è facoltativo.",
             "Senza account, i documenti lasciano il telefono solo quando li condividi tu, con l'app o il servizio che scegli.",
             'I backup sono file che salvi dove vuoi.',
@@ -661,6 +725,15 @@ PL = dict(
            'telefon zaczynał tam, gdzie skończył stary. Konto i wszystko, co jest z nim zapisane, możesz '
            'usunąć w każdej chwili.',
     priv_link='Polityka prywatności (po angielsku)',
+    sync_h='W telefonie, na tablecie i w przeglądarce',
+    sync_p='Zaloguj się bez hasła, a wyceny, kosztorysy, klienci i cennik będą zsynchronizowane na wszystkich Twoich urządzeniach. Na nowym telefonie po zalogowaniu wszystko wraca. Konto jest opcjonalne, a synchronizacja bezpłatna, także w wersji darmowej.',
+    sync_link='Otwórz Fixbill w przeglądarce',
+    sync_checks=[
+        'Działa bez zasięgu: dokumenty zapisują się na urządzeniu i synchronizują, gdy znów będziesz online.',
+        'Żadnego hasła do zapamiętania.',
+        'Dokumenty na telefonie możesz czytać i eksportować, nawet jeśli przestaniesz płacić.',
+        'Konto i jego kopię w chmurze usuniesz w każdej chwili, w aplikacji lub na stronie.',
+    ],
     checks=['Bez analityki, reklam i śledzenia. Konto jest dobrowolne.',
             'Bez konta dokumenty opuszczają telefon tylko wtedy, gdy sam je udostępnisz, do wybranej aplikacji lub usługi.',
             'Kopie zapasowe to pliki, które zapisujesz, gdzie chcesz.',
@@ -734,6 +807,15 @@ PT = dict(
            'sincronizados e um celular novo continue de onde o antigo parou. Você pode excluir a conta e tudo '
            'o que está guardado nela quando quiser.',
     priv_link='Política de privacidade (em inglês)',
+    sync_h='No celular, no tablet e no navegador',
+    sync_p='Entre sem senha e seus orçamentos, clientes e tabela de preços ficam sincronizados em todos os seus aparelhos. Em um celular novo, tudo volta assim que você entra. A conta é opcional e a sincronização é gratuita, também na versão gratuita.',
+    sync_link='Abrir o Fixbill no navegador',
+    sync_checks=[
+        'Funciona sem sinal: os documentos ficam salvos no aparelho e sincronizam quando você volta a ficar online.',
+        'Nenhuma senha para lembrar.',
+        'Seus documentos continuam legíveis e exportáveis no celular mesmo se você parar de pagar.',
+        'Exclua a conta e a cópia na nuvem quando quiser, no app ou na web.',
+    ],
     checks=['Sem análise, sem anúncios e sem rastreamento. A conta é opcional.',
             'Sem conta, os documentos só saem do celular quando você os compartilha, com o app ou serviço que escolher.',
             'Os backups são arquivos que você salva onde quiser.',
