@@ -78,7 +78,8 @@ Hotovo:
 Po sloučení do `main` oba generátory spustit znovu (`python3 fixbill/_build/build.py`, `python3 tapkasa/_build/build.py`): přepisují i `sitemap.xml` a mezitím se mohly změnit jiné texty.
 
 Zbývá:
-- Úvodní obrazovka webové aplikace Tapkasy (`tapkasa/index.html`, `obIntro`: „No terminal and no sign-up. Everything stays on your device.“ a překlady) se mění ve větvi `tapkasa-ucet`, ne tady.
+- Úvodní obrazovka webové aplikace Tapkasy (`tapkasa/index.html`, `obIntro`) je už přepsaná ve větvi `tapkasa-ucet` (devět jazyků), tady se nemění.
+- Webová verze Fixbillu se do `fixbill/app/` kopíruje až při vydání: v repu Fixbillu `tool/web/build-web.sh <cesta k deriverge-web>/fixbill/app` (ostré sestavení 1.3.0 je připravené na T7 v `ClaudeDev/fixbill-web-dist`, 28 MB, ověřené v prohlížeči).
 - `fixbill/support.html`, otázka o obnovení nákupu: věta „předplatné z iPhonu se nepřenáší na Android“ zůstala. S účtem jde Pro za účtem (RevenueCat `logIn`), ale na skutečných zařízeních to není ověřené; větu upravit až po zkoušce.
 - Texty „bez registrace / No sign-up / No account needed“ zůstaly: registrace opravdu není nutná.
 - Texty o šablonách na webu („what you type never leaves your browser“) platí dál.
