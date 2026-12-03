@@ -9245,6 +9245,9 @@
 
   // ---------- helpers ----------
 
+  // Číslo pro výpis: cokoli jiného (poškozená záloha, cizí data) je nula.
+  function nz(x) { return typeof x === "number" && isFinite(x) ? x : 0; }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -9445,7 +9448,7 @@
       id: uid(),
       no: state.nextNo++,
       ts: now,
-      updatedAt: now,
+      updatedAt: ckStamp(),
       method: sheet.method,
       total: sheet.total,
       status: "open",
@@ -10716,8 +10719,11 @@
   // Změna účtenky dostane čas vždy vyšší než ten poslední. Zařízení bez
   // internetu mívají hodiny posunuté a „Vydáno“ z pozadu jdoucího výdeje by
   // jinak kasa zahodila jako starší.
+  // S účtem jde o čas serveru (ckStamp); starší čas změny se bere nejvýš
+  // 9 minut napřed, jinak by účtenka s hodinami napřed zůstala napřed navždy.
   function touchSale(s) {
-    s.updatedAt = Math.max(Date.now(), (s.updatedAt || 0) + 1);
+    var base = ckStamp();
+    s.updatedAt = Math.max(base, Math.min(s.updatedAt || 0, base + CK_AHEAD) + 1);
   }
 
   // Příchozí účtenka z druhého zařízení nebo z veřejného přeposílače:
@@ -10993,6 +10999,135 @@
   var CK_BATCH_N = 150;        // záznamů v jednom požadavku (server bere 200)
   var CK_BATCH_CH = 4500000;   // znaků v jednom požadavku (server bere 6 MB)
   var CK_CFG = ["lang", "currency", "vat", "taxAdd", "taxRate", "tips", "cashRound", "customVat", "noQueue", "voice", "thanks"];
+  // Čas změny smí být nejvýš 9 minut před časem serveru (server řeže na
+  // 10). Zařízení s hodinami napřed by jinak hodiny přebíjelo všechny ostatní.
+  var CK_AHEAD = 540000;
+  var CK_ARCH_OPT = ["tax", "tip", "tipCash", "tipCard", "qr", "tipQr", "rnd"];
+
+  // Hodnoty ze serveru (od jiného zařízení) jen jako čisté číslo nebo text.
+  function ckNum(x, d) { return typeof x === "number" && isFinite(x) ? x : d; }
+  function ckStr(x, n) { return typeof x === "string" ? x.slice(0, n) : ""; }
+  function ckVat(x) { return (typeof x === "string" || typeof x === "number") && (x === "" || vatNum(x) !== null) ? vatStr(x) : ""; }
+  // zaokrouhlení podle měny (v aplikaci mr, v testech na setiny)
+  function ckMr(n) { return typeof mr === "function" ? mr(n) : Math.round(n * 100) / 100; }
+
+  // Položka menu ze serveru: jen známá pole, barva jen z palety nebo #rrggbb.
+  function ckItemIn(it) {
+    var col = typeof it.color === "string" &&
+      (/^#[0-9a-fA-F]{6}$/.test(it.color) || COLORS.some(function (c) { return c.k === it.color; })) ? it.color : "";
+    var o = { id: okId(it.id) ? it.id : uid(), name: ckStr(it.name, 120), price: ckNum(it.price, 0), color: col };
+    if (it.vat !== undefined && it.vat !== null) { o.vat = ckVat(it.vat); }
+    if (it.dep) { o.dep = true; }
+    if (it.tx === 0 || it.tx === 1) { o.tx = it.tx; }
+    return o;
+  }
+
+  // Souhrn účtenek (tržba, platby, kusy, položky) stejně jako při uzávěrce.
+  // menu = položky, podle kterých se doplní sazba řádku, který ji nemá.
+  function ckSalesStats(sales, menu) {
+    var s = { total: 0, cash: 0, card: 0, qr: 0, qrOn: false, count: sales.length, pieces: 0, items: [], depIn: 0, depOut: 0,
+              tax: 0, taxOn: false, tip: 0, tipCash: 0, tipCard: 0, tipQr: 0, rnd: 0 };
+    var map = {}, list = Array.isArray(menu) ? menu : [];
+    function rate(name, rec) {
+      var v = vatStr(rec);
+      if (v !== "") { return v; }
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && list[i].name === name) { return vatStr(list[i].vat); }
+      }
+      return "";
+    }
+    sales.forEach(function (t) {
+      s.total += t.total;
+      if (t.method === "cash") { s.cash += t.total; }
+      else if (t.method === "qr") { s.qr += t.total; s.qrOn = true; }
+      else { s.card += t.total; }
+      if (typeof t.taxRate === "number") { s.taxOn = true; s.tax += t.tax || 0; }
+      if (t.tip > 0) {
+        s.tip += t.tip;
+        if (t.method === "cash") { s.tipCash += t.tip; } else if (t.method === "qr") { s.tipQr += t.tip; } else { s.tipCard += t.tip; }
+      }
+      if (t.rnd) { s.rnd += t.rnd; }
+      t.lines.forEach(function (l) {
+        // sazba je součástí klíče, ať se do archivu nesloučí stejná položka
+        // prodávaná pod dvěma sazbami
+        var lv = rate(l.name, l.vat);
+        var k = l.name + "|" + l.price + "|" + lv;
+        if (!map[k]) { map[k] = { name: l.name, price: l.price, vat: lv, qty: 0, sum: 0 }; }
+        if (l.dep) { map[k].dep = 1; }
+        map[k].qty += l.qty;
+        map[k].sum += l.qty * l.price;
+        if (l.price < 0) { s.depOut -= l.qty * l.price; }
+        else if (l.dep) { s.depIn += l.qty * l.price; }
+        else { s.pieces += l.qty; }
+      });
+    });
+    s.depIn = ckMr(s.depIn); s.depOut = ckMr(s.depOut);
+    s.qr = ckMr(s.qr); s.tax = ckMr(s.tax); s.tip = ckMr(s.tip); s.tipCash = ckMr(s.tipCash); s.tipCard = ckMr(s.tipCard);
+    s.tipQr = ckMr(s.tipQr); s.rnd = ckMr(s.rnd);
+    Object.keys(map).forEach(function (k) { s.items.push(map[k]); });
+    s.items.sort(function (a, b) { return b.sum - a.sum || b.qty - a.qty; });
+    return s;
+  }
+
+  // Uzavřená akce s jinými účtenkami: souhrn znovu, pole jako při uzávěrce.
+  function ckRetotal(a, sales) {
+    var s = ckSalesStats(sales, a.items);
+    a.sales = sales;
+    a.total = s.total; a.cash = s.cash; a.card = s.card; a.count = s.count; a.pieces = s.pieces; a.items = s.items;
+    CK_ARCH_OPT.forEach(function (k) { delete a[k]; });
+    if (s.taxOn) { a.tax = s.tax; }
+    if (s.tip) { a.tip = s.tip; a.tipCash = s.tipCash; a.tipCard = s.tipCard; }
+    if (s.qrOn) { a.qr = s.qr; if (s.tipQr) { a.tipQr = s.tipQr; } }
+    if (s.rnd) { a.rnd = s.rnd; }
+  }
+
+  // Tutéž akci může uzavřít víc zařízení naráz (třeba bez signálu). Každá
+  // účtenka pak patří jen jedné uzavřené akci: té dřív uzavřené (při shodě
+  // menší id). Z ostatních se vyřadí a jejich souhrn se přepočítá; akce,
+  // které nic nezbude, zmizí a její smazání se pošle na účet. Pravidlo je
+  // na všech zařízeních stejné, takže všechna dojdou ke stejnému výsledku.
+  // Vrací {mod: [id], gone: [id]}.
+  function ckDedupe(S, M) {
+    var out = { mod: [], gone: [] };
+    var owner = {};
+    function first(x, y) {
+      var cx = x.closedAt || 0, cy = y.closedAt || 0;
+      return cx !== cy ? cx < cy : String(x.id) < String(y.id);
+    }
+    S.archives.forEach(function (a) {
+      if (!Array.isArray(a.sales)) { return; }
+      a.sales.forEach(function (x) {
+        if (!x || !x.id) { return; }
+        var o = owner[x.id];
+        if (!o || (o !== a && first(a, o))) { owner[x.id] = a; }
+      });
+    });
+    S.archives.forEach(function (a) {
+      if (!Array.isArray(a.sales)) { return; }
+      var seen = {};
+      var keep = a.sales.filter(function (x) {
+        if (!x || !x.id) { return true; }
+        if (owner[x.id] !== a || seen[x.id]) { return false; }
+        seen[x.id] = true;
+        return true;
+      });
+      if (keep.length === a.sales.length) { return; }
+      if (!keep.length) { out.gone.push(a.id); return; }
+      ckRetotal(a, keep);
+      out.mod.push(a.id);
+    });
+    if (out.gone.length) {
+      var g = {};
+      out.gone.forEach(function (id) { g[id] = true; });
+      S.archives = S.archives.filter(function (a) { return !g[a.id]; });
+      out.gone.forEach(function (id) {
+        var k = ckKey("ah", id);
+        if (M.ack[k]) { M.x[k] = 1; }
+        Object.keys(M.ack).forEach(function (q) { if (q.indexOf("ac:" + id + ":") === 0) { M.x[q] = 1; } });
+      });
+    }
+    return out;
+  }
 
   // JSON se seřazenými klíči: stejný obsah dá vždy stejný otisk
   function ckCanon(x) {
@@ -11105,9 +11240,31 @@
       for (var j = 0; j < p.sales.length; j++) { sales.push(p.sales[j]); }
     }
     if (sales.length !== h.cnt || !sales.every(isObj)) { return null; }
-    var a = JSON.parse(JSON.stringify(h.a));
-    if (!isObj(a) || a.id !== id || !okId(id)) { return null; }
-    a.sales = sales;
+    if (h.a.id !== id || !okId(id)) { return null; }
+    return ckArchIn(h.a, id, sales);
+  }
+
+  // Uzavřená akce od jiného zařízení: hlavička jen ze známých polí (čísla
+  // jako čísla, texty s délkou), účtenky stejnou kontrolou jako otevřené.
+  // Účtenka, která kontrolou neprojde, se vynechá (a jedna dvakrát taky).
+  function ckArchIn(h, id, raw) {
+    var sales = [], seen = {};
+    raw.forEach(function (x) {
+      var cs = ckSaleIn(x);
+      if (cs && !seen[cs.id]) { seen[cs.id] = true; sales.push(cs); }
+    });
+    var a = { id: id, closedAt: ckNum(h.closedAt, 0), event: ckStr(h.event, 120),
+              total: ckNum(h.total, 0), cash: ckNum(h.cash, 0), card: ckNum(h.card, 0),
+              count: Math.max(0, Math.floor(ckNum(h.count, sales.length))), pieces: ckNum(h.pieces, 0),
+              items: (Array.isArray(h.items) ? h.items : []).filter(isObj).slice(0, 5000).map(function (i) {
+                var o = { name: ckStr(i.name, 120), price: ckNum(i.price, 0), vat: ckVat(i.vat), qty: ckNum(i.qty, 0), sum: ckNum(i.sum, 0) };
+                if (i.dep) { o.dep = 1; }
+                return o;
+              }),
+              sales: sales };
+    if (okId(h.evId)) { a.evId = h.evId; }
+    if (typeof h.nextNo === "number" && isFinite(h.nextNo) && h.nextNo >= 1) { a.nextNo = Math.floor(h.nextNo); }
+    CK_ARCH_OPT.forEach(function (k) { if (typeof h[k] === "number" && isFinite(h[k])) { a[k] = h[k]; } });
     return a;
   }
 
@@ -11142,7 +11299,13 @@
     });
     (missing || []).forEach(function (id) { archBy[id] = true; });
     (S.gone || []).forEach(function (x) { gone[x] = true; });
-    function after(k, base) { var a = ack[k]; return Math.max(base || 0, a ? a[0] + 1 : 1); }
+    // now = čas serveru (opravený o odchylku hodin); nic se nepošle
+    // později než now + CK_AHEAD, ani to, co zařízení drží jako potvrzené
+    var cap = now + CK_AHEAD;
+    function after(k, base) {
+      var a = ack[k];
+      return Math.min(cap, Math.max(Math.min(base || 0, cap), a ? Math.min(a[0], cap) + 1 : 1));
+    }
     function skip(k, h) { return M.skip[k] !== undefined && M.skip[k] === h; }
 
     Object.keys(loc).forEach(function (k) {
@@ -11191,7 +11354,7 @@
       if (skip(k, sig)) { return; }
       // Verze se nemění, dokud se archiv nemění: přerušené odesílání pak
       // jen pošle chybějící kusy a server stejné verze přeskočí.
-      var u = ak ? Math.max(a.closedAt || 0, ak[0] + 1) : Math.max(1, a.closedAt || now);
+      var u = Math.min(cap, ak ? Math.max(a.closedAt || 0, Math.min(ak[0], cap) + 1) : Math.max(1, a.closedAt || now));
       ckArchRecs(a, u).forEach(function (r) {
         if (r.c === "ac") {
           var ka = ack[ckKey("ac", r.id)];
@@ -11264,6 +11427,10 @@
     return last;
   }
 
+  function ckInArch(S, sid) {
+    return S.archives.some(function (a) { return Array.isArray(a.sales) && a.sales.some(function (x) { return x && x.id === sid; }); });
+  }
+
   // Použije stažené záznamy na stav. Vrací zprávu pro obsluhu (co přibylo,
   // co zmizelo), aby šlo dál poslat na spárované zařízení a překreslit.
   // pend = rozpracované archivy {id: {h: {u, v}, p: {i: v}}}, mění se na místě.
@@ -11271,12 +11438,17 @@
     var R = { changed: false, cfg: false, add: [], upd: [], del: [], arch: [], archNew: 0, incomplete: false };
     var last = ckLatest(recs);
     var loc = ckLocal(S);
+    // Místní čas změny nejvýš now + CK_AHEAD, stejně jako při odeslání:
+    // zařízení s hodinami napřed jinak přehlíží změny ostatních. Bez
+    // neodeslané místní změny (zařízení drží přesně to, co server potvrdil)
+    // platí stažená verze vždy: je to ta, kterou server teď drží.
+    var cap = now + CK_AHEAD;
     function localU(k) {
-      var a = M.ack[k], r = loc[k], au = a ? a[0] : 0;
+      var a = M.ack[k], r = loc[k], au = a ? Math.min(a[0], cap) : 0;
       if (!r) { return au; }
-      if (r.c === "s") { return Math.max(r.v.updatedAt || 0, au); }
-      if (a && a[1] === r.h) { return au; }
-      return Math.max(M.dt[k] !== undefined ? M.dt[k] : now, a ? au + 1 : 0);
+      if (a && a[1] === r.h) { return 0; }
+      if (r.c === "s") { return Math.min(cap, Math.max(r.v.updatedAt || 0, au)); }
+      return Math.min(cap, Math.max(M.dt[k] !== undefined ? M.dt[k] : now, a ? au + 1 : 0));
     }
     function take(c) {
       return Object.keys(last).filter(function (k) { return last[k].c === c; }).map(function (k) { return last[k]; });
@@ -11333,13 +11505,12 @@
     // otevřené akce: název a menu (novější vyhrává), nová akce přibude
     take("ev").forEach(function (r) {
       if (r.d || !isObj(r.v) || !okId(r.id)) { return; }
-      var items = Array.isArray(r.v.items) ? r.v.items.filter(isObj) : [];
+      var items = Array.isArray(r.v.items) ? r.v.items.filter(isObj).slice(0, 2000).map(ckItemIn) : [];
       var name = typeof r.v.event === "string" ? r.v.event.slice(0, 60) : "";
       var created = typeof r.v.createdAt === "number" && isFinite(r.v.createdAt) ? r.v.createdAt : 0;
       var have = evMap[r.id], ka = M.ack[ckKey("ev", r.id)];
       if (have && !newer(r)) { return; }
       if (!have && M.x[ckKey("ev", r.id)] && r.u <= (ka ? ka[0] : 0)) { return; }   // tady smazaná
-      items = JSON.parse(JSON.stringify(items));
       normItems(items);
       if (have && have.active) {
         S.event = name; S.items = items; S.evCreated = created;
@@ -11370,8 +11541,9 @@
       }
       delete M.ack[k];
       Object.keys(M.ack).forEach(function (q) { if (q.indexOf("ac:" + r.id + ":") === 0) { delete M.ack[q]; } });
-      // účtenky čekající na tento archiv zůstanou otevřené
-      Object.keys(M.wait).forEach(function (sid) { if (M.wait[sid] === r.id) { delete M.wait[sid]; } });
+      // účtenky čekající na tento archiv zůstanou otevřené (leda by byly
+      // v jiné uzavřené akci, tam je odebere smyčka čekajících níže)
+      Object.keys(M.wait).forEach(function (sid) { if (M.wait[sid] === r.id && !ckInArch(S, sid)) { delete M.wait[sid]; } });
     });
     var tryIds = {};
     take("ac").forEach(function (r) {
@@ -11406,6 +11578,7 @@
       delete M.x[k];
       if (archIx[aid]) {
         S.archives = S.archives.map(function (x) { return x.id === aid ? built : x; });
+        R.archMod = true;
       } else {
         S.archives.push(built);
         R.archNew++;
@@ -11422,6 +11595,14 @@
       var k = ckKey("ah", aid);
       if (!M.ack[k] && last[k] && !last[k].d && pend[aid]) { M.ack[k] = [last[k].u - 1 > 0 ? last[k].u - 1 : 1, ckArchSig(archIx[aid]), 0]; }
     });
+    // táž účtenka ve dvou uzavřených akcích (uzávěrka na dvou zařízeních)
+    var dd = ckDedupe(S, M);
+    if (dd.mod.length) { R.archMod = true; R.changed = true; }
+    if (dd.gone.length) {
+      dd.gone.forEach(function (id) { delete archIx[id]; delete pend[id]; });
+      R.archGone = (R.archGone || []).concat(dd.gone);
+      R.changed = true;
+    }
 
     // účtenky
     var inArch = {}, gone = {}, touched = {}, emptied = {};
@@ -11455,7 +11636,7 @@
       if (typeof r.v.x === "string") {
         // uzavřená do archivu na jiném zařízení
         if (sale && newer(r)) {
-          if (inArch[r.id] === r.v.x || archIx[r.v.x]) {
+          if (inArch[r.id] || archIx[r.v.x]) {
             drop(ev, r.id);
             R.arch.push(r.id);
             R.changed = true;
@@ -11475,6 +11656,7 @@
       }
       var cs = ckSaleIn(r.v);
       if (!cs) { return; }
+      if (cs.updatedAt > cap) { cs.updatedAt = cap; }
       if (sale) {
         if (!newer(r)) { return; }
         var target = cs.ev && evMap[cs.ev] && cs.ev !== ev.id ? evMap[cs.ev] : null;
@@ -11510,7 +11692,7 @@
     // účtenky, které čekaly, až dorazí jejich archiv
     Object.keys(M.wait).forEach(function (sid) {
       var aid = M.wait[sid];
-      if (!archIx[aid]) { return; }
+      if (!archIx[aid] && !inArch[sid]) { return; }
       var ev2 = where[sid];
       if (ev2) { drop(ev2, sid); R.arch.push(sid); R.changed = true; }
       delete M.wait[sid];
@@ -11559,10 +11741,14 @@
 
   // První synchronizace s účtem. Čerstvá instalace převezme data účtu,
   // zařízení s vlastními daty se sloučí: účtenky a uzavřené akce z obou
-  // stran, u menu a nastavení vyhrává novější strana (savedAt zařízení
-  // proti času záznamu na serveru). Aktivní akce se spojí s odpovídající
-  // akcí účtu (společné účtenky, stejný název, nebo jediná akce účtu).
-  function ckFirst(S, M, recs, fresh) {
+  // stran se sečtou a nikdy neztratí. Menu, nastavení, QR účet a údaje
+  // prodejce, které účet už má, vyhrávají: přihlášení dalšího zařízení
+  // nesmí ostatním nic přepsat. Co účet nemá, dostane ze zařízení. Akce
+  // zařízení se spojí s akcí účtu, jen když jde prokazatelně o tutéž
+  // (společné účtenky nebo stejný název); jinak zůstanou obě.
+  // localWins = obnova zálohy, kterou člověk výslovně zvolil: její menu
+  // a nastavení platí od teď (now) a přebijí starší záznamy účtu.
+  function ckFirst(S, M, recs, fresh, now, localWins) {
     var fm = ckNewMeta();
     Object.keys(fm).forEach(function (k) { M[k] = fm[k]; });
     var last = ckLatest(recs);
@@ -11577,7 +11763,7 @@
       var used = {};
       ckEvents(S).forEach(function (ev) { evs.forEach(function (e) { if (e.id === ev.id) { used[e.id] = true; } }); });
       var norm = function (n) { return String(n || "").trim().toLowerCase(); };
-      var pick = function (ev, loose) {
+      var pick = function (ev) {
         if (used[ev.id]) { return null; }
         var ids = {}, m = null;
         ev.sales.forEach(function (s) { ids[s.id] = true; });
@@ -11587,13 +11773,6 @@
         if (!m && norm(ev.event)) {
           evs.forEach(function (e) { if (!m && !used[e.id] && norm(e.v.event) === norm(ev.event)) { m = e; } });
         }
-        if (!m && loose) {
-          var free = evs.filter(function (e) { return !used[e.id]; });
-          if (free.length === 1) {
-            var e1 = free[0], e1Open = open.some(function (r) { return r.v.ev === e1.id; });
-            if (!norm(ev.event) || !norm(e1.v.event) || !ev.sales.length || !e1Open) { m = e1; }
-          }
-        }
         return m;
       };
       var rename = function (ev, to) {
@@ -11601,20 +11780,32 @@
         if (ev.active) { S.evId = to; } else { S.parked.forEach(function (pk) { if (pk.id === ev.id) { pk.id = to; } }); }
         used[to] = true;
       };
-      var act = ckEvents(S)[0], ma = pick(act, true);
+      var act = ckEvents(S)[0], ma = pick(act);
       if (ma) { rename(act, ma.id); }
       S.parked.forEach(function (pk) {
-        var mp = pick(pk, false);
+        var mp = pick(pk);
         if (mp) { rename(pk, mp.id); }
       });
     }
-    // Místní strana je stará jako poslední uložení (čerstvá jako nic):
-    // záznam účtu novější než ona vyhraje.
+    // Místní strana je stará jako nic (čas 0): co účet má, vyhraje; co
+    // nemá, odejde s dnešním časem. Prázdné údaje prodejce a QR účet se
+    // neposílají vůbec (jinak by smazaly ty, které jiné zařízení teprve
+    // pošle); jako potvrzené s časem 0 je přepíše cokoli z účtu.
     var loc = ckLocal(S);
     Object.keys(loc).forEach(function (k) {
-      if (loc[k].c !== "s") { M.dt[k] = fresh ? 0 : (S.savedAt || 0); }
+      var r = loc[k];
+      if (r.c === "s") { return; }
+      if (ckEmpty(r)) { M.ack[k] = [0, r.h]; return; }
+      M.dt[k] = localWins ? now : 0;
     });
     return evs.length;
+  }
+
+  // Prázdné údaje prodejce nebo QR účet (nic k poslání na účet).
+  function ckEmpty(r) {
+    if (r.c !== "seller" && r.c !== "qr") { return false; }
+    var v = r.v || {};
+    return !Object.keys(v).some(function (k) { return k !== "fmt" && typeof v[k] === "string" && v[k].trim(); });
   }
 
   // Čerstvá instalace po prvním stažení: do akce účtu s nejčerstvějším
@@ -11655,11 +11846,23 @@
   var ck = { busy: false, again: false, timer: null, netAt: 0, st: "", err: "", resets: 0,
              tab: Math.random().toString(36).slice(2, 10), cfgAt: 0, tick: null };
 
-  // Testy a vývoj: window.__KASA_CLOUD__ nebo localStorage kavakasa.cloud.base
+  // Testy a vývoj: window.__KASA_CLOUD__ nebo localStorage kavakasa.cloud.base,
+  // ale jen na místním vývojovém serveru (http://localhost, 127.0.0.1).
+  // Na webu ani v aplikaci (ta běží taky na „localhost“, ale ne přes http)
+  // se adresa serveru přesměrovat nedá: přihlášení a tržby jdou vždy sem.
+  function ckDevHost() {
+    try {
+      return location.protocol === "http:" && (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
+        !nativeApp() && !window.Capacitor;
+    } catch (e) { return false; }
+  }
   function cloudBase() {
-    var o = typeof window.__KASA_CLOUD__ === "string" ? window.__KASA_CLOUD__ : "";
-    if (!o) { try { o = localStorage.getItem(KEY + ".cloud.base") || ""; } catch (e) { o = ""; } }
-    return (/^https?:\/\/[^\s]+$/.test(o) ? o : CLOUD_URL).replace(/\/+$/, "");
+    var o = "";
+    if (ckDevHost()) {
+      o = typeof window.__KASA_CLOUD__ === "string" ? window.__KASA_CLOUD__ : "";
+      if (!o) { try { o = localStorage.getItem(KEY + ".cloud.base") || ""; } catch (e) { o = ""; } }
+    }
+    return (/^https?:\/\/[A-Za-z0-9.:\[\]-]+(\/[A-Za-z0-9._~\/-]*)?$/.test(o) ? o : CLOUD_URL).replace(/\/+$/, "");
   }
 
   function cmLoad() {
@@ -11673,8 +11876,9 @@
     });
     d.tok = typeof d.tok === "string" ? d.tok : "";
     d.uid = typeof d.uid === "string" ? d.uid : "";
-    d.user = isObj(d.user) ? d.user : null;
+    d.user = isObj(d.user) ? { id: ckStr(d.user.id, 128), email: ckStr(d.user.email, 200), name: ckStr(d.user.name, 120) } : null;
     d.first = d.first === true;
+    d.firstLocal = d.firstLocal === true;
     d.at = typeof d.at === "number" ? d.at : 0;
     d.skew = typeof d.skew === "number" ? d.skew : 0;
     cm = d;
@@ -11700,7 +11904,11 @@
   }
 
   function cloudOn() { return !!(cm && cm.tok); }
-  function ckNow() { return Date.now() + (Math.abs(cm.skew) > 120000 ? cm.skew : 0); }
+  // Čas serveru podle poslední odpovědi (každá nese now); bez účtu nebo
+  // dřív, než server odpověděl, čas zařízení.
+  function ckNow() { return Date.now() + (cm && typeof cm.skew === "number" ? cm.skew : 0); }
+  // Čas změny účtenky: s účtem čas serveru, bez něj čas zařízení.
+  function ckStamp() { return cloudOn() ? ckNow() : Date.now(); }
 
   // Jen jedna karta prohlížeče synchronizuje naráz.
   function ckLock() {
@@ -11741,8 +11949,10 @@
           done = true; clearTimeout(tm);
           var data = null;
           try { data = txt ? JSON.parse(txt) : {}; } catch (e) { data = null; }
-          if (res.ok && data) { resolve(data); return; }
-          reject({ code: (data && typeof data.error === "string" && data.error) || "http_" + res.status, status: res.status, data: data || {} });
+          if (res.ok && isObj(data)) { resolve(data); return; }
+          // kód chyby jde do textu pro obsluhu: jen krátký a bez značek
+          var code = data && typeof data.error === "string" && /^[a-z0-9_]{1,40}$/.test(data.error) ? data.error : "http_" + res.status;
+          reject({ code: code, status: res.status, data: isObj(data) ? data : {} });
         });
       }).catch(function () {
         if (done) { return; }
@@ -11760,9 +11970,10 @@
     });
     ckLock();
     return cloudReq("POST", "/v1/sync/" + CLOUD_APP, { since: since, push: push }, cm.tok, 60000).then(function (res) {
-      if (typeof res.now === "number") {
+      if (typeof res.now === "number" && isFinite(res.now)) {
+        // pár sekund je jen doba cesty odpovědi
         var sk = res.now - Date.now();
-        cm.skew = Math.abs(sk) > 120000 ? sk : 0;
+        cm.skew = Math.abs(sk) > 5000 ? sk : 0;
       }
       return res;
     });
@@ -11796,7 +12007,8 @@
   // Stažené záznamy do stavu, pak navázat: párování, EET, úložiště, obrazovka.
   function ckAfter(R) {
     if (!R || !R.changed) { return; }
-    if (R.archNew || R.archGone) {
+    // i změněná uzavřená akce (stejná id) se musí zapsat do všech kopií
+    if (R.archNew || R.archGone || R.archMod) {
       (R.archGone || []).forEach(function (id) { delete archStore[id]; delete archPool[id]; });
       archSig = null; archToNative = true;
     }
@@ -11889,7 +12101,7 @@
       if (state.mode !== "kasa") { return; }
       var fresh = !cloudHasData();
       var ownId = state.evId;
-      var nEv = ckFirst(state, cm, r.recs, fresh);
+      var nEv = ckFirst(state, cm, r.recs, fresh, ckNow(), cm.firstLocal === true);
       var R = ckApply(state, cm, r.recs, ckPend, ckNow());
       if (!ckPendSave() || R.incomplete) { cm.full = true; }
       var adopted = fresh && nEv > 0 && ckAdopt(state, ownId);
@@ -11901,7 +12113,7 @@
         try { localStorage.setItem("kasa.setupDone", "1"); } catch (e) {}
         R.changed = true;
       }
-      cm.first = false;
+      cm.first = false; cm.firstLocal = false;
       cm.since = r.seq;
       cmSave();
       ckAfter(R);
@@ -12008,12 +12220,13 @@
   }
 
   // Obnova zálohy: nic se nemaže, záloha se s účtem sloučí jako při
-  // prvním přihlášení (její menu a nastavení jsou novější, uložila se teď).
+  // prvním přihlášení. Obnovu člověk zvolil sám, takže menu a nastavení
+  // ze zálohy platí od teď (prázdný QR účet a údaje prodejce ne).
   function cloudRemerge() {
     if (!cm) { return; }
     cmLoad();
     if (!cm.uid) { return; }
-    cm.first = true;
+    cm.first = true; cm.firstLocal = true;
     cmSave();
     cloudKick(500);
   }
@@ -12211,9 +12424,12 @@
   // Přihlášeno. Zařízení naposledy synchronizované s jiným účtem a s
   // vlastními daty se nejdřív zeptá, jestli je sloučit.
   function cloudSigned(res) {
-    if (!isObj(res) || typeof res.token !== "string" || !isObj(res.user) || typeof res.user.id !== "string") {
+    if (!isObj(res) || typeof res.token !== "string" || !isObj(res.user) || typeof res.user.id !== "string" ||
+        !/^[A-Za-z0-9_-]{1,128}$/.test(res.user.id)) {
       throw { code: "failed" };
     }
+    // jen to, co aplikace ukazuje, a jen jako text
+    res.user = { id: res.user.id, email: ckStr(res.user.email, 200), name: ckStr(res.user.name, 120) };
     cmLoad();
     if (cm.uid && cm.uid !== res.user.id && cloudHasData()) {
       sheet = { step: "acswitch", tok: res.token, user: res.user, ob: !!(sheet && sheet.ob) };
@@ -12229,7 +12445,7 @@
     if (cm.uid !== user.id) {
       var f = ckNewMeta();
       Object.keys(f).forEach(function (k) { cm[k] = f[k]; });
-      cm.first = true;
+      cm.first = true; cm.firstLocal = false;
       cm.at = 0;
       ckPend = {}; ckPendSave();
     }
@@ -12414,39 +12630,8 @@
     // kusy počítají jen skutečné zboží
     // tax = připočtená daň (jen účty s taxRate), tip = spropitné mimo tržbu
     // qr = převodem přes QR kód (1.3.0), qrOn = aspoň jedna taková účtenka
-    var s = { total: 0, cash: 0, card: 0, qr: 0, qrOn: false, count: state.sales.length, pieces: 0, items: [], depIn: 0, depOut: 0,
-              tax: 0, taxOn: false, tip: 0, tipCash: 0, tipCard: 0, tipQr: 0, rnd: 0 };
-    var map = {};
-    state.sales.forEach(function (t) {
-      s.total += t.total;
-      if (t.method === "cash") { s.cash += t.total; }
-      else if (t.method === "qr") { s.qr += t.total; s.qrOn = true; }
-      else { s.card += t.total; }
-      if (typeof t.taxRate === "number") { s.taxOn = true; s.tax += t.tax || 0; }
-      if (t.tip > 0) {
-        s.tip += t.tip;
-        if (t.method === "cash") { s.tipCash += t.tip; } else if (t.method === "qr") { s.tipQr += t.tip; } else { s.tipCard += t.tip; }
-      }
-      if (t.rnd) { s.rnd += t.rnd; }
-      t.lines.forEach(function (l) {
-        // sazba je součástí klíče, ať se do archivu nesloučí stejná položka
-        // prodávaná pod dvěma sazbami
-        var lv = resolveVat(l.name, l.vat);
-        var k = l.name + "|" + l.price + "|" + lv;
-        if (!map[k]) { map[k] = { name: l.name, price: l.price, vat: lv, qty: 0, sum: 0 }; }
-        if (l.dep) { map[k].dep = 1; }
-        map[k].qty += l.qty;
-        map[k].sum += l.qty * l.price;
-        if (l.price < 0) { s.depOut -= l.qty * l.price; }
-        else if (l.dep) { s.depIn += l.qty * l.price; }
-        else { s.pieces += l.qty; }
-      });
-    });
-    s.depIn = mr(s.depIn); s.depOut = mr(s.depOut);
-    s.qr = mr(s.qr); s.tax = mr(s.tax); s.tip = mr(s.tip); s.tipCash = mr(s.tipCash); s.tipCard = mr(s.tipCard); s.tipQr = mr(s.tipQr); s.rnd = mr(s.rnd);
-    Object.keys(map).forEach(function (k) { s.items.push(map[k]); });
-    s.items.sort(function (a, b) { return b.sum - a.sum || b.qty - a.qty; });
-    return s;
+    // Počítá se stejně jako souhrn uzavřené akce po sloučení z účtu.
+    return ckSalesStats(state.sales, state.items);
   }
 
   function summaryText() {
@@ -12707,13 +12892,15 @@
     if (state.archives.length) {
       h += '<section class="sec"><h2>' + esc(T("closedHead")) + "</h2>";
       state.archives.slice().reverse().forEach(function (a) {
+        // archiv může přijít z účtu nebo ze zálohy: do stránky jen čísla a text
+        var an = nz(a.count);
         h += '<div class="arch"><div class="mid"><div>' + esc(a.event) + "</div>" +
-             '<div class="s">' + new Date(a.closedAt).toLocaleDateString(langInfo().loc) + " · " +
-             a.count + " " + tp("billsN", a.count) + " · " + esc(T("cashLower")) + " " + czk(a.cash) +
-             ", " + esc(T("cardLower")) + " " + czk(a.card) +
-             (typeof a.qr === "number" ? ", " + esc(T("qrLower")) + " " + czk(a.qr) : "") +
-             (a.tip > 0 ? " · " + esc(T("toastTip", czk(a.tip))) : "") + "</div></div>" +
-             '<span class="num">' + czk(a.total) + "</span>" +
+             '<div class="s">' + esc(new Date(nz(a.closedAt)).toLocaleDateString(langInfo().loc)) + " · " +
+             an + " " + esc(tp("billsN", an)) + " · " + esc(T("cashLower")) + " " + czk(nz(a.cash)) +
+             ", " + esc(T("cardLower")) + " " + czk(nz(a.card)) +
+             (typeof a.qr === "number" ? ", " + esc(T("qrLower")) + " " + czk(nz(a.qr)) : "") +
+             (nz(a.tip) > 0 ? " · " + esc(T("toastTip", czk(nz(a.tip)))) : "") + "</div></div>" +
+             '<span class="num">' + czk(nz(a.total)) + "</span>" +
              // vrátit lze jen akci, u které jsou uložené účtenky; starší
              // archivy je nemají a doúčtovat by se nedaly
              (a.sales && a.sales.length
@@ -12837,14 +13024,15 @@
         return;
       }
       if (a.closedAt < from || a.closedAt > to) { return; }
-      bills += a.count || 0;
-      total += a.total || 0;
-      cashSum += a.cash || 0;
-      cardSum += a.card || 0;
-      if (typeof a.qr === "number") { qrSum += a.qr; qrOn = true; }
+      bills += nz(a.count);
+      total += nz(a.total);
+      cashSum += nz(a.cash);
+      cardSum += nz(a.card);
+      if (typeof a.qr === "number" && isFinite(a.qr)) { qrSum += a.qr; qrOn = true; }
       events[aName] = true;
-      (a.items || []).forEach(function (i) {
-        addItem(i.name, i.price, i.qty, i.sum, resolveVat(i.name, i.vat), i.dep, true);
+      (Array.isArray(a.items) ? a.items : []).forEach(function (i) {
+        if (!isObj(i)) { return; }
+        addItem(String(i.name || ""), nz(i.price), nz(i.qty), nz(i.sum), resolveVat(i.name, i.vat), i.dep, true);
       });
     });
 

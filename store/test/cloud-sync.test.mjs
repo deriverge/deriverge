@@ -19,7 +19,8 @@ function fnSrc(name) {
 const deps = ['isObj', 'okId', 'uid', 'finNum', 'vatStr', 'vatNum', 'saleExtras', 'cleanSale', 'normItems', 'passTxOk', 'normPass']
   .map(fnSrc).join('\n');
 const names = ['ckCanon', 'ckHash', 'ckLocal', 'ckSaleVal', 'ckSaleHash', 'ckArchRecs', 'ckAssemble', 'ckArchSig', 'ckPassMerge', 'ckNewMeta',
-  'ckDiff', 'ckBatches', 'ckAck', 'ckApply', 'ckHasData', 'ckFirst', 'ckAdopt', 'ckKey', 'CK_CHUNK'];
+  'ckDiff', 'ckBatches', 'ckAck', 'ckApply', 'ckHasData', 'ckFirst', 'ckAdopt', 'ckKey', 'CK_CHUNK', 'CK_AHEAD',
+  'ckDedupe', 'ckSalesStats', 'ckRetotal', 'ckItemIn', 'ckArchIn', 'ckEmpty'];
 const make = new Function('COLORS', 'CURRENCIES', 'SELLER_FIELDS', 'isLang', 'parsePrice',
   deps + '\n' + core + '\nreturn {' + names.join(',') + '};');
 const C = make(
@@ -50,6 +51,8 @@ class Server {
       if (!(r.u > 0)) { throw { code: 'bad_record' }; }
     }
     if (since > this.seq) { return { reset: true, seq: 0, pull: [], more: false }; }
+    // jako deriverge-cloud: u později než čas serveru + 10 minut se řeže
+    for (const r of push) { if (r.u > clock + 600000) { r.u = clock + 600000; } }
     const key = (r) => r.c + '\u0000' + r.id;
     const accepted = new Map(), newer = [];
     for (const r of push) {
@@ -89,7 +92,10 @@ function freshState(over = {}) {
 const menu = () => [{ id: nid('i'), name: 'Káva', price: 50, color: 'cervena' }, { id: nid('i'), name: 'Čaj', price: 40, color: 'modra' }];
 
 class Device {
-  constructor(name, server, S) { this.name = name; this.srv = server; this.S = S || freshState(); this.M = C.ckNewMeta(); this.pend = {}; this.log = []; }
+  constructor(name, server, S) { this.name = name; this.srv = server; this.S = S || freshState(); this.M = C.ckNewMeta(); this.pend = {}; this.log = []; this.off = 0; }
+  // čas serveru, jak ho zařízení zná (ckNow); off = posun vlastních hodin
+  now() { return clock; }
+  raw() { return clock + this.off; }
   signIn() { this.M = C.ckNewMeta(); this.M.first = true; this.pend = {}; }
   sell(price = 50, qty = 1) {
     const now = tick(10);
@@ -98,7 +104,9 @@ class Device {
     this.S.sales.push(s); this.S.savedAt = now;
     return s;
   }
-  serve(id) { const s = this.find(id); s.status = 'served'; s.servedAt = tick(10); s.updatedAt = Math.max(clock, s.updatedAt + 1); s.lines.forEach((l) => { l.ready = l.qty; }); }
+  // jako touchSale v aplikaci: čas serveru, starší čas změny nejvýš 9 minut napřed
+  touch(s) { const b = this.now(); s.updatedAt = Math.max(b, Math.min(s.updatedAt || 0, b + C.CK_AHEAD) + 1); }
+  serve(id) { const s = this.find(id); s.status = 'served'; s.servedAt = tick(10); this.touch(s); s.lines.forEach((l) => { l.ready = l.qty; }); }
   find(id) { for (const ev of [{ sales: this.S.sales }, ...this.S.parked]) { const x = ev.sales.find((s) => s.id === id); if (x) { return x; } } return null; }
   del(id) { this.S.sales = this.S.sales.filter((s) => s.id !== id); this.S.gone.push(id); tick(10); }
   close() {
@@ -130,14 +138,14 @@ class Device {
       if (!res.more || ++n > 500) { return { recs, seq: s }; }
     }
   }
-  apply(recs) { const R = C.ckApply(this.S, this.M, recs, this.pend, clock); this.last = R; return R; }
+  apply(recs) { const R = C.ckApply(this.S, this.M, recs, this.pend, this.now()); this.last = R; return R; }
   sync(opt = {}) {
     try {
       if (this.M.first) {
         const r = this.pullAll(0);
         const fresh = !C.ckHasData(this.S, opt.demo || {}, []);
         const own = this.S.evId;
-        const nEv = C.ckFirst(this.S, this.M, r.recs, fresh);
+        const nEv = C.ckFirst(this.S, this.M, r.recs, fresh, this.now(), !!opt.localWins);
         this.apply(r.recs);
         this.adopted = fresh && nEv > 0 && C.ckAdopt(this.S, own);
         this.M.first = false; this.M.since = r.seq;
@@ -146,8 +154,9 @@ class Device {
         if (r.reset) { this.M.since = 0; this.M.ack = {}; this.M.dt = {}; return this.sync(opt); }
         this.apply(r.recs); this.M.since = r.seq;
       }
-      const d = C.ckDiff(this.S, this.M, clock, []);
+      const d = C.ckDiff(this.S, this.M, this.now(), []);
       this.odd = d.odd;
+      this.sent = d.push;
       this.pushed = d.push.length;
       for (const b of C.ckBatches(d.push)) {
         if (opt.failAfter !== undefined && opt.failAfter-- <= 0) { throw { code: 'offline' }; }
@@ -201,7 +210,8 @@ const dupFree = (d) => { const ids = d.allSaleIds(); return new Set(ids).size ==
   const P = {}; parts.forEach((r) => { P[r.v.i] = JSON.parse(JSON.stringify(r.v)); });
   const back = C.ckAssemble('A1', JSON.parse(JSON.stringify(head.v)), P);
   const strip = (x) => { const o = Object.assign({}, x); delete o.eet; return o; };
-  eq('archiv: složení vrátí totéž (bez místních značek EET)', C.ckCanon(back) === C.ckCanon(Object.assign({}, arch, { sales: sales.map(strip) })), true);
+  eq('archiv: složení vrátí tytéž účtenky (bez místních značek EET)', C.ckCanon(back.sales) === C.ckCanon(sales.map(strip)), true);
+  eq('archiv: složení vrátí hlavičku', [back.id, back.closedAt, back.event, back.evId, back.total, back.count, back.nextNo], ['A1', 5000, 'Vánoční trh', 'e1', 720000, 6000, 6001]);
   const P2 = Object.assign({}, P); delete P2[1];
   eq('archiv: chybí kus → nic', C.ckAssemble('A1', head.v, P2), null);
   const P3 = Object.assign({}, P); P3[0] = Object.assign({}, P[0], { k: 4999 });
@@ -350,14 +360,14 @@ const dupFree = (d) => { const ids = d.allSaleIds(); return new Set(ids).size ==
   B.signIn(); B.sync();
   eq('sloučení: B spojil svou akci s akcí účtu', B.S.evId, A.S.evId);
   eq('sloučení: B má účtenky obou', B.openIds(), [x1.id, y1.id].sort());
-  eq('sloučení: novější menu (B) vyhrálo', B.S.items.map((i) => i.name), ['Limonáda']);
+  eq('sloučení: menu a měna účtu vyhrály i proti novějšímu uložení B', [B.S.items.map((i) => i.name), B.S.currency], [['Káva', 'Čaj'], 'CZK']);
   A.sync();
-  eq('sloučení: A má účtenky obou a menu B', [A.openIds(), A.S.items.map((i) => i.name), A.S.currency], [[x1.id, y1.id].sort(), ['Limonáda'], 'EUR']);
-  // C: starší vlastní data, jiné menu → menu účtu vyhraje, účtenky zůstanou
+  eq('sloučení: A má účtenky obou a své menu', [A.openIds(), A.S.items.map((i) => i.name), A.S.currency], [[x1.id, y1.id].sort(), ['Káva', 'Čaj'], 'CZK']);
+  // C: vlastní data, jiné menu → menu účtu vyhraje, účtenky zůstanou
   const C2 = new Device('C', srv, freshState({ items: [{ id: 'c1', name: 'Pivo', price: 50, color: 'cervena' }], event: 'Trh' }));
-  const z1 = C2.sell(); C2.S.savedAt = 1;
+  const z1 = C2.sell(); C2.S.savedAt = clock + 1e9;
   C2.signIn(); C2.sync();
-  eq('sloučení: starší strana (C) převezme menu účtu', C2.S.items.map((i) => i.name), ['Limonáda']);
+  eq('sloučení: C převezme menu účtu', C2.S.items.map((i) => i.name), ['Káva', 'Čaj']);
   eq('sloučení: C nepřišel o svou účtenku', C2.openIds(), [x1.id, y1.id, z1.id].sort());
   A.sync(); B.sync();
   eq('sloučení: všechna zařízení mají totéž', [A.openIds(), B.openIds()], [C2.openIds(), C2.openIds()]);
@@ -472,6 +482,218 @@ const dupFree = (d) => { const ids = d.allSaleIds(); return new Set(ids).size ==
   eq('clear: novější změna z účtu se na B vrátí', B.openIds(), [r1.id]);
   A.close(); A.sync(); B.sync();
   eq('clear: uzávěrka na A je na B v archivu', [B.openIds(), B.archIds().length], [[], 1]);
+}
+
+// ---------- 15. táž akce uzavřená na dvou zařízeních ----------
+const revenue = (d) => d.S.archives.reduce((x, a) => x + a.total, 0);
+const archSales = (d) => d.S.archives.reduce((x, a) => x + a.sales.length, 0);
+const archCounts = (d) => d.S.archives.reduce((x, a) => x + a.count, 0);
+const archView = (d) => d.S.archives.map((a) => [a.id, a.sales.map((x) => x.id).sort().join(','), a.total, a.count]).sort((x, y) => (x[0] < y[0] ? -1 : 1));
+function pair2() {
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sync();
+  const B = new Device('B', srv); B.signIn(); B.sync();
+  const s = [A.sell(50), A.sell(40), A.sell(30)];
+  A.sync(); B.sync();
+  return { srv, A, B, s };
+}
+{
+  // a) obě zařízení uzavřou bez signálu, A dřív
+  const { srv, A, B, s } = pair2();
+  const xa = A.close(); const xb = B.close();
+  A.sync(); B.sync(); A.sync(); B.sync();
+  eq('dvojí uzávěrka: obě mají jedinou akci (dřívější)', [A.archIds(), B.archIds()], [[xa.id + ':3'], [xa.id + ':3']]);
+  eq('dvojí uzávěrka: tržba jen jednou', [revenue(A), revenue(B), archCounts(A), archCounts(B)], [120, 120, 3, 3]);
+  ok('dvojí uzávěrka: bez duplicit', dupFree(A) && dupFree(B));
+  A.sync(); B.sync();
+  eq('dvojí uzávěrka: pak už nic neposílají', [A.pushed, B.pushed], [0, 0]);
+  ok('dvojí uzávěrka: druhá akce na serveru není', !srv.get('ah', xb.id) || srv.get('ah', xb.id).d === 1);
+  void s;
+}
+{
+  // b) A uzavře dřív, ale B odešle první: B svou akci nahraje, pak ji obě smažou
+  const { srv, A, B } = pair2();
+  const xa = A.close(); const xb = B.close();
+  B.sync(); A.sync(); B.sync(); A.sync(); B.sync();
+  eq('opačné pořadí: obě mají akci A', [A.archIds(), B.archIds()], [[xa.id + ':3'], [xa.id + ':3']]);
+  eq('opačné pořadí: akce B smazaná i na serveru', srv.get('ah', xb.id).d, 1);
+  eq('opačné pořadí: tržba jen jednou', [revenue(A), revenue(B)], [120, 120]);
+  A.sync(); B.sync(); A.sync();
+  eq('opačné pořadí: klid', [A.pushed, B.pushed], [0, 0]);
+}
+{
+  // c) A uzavře, B mezitím bez signálu prodá ještě jednu a uzavře později
+  const { srv, A, B, s } = pair2();
+  const xa = A.close();
+  const late = B.sell(25);
+  const xb = B.close();
+  A.sync(); B.sync(); A.sync(); B.sync();
+  eq('pozdější uzávěrka: A má obě akce, každou účtenku jednou', archView(A),
+    [[xa.id, s.map((x) => x.id).sort().join(','), 120, 3], [xb.id, late.id, 25, 1]].sort((x, y) => (x[0] < y[0] ? -1 : 1)));
+  eq('pozdější uzávěrka: B totéž', archView(B), archView(A));
+  eq('pozdější uzávěrka: přepočtený souhrn i na serveru', [srv.get('ah', xb.id).v.cnt, srv.get('ah', xb.id).v.a.total, srv.get('ah', xb.id).v.a.count], [1, 25, 1]);
+  const xbB = B.S.archives.find((a) => a.id === xb.id);
+  eq('pozdější uzávěrka: hotovost a kusy přepočtené', [xbB.cash, xbB.pieces, xbB.items.map((i) => i.qty)], [25, 1, [1]]);
+  A.sync(); B.sync(); A.sync();
+  eq('pozdější uzávěrka: klid', [A.pushed, B.pushed], [0, 0]);
+  ok('pozdější uzávěrka: bez duplicit', dupFree(A) && dupFree(B));
+}
+{
+  // d) jedno uzavře, druhé prodává dál a synchronizuje: prodaná zůstane otevřená
+  const { A, B } = pair2();
+  const xa = A.close();
+  const more = B.sell(10);
+  B.sync(); A.sync(); B.sync();
+  eq('uzávěrka a prodej dál: B má akci A a svou novou účtenku otevřenou', [B.archIds(), B.openIds()], [[xa.id + ':3'], [more.id]]);
+  eq('uzávěrka a prodej dál: A taky', [A.archIds(), A.openIds()], [[xa.id + ':3'], [more.id]]);
+}
+{
+  // e) tři zařízení, každé uzavře bez signálu jinou část téže akce
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sync();
+  const B = new Device('B', srv); B.signIn(); B.sync();
+  const C3 = new Device('C', srv); C3.signIn(); C3.sync();
+  const sh = [A.sell(50), A.sell(40)];
+  A.sync(); B.sync(); C3.sync();
+  const b1 = B.sell(30); const c1 = C3.sell(20);
+  B.sync(); // A ani C ji zatím nemají
+  const xc = C3.close(); const xb = B.close(); const xa = A.close();
+  void xa; void xb; void xc;
+  const order = [C3, A, B, C3, A, B, C3, A, B];
+  order.forEach((d) => d.sync());
+  const ids = [...sh.map((x) => x.id), b1.id, c1.id].sort();
+  eq('tři zařízení: každá účtenka v archivu právě jednou', [A, B, C3].map((d) => [archSales(d), dupFree(d)]), [[4, true], [4, true], [4, true]]);
+  eq('tři zařízení: všechna mají totéž', [archView(B), archView(C3)], [archView(A), archView(A)]);
+  eq('tři zařízení: tržba sedí', [revenue(A), revenue(B), revenue(C3)], [140, 140, 140]);
+  eq('tři zařízení: všechny účtenky jsou uzavřené', A.allSaleIds(), ids);
+  [A, B, C3].forEach((d) => d.sync());
+  eq('tři zařízení: klid', [A.pushed, B.pushed, C3.pushed], [0, 0, 0]);
+}
+{
+  // účtenka čekající na archiv, který se smazal: patří-li do jiného, odejde do něj
+  const S = freshState({ items: menu() });
+  const M = C.ckNewMeta();
+  const sale = { id: 'w1', no: 1, ts: 1, updatedAt: 1, method: 'cash', total: 50, status: 'open', ev: S.evId, lines: [{ name: 'Káva', price: 50, qty: 1, color: '', vat: '', ready: 0 }] };
+  S.sales.push(sale);
+  S.archives.push({ id: 'AA', closedAt: 5, event: 'Trh', total: 50, count: 1, sales: [Object.assign({}, sale)] });
+  M.wait.w1 = 'BB';
+  C.ckApply(S, M, [{ c: 'ah', id: 'BB', u: 9, d: 1 }], {}, clock);
+  ok('čekání: archiv smazán, účtenka je v jiném → odejde', !S.sales.length && !M.wait.w1);
+}
+{
+  // souhrn akce: stejný jako při uzávěrce
+  const sales = [
+    { id: 'a', total: 100, method: 'cash', tip: 10, lines: [{ name: 'Káva', price: 50, qty: 2, vat: '' }] },
+    { id: 'b', total: 60, method: 'qr', taxRate: 21, tax: 10.4, lines: [{ name: 'Čaj', price: 40, qty: 1, vat: '12' }, { name: 'Záloha', price: 20, qty: 1, dep: 1, vat: '' }] }
+  ];
+  const st = C.ckSalesStats(sales, [{ name: 'Káva', vat: '21' }]);
+  eq('souhrn: tržba, platby, kusy, zálohy, daň, spropitné', [st.total, st.cash, st.qr, st.card, st.pieces, st.depIn, st.tax, st.tip, st.tipCash, st.count],
+    [160, 100, 60, 0, 3, 20, 10.4, 10, 10, 2]);
+  eq('souhrn: sazba z menu, kde řádek žádnou nemá', st.items.find((i) => i.name === 'Káva').vat, '21');
+}
+
+// ---------- 16. přihlášení zařízení s vlastními daty: účet vyhrává ----------
+{
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: [...menu(), { id: 'i9', name: 'Pivo', price: 40, color: 'zelena' }], event: '', currency: 'EUR', lang: 'en' }));
+  A.S.qr = { acc: 'CZ6508000000192000145399', name: 'Klub', bic: '', fmt: '' };
+  A.S.seller = { name: 'Spolek', regNo: '123' };
+  A.signIn(); const a1 = A.sell(); A.sync();
+  tick(3600e3);
+  const B = new Device('B', srv, freshState({ items: [{ id: 'x1', name: 'Párek', price: 60, color: 'cervena' }], event: '', currency: 'CZK', lang: 'cs' }));
+  const b1 = B.sell(); B.S.savedAt = tick(10);
+  B.signIn(); B.sync(); A.sync(); B.sync();
+  eq('účet vyhrává: A má své menu, měnu, jazyk, QR a prodejce', [A.S.items.map((i) => i.name), A.S.currency, A.S.lang, A.S.qr.acc, A.S.seller.name],
+    [['Káva', 'Čaj', 'Pivo'], 'EUR', 'en', 'CZ6508000000192000145399', 'Spolek']);
+  eq('účet vyhrává: B převzal nastavení, QR a prodejce účtu', [B.S.currency, B.S.lang, B.S.qr.acc, B.S.seller.name], ['EUR', 'en', 'CZ6508000000192000145399', 'Spolek']);
+  eq('nejisté akce zůstanou obě: A má i akci B s jejím menu', A.S.parked.map((p) => [p.items.map((i) => i.name), p.sales.map((x) => x.id)]), [[['Párek'], [b1.id]]]);
+  eq('nejisté akce zůstanou obě: B má svou i akci účtu', [B.S.items.map((i) => i.name), B.S.parked.map((p) => p.items.map((i) => i.name))], [['Párek'], [['Káva', 'Čaj', 'Pivo']]]);
+  eq('účtenky obou stran zůstaly', [A.allSaleIds(), B.allSaleIds()], [[a1.id, b1.id].sort(), [a1.id, b1.id].sort()]);
+  // pozdější změna na B se normálně rozšíří
+  tick(60000); B.S.currency = 'USD'; B.S.seller = { name: 'Spolek z.s.', regNo: '123' };
+  B.sync(); A.sync();
+  eq('po prvním sladění: změna na B dorazí na A', [A.S.currency, A.S.seller.name], ['USD', 'Spolek z.s.']);
+  tick(60000); A.S.items[0].price = 55;
+  A.sync(); B.sync();
+  eq('po prvním sladění: změna menu na A dorazí na B', B.S.parked[0].items[0].price, 55);
+}
+{
+  // prázdný QR účet a údaje prodejce se neposílají, účet je dostane od zařízení, které je má
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sell(); A.sync();
+  ok('prázdné: QR ani prodejce na účtu nejsou', !srv.get('qr', 'main') && !srv.get('seller', 'main'));
+  const B = new Device('B', srv, freshState({ items: menu(), event: 'Trh' }));
+  B.S.seller = { name: 'Pekárna', city: 'Brno' }; B.S.qr = { acc: '123456789/0800', name: 'Pekárna', bic: '', fmt: '' };
+  B.sell(); B.signIn(); B.sync(); A.sync();
+  eq('prázdné: účet bez záznamu převezme údaje zařízení B', [srv.get('seller', 'main').v.name, A.S.seller.name, A.S.qr.acc], ['Pekárna', 'Pekárna', '123456789/0800']);
+  eq('prázdné: B o nic nepřišel', [B.S.seller.city, B.S.qr.acc], ['Brno', '123456789/0800']);
+}
+{
+  // obnova zálohy, kterou člověk zvolil: její menu platí
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sell(); A.sync();
+  const B = new Device('B', srv); B.signIn(); B.sync();
+  B.S.items = [{ id: 'r1', name: 'Ze zálohy', price: 10, color: 'modra' }];
+  B.M.first = true; tick(1000);
+  B.sync({ localWins: true }); A.sync();
+  eq('obnova zálohy: menu zálohy vyhraje na obou', [B.S.items.map((i) => i.name), A.S.items.map((i) => i.name)], [['Ze zálohy'], ['Ze zálohy']]);
+}
+
+// ---------- 17. data ze serveru jen čistá ----------
+{
+  const evil = '<img src=x onerror=alert(1)>';
+  const B = new Device('B', new Server());
+  const sale = { id: 's1', no: 1, ts: 1, updatedAt: 1, method: 'cash', total: 50, status: 'served', lines: [{ name: 'Káva', price: 50, qty: 1, color: 'cervena', vat: '', ready: 1 }] };
+  const bad = { id: 's2', no: evil, ts: 1, total: 'x', lines: [{ name: {}, price: 1, qty: 1 }] };
+  const head = { a: { id: 'Z1', closedAt: '5', event: { x: 1 }, evId: '"><b>', total: '100', cash: evil, card: 0, count: evil, pieces: 1,
+    items: [{ name: evil, price: '1', qty: 'x', sum: 1, vat: evil }, 'x'], nextNo: 'n', tax: evil, tip: 5, evil: evil }, n: 1, cnt: 2, k: 9 };
+  B.apply([{ c: 'ac', id: 'Z1:0', u: 9, d: 0, v: { k: 9, i: 0, sales: [sale, bad] } }, { c: 'ah', id: 'Z1', u: 9, d: 0, v: head }]);
+  const z = B.S.archives[0];
+  ok('archiv ze serveru: přidán', !!z);
+  eq('archiv ze serveru: čísla jsou čísla, texty texty', [typeof z.count, typeof z.cash, typeof z.total, typeof z.closedAt, typeof z.event, z.evId, z.nextNo, z.tax, z.tip],
+    ['number', 'number', 'number', 'number', 'string', undefined, undefined, undefined, 5]);
+  eq('archiv ze serveru: neznámé pole pryč, položky vyčištěné', [z.evil, z.items.length, typeof z.items[0].qty, z.items[0].vat], [undefined, 1, 'number', '']);
+  eq('archiv ze serveru: rozbitá účtenka vynechaná', z.sales.map((x) => x.id), ['s1']);
+  B.apply([{ c: 'ev', id: 'E1', u: 9, d: 0, v: { event: evil, items: [{ id: '"><x', name: { a: 1 }, price: 'z', color: '" onmouseover="x', vat: evil, extra: 1 }], createdAt: 1 } }]);
+  const it = B.S.parked[0].items[0];
+  eq('menu ze serveru: jen známá pole', [/^[A-Za-z0-9_-]+$/.test(it.id), it.name, it.price, it.color, it.vat, it.extra], [true, '', 0, '', '', undefined]);
+  B.apply([{ c: 'seller', id: 'main', u: 9e15, d: 0, v: { name: 5, city: 'Brno', bad: evil } }, { c: 'qr', id: 'main', u: 9e15, d: 0, v: { acc: {}, fmt: evil } }]);
+  eq('prodejce a QR ze serveru: jen texty', [B.S.seller, B.S.qr], [{ city: 'Brno' }, { acc: '', name: '', bic: '', fmt: '' }]);
+}
+
+// ---------- 18. hodiny ----------
+{
+  // A má jednu účtenku s časem dvě hodiny napřed (prodaná dřív, než znal čas serveru)
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sync();
+  const B = new Device('B', srv); B.signIn(); B.sync();
+  const s = A.sell(); s.updatedAt += 7200e3;
+  A.sync();
+  ok('hodiny: nic neodešlo s časem víc než 9 minut napřed', A.sent.every((r) => r.u <= clock + C.CK_AHEAD));
+  ok('hodiny: potvrzený čas je oříznutý', A.M.ack['s:' + s.id][0] <= clock + C.CK_AHEAD);
+  B.sync();
+  tick(30000); B.serve(s.id); B.sync(); A.sync();
+  eq('hodiny: vydání z B dorazí na A, i když A měl čas napřed', A.find(s.id).status, 'served');
+  tick(30000); B.del(s.id); B.sync(); A.sync();
+  ok('hodiny: smazání z B dorazí na A', !A.find(s.id));
+  const p = [];
+  for (let i = 0; i < 3; i++) { tick(30000); A.sync(); B.sync(); p.push(A.pushed + B.pushed); }
+  eq('hodiny: nic se nevrací ani nepřehazuje', [p, !!A.find(s.id), !!B.find(s.id)], [[0, 0, 0], false, false]);
+}
+{
+  // potvrzený čas z dřívějška (bez ořezu) daleko v budoucnu nebrání změnám ostatních
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sync();
+  const B = new Device('B', srv); B.signIn(); B.sync();
+  A.M.ack['cfg:main'][0] = clock + 5 * 3600e3;
+  tick(60000); B.S.currency = 'EUR'; B.sync(); A.sync();
+  eq('hodiny: změna nastavení z B platí i proti potvrzení v budoucnu', A.S.currency, 'EUR');
 }
 
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');
