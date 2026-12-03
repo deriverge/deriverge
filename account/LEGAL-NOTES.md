@@ -64,26 +64,22 @@ Návrh textu (anglicky, do App Review Information / Play App access):
 
 (Kontrolní účet už na serveru existuje: adresa appreview@deriverge.com má pevný kód, který funguje bez jakéhokoli e-mailu. Samotný kód v repozitáři není, majitel ho vloží do poznámek pro kontrolu ručně.)
 
-## 4. Další veřejné texty, které stále tvrdí „bez účtu / data jen v zařízení“
+## 4. Veřejné texty, které tvrdily „bez účtu / data jen v zařízení“
 
-Nalezeno ve složkách `fixbill/` a `tapkasa/` (bez privacy.html a terms.html). Neupravováno. Texty o šablonách na webu („what you type never leaves your browser“) platí dál a nejsou uvedené.
+Stav 3. 12. 2026: přepsáno v této větvi, nasazovat až s vydáním Fixbillu 1.3.0 a Tapkasy 1.4.0. Do té doby na webu platí staré texty a jsou pravdivé.
 
-### Fixbill
-- `fixbill/index.html`, `fixbill/en-gb/index.html`: og:description „No account, your data stays on your phone“; „No account needed“ (2×); „Your bank data never leaves your phone“; sekce soukromí „Fixbill needs no account … stored only on your device. We never see them.“ a „No account, no analytics, no ads, no tracking.“
-- `fixbill/cs/index.html`: „Bez účtu, data zůstávají v telefonu“; „Data zůstávají v telefonu“; nadpis „Data zůstávají ve vašem telefonu“.
-- `fixbill/de/index.html`: „Kein Konto, Ihre Daten bleiben auf dem Handy“; „Kein Konto nötig“ (2×); „Fixbill braucht kein Konto … nur auf Ihrem Gerät … Wir sehen sie nie“; „Kein Konto, keine Analyse …“.
-- `fixbill/fr/index.html`: „Sans compte, vos données restent sur votre téléphone“; „Sans compte.“; nadpis „Vos données restent sur votre téléphone“.
-- `fixbill/es/index.html`: „Sin cuenta, tus datos se quedan en tu móvil“; „Sin registro.“; nadpis „Tus datos se quedan en tu móvil“.
-- `fixbill/it/index.html`: „Senza account, i tuoi dati restano sul telefono“; „I dati restano sul dispositivo“.
-- `fixbill/pl/index.html`: „Bez konta, dane zostają w Twoim telefonie“; „zapisane tylko na Twoim urządzeniu. Nigdy ich nie widzimy“; „Bez konta, analityki, reklam i śledzenia“.
-- `fixbill/pt/index.html`: „Sem conta, seus dados ficam no celular“; „ficam salvos apenas no seu aparelho. Nós nunca os vemos“.
-- `fixbill/sk/index.html`: „Bez účtu, dáta zostávajú v telefóne“; „uložené len vo vašom zariadení a my ich nikdy nevidíme“.
-- `fixbill/get/index.html`: „No account needed“.
-- Šablony a návody (patička „Your data stays on your phone“ a obdoby): `fixbill/invoice-template/`, `fixbill/estimate-template/`, `fixbill/en-gb/builders-quote-template/`, `fixbill/en-gb/tradesman-invoice-template/`, `fixbill/cs/faktura-vzor/`, `fixbill/cs/cenova-nabidka-vzor/`, `fixbill/de/kostenvoranschlag-vorlage/`, `fixbill/de/rechnung-kleinunternehmer/`, `fixbill/fr/facture-auto-entrepreneur/`, `fixbill/fr/modele-devis-artisan/`, `fixbill/es/modelo-presupuesto-obra/`, `fixbill/it/modello-preventivo-edile/`, `fixbill/pt/modelo-orcamento-servico/`.
-- `fixbill/support.html` (en, cs, de, fr): „Your data is stored only on your phone; we never receive it. Deleting the app deletes all of it, and it cannot be recovered.“
+Hotovo:
+- Fixbill, stránky v deseti jazycích (zdroj `fixbill/_build/texts_lang.py`, `texts_intent.py`, `texts_intent2.py`, stránky přegenerované): popis pro sdílení, sekce soukromí, odrážky, strukturovaná data, poznámky u šablon. Smysl: funguje bez účtu, data zůstávají v telefonu, dokud si člověk nezapne synchronizaci; po přihlášení se ukládají i na naše servery v EU a účet jde kdykoli smazat.
+- Tapkasa, stránky v devíti jazycích (zdroj `tapkasa/_build/texts_*.py`): karta o datech, otázka „Kde jsou moje data?“ (i ve strukturovaných datech), stránka pro spolky.
+- `fixbill/support.html` (en, cs, de, fr): přenos dat na nový telefon přes účet, co se stane po smazání aplikace, nová otázka „Jak smažu svůj účet?“.
+- `tapkasa/support.html` (9 jazyků): nová otázka o přenosu dat na další zařízení a smazání účtu.
+- `fixbill/privacy.html` a `fixbill/terms.html` (en, cs, de, fr): odstavec o webové verzi (přihlášení povinné, kopie dat v úložišti prohlížeče do odhlášení, nic se v ní neprodává, Pro z mobilní aplikace platí i tam).
 
-### Tapkasa
-- Zdroj textů landing pages: `tapkasa/_build/texts_{cs,sk,en,de,fr,es,it,pl,pt}.py` (karta „Data zůstávají u vás / Žádný účet ani cloud“, FAQ „Kde jsou moje data? Jen ve vašem zařízení. Tapkasa nemá účty ani cloud.“, „Bez účtu, bez ověřování“, „No sign-up“). Opravit tady a stránky přegenerovat.
-- Vygenerované stránky s týmiž větami: `tapkasa/pokladna.html`, `pokladna-na-festival.html`, `pokladna-na-jarmark.html`, `pokladna-na-vanocni-trh.html`, `pokladna-pro-spolek.html` („Nezakládá se žádný účet“), `pos.html`, `festival-pos.html`, `christmas-market-till.html`, `bake-sale-cash-register.html` („There is no account to create“, „No account, no verification, no fees“), `tapkasa/sk/index.html`, `sk/pokladna-na-skolsku-akciu/`, `sk/pokladna-na-vianocne-trhy/`, `tapkasa/de/index.html`, `de/vereinsfest/`, `de/weihnachtsmarkt/` („Die Daten bleiben auf dem Gerät“), `tapkasa/fr/index.html`, `fr/kermesse/`, `fr/marche-de-noel/`, `tapkasa/es/index.html`, `es/fiesta-del-colegio/`, `es/mercadillo-navideno/`, `tapkasa/it/index.html`, `it/festa-della-scuola/`, `it/mercatino-di-natale/`, `tapkasa/pl/index.html`, `pl/festyn-szkolny/`, `pl/jarmark-bozonarodzeniowy/`, `tapkasa/pt/index.html`, `pt/festa-da-escola/`, `pt/mercado-de-natal/`. Strukturovaná data FAQ (JSON-LD, „text“: „Only on your device. Tapkasa has no accounts and no cloud.“) jsou v hlavičce těchže souborů.
-- Samotná webová aplikace `tapkasa/index.html`: úvodní obrazovka `obIntro` „No terminal and no sign-up. Everything stays on your device.“ (a překlady, např. pl, pt).
-- „No sign-up / Sin registro / Bez rejestracji / Sem registo“ zůstává pravdivé jen ve smyslu „registrace není nutná“; zvážit přeformulování.
+Po sloučení do `main` oba generátory spustit znovu (`python3 fixbill/_build/build.py`, `python3 tapkasa/_build/build.py`): přepisují i `sitemap.xml` a mezitím se mohly změnit jiné texty.
+
+Zbývá:
+- Úvodní obrazovka webové aplikace Tapkasy (`tapkasa/index.html`, `obIntro`: „No terminal and no sign-up. Everything stays on your device.“ a překlady) se mění ve větvi `tapkasa-ucet`, ne tady.
+- `fixbill/support.html`, otázka o obnovení nákupu: věta „předplatné z iPhonu se nepřenáší na Android“ zůstala. S účtem jde Pro za účtem (RevenueCat `logIn`), ale na skutečných zařízeních to není ověřené; větu upravit až po zkoušce.
+- Texty „bez registrace / No sign-up / No account needed“ zůstaly: registrace opravdu není nutná.
+- Texty o šablonách na webu („what you type never leaves your browser“) platí dál.
+- Popisy v App Store a na Google Play (věty o datech jen v zařízení) se mění až s vydáním a se souhlasem majitele.
