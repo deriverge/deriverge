@@ -12714,7 +12714,7 @@
       var f = ckNewMeta();
       Object.keys(f).forEach(function (k) { cm[k] = f[k]; });
       cm.first = true; cm.firstLocal = false;
-      cm.at = 0;
+      cm.at = 0; cm.hold = 0; cm.holdSt = ""; cm.boN = 0;
       ckPend = {}; ckPendSave();
     }
     cm.tok = tok; cm.user = user; cm.uid = user.id; cm.expired = false;

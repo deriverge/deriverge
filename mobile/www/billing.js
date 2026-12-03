@@ -342,7 +342,8 @@
   // nákupy převede podle nastavení projektu (výchozí Transfer to new App
   // User ID). syncPurchases se nevolá: na iOS (StoreKit 2) může chtít
   // přihlášení do App Store a nákupy z obchodu RevenueCat stejně má.
-  // Odhlášení z účtu RevenueCat neodhlašuje, nákupy zůstávají zařízení.
+  // Odhlášení z účtu (i smazání účtu) odhlásí i RevenueCat (logOut): zařízení
+  // pak jede pod novým anonymním id a nákupy účtu se vrátí s přihlášením.
   var accountId = "";
   window.__kasaAccount = function (id) {
     id = typeof id === "string" ? id : "";
@@ -356,6 +357,19 @@
         pushPass(info, "start");
       })
       .catch(function () { accountId = ""; });   // bez signálu: znovu při dalším startu
+  };
+  window.__kasaAccountOut = function () {
+    // i když se logIn při startu nepovedl (bez signálu), RevenueCat může
+    // mít účet uložený z dřívějška: odhlásit vždy
+    accountId = "";
+    ensureConfigured()
+      .then(function () { return call("logOut"); })
+      .then(function (res) {
+        var info = unwrapInfo(res);
+        push(levelOf(info), "start");
+        pushPass(info, "start");
+      })
+      .catch(function () {});   // anonymní uživatel nebo bez signálu: není co odhlásit
   };
   // Přihlášený účet už při startu (stránka nastaví window.__KASA_ACCOUNT_ID__).
   // Stejné id podruhé RevenueCat jen potvrdí.
