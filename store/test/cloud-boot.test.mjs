@@ -1,0 +1,145 @@
+// Celá aplikace (blok APP z tapkasa/index.html) v Node s napodobeným
+// prohlížečem: start nesmí spadnout, a to ani s účtem a uzavřenou akcí,
+// která přišla ze serveru s nebezpečným obsahem. Do sítě nejde nic
+// (fetch odmítne). Spuštění: node store/test/cloud-boot.test.mjs tapkasa/index.html
+import fs from 'node:fs';
+import vm from 'node:vm';
+const src = fs.readFileSync(process.argv[2] || 'tapkasa/index.html', 'utf8');
+const seg = src.slice(src.indexOf('<!-- APP:START -->'), src.indexOf('<!-- APP:END -->'));
+let code = seg.slice(seg.indexOf('<script>') + 8, seg.lastIndexOf('</script>'));
+// funkce z IIFE ven, jen pro test
+const tail = code.lastIndexOf('})();');
+code = code.slice(0, tail) +
+  'window.__T = { render: render, renderStats: renderHistory, ckStatus: ckStatus, acctBlock: acctBlock,' +
+  ' acoutSheet: acoutSheet, acswitchSheet: acswitchSheet, cloudAction: cloudAction, docBody: docBody, cloudBase: cloudBase,' +
+  ' st: function () { return state; }, setSheet: function (s) { sheet = s; }, ckHoldFor: ckHoldFor, ckApply: ckApply, cm: function () { return cm; } };\n' +
+  code.slice(tail);
+
+let fails = 0, oks = 0;
+const ok = (name, cond, info) => { if (cond) { oks++; console.log('OK  ', name); } else { fails++; console.log('FAIL', name, info === undefined ? '' : String(info).slice(0, 300)); } };
+
+function boot(store, loc) {
+  const html = { last: '' };
+  const el = () => new Proxy(function () {}, {
+    get(t, k) {
+      if (k === 'innerHTML') { return html.last; }
+      if (k === 'style' || k === 'dataset' || k === 'classList') { return new Proxy({}, { get: (o, kk) => (kk === 'contains' ? () => false : typeof kk === 'string' && /^(add|remove|toggle|setProperty)$/.test(kk) ? () => {} : o[kk]), set: () => true }); }
+      if (k === 'children' || k === 'childNodes') { return []; }
+      if (k === 'firstChild' || k === 'parentNode' || k === 'nextSibling' || k === 'offsetParent') { return null; }
+      if (k === 'value' || k === 'textContent') { return ''; }
+      if (k === 'getBoundingClientRect') { return () => ({ top: 0, left: 0, width: 100, height: 100, right: 100, bottom: 100 }); }
+      if (k === 'querySelectorAll' || k === 'getElementsByTagName' || k === 'getElementsByClassName') { return () => []; }
+      if (k === 'querySelector' || k === 'closest') { return () => null; }
+      if (k === 'getAttribute') { return () => null; }
+      if (typeof k === 'string' && /^(scroll|client|offset)(Top|Left|Width|Height)$/.test(k)) { return 0; }
+      return () => {};
+    },
+    set(t, k, v) { if (k === 'innerHTML') { html.last = String(v); } return true; },
+    apply() { return undefined; }
+  });
+  const ls = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => { store.set(k, String(v)); },
+    removeItem: (k) => { store.delete(k); },
+    key: (i) => [...store.keys()][i] || null,
+    get length() { return store.size; }
+  };
+  const listeners = {};
+  const doc = {
+    readyState: 'complete', visibilityState: 'visible', hidden: false, title: '',
+    documentElement: el(), body: el(), head: el(), activeElement: null,
+    getElementById: () => el(), querySelector: () => el(), querySelectorAll: () => [], createElement: () => el(),
+    createElementNS: () => el(), createTextNode: () => el(),
+    addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); }, removeEventListener: () => {},
+    execCommand: () => false, fonts: { ready: Promise.resolve() }
+  };
+  const timers = [];
+  const win = {
+    document: doc, localStorage: ls, sessionStorage: ls, location: loc,
+    navigator: { userAgent: 'Node', language: 'cs-CZ', languages: ['cs-CZ'], onLine: true, maxTouchPoints: 0, serviceWorker: undefined },
+    addEventListener: () => {}, removeEventListener: () => {},
+    setTimeout: (f, ms) => { timers.push(f); return timers.length; }, clearTimeout: () => {},
+    setInterval: () => 0, clearInterval: () => {},
+    requestAnimationFrame: () => 0, cancelAnimationFrame: () => {},
+    matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }),
+    getComputedStyle: () => new Proxy({}, { get: () => '' }),
+    fetch: () => Promise.reject(new Error('síť v testu není')),
+    history: { replaceState() {} }, screen: { width: 400, height: 800 }, innerWidth: 400, innerHeight: 800, devicePixelRatio: 2,
+    crypto: globalThis.crypto, TextEncoder, URLSearchParams, Intl, Date, Math, JSON, Promise, console,
+    speechSynthesis: undefined, indexedDB: undefined, Capacitor: undefined
+  };
+  win.window = win; win.self = win; win.globalThis = win;
+  const ctx = vm.createContext(win);
+  vm.runInContext(code, ctx, { filename: 'tapkasa-app.js' });
+  return { win, html, timers };
+}
+
+const LOC = { protocol: 'https:', hostname: 'tapkasa.deriverge.com', host: 'tapkasa.deriverge.com', origin: 'https://tapkasa.deriverge.com', pathname: '/', search: '', hash: '', href: 'https://tapkasa.deriverge.com/' };
+
+// 1. čistý start
+{
+  let b = null, err = null;
+  try { b = boot(new Map(), LOC); } catch (e) { err = e; }
+  ok('start: čerstvá instalace bez chyby', b && !err, err && err.stack);
+}
+
+// 2. přihlášený, s uzavřenou akcí z účtu s nebezpečným obsahem
+{
+  const store = new Map();
+  const evil = '<img src=x onerror=alert(1)>';
+  const sale = { id: 's1', no: 1, ts: Date.now() - 86400000, updatedAt: Date.now() - 86400000, method: 'cash', total: 50, status: 'served', ev: 'e1',
+    lines: [{ name: evil, price: 50, qty: 1, color: 'cervena', vat: '', ready: 1 }] };
+  const st = { v: 3, event: 'Trh', evId: 'e1', items: [{ id: 'i1', name: 'Káva', price: 50, color: 'cervena' }], sales: [], archives: [], parked: [],
+    setup: true, tourDone: true, lang: 'cs', currency: 'CZK', mode: 'kasa', savedAt: 1 };
+  store.set('kavakasa.v1', JSON.stringify(st));
+  store.set('kavakasa.v1.cloud', JSON.stringify({ since: 5, ack: {}, dt: {}, x: {}, wait: {}, skip: {}, cl: {}, full: false, tok: 't', uid: 'uAbc',
+    user: { id: 'uAbc', email: evil }, at: Date.now() - 60000, skew: 0, hold: Date.now() + 3600000, holdSt: 'slow' }));
+  store.set('kavakasa.v1.cloud.base', 'https://evil.example');
+  let b = null, err = null;
+  try { b = boot(store, LOC); } catch (e) { err = e; }
+  ok('start: přihlášený bez chyby', b && !err, err && err.stack);
+  if (b) {
+    const T = b.win.__T;
+    ok('adresa serveru: na veřejném webu přesměrovat nejde', T.cloudBase() === 'https://deriverge-cloud.deriverge-gateway.workers.dev', T.cloudBase());
+    const head = { a: { id: 'Z1', closedAt: Date.now() - 3600000, event: evil, total: '100', cash: evil, card: 0, count: evil, items: [{ name: evil, price: 1, qty: evil, sum: 1 }] }, n: 1, cnt: 1, k: 9 };
+    const R = T.ckApply(T.st(), T.cm(), [{ c: 'ac', id: 'Z1:0', u: 9, d: 0, v: { k: 9, i: 0, sales: [sale] } }, { c: 'ah', id: 'Z1', u: 9, d: 0, v: head }], {}, Date.now());
+    ok('archiv z účtu přidán', R.archNew === 1);
+    let h = '', e2 = null;
+    try { h = T.renderStats(); } catch (e) { e2 = e; }
+    ok('výpis uzavřených akcí bez chyby', !e2, e2 && e2.stack);
+    ok('výpis uzavřených akcí bez značek ze serveru', h.indexOf('<img') < 0 && h.indexOf('&lt;img') >= 0, h.slice(0, 200));
+    let d = null, e3 = null;
+    try { d = T.docBody('', '', ''); } catch (e) { e3 = e; }
+    ok('doklad z uzavřené akce bez chyby', !e3 && d && typeof d.text === 'string', e3 && e3.stack);
+    let st2 = null;
+    try { st2 = T.ckStatus(); } catch (e) { st2 = e; }
+    ok('stav účtu po limitu 429: klidná zpráva', st2 && typeof st2.t === 'string' && /později/.test(st2.t) && /Naposledy/.test(st2.t), st2 && (st2.t || st2.stack));
+    let ab = '';
+    try { ab = T.acctBlock(); } catch (e) { ab = 'ERR ' + e.stack; }
+    ok('blok účtu: e-mail ze serveru escapovaný', ab.indexOf('<img') < 0 && ab.indexOf('ERR') !== 0, ab.slice(0, 300));
+    let so = '';
+    try { T.setSheet({ step: 'acout', kind: 'out', n: 3, sales: 2 }); so = T.acoutSheet(); } catch (e) { so = 'ERR ' + e.stack; }
+    ok('odhlášení s neodeslanými: počet a nabídka synchronizace', /2/.test(so) && /data-ac="syncfirst"/.test(so) && /data-ac="leave"/.test(so), so);
+    let sw = '';
+    try { T.setSheet({ step: 'acswitch', tok: 'x', user: { id: 'u2', email: evil } }); sw = T.acswitchSheet(); } catch (e) { sw = 'ERR ' + e.stack; }
+    ok('jiný účet: tři možnosti, e-mail escapovaný', /data-ac="clean"/.test(sw) && /data-ac="merge"/.test(sw) && sw.indexOf('<img') < 0, sw);
+    let rr = null;
+    try { T.setSheet(null); T.render(); rr = true; } catch (e) { rr = e; }
+    ok('vykreslení bez chyby', rr === true, rr && rr.stack);
+  }
+}
+
+// 3. místní vývojový server: adresa serveru jde přesměrovat
+{
+  const store = new Map();
+  store.set('kavakasa.v1.cloud.base', 'http://127.0.0.1:8787');
+  const b = boot(store, { protocol: 'http:', hostname: '127.0.0.1', host: '127.0.0.1:8080', origin: 'http://127.0.0.1:8080', pathname: '/', search: '', hash: '', href: 'http://127.0.0.1:8080/' });
+  ok('adresa serveru: na místním vývojovém serveru přesměrovat jde', b.win.__T.cloudBase() === 'http://127.0.0.1:8787', b.win.__T.cloudBase());
+  const store2 = new Map();
+  store2.set('kavakasa.v1.cloud.base', 'http://127.0.0.1:8787');
+  const b2 = boot(store2, { protocol: 'https:', hostname: 'localhost', host: 'localhost', origin: 'https://localhost', pathname: '/', search: '', hash: '', href: 'https://localhost/' });
+  ok('adresa serveru: v aplikaci (https://localhost) ne', b2.win.__T.cloudBase() === 'https://deriverge-cloud.deriverge-gateway.workers.dev', b2.win.__T.cloudBase());
+}
+
+console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');
+if (fails) { process.exitCode = 1; }

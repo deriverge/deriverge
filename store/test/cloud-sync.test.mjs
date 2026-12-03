@@ -20,7 +20,7 @@ const deps = ['isObj', 'okId', 'uid', 'finNum', 'vatStr', 'vatNum', 'saleExtras'
   .map(fnSrc).join('\n');
 const names = ['ckCanon', 'ckHash', 'ckLocal', 'ckSaleVal', 'ckSaleHash', 'ckArchRecs', 'ckAssemble', 'ckArchSig', 'ckPassMerge', 'ckNewMeta',
   'ckDiff', 'ckBatches', 'ckAck', 'ckApply', 'ckHasData', 'ckFirst', 'ckAdopt', 'ckKey', 'CK_CHUNK', 'CK_AHEAD',
-  'ckDedupe', 'ckSalesStats', 'ckRetotal', 'ckItemIn', 'ckArchIn', 'ckEmpty'];
+  'ckDedupe', 'ckSalesStats', 'ckRetotal', 'ckItemIn', 'ckArchIn', 'ckEmpty', 'ckHoldFor', 'ckPollEvery', 'ckWaiting', 'ckGoneMerge', 'ckBlank'];
 const make = new Function('COLORS', 'CURRENCIES', 'SELLER_FIELDS', 'isLang', 'parsePrice',
   deps + '\n' + core + '\nreturn {' + names.join(',') + '};');
 const C = make(
@@ -694,6 +694,82 @@ function pair2() {
   A.M.ack['cfg:main'][0] = clock + 5 * 3600e3;
   tick(60000); B.S.currency = 'EUR'; B.sync(); A.sync();
   eq('hodiny: změna nastavení z B platí i proti potvrzení v budoucnu', A.S.currency, 'EUR');
+}
+
+// ---------- 19. útlum po chybách a rytmus dotazů ----------
+{
+  const H = (e, n = 0) => { const h = C.ckHoldFor(e, n); return [h.ms, h.st]; };
+  eq('útlum: 413 quota hodinu', H({ code: 'quota', status: 413 }), [3600000, 'quota']);
+  eq('útlum: 507 service_full hodinu', H({ code: 'service_full', status: 507 }), [3600000, 'full']);
+  eq('útlum: jiné 4xx hodinu', H({ code: 'bad_record', status: 400 }), [3600000, 'hold']);
+  eq('útlum: 429 podle retry_after', H({ code: 'slow_down', status: 429, data: { retry_after: 900 } }), [900000, 'slow']);
+  eq('útlum: 429 aspoň minutu', H({ code: 'slow_down', status: 429, data: { retry_after: 3 } }), [60000, 'slow']);
+  eq('útlum: 429 nejvýš 6 hodin', H({ code: 'slow_down', status: 429, data: { retry_after: 1e9 } }), [21600000, 'slow']);
+  eq('útlum: 429 bez retry_after', H({ code: 'http_429', status: 429, data: {} }), [60000, 'slow']);
+  eq('útlum: 5xx od 30 s, dvojnásobek', [H({ code: 'http_502', status: 502 }, 0), H({ code: 'http_502', status: 502 }, 1), H({ code: 'http_502', status: 502 }, 3)],
+    [[30000, 'err'], [60000, 'err'], [240000, 'err']]);
+  eq('útlum: bez spojení nejvýš 15 minut', H({ code: 'offline' }, 9), [900000, 'off']);
+  eq('útlum: příliš velký záznam se přeskočí, zbytek brzy', H({ code: 'record_too_large', status: 413, data: { c: 's', id: 'x' } }), [30000, 'err']);
+  eq('útlum: chyba spojení se počítá do řady, limit ne', [C.ckHoldFor({ code: 'offline' }, 0).net, C.ckHoldFor({ code: 'quota', status: 413 }, 0).net], [true, false]);
+  eq('dotazy: po změně z jiného zařízení každých 30 s, jinak po 5 minutách', [C.ckPollEvery(1e6, 1e6 - 60000), C.ckPollEvery(1e6, 1e6 - 700000), C.ckPollEvery(1e6, 0)], [30000, 300000, 300000]);
+}
+
+// ---------- 20. co čeká na odeslání, odhlášení a jiný účet ----------
+{
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sync();
+  eq('čeká: po synchronizaci nic', C.ckWaiting(C.ckDiff(A.S, A.M, clock, []).push), { n: 0, sales: 0 });
+  A.sell(); A.sell();
+  eq('čeká: dvě nové účtenky', C.ckWaiting(C.ckDiff(A.S, A.M, clock, []).push), { n: 2, sales: 2 });
+  A.sync(); A.sell(); A.close();
+  const w = C.ckWaiting(C.ckDiff(A.S, A.M, clock, []).push);
+  eq('čeká: neodeslaná uzávěrka se třemi účtenkami', [w.sales, w.n >= 3], [3, true]);
+  A.sync();
+  eq('čeká: po odeslání zase nic', C.ckWaiting(C.ckDiff(A.S, A.M, clock, []).push).n, 0);
+}
+{
+  // zařízení s daty účtu A se přihlásí k účtu B bez nich
+  const srvA = new Server(), srvB = new Server();
+  const A = new Device('A', srvA, freshState({ items: menu(), event: 'Trh', license: 'pro', lang: 'de' }));
+  A.S.seller = { name: 'A s.r.o.' }; A.S.eet = { q: [1] };
+  A.signIn(); const sa = A.sell(); A.close(); const so = A.sell(); A.sync();
+  const B0 = new Device('B0', srvB, freshState({ items: [{ id: 'q1', name: 'Pivo', price: 45, color: 'modra' }], event: 'Pivnice' }));
+  B0.signIn(); const sb = B0.sell(); B0.sync();
+  const keepEv = A.S.evId;
+  A.S = C.ckBlank(A.S, freshState({ lang: 'cs' }));
+  eq('bez dat: zařízení si nechá licenci, jazyk a EET', [A.S.license, A.S.lang, A.S.eet], ['pro', 'de', { q: [1] }]);
+  eq('bez dat: účtenky, akce, menu a prodejce pryč', [A.S.sales.length, A.S.archives.length, A.S.items.length, A.S.parked.length, A.S.seller, A.S.evId !== keepEv], [0, 0, 0, 0, {}, true]);
+  A.srv = srvB; A.signIn(); A.sync();
+  eq('bez dat: převezme data účtu B', [A.S.items.map((i) => i.name), A.openIds()], [['Pivo'], [sb.id]]);
+  ok('bez dat: do účtu B nic z A nedošlo', !srvB.get('s', sa.id) && !srvB.get('s', so.id) && !srvB.get('seller', 'main'));
+  ok('bez dat: účet A má vše dál', !srvA.get('s', so.id).d && [...srvA.rows.values()].some((r) => r.c === 'ah' && !r.d));
+}
+
+// ---------- 21. dvě karty: smazání čekající na odeslání se neztratí ----------
+{
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); A.sell(); const ar = A.close(); A.sync();
+  // karta 2 načetla meta dřív (běží synchronizace), karta 1 mezitím archiv smaže
+  const stale = JSON.parse(JSON.stringify(A.M));
+  A.S.archives = []; A.M.x['ah:' + ar.id] = 1;
+  const list = { ['ah:' + ar.id]: clock };
+  // karta 2 uloží svou starou meta: bez seznamu by smazání zmizelo
+  A.M = stale;
+  const r = C.ckGoneMerge(A.M, list, clock);
+  ok('dvě karty: smazání se z vedlejšího seznamu vrátí do meta', r.added && A.M.x['ah:' + ar.id] === 1);
+  A.sync();
+  eq('dvě karty: smazání odešlo, archiv se nevrátil', [srv.get('ah', ar.id).d, A.S.archives.length], [1, 0]);
+  A.sync({ full: true });
+  eq('dvě karty: ani úplné stažení ho nevrátí', A.S.archives.length, 0);
+  const r2 = C.ckGoneMerge(A.M, list, clock);
+  ok('dvě karty: po potvrzeném smazání se příznak nevrací', !r2.added && !A.M.x['ah:' + ar.id]);
+  eq('dvě karty: prošlé záznamy pryč', Object.keys(C.ckGoneMerge(A.M, list, clock + 3700000).list).length, 0);
+  // účtenka uzavřená spárovanou kasou (cl) totéž
+  const M = C.ckNewMeta(); M.ack['s:q'] = [100, 'h'];
+  C.ckGoneMerge(M, { 'cl:q': [clock, 100] }, clock);
+  eq('dvě karty: uzavření spárovanou kasou se taky vrátí', [M.cl.q, M.ack['s:q']], [100, undefined]);
 }
 
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');

@@ -108,7 +108,8 @@ později.
 | --- | --- | --- |
 | `window.__kasaAppleSignIn()` | web → nativní (jen iOS) | `AuthPlugin.swift` `apple()`: Sign in with Apple, nonce vyrobí nativní vrstva (Applu jde jeho SHA-256 hex), příslib `{ identityToken, nonce, name }` |
 | `window.__kasaAuthBrowser(url)` | web → nativní | iOS `ASWebAuthenticationSession`, Android prohlížeč (`AuthPlugin.java`); návrat na `com.deriverge.tapkasa://auth?signin_code=…`, příslib `{ url }` |
-| `window.__kasaAccount(id)` | web → nativní | `billing.js`: RevenueCat `logIn(id)`, nákupy patří účtu; odhlášení nic nevolá |
+| `window.__kasaAccount(id)` | web → nativní | `billing.js`: RevenueCat `logIn(id)`, nákupy patří účtu |
+| `window.__kasaAccountOut()` | web → nativní | `billing.js`: RevenueCat `logOut()` po odhlášení nebo smazání účtu; stav Pro a pasy pak podle anonymního uživatele |
 | `window.__KASA_ACCOUNT_ID__` | web → nativní, při startu | id přihlášeného účtu; `billing.js` podle něj při startu zavolá `__kasaAccount` |
 
 Chyby přihlášení mají `code` `"cancelled"` (zrušil uživatel) nebo `"failed"`.
