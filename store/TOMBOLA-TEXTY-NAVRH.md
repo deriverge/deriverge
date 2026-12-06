@@ -1,9 +1,10 @@
 # Tapkasa 1.4.0: návrh textů obchodů s tombolou
 
-Stav: **návrh, nic není nahráno, odesláno ani založeno.** Sepsáno 6. 12. 2026 ve větvi `tapkasa-tombola-store`
-(z `tapkasa-tombola`, f4c81dc). Zdroj textů je `store/meta/<jazyk>.mjs`, vlastní produktové stránky jsou
-v `store/meta/cpp.mjs`, poznámky pro recenzi v `store/review-notes.md`. Počty znaků jsou po znacích (Unicode),
-stejně jako v `store/tool/check-meta.mjs`; kontrola `node store/tool/check-meta.mjs` hlásí „Vše v pořádku.“
+Stav: **návrh, nic není nahráno, odesláno ani založeno.** Sepsáno 6. 12. 2026, platí pro kandidáta 1.4.0
+ve větvi `tapkasa-tombola` (commit b8beef1: iOS sestavení 94 v TestFlightu, Android 18 podepsaný). Zdroj textů je
+`store/meta/<jazyk>.mjs`, vlastní produktové stránky jsou v `store/meta/cpp.mjs`, poznámky pro kontrolu Applu
+v `store/vydani/review_notes_1.4.0.txt`. Počty znaků jsou po znacích (Unicode), stejně jako
+v `store/tool/check-meta.mjs`; kontrola `node store/tool/check-meta.mjs` hlásí „Vše v pořádku.“
 
 Všechna tvrzení o tombole odpovídají kódu v `tapkasa/index.html` (slovník `RF_I18N`, `RF_FREE = 10`,
 `rfCanAdd`, `rfDraw`, `rfAfterSale`) a kapitole „Tombola (od 1.4.0)“ v `tapkasa/README.md`. Termíny jsou
@@ -30,7 +31,8 @@ tombola/žreb/žrebovanie. Texty nic neříkají o zákonnosti, o účtu ani o s
 5. **Čtyři vlastní produktové stránky** v `store/meta/cpp.mjs`, všechny s `minVersion: '1.4.0'`. V App Store
    Connect nejsou založené.
 6. **Snímky** pro tyto stránky: průběh v `store/shots/cpp-data.mjs`, pomocné kroky v `store/shots/cpp-shots.mjs`.
-7. **Poznámky pro recenzi**: anglický blok pro 1.4.0 v `store/review-notes.md`.
+7. **Poznámky pro kontrolu Applu**: `store/vydani/review_notes_1.4.0.txt` (anglicky, 3818 znaků, postup zkoušky
+   tomboly krok za krokem ověřený 6. 12. na emulátoru s konečným balíčkem).
 
 ## Klíčová slova: zdůvodnění výměn
 
@@ -104,38 +106,32 @@ Pět obrazovek na stránku ze skutečné aplikace: losování s výherním čís
 59 prodaných losů, 8 kusů cen, jednou „výherce tu není“, pět cen předaných. Výherní čísla jsou náhodná (losuje
 skutečná aplikace), při každém nafocení jiná.
 
-Nafoceno 6. 12. 2026 (snímky jsou jen v dočasné složce mimo repozitář, ne na T7). Sady pro iPhone 6,9" jsou
-v pořádku ve všech čtyřech jazycích. **Sada pro iPad 13" se nedá použít**: aplikace má na širokém displeji chybu
-rozložení, v seznamu cen se dárce zúží na pár písmen („Hig…“, „The…“) a prvky řádku se přeskládají, a velké
-číslo pro sál není přes celou obrazovku, jen úzký sloupec uprostřed. Je to chyba v `tapkasa/index.html` (CSS
-tomboly pro tablet), ne ve snímcích; před vydáním 1.4.0 ji opravit, jinak ji uvidí i uživatelé iPadů a tabletů.
+Nafoceno 6. 12. 2026 po opravě rozložení pro tablet (řádek ceny a velké číslo přes celou obrazovku): 40 snímků,
+iPhone 6,9" (1320×2868) a iPad 13" (2064×2752), čtyři stránky po pěti obrazovkách. Leží mimo repozitář
+v `~/Projekty_ClaudeCode/audit/release/tapkasa/shots-cpp/<stránka>/<locale>/{iphone69,ipad13}/`, přehled
+je v `shots-cpp/index.html`. Vlastní stránky se zakládají až po schválení 1.4.0.
 
-Snímky vznikly bez playwright-core (na tomto Macu není a nic se nestahovalo): přes náhradní ovladač nainstalovaného
-Google Chrome (DevTools protokol přes rouru, všechny síťové požadavky stránky blokované). Ovladač není součástí
-repozitáře. Výchozí složka snímků je na disku T7, který při práci
-nebyl připojený; snímky jsou proto mimo repozitář a pro nahrání je potřeba je nafotit znovu s připojeným T7
-(`node store/shots/cpp-shots.mjs --pages cs-tombola-ples,de-tombola,us-raffle,gb-tombola`).
+## Co je rozhodnuto a co čeká na Davida
 
-## Otázky pro Davida
+Čeká jen jedna věc: **věta se jménem aplikace, verzí a obchody**, např. „Vydej Tapkasu 1.4.0 do App Storu
+(sestavení 94) a na Google Play (18), s texty podle TOMBOLA-TEXTY-NAVRH.md, a nasaď web.“ Texty, klíčová slova
+a poznámky pro kontrolu se nahrávají jen spolu s verzí.
 
-1. **Souhlas s textem**: popisy, klíčová slova a poznámky pro recenzi se nahrávají jen s novou verzí, tedy
-   s odesláním 1.4.0. Potřebuji větu se jménem aplikace a verzí, např. „Tapkasa 1.4.0: texty obchodů
-   s tombolou a EET podle TOMBOLA-TEXTY-NAVRH.md ano“.
-2. **Podtitul**: český podtitul v `meta/cs.mjs` je vánoční („Vánoční trh, jarmark, festival“), živý je podle
-   EET návrhu „Kasa na trh, festival i bar“. Pro leden až březen by se hodil plesový (např. „Ples, tombola,
-   jarmark, festival“, 29 znaků); podtitul se ale mění jen s verzí a pak by `ples`/`tombola` musely z klíčových
-   slov ven. Nechávám beze změny, rozhodnutí na vás.
-3. **Vánoční slova**: z češtiny vypadl `svařák`, ze slovenštiny ne (`varené`, `víno`). Před příštími Vánoci je
-   bude potřeba vrátit novou verzí.
-4. **Pas na akci**: tombola ho zmiňuje (stejně jako aplikace a Co je nového), sekce ZDARMA A PRO o pasu
-   v žádném jazyce nic neříká. Doplnit jednou větou?
-5. **`los` a `losy`**: v češtině jsem použil tvar z aplikace `los`; lidé spíš píšou „losy do tomboly“
-   a „losování“. Chcete místo `los` a `slosování` tvary `losy` a `losování`? (Totéž `lot`/`lots` ve francouzštině.)
-6. **Propagační text `promoBall`**: nahrát až po vydání 1.4.0 (`node store/tool/asc-meta.mjs --promo-only
-   --season ball --go`, jen s vaším ano) a koncem března vrátit `--season year`.
-7. **Recenze, odstavec o účtu**: tvrdí, že přihlášení je na serveru vypnuté. Ověřil jsem jen kód, ne server
-   (pracoval jsem offline). Před odesláním ověřit odpověď `/v1/config`.
-8. **Krátký popis Google Play** zůstává sezónní (vánoční/celoroční), plesový jsem nedělal. Chcete i ten?
+Ostatní jsem rozhodl sám, ať nic nezdržuje (kterékoli z toho jde změnit jednou větou):
+
+1. **Podtituly se v 1.4.0 nemění.** V obchodě jsou teď vánoční („Vánoční trh, jarmark, festival“) a shodují se
+   s `store/meta`, 1.4.0 je nechává být. Celoroční a plesové podtituly (cs návrh „Trh, festival, ples, tombola“)
+   připravím do 1.4.1 po 27. 12.
+2. **Česká klíčová slova** používají tvary, které lidé hledají: `losy`, `losování`.
+3. **Vánoční slova**: z češtiny vypadl `svařák`, ve slovenštině zůstala (`varené`, `víno`); před příštími
+   Vánoci se vrátí novou verzí.
+4. **Pas na akci** do sekce ZDARMA A PRO nepřidávám (es, it a en-US jsou těsně pod limitem délky); tombola ho
+   zmiňuje sama.
+5. **Propagační text `promoBall`** a plesový krátký popis pro Google Play nahraji až po vydání 1.4.0
+   a po Vánocích, zase jen s vaší větou; koncem března se vrátí celoroční.
+6. **Odstavec o účtu v poznámkách pro kontrolu** je ověřený proti serveru: 6. 12. `/v1/config` odpovídá, že
+   přihlášení e-mailem je vypnuté, účet se tedy v 1.4.0 nikde nenabízí.
+7. **`50/50`** záměrně nikde není (peněžní výhra z banku, aplikace nic nevyplácí).
 
 ---
 
