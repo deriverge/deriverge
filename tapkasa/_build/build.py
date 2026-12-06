@@ -30,7 +30,7 @@ MAIL = 'info@deriverge.com'
 ASSET_V = '1'  # bump when landing.css or landing.js change: the app's service worker caches same-folder files
 LEGAL_DATE = '2026-09-07'
 CODES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'it', 'es', 'pt']
-TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair']  # every language has the first three
+TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'eet']  # every language has the first three; eet is Czech only
 
 # Tapkasa Pro prices per page language (currency, month, year) and the sentence under "What it costs".
 # Store prices of 23 November 2026 (App Store and Google Play aligned that day; Polish 24,99 / 199,99 zł checked in
@@ -325,7 +325,8 @@ def update_sitemap(today):
             alt += (f'\n    <xhtml:link rel="alternate" hreflang="x-default" '
                     f'href="{url(LANGS["en"]["pages"][topic]["path"])}"/>')
         for c in have:
-            prio = '0.9' if topic == 'stall' and c in ('cs', 'en') else '0.8' if topic in ('stall', 'xmas') else '0.7'
+            prio = ('0.9' if topic == 'stall' and c in ('cs', 'en')
+                    else '0.8' if topic in ('stall', 'xmas', 'eet') else '0.7')
             blocks.append(f'  <url>\n    <loc>{url(LANGS[c]["pages"][topic]["path"])}</loc>\n    <lastmod>{today}</lastmod>\n'
                           f'    <priority>{prio}</priority>{alt}\n  </url>\n')
     blocks.append(f'  <url><loc>{BASE}</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>\n')

@@ -1,5 +1,26 @@
-# Czech texts of the Tapkasa landing pages. Facts follow tapkasa/README.md and the app texts (version 1.0.8).
-# No prices (they come from the stores), no fiscal promises, no long dashes. `sections` bodies are trusted HTML.
+# Czech texts of the Tapkasa landing pages. Facts follow tapkasa/README.md and the app texts (version 1.0.8; EET 2.0
+# from 1.2.0, checked in tapkasa/index.html). No prices (they come from the stores), no long dashes. `sections` bodies
+# are trusted HTML. Legal facts on the eet page only with a link to the official source they were read from.
+
+
+# Official sources of the eet page, all read on 6 December 2026. Every legal sentence on the page links one of them.
+LAW = 'https://www.e-sbirka.cz/sb/2026/180'  # zákon č. 180/2026 Sb., o evidenci tržeb
+EET = 'https://eet.gov.cz/'
+EET_PLAN = 'https://eet.gov.cz/cs/o-eet/jaky-je-harmonogram-eet-2-0'
+EET_WHO = 'https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby'
+EET_EXEMPT = 'https://eet.gov.cz/cs/koho-se-eet-tyka/co-je-z-evidence-trzeb-vyjmuto'
+EET_OFF = 'https://eet.gov.cz/cs/eet-off/jak-a-kdy-se-prihlasit-k-rezimu-eet-off'
+EET_ERR = 'https://eet.gov.cz/cs/zacinam-s-eet/chyby-a-jejich-reseni'
+EET_PRAXE = 'https://eet.gov.cz/cs/zacinam-s-eet/evidence-trzeb-v-praxi'
+MOJE_EET = 'https://eet.gov.cz/cs/zacinam-s-eet/webova-aplikace-moje-eet'
+HELP = 'https://podpora.mojedane.gov.cz/cs/seznam-okruhu/elektronicka-evidence-trzeb-2-0/'
+DIS_ON = HELP + 'jak-aktivuji-elektronickou-evidenci-trze-4762'
+DIS_UNIT = HELP + 'jak-zalozim-evidencni-jednotku-4764'
+DIS_CERT = HELP + 'jak-vygeneruji-pokladni-certifikat-4766'
+
+
+def src(href, text):
+    return f'<a href="{href}" rel="noopener">{text}</a>'
 
 T = dict(
     html_lang='cs', hreflang='cs', og_locale='cs_CZ', name='Čeština', currency='CZK',
@@ -38,8 +59,8 @@ T = dict(
                'Souhrn tržeb s rozpisem DPH'],
     h_not='Co Tapkasa není',
     nots=[
-        'Není to fiskální ani certifikovaná pokladna a nic neposílá úřadům. Souhrn tržeb z Tapkasy není daňový '
-        'doklad ani účtenka pro zákazníka.',
+        'Nevystavuje daňové doklady a souhrn tržeb z Tapkasy daňový doklad není. Úřadům posílá tržby jen tehdy, '
+        'když si v Menu zapnete EET 2.0.',
         'Nezpracovává platby kartou. Kartu berete na vlastním terminálu, Tapkasa si prodej jen zapíše.',
         'Netiskne účtenky ani lístky.',
     ],
@@ -59,12 +80,12 @@ T = dict(
         ('Je Tapkasa zdarma?',
          'Ano, do 10 zaplacených účtů denně na jednom zařízení. Neomezené účtování a propojení dvou zařízení odemyká '
          'předplatné Tapkasa Pro, které si noví předplatitelé mohou 14 dní vyzkoušet zdarma.'),
-        ('Je to registrační nebo fiskální pokladna?',
-         'Ne. Tapkasa prodeje počítá a zaznamenává, ale není certifikovaná pokladna, neposílá data úřadům a '
-         'nevystavuje daňové doklady.'),
+        ('Umí Tapkasa EET 2.0?',
+         'Ano, od verze 1.2.0 a jen v korunách. EET je vypnuté, dokud ho v Menu nezapnete a nenahrajete pokladní '
+         'certifikát z DIS+. Bez zapnutí Tapkasa úřadům nic neposílá. Daňové doklady nevystavuje.'),
         ('Kde jsou moje data?',
          'Jen ve vašem zařízení. Tapkasa nemá účty ani cloud. Zálohu si uložíte do souboru a na novém telefonu ji '
-         'načtete.'),
+         'načtete. Se zapnutým EET jdou z telefonu finanční správě jen údaje o tržbě.'),
         ('V jakých jazycích a měnách funguje?',
          'V devíti jazycích (čeština, slovenština, angličtina, němčina, polština, francouzština, italština, '
          'španělština a portugalština) a ve 33 měnách včetně korun a eur.'),
@@ -100,6 +121,10 @@ T = dict(
                 ('Večer víte, kolik jste utržili',
                  '<p>Přehled ukáže tržbu celkem, hotovost a karty zvlášť a prodané kusy po položkách. Souhrn tržeb '
                  'si uložíte jako PDF, třeba pro účetní.</p>'),
+                ('EET 2.0 od 1. ledna 2027',
+                 '<p>Pokud vaše tržby podléhají evidenci, Tapkasa je umí posílat do EET 2.0 sama, přímo z telefonu. '
+                 'Zapíná se v Menu a funguje jen v korunách. Co k tomu potřebujete, popisujeme na stránce '
+                 '<a href="/tapkasa/eet-pokladna.html">EET pokladna v mobilu</a>.</p>'),
             ],
             faq=[
                 ('Musím být připojený k internetu?',
@@ -244,6 +269,130 @@ T = dict(
                 ('Umí Tapkasa DPH?',
                  'Souhrn tržeb v PDF obsahuje údaje prodejce a rozpis DPH. Není to ale daňový doklad ani účtenka pro '
                  'zákazníka.'),
+            ],
+        ),
+        eet=dict(
+            path='eet-pokladna.html', card='EET pokladna v mobilu',
+            title='EET pokladna v mobilu: aplikace pro EET 2.0 od roku 2027 | Tapkasa',
+            desc='Tapkasa posílá tržby do EET 2.0 přímo z telefonu: certifikát z DIS+, podpis v telefonu, bez signálu '
+                 'tržby počkají a odejdou samy. Funguje i ve verzi zdarma. Co EET 2.0 je a koho se týká.',
+            h1='EET pokladna v mobilu: Tapkasa a EET 2.0',
+            eyebrow='EET 2.0 od 1. ledna 2027',
+            lede='Od ledna 2027 se v Česku znovu evidují tržby. Tapkasa umí každý zaplacený účet poslat do EET sama, '
+                 'přímo z telefonu. Když není signál, tržba počká v telefonu a odešle se, až se spojení vrátí.',
+            sections=[
+                ('Co je EET 2.0 a od kdy platí',
+                 '<p>EET 2.0 je evidence tržeb podle ' + src(LAW, 'zákona č. 180/2026 Sb.') + ' Běžný provoz začíná '
+                 '1. ledna 2027. V lednu poběží podle finanční správy pilotní režim, půjde ale už o standardní '
+                 'evidenci (' + src(EET_PLAN, 'harmonogram na eet.gov.cz') + ').</p>'
+                 '<p>Tržbu evidujete nejpozději ve chvíli, kdy ji přijmete: pokladna pošle údaje finanční správě '
+                 'zprávou podepsanou pokladním certifikátem (§ 16 zákona). Finanční správa odpoví potvrzovacím kódem '
+                 '(POK). Ten podle finanční správy nemusí být na účtence a účtenky tisknout nemusíte '
+                 '(' + src(EET_PRAXE, 'evidence tržeb v praxi') + ', ' + src(EET, 'eet.gov.cz') + ').</p>'),
+                ('Koho se EET týká',
+                 '<p>Evidovat tržby musí poplatníci daně z příjmů, kteří přijímají platby za zboží nebo služby. '
+                 'Evidovat se musí každá kontaktní platba, která je rozhodným příjmem: v hotovosti, platební kartou, '
+                 'QR kódem, převodem a dalšími způsoby. Hotovostní platba se eviduje vždy '
+                 '(' + src(EET_WHO, 'kdo musí evidovat tržby') + ').</p>'
+                 '<p>Rozhodným příjmem je příjem z činnosti, která je podnikáním. Nepatří sem mimo jiné příjem, který '
+                 'je z hlediska obvykle přijímaných tržeb ojedinělý (§ 7 zákona). Vrácení nebo oprava tržby se '
+                 'eviduje jako záporná tržba (§ 8 zákona).</p>'),
+                ('Hlavní výjimky',
+                 '<ul><li>Paušalisté přihlášení k režimu EET OFF. Přihlásit se může poplatník v prvním pásmu '
+                 'paušálního režimu s příjmy do 1 mil. Kč. Pro rok 2027 je třeba oznámení podat do 11. ledna 2027, '
+                 'oznámení po lhůtě je neúčinné (' + src(EET_OFF, 'EET OFF na eet.gov.cz') + ').</li>'
+                 '<li>Tržby z drobné vedlejší podnikatelské činnosti veřejně prospěšných poplatníků (§ 12 '
+                 'zákona).</li>'
+                 '<li>Stravování a ubytování dětí, žáků a studentů ve školách a školských zařízeních (§ 12 '
+                 'zákona).</li>'
+                 '<li>Tržby státu, krajů, obcí, příspěvkových organizací a dalších subjektů vyjmenovaných v § 11 '
+                 'zákona.</li>'
+                 '<li>Prodej sladkovodních ryb od 18. do 24. prosince v provozovně, kde se v tu dobu prodávají jen '
+                 'ryby a související služby (§ 13 zákona).</li></ul>'
+                 '<p>Úplný výčet je v ' + src(LAW, 'zákoně') + ' a na stránce ' + src(EET_EXEMPT, 'Co je z evidence '
+                 'tržeb vyjmuto') + '. Tato stránka není daňové ani právní poradenství. Jestli a v jakém rozsahu se vás '
+                 'evidence týká, si ověřte na ' + src(EET, 'eet.gov.cz') + ' nebo na finančním úřadě.</p>'),
+                ('Když na stánku není signál',
+                 '<p>Mezní dobu odezvy si nastavuje podnikatel, nejméně 2 sekundy. Když potvrzení v této době '
+                 'nepřijde, musíte údaje o tržbě poslat bezodkladně, jakmile příčina pomine, nejpozději do 48 hodin '
+                 'od tržby (§ 19 a § 20 ' + src(LAW, 'zákona') + ', ' + src(EET_ERR, 'chyby a jejich řešení') +
+                 ').</p>'
+                 '<p>Tapkasa nabízí mezní dobu 2, 5 nebo 10 sekund. Když potvrzení nepřijde, prodej se nezastaví: '
+                 'tržba zůstane ve frontě v telefonu a Tapkasa ji zkouší poslat znovu, nejdřív po 15 sekundách a pak '
+                 's delší prodlevou, nejvýš po 5 minutách. Hned to zkusí také po spuštění aplikace, po návratu do '
+                 'ní a po návratu signálu. Posílá jen tehdy, když je aplikace otevřená. Po 36 hodinách na čekající '
+                 'tržby upozorní, po 48 hodinách červeně.</p>'),
+                ('Státní aplikace MOJE eet',
+                 '<p>Finanční správa nabízí bezplatnou webovou aplikaci MOJE eet, určenou hlavně pro nejmenší '
+                 'podnikatele. Neinstaluje se, otevírá se v prohlížeči na zařízení připojeném k internetu. Pracuje '
+                 'nejvýš se dvěma evidenčními jednotkami, se čtyřmi pověřenými pracovníky a se 42 položkami '
+                 'v katalogu. Plátcům DPH ji finanční správa jako standardní pokladní řešení nedoporučuje '
+                 '(' + src(MOJE_EET, 'MOJE eet na eet.gov.cz') + '). Pokud vám stačí, je to dobrá volba.</p>'
+                 '<p>Tapkasa je aplikace v telefonu, která účtuje i bez signálu, počítá vrácení, řadí objednávky '
+                 'do fronty a tržby do EET posílá sama, jakmile to jde.</p>'),
+                ('Jak EET řeší Tapkasa',
+                 '<ul><li>Jen v korunách a jen na telefonu v roli Kasa. Výdej do EET nic neposílá, tržby eviduje '
+                 'kasa.</li>'
+                 '<li>EET je vypnuté, dokud ho v Menu nezapnete. Kdo EET nepotřebuje, zvolí „EET se mě netýká“ '
+                 'a nic se neposílá.</li>'
+                 '<li>Pokladní certifikát (soubor .p12 z DIS+) nahrajete do telefonu s heslem. Každou zprávu '
+                 'Tapkasa podepíše přímo v telefonu a pošle ji rovnou finanční správě, přes žádný náš server. '
+                 'Soukromý klíč zůstává jen v telefonu, není v záloze dat a heslo se neukládá.</li>'
+                 '<li>Posílá se každý zaplacený účet, hotově, kartou i QR platbou. Do EET jde částka, kterou jste '
+                 'skutečně dostali: zboží, připočtená daň i spropitné. Vratná záloha je součást tržby, její vrácení '
+                 'jde jako záporná tržba.</li>'
+                 '<li>Vrácení účtu k úpravě, smazání účtenky nebo objednávky jde do EET jako storno, tedy záporná '
+                 'tržba.</li>'
+                 '<li>U účtenky, která šla do EET, vidíte v Přehledu EET ✓, EET čeká nebo EET chyba a po ťuknutí '
+                 'i potvrzovací kód POK. Hlavička ukazuje, kolik tržeb čeká na odeslání.</li>'
+                 '<li>Každý telefon, který v jedné provozovně účtuje, potřebuje jiné označení pokladny. Tapkasa '
+                 'navrhne vlastní ve tvaru TK a čtyři znaky.</li>'
+                 '<li>Tapkasa ukazuje, do kdy certifikát platí. Měsíc předem upozorní v Menu, dva týdny předem i na '
+                 'prodejní obrazovce. Obnovit ho zkusí tlačítkem Obnovit certifikát a když to nevyjde, poradí, jak '
+                 'vytvořit nový v DIS+.</li></ul>'),
+                ('Co máme ověřené',
+                 '<p>Odesílání tržeb z Tapkasy jsme vyzkoušeli proti oficiálnímu testovacímu prostředí EET '
+                 '(Playground). Ostré prostředí a iPhone jsme zatím nezkoušeli. Naostro se tržby začnou '
+                 'evidovat se zákonem od 1. ledna 2027. Tlačítkem Vyzkoušet spojení si spojení ověříte sami: pošle '
+                 'zkušební zprávu, která nic neeviduje.</p>'),
+                ('Jak EET v Tapkase zapnout',
+                 '<ol><li>Přihlaste se do Daňové informační schránky (DIS+) na portálu MOJE daně a aktivujte '
+                 'evidenci tržeb tlačítkem AKTIVOVAT EET (' + src(DIS_ON, 'návod finanční správy') + ').</li>'
+                 '<li>Na záložce EVIDENCE TRŽEB v části Správa evidenčních jednotek založte evidenční jednotku. Druh '
+                 'vyberete ze seznamu, třeba Pevná provozovna nebo Mobilní provozovna '
+                 '(' + src(DIS_UNIT, 'návod') + ').</li>'
+                 '<li>V části Pokladní certifikáty vytvořte nový pokladní certifikát. Stáhne se jako soubor .p12. '
+                 'Uložte si ho do telefonu a poznamenejte si heslo, které DIS+ ukáže (' + src(DIS_CERT, 'návod') +
+                 ').</li>'
+                 '<li>V Tapkase otevřete Menu a u EET 2.0 ťukněte na Nastavit EET. Část EET 2.0 se ukáže, jen když '
+                 'máte nastavenou měnu Kč a telefon je v roli Kasa.</li>'
+                 '<li>Vyplňte Číslo evidenční jednotky (provozovny), jen číslice, jak je přidělila DIS+. Zkontrolujte '
+                 'Označení pokladny.</li>'
+                 '<li>Ťukněte na Vybrat soubor .p12, zadejte Heslo k certifikátu a ťukněte na Nahrát '
+                 'certifikát.</li>'
+                 '<li>Zvolte Mezní dobu odezvy a ťukněte na Zapnout EET. Pak v Menu ťukněte na Vyzkoušet '
+                 'spojení.</li></ol>'),
+            ],
+            faq=[
+                ('Potřebuji na EET Tapkasa Pro?',
+                 'Ne. EET funguje i ve verzi zdarma, ve které je 10 zaplacených účtů denně. Tapkasa Pro přidá '
+                 'neomezené účtování a propojení kasy s výdejem.'),
+                ('Co když na stánku nebude signál?',
+                 'Tapkasa tržbu uloží v telefonu a odešle ji, jakmile je spojení zpátky a aplikace je otevřená. '
+                 'Zákon na dodatečné odeslání dává nejvýš 48 hodin od tržby (§ 20 zákona č. 180/2026 Sb.). Po 36 '
+                 'hodinách vás Tapkasa na čekající tržby upozorní.'),
+                ('Musím zákazníkovi tisknout účtenku?',
+                 'Podle finanční správy účtenky tisknout nemusíte a potvrzovací kód na účtence být nemusí. Tapkasa '
+                 'účtenky netiskne. Potvrzovací kód každé tržby najdete v aplikaci u účtenky.'),
+                ('Týká se EET spolku, který pořádá ples nebo jarmark?',
+                 'Zákon u právnických osob váže evidenci na příjem z činnosti, která je podnikáním, a vyjímá tržby '
+                 'z drobné vedlejší podnikatelské činnosti veřejně prospěšných poplatníků. Jak to platí pro vaši '
+                 'akci, si ověřte na eet.gov.cz nebo na finančním úřadě. Kdo EET nepotřebuje, zvolí v Tapkase „EET '
+                 'se mě netýká“.'),
+                ('Jaké údaje Tapkasa do EET posílá?',
+                 'Evidenční identifikační číslo z certifikátu, číslo evidenční jednotky, označení pokladny, pořadové '
+                 'číslo, datum a čas a částku tržby. Položky účtu se neposílají. Zprávy jdou z telefonu přímo '
+                 'finanční správě.'),
             ],
         ),
     ),
