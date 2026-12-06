@@ -37,7 +37,7 @@ T = dict(
     h_shots='Ako Tapkasa vyzerá',
     shot_alts=['Predajná obrazovka Tapkasy: farebné karty položiek s cenami a suma na zaplatenie',
                'Poradie objednávok s číslami na druhom telefóne',
-               'Súhrn tržieb s rozpisom DPH'],
+               'Výpočet výdavku a za ním prehľad tržieb za deň'],
     h_not='Čo Tapkasa nie je',
     nots=[
         'Nie je to pokladnica eKasa klient ani iná certifikovaná pokladnica a nič neposiela finančnej správe. Súhrn '

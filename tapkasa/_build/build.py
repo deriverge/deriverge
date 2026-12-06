@@ -30,6 +30,10 @@ MAIL = 'info@deriverge.com'
 ASSET_V = '1'  # bump when landing.css or landing.js change: the app's service worker caches same-folder files
 LEGAL_DATE = '2026-09-07'
 CODES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'it', 'es', 'pt']
+# Screenshots per language: the first three store screenshots of that language (738x1600 WebP, shown at 369x800),
+# made from the App Store set. Czech keeps its own three (the third shows the VAT breakdown of the Czech summary).
+SHOTS = {c: tuple(f'shots/{c}-{i}.webp' for i in (1, 2, 3)) for c in CODES if c != 'cs'}
+SHOTS['cs'] = ('shot-prodej.png', 'shot-fronta.png', 'shot-dph.png')
 TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'raffle', 'eet', 'buvette', 'garage']  # every language has
 # stall, xmas, club and raffle; eet is Czech only, buvette French only, garage English only (single-language topics get
 # no hreflang and no language menu, see page() and update_sitemap())
@@ -245,7 +249,7 @@ def page(code, topic):
     if code in PRICE_LINE:
         price += f'\n    <p><strong>{e(PRICE_LINE[code])}</strong></p>'
     shots = '\n'.join(f'    <img src="/tapkasa/{f}" alt="{e(a)}" width="369" height="800" loading="lazy">'
-                      for f, a in zip(('shot-prodej.png', 'shot-fronta.png', 'shot-dph.png'), L['shot_alts']))
+                      for f, a in zip(SHOTS[code], L['shot_alts']))
     faq_html = '\n'.join(f'    <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     more = '\n'.join(f'    <li><a href="{href(L["pages"][t]["path"])}">{e(L["pages"][t]["card"])}</a></li>'
                      for t in TOPICS if t in L['pages'] and t != topic)
@@ -255,7 +259,7 @@ def page(code, topic):
         f'hreflang="{LANGS[c]["hreflang"]}">{e(LANGS[c]["name"])}</a>' for c in CODES if c != code)
     og_type = 'website' if topic == 'stall' else 'article'
     # a topic page may bring its own portrait screenshot (369x800, same role as shot-prodej.png) and a version note
-    hero_img, hero_alt = P.get('shot', ('shot-prodej.png', L['shot_alts'][0]))
+    hero_img, hero_alt = P.get('shot', (SHOTS[code][0], L['shot_alts'][0]))
     avail = f'\n      <p class="note">{e(P["avail"])}</p>' if P.get('avail') else ''
     return f'''<!DOCTYPE html>
 <html lang="{L["html_lang"]}">

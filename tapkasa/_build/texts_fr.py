@@ -42,7 +42,7 @@ T = dict(
     h_shots='À quoi ressemble Tapkasa',
     shot_alts=["Écran de vente de Tapkasa : cartes d'articles en couleur avec les prix et le montant à payer",
                'File de commandes numérotées sur le second téléphone',
-               'Récapitulatif des ventes avec le détail de la TVA'],
+               'Calcul de la monnaie à rendre et, derrière, le récapitulatif des ventes du jour'],
     h_not="Ce que Tapkasa n'est pas",
     nots=[
         "Ce n'est pas un logiciel de caisse certifié (NF525 ou équivalent) et il ne transmet rien à l'administration "

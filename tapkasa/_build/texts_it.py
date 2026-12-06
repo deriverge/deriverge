@@ -39,7 +39,7 @@ T = dict(
     h_shots="Com'è fatta Tapkasa",
     shot_alts=['Schermata di vendita di Tapkasa: schede colorate degli articoli con i prezzi e il totale da pagare',
                'Coda degli ordini con i numeri sul secondo telefono',
-               "Riepilogo delle vendite con il dettaglio dell'IVA"],
+               'Calcolo del resto e, dietro, il riepilogo delle vendite della giornata'],
     h_not='Cosa Tapkasa non è',
     nots=[
         "Non è un registratore telematico né un software fiscale certificato e non invia nulla all'Agenzia delle "

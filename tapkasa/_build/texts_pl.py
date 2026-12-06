@@ -41,7 +41,7 @@ T = dict(
     h_shots='Jak wygląda Tapkasa',
     shot_alts=['Ekran sprzedaży Tapkasy: kolorowe kafelki pozycji z cenami i kwota do zapłaty',
                'Kolejka zamówień z numerami na drugim telefonie',
-               'Podsumowanie sprzedaży z rozbiciem na stawki VAT'],
+               'Obliczanie reszty, a w tle podsumowanie sprzedaży z całego dnia'],
     h_not='Czym Tapkasa nie jest',
     nots=[
         'To nie jest kasa fiskalna ani kasa wirtualna z homologacją. Tapkasa niczego nie wysyła do urzędów, a '

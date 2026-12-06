@@ -36,7 +36,7 @@ T = dict(
     h_shots='What Tapkasa looks like',
     shot_alts=['Tapkasa selling screen: coloured item cards with prices and the amount due',
                'Numbered order queue on a second phone',
-               'Sales summary with a tax breakdown'],
+               'Change worked out at checkout, with the sales summary for the day behind it'],
     h_not='What Tapkasa is not',
     nots=[
         'It is not a certified or fiscal cash register and it reports nothing to tax authorities. The sales summary '

@@ -41,7 +41,7 @@ T = dict(
     h_shots='So sieht Tapkasa aus',
     shot_alts=['Verkaufsbildschirm von Tapkasa: farbige Artikelkarten mit Preisen und der zu zahlende Betrag',
                'Bestellliste mit Nummern auf dem zweiten Handy',
-               'Umsatzübersicht mit Steueraufstellung'],
+               'Rückgeld wird berechnet, dahinter die Umsatzübersicht des Tages'],
     h_not='Was Tapkasa nicht ist',
     nots=[
         'Tapkasa hat keine technische Sicherheitseinrichtung (TSE) und ist kein zertifiziertes Kassensystem im Sinne '

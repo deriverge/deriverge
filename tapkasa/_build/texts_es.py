@@ -42,7 +42,7 @@ T = dict(
     h_shots='Cómo es Tapkasa',
     shot_alts=['Pantalla de venta de Tapkasa: tarjetas de colores con los precios y el importe a cobrar',
                'Cola de pedidos con número en el segundo móvil',
-               'Resumen de ventas con el desglose del IVA'],
+               'Cálculo del cambio y, detrás, el resumen de ventas del día'],
     h_not='Lo que Tapkasa no es',
     nots=[
         'No es una caja registradora homologada ni un programa de facturación certificado (TicketBAI, VeriFactu) y '
