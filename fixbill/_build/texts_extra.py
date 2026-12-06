@@ -156,6 +156,9 @@ LANG_EXTRA = {
            'O Fixbill Pro custa R$ 12,90 por mês, R$ 99,90 por ano ou R$ 399,90 uma única vez, para sempre (preços '
            'na App Store no Brasil em novembro de 2026; no Google Play podem variar um pouco). O preço atual aparece '
            'sempre antes da compra.'),
+    # Dutch has tool pages only (texts_lang.NL); the price line belongs to a language page and stays empty.
+    'nl': ('Veelgestelde vragen', 'Meer gratis hulpmiddelen', 'QR-code om Fixbill te downloaden',
+           'Richt de camera van uw telefoon op de code om Fixbill te downloaden.', ''),
 }
 
 # Structured data: Pro prices per language page (monthly, yearly, lifetime) in the page's currency.

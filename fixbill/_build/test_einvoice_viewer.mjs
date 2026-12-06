@@ -258,6 +258,146 @@ await test('UTF-16 a ISO-8859-1', async () => {
   assert.equal((await V.readEInvoice(new Uint8Array(l1))).invoice.seller.name, 'Société Dupont');
 });
 
+// ------------------------------------------------------------------------------------------- Dutch UBL (page nl/ubl-factuur-viewer/)
+// Two small UBL 2.1 invoices with Dutch parties (fictitious companies, KvK numbers and btw-ids, documentation IBAN,
+// addresses only @example.com): NLCIUS with 21 % and 9 % btw, and Peppol BIS from a KOR supplier (exempt, E) with a
+// prepayment. Read by the parser, then drawn by the page renderer with the Dutch labels of the built page.
+const UBL_NL_NLCIUS = `<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:nen.nl:nlcius:v1.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>2026-0142</cbc:ID>
+  <cbc:IssueDate>2026-12-04</cbc:IssueDate>
+  <cbc:DueDate>2027-01-03</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:Note>Verbouwing badkamer, Kerkweg 8</cbc:Note>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>PO-7781</cbc:BuyerReference>
+  <cac:OrderReference><cbc:ID>PO-7781</cbc:ID></cac:OrderReference>
+  <cac:AccountingSupplierParty><cac:Party>
+    <cbc:EndpointID schemeID="0106">12345678</cbc:EndpointID>
+    <cac:PartyName><cbc:Name>Klusbedrijf Voorbeeld</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>Dorpsstraat 3</cbc:StreetName><cbc:CityName>Utrecht</cbc:CityName><cbc:PostalZone>3511 AB</cbc:PostalZone><cac:Country><cbc:IdentificationCode>NL</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+    <cac:PartyTaxScheme><cbc:CompanyID>NL001234567B01</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Klusbedrijf Voorbeeld B.V.</cbc:RegistrationName><cbc:CompanyID schemeID="0106">12345678</cbc:CompanyID></cac:PartyLegalEntity>
+    <cac:Contact><cbc:Name>Administratie</cbc:Name><cbc:ElectronicMail>factuur@example.com</cbc:ElectronicMail></cac:Contact>
+  </cac:Party></cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty><cac:Party>
+    <cbc:EndpointID schemeID="0106">87654321</cbc:EndpointID>
+    <cac:PartyName><cbc:Name>Vastgoed Voorbeeld B.V.</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>Kerkweg 8</cbc:StreetName><cbc:CityName>Utrecht</cbc:CityName><cbc:PostalZone>3512 CD</cbc:PostalZone><cac:Country><cbc:IdentificationCode>NL</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+    <cac:PartyTaxScheme><cbc:CompanyID>NL009876543B01</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Vastgoed Voorbeeld B.V.</cbc:RegistrationName><cbc:CompanyID schemeID="0106">87654321</cbc:CompanyID></cac:PartyLegalEntity>
+  </cac:Party></cac:AccountingCustomerParty>
+  <cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cbc:PaymentID>2026-0142</cbc:PaymentID><cac:PayeeFinancialAccount><cbc:ID>NL91ABNA0417164300</cbc:ID><cbc:Name>Klusbedrijf Voorbeeld B.V.</cbc:Name></cac:PayeeFinancialAccount></cac:PaymentMeans>
+  <cac:PaymentTerms><cbc:Note>Betaling binnen 30 dagen</cbc:Note></cac:PaymentTerms>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="EUR">292.28</cbc:TaxAmount>
+    <cac:TaxSubtotal><cbc:TaxableAmount currencyID="EUR">1027.50</cbc:TaxableAmount><cbc:TaxAmount currencyID="EUR">215.78</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal>
+    <cac:TaxSubtotal><cbc:TaxableAmount currencyID="EUR">850.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="EUR">76.50</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>9</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="EUR">1877.50</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="EUR">1877.50</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="EUR">2169.78</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID="EUR">2169.78</cbc:PayableAmount></cac:LegalMonetaryTotal>
+  <cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="HUR">12</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">540.00</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Tegelwerk badkamer</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">45.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+  <cac:InvoiceLine><cbc:ID>2</cbc:ID><cbc:InvoicedQuantity unitCode="MTK">15</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">487.50</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Wandtegels 30 x 60 cm</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">32.50</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+  <cac:InvoiceLine><cbc:ID>3</cbc:ID><cbc:InvoicedQuantity unitCode="LS">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">850.00</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Schilderwerk woning</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>9</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">850.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+</Invoice>`;
+
+const UBL_NL_PEPPOL_KOR = `<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+<cbc:ID>F-17</cbc:ID><cbc:IssueDate>2026-11-28</cbc:IssueDate><cbc:DueDate>2026-12-12</cbc:DueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+<cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0106">11223344</cbc:EndpointID><cac:PostalAddress><cbc:CityName>Zwolle</cbc:CityName><cbc:PostalZone>8011 AA</cbc:PostalZone><cac:Country><cbc:IdentificationCode>NL</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Tuinonderhoud Voorbeeld</cbc:RegistrationName><cbc:CompanyID schemeID="0106">11223344</cbc:CompanyID></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty>
+<cac:AccountingCustomerParty><cac:Party><cac:PostalAddress><cbc:CityName>Zwolle</cbc:CityName><cac:Country><cbc:IdentificationCode>NL</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Stichting Voorbeeld</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty>
+<cac:TaxTotal><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID="EUR">180.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount><cac:TaxCategory><cbc:ID>E</cbc:ID><cbc:Percent>0</cbc:Percent><cbc:TaxExemptionReason>Vrijgesteld van btw (KOR)</cbc:TaxExemptionReason><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal>
+<cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="EUR">180.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="EUR">180.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="EUR">180.00</cbc:TaxInclusiveAmount><cbc:PrepaidAmount currencyID="EUR">50.00</cbc:PrepaidAmount><cbc:PayableAmount currencyID="EUR">130.00</cbc:PayableAmount></cac:LegalMonetaryTotal>
+<cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="HUR">3</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">180.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Heg snoeien</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>E</cbc:ID><cbc:Percent>0</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="EUR">60.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+</Invoice>`;
+
+// Minimal DOM for the renderer: createElement, className, textContent, appendChild.
+class FakeEl {
+  constructor(tag) { this.tagName = tag.toUpperCase(); this.children = []; this.className = ''; this._t = ''; this.nodeType = 1; }
+  appendChild(c) { this.children.push(c); return c; }
+  set textContent(v) { this.children = []; this._t = String(v); }
+  get textContent() { return this._t + this.children.map((c) => c.textContent).join(''); }
+  lines() { return [this.children.length ? this._t : this._t, ...this.children.flatMap((c) => c.lines())].filter(Boolean); }
+}
+function nlRender(xml, name) {
+  const page = fs.readFileSync(path.join(here, '..', 'nl', 'ubl-factuur-viewer', 'index.html'), 'utf8');
+  const raw = /<script type="application\/json" id="ev-cfg">([\s\S]*?)<\/script>/.exec(page)[1].replace(/<\\\//g, '</');
+  const cfg = JSON.parse(raw);
+  globalThis.document = { createElement: (t) => new FakeEl(t) };
+  try {
+    const out = new FakeEl('div');
+    return V.readEInvoice(enc(xml)).then((res) => {
+      V.makeRenderer(cfg.ui, cfg.locale)(out, res, name);
+      return { cfg, res, text: out.textContent.replace(/[  ]/g, ' '), parts: out.lines().map((s) => s.replace(/[  ]/g, ' ')) };
+    });
+  } finally { /* the renderer creates elements synchronously inside then(); document stays until the next test */ }
+}
+
+await test('NL: NLCIUS-factuur met 21 % en 9 % btw, KvK en btw-id', async () => {
+  const e = V.parseEInvoiceXml(UBL_NL_NLCIUS);
+  assert.equal(e.syntax, 'ubl');
+  assert.equal(V.profileName(e.guideline), 'NLCIUS (SI-UBL 2.0)');
+  assert.equal(e.seller.vatId, 'NL001234567B01');
+  assert.equal(e.seller.legalId, '12345678');
+  assert.equal(e.seller.legalScheme, '0106');
+  assert.equal(e.buyer.vatId, 'NL009876543B01');
+  assert.equal(e.buyer.legalId, '87654321');
+  assert.equal(e.lines.length, 3);
+  assert.deepEqual(e.vat.map((v) => [v.rate, v.basis, v.tax]), [[21, 102750, 21578], [9, 85000, 7650]]);
+  assert.equal(e.duePayable, 216978);
+  assert.equal(e.duePayable, expectedFromXml(UBL_NL_NLCIUS).cents);
+  assert.deepEqual(V.checkArithmetic(e), []);
+});
+
+await test('NL: Peppol-factuur van een KOR-ondernemer (vrijgesteld, aanbetaling)', async () => {
+  const e = V.parseEInvoiceXml(UBL_NL_PEPPOL_KOR);
+  assert.equal(V.profileName(e.guideline), 'Peppol BIS Billing 3.0');
+  assert.equal(e.seller.name, 'Tuinonderhoud Voorbeeld');
+  assert.equal(e.vat[0].category, 'E');
+  assert.equal(e.vat[0].exemptionReason, 'Vrijgesteld van btw (KOR)');
+  assert.equal(e.prepaid, 5000);
+  assert.equal(e.duePayable, 13000);
+  assert.deepEqual(V.checkArithmetic(e), []);
+});
+
+await test('NL: de pagina toont de NLCIUS-factuur in het Nederlands', async () => {
+  const r = await nlRender(UBL_NL_NLCIUS, 'factuur-2026-0142.xml');
+  assert.equal(r.cfg.locale, 'nl-NL');
+  const has = (s) => assert.ok(r.parts.includes(s), 'missing: ' + s + '\n' + JSON.stringify(r.parts));
+  has('Factuur'); has('Nr. 2026-0142'); has('Factuurdatum'); has('04-12-2026'); has('Vervaldatum'); has('03-01-2027');
+  has('Verkoper'); has('Koper'); has('Klusbedrijf Voorbeeld');
+  has('Btw-id: NL001234567B01'); has('Registratienummer (KvK): 12345678'); has('Elektronisch adres: 12345678');
+  has('Btw-id: NL009876543B01'); has('Registratienummer (KvK): 87654321');
+  has('Referentie koper'); has('PO-7781'); has('Factuurregels');
+  has('12 uur'); has('15 m²'); has('1 vast bedrag'); has('21%'); has('9%');
+  has('€ 45,00'); has('€ 487,50'); has('€ 850,00');
+  has('Btw-specificatie'); has('belast (S)'); has('€ 1.027,50'); has('€ 215,78'); has('€ 76,50');
+  has('Totaal excl. btw'); has('€ 1.877,50'); has('Totaal incl. btw'); has('Te betalen'); has('€ 2.169,78');
+  has('Betaalwijze'); has('overboeking'); has('NL91 ABNA 0417 1643 00'); has('Betalingskenmerk'); has('Betaling binnen 30 dagen');
+  has('NLCIUS (SI-UBL 2.0), UBL 2.1 Invoice'); has('XML-bestand'); has('factuur-2026-0142.xml');
+  assert.ok(!r.text.includes(r.cfg.ui.mismatch), 'no mismatch note');
+  assert.ok(r.text.includes(r.cfg.ui.disclaimer), 'display-only disclaimer');
+});
+
+await test('NL: de pagina toont de KOR-factuur met vrijstelling en aanbetaling', async () => {
+  const r = await nlRender(UBL_NL_PEPPOL_KOR, 'F-17.xml');
+  const has = (s) => assert.ok(r.parts.includes(s), 'missing: ' + s + '\n' + JSON.stringify(r.parts));
+  has('vrijgesteld (E)'); has('Vrijgesteld van btw (KOR)'); has('3 uur'); has('Al betaald'); has('−€ 50,00');
+  has('Te betalen'); has('€ 130,00'); has('Peppol BIS Billing 3.0, UBL 2.1 Invoice');
+});
+
+await test('NL: niet-kloppende bedragen geven een Nederlandse melding', async () => {
+  const bad = UBL_NL_NLCIUS.replace('<cbc:PayableAmount currencyID="EUR">2169.78', '<cbc:PayableAmount currencyID="EUR">2196.78');
+  const r = await nlRender(bad, 'x.xml');
+  assert.ok(r.text.includes('Let op: de bedragen in dit bestand tellen niet precies op') && r.text.includes('BR-CO-16'));
+});
+
 // ------------------------------------------------------------------------------------------- vadné a nepřátelské vstupy
 
 await fast('HTML není faktura', enc('<html><body>nope</body></html>'), 'not_invoice');

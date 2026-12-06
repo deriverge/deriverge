@@ -2,6 +2,7 @@
 """Builds the Fixbill pages on deriverge.com.
 
   /fixbill/                 English (x-default)       /fixbill/<lang>/   en-gb, cs, sk, de, fr, es, it, pl, pt
+  Dutch (nl) has tool pages only and no language page (texts_lang.TOOL_LANGS)
   /fixbill/<template>/...   template pages with an in-browser generator (texts_intent.py)
   e-invoice viewer pages    read XRechnung, ZUGFeRD, Factur-X and UBL in the browser (texts_einvoice.py)
   XRechnung generator       German form that writes an XRechnung 3.0 (CII) file in the browser (texts_xrechnung.py)
@@ -20,7 +21,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from texts_lang import LANGS  # noqa: E402
+from texts_lang import LANGS, TOOL_LANGS  # noqa: E402
 from texts_intent import CS, DE, EN, ES, FR, GB, IT, PL  # noqa: E402
 from texts_intent2 import (CS_NABIDKA, DE_RECHNUNG, EN_INVOICE, FR_FACTURE, GB_QUOTE, PT_ORCAMENTO,  # noqa: E402
                            SK_FAKTURA, SK_PONUKA)
@@ -48,8 +49,8 @@ EV_V = '2'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (viewe
 XR_V = '1'  # bump when xrechnung-gen.js changes
 
 e = html.escape
-BY_CODE = {L['code']: L for L in LANGS}
-for _L in LANGS:
+BY_CODE = {L['code']: L for L in LANGS + TOOL_LANGS}
+for _L in LANGS + TOOL_LANGS:
     _x = LANG_EXTRA[_L['code']]
     _L.update(h_faq=_x[0], h_related=_x[1], qr_alt=_x[2], qr_text=_x[3], price_line=_x[4])
     if _L['code'] in TPL_HEAD:

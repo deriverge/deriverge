@@ -40,13 +40,13 @@ function test(name, fn) {
 const DELIVERY = {
   'delivery-receipt-template/': 'en', 'en-gb/delivery-note-template/': 'en-GB', 'cs/dodaci-list-vzor/': 'cs',
   'sk/dodaci-list-vzor/': 'sk', 'de/lieferschein-vorlage/': 'de', 'fr/bon-de-livraison-vierge/': 'fr',
-  'es/albaran-online/': 'es', 'pl/dowod-dostawy-wzor/': 'pl',
+  'es/albaran-online/': 'es', 'pl/dowod-dostawy-wzor/': 'pl', 'nl/pakbon-maken/': 'nl',
 };
 const RECEIPT = {
   'payment-receipt-template/': 'en', 'en-gb/receipt-of-payment-template/': 'en-GB', 'cs/prijmovy-doklad-vzor/': 'cs',
   'sk/prijmovy-doklad-vzor/': 'sk', 'de/quittung-vorlage/': 'de', 'fr/recu-de-paiement-modele/': 'fr',
   'es/recibo-de-pago-para-rellenar/': 'es', 'it/ricevuta-generica-non-fiscale/': 'it',
-  'pl/pokwitowanie-odbioru-pieniedzy-wzor/': 'pl',
+  'pl/pokwitowanie-odbioru-pieniedzy-wzor/': 'pl', 'nl/kwitantie-maken/': 'nl',
 };
 // Document titles as in the app (l10n/doc/*.json "delivery" and "receipt", en_US for the root English pages).
 const TITLES = {
@@ -57,11 +57,12 @@ const TITLES = {
   'cs/prijmovy-doklad-vzor/': 'Potvrzení o přijetí platby', 'sk/prijmovy-doklad-vzor/': 'Potvrdenie o prijatí platby',
   'de/quittung-vorlage/': 'Quittung', 'fr/recu-de-paiement-modele/': 'Reçu de paiement', 'es/recibo-de-pago-para-rellenar/': 'Recibo',
   'it/ricevuta-generica-non-fiscale/': 'Ricevuta di pagamento', 'pl/pokwitowanie-odbioru-pieniedzy-wzor/': 'Potwierdzenie zapłaty',
+  'nl/pakbon-maken/': 'Pakbon', 'nl/kwitantie-maken/': 'Kwitantie',
 };
 // A word of the sentence that says the receipt does not replace a till receipt or fiscal document.
 const NOT_REPLACE = { en: /does not replace/, 'en-GB': /does not replace/, de: /Kassenbeleg ersetzt sie nicht|ersetzt keinen Kassenbeleg/,
   es: /No sustituye/, it: /Non sostituisce/, fr: /ne remplace pas/, cs: /Nenahrazuje účtenku/,
-  sk: /Nenahrádza pokladničný doklad/, pl: /Nie zastępuje paragonu/ };
+  sk: /Nenahrádza pokladničný doklad/, pl: /Nie zastępuje paragonu/, nl: /vervangt geen factuur, en geen kassabon/ };
 const ALL = { ...DELIVERY, ...RECEIPT };
 const read = (p) => fs.readFileSync(path.join(FIX, p, 'index.html'), 'utf8');
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -131,7 +132,8 @@ for (const [p, lang] of Object.entries(ALL)) {
     assert.match(h, /"@type": "FAQPage"/);
     // the related links name the invoice or quote template and the job report of the same language
     const rel = /<nav class="related"[\s\S]*?<\/nav>/.exec(h)[0];
-    assert.ok((rel.match(/<li>/g) || []).length >= 3);
+    // Dutch has only three tool pages, so two related links
+    assert.ok((rel.match(/<li>/g) || []).length >= (lang === 'nl' ? 2 : 3));
   });
 
   test(`${p} wording`, () => {
@@ -144,7 +146,7 @@ for (const [p, lang] of Object.entries(ALL)) {
     }
     // "fiscal" only in a sentence that says what the page is not
     for (const m of text.matchAll(/[^.!?]*\b(fiscal\w*|fiskal\w*)[^.!?]*/gi)) {
-      assert.match(m[0], /\b(not|nicht|keine?n?|non|no|ne|pas|nie|ni)\b|Nenahr/i, 'fiscal without negation: ' + m[0].trim());
+      assert.match(m[0], /\b(not|nicht|keine?n?|non|no|ne|pas|nie|ni|geen)\b|Nenahr/i, 'fiscal without negation: ' + m[0].trim());
     }
     assert.ok(!/\+\d{2,3}[\s\d]{6,}/.test(text), 'phone number');
     for (const m of h.matchAll(/mailto:([^"]+)/g)) assert.equal(m[1], 'info@deriverge.com');
@@ -157,7 +159,7 @@ for (const [p, lang] of Object.entries(ALL)) {
     // the app: no word about delivery notes or receipts in the app sentence while DOCS_IN_APP is False
     const appP = unesc(/<section class="app-box" id="app">[\s\S]*?<p>([\s\S]*?)<\/p>/.exec(h)[1]);
     const afterApp = appP.slice(appP.indexOf('Fixbill'));
-    const docWords = /lieferschein|quittung|albar|recibo|ricevut|livraison|reçu|delivery|receipt|dodac|potvrz|potvrd|příjm|príjm|dowód|dowod|pokwit|potwierdz/i;
+    const docWords = /lieferschein|quittung|albar|recibo|ricevut|livraison|reçu|delivery|receipt|dodac|potvrz|potvrd|příjm|príjm|dowód|dowod|pokwit|potwierdz|pakbon|kwitantie/i;
     if (!DOCS_IN_APP) assert.ok(!docWords.test(afterApp), 'app sentence names the new documents: ' + afterApp);
     else assert.ok(docWords.test(afterApp), 'DOCS_IN_APP is True but the app sentence does not name the document');
     const prose = /<article class="prose">[\s\S]*?<\/article>/.exec(h)[0] + /<section class="faq">[\s\S]*?<\/section>/.exec(h)[0];
@@ -199,8 +201,29 @@ test('language index pages link the new pages of their language', () => {
   const idx = { en: 'index.html', 'en-GB': 'en-gb/index.html', cs: 'cs/index.html', sk: 'sk/index.html',
     de: 'de/index.html', fr: 'fr/index.html', es: 'es/index.html', it: 'it/index.html', pl: 'pl/index.html' };
   for (const [p, lang] of Object.entries(ALL)) {
+    if (lang === 'nl') continue;  // Dutch has tool pages only, see the next test
     const h = fs.readFileSync(path.join(FIX, idx[lang]), 'utf8');
     assert.ok(h.includes(`<a class="card" href="/fixbill/${p}"`), `${idx[lang]} has no card for ${p}`);
+  }
+});
+
+test('Dutch: tool pages only, no language page, no menu entry, footer of every page links them', () => {
+  assert.ok(!fs.existsSync(path.join(FIX, 'nl', 'index.html')), 'no Dutch language page');
+  const en = fs.readFileSync(path.join(FIX, 'index.html'), 'utf8');
+  assert.doesNotMatch(/<details class="lang">[\s\S]*?<\/details>/.exec(en)[0], /Nederlands|\/fixbill\/nl\//);
+  for (const p of ['nl/pakbon-maken/', 'nl/kwitantie-maken/', 'nl/ubl-factuur-viewer/']) {
+    const h = read(p);
+    assert.match(h, /<html lang="nl">/);
+    assert.match(h, /<meta property="og:locale" content="nl_NL">/);
+    assert.match(h, /<nav class="crumbs" aria-label="Breadcrumb"><a href="\/fixbill\/">Fixbill<\/a>/);
+    assert.ok(en.includes(`<a href="/fixbill/${p}" lang="nl">`), 'English footer links ' + p);
+    // formal "u", never the informal "je"/"jij"/"jouw" of the app store texts
+    assert.doesNotMatch(visible(h.slice(h.indexOf('<main>'), h.indexOf('</main>'))), /\b(je|jij|jouw|jullie)\b/i, p);
+  }
+  // the Dutch pages are alternates of their siblings, both ways
+  for (const [q, nl] of [['de/lieferschein-vorlage/', 'nl/pakbon-maken/'], ['payment-receipt-template/', 'nl/kwitantie-maken/'],
+    ['de/e-rechnung-viewer/', 'nl/ubl-factuur-viewer/'], ['fr/lecteur-factur-x/', 'nl/ubl-factuur-viewer/']]) {
+    assert.ok(read(q).includes(`<link rel="alternate" hreflang="nl" href="https://deriverge.com/fixbill/${nl}">`), q);
   }
 });
 
@@ -381,7 +404,8 @@ function runWithDraft(p, key, change) {
 const AMOUNT = { 'payment-receipt-template/': '$240.00', 'en-gb/receipt-of-payment-template/': '£240.00',
   'cs/prijmovy-doklad-vzor/': '2 400,00 Kč', 'sk/prijmovy-doklad-vzor/': '240,00 €', 'de/quittung-vorlage/': '240,00 €',
   'fr/recu-de-paiement-modele/': '240,00 €', 'es/recibo-de-pago-para-rellenar/': '240,00 €',
-  'it/ricevuta-generica-non-fiscale/': '240,00 €', 'pl/pokwitowanie-odbioru-pieniedzy-wzor/': '1000,00 zł' };
+  'it/ricevuta-generica-non-fiscale/': '240,00 €', 'pl/pokwitowanie-odbioru-pieniedzy-wzor/': '1000,00 zł',
+  'nl/kwitantie-maken/': '€ 240,00' };
 
 for (const p of Object.keys(RECEIPT)) {
   test(`${p} renders a receipt`, () => {
@@ -411,6 +435,26 @@ for (const p of Object.keys(RECEIPT)) {
     assert.ok(r.text.includes(want), `balance in ${cur}: ${want}`);
   });
 }
+
+test('Dutch delivery note: Dutch quantities and dates', () => {
+  const r = run('nl/pakbon-maken/', GEN, (f) => { f.set('date', '2026-12-04'); f.set('rdate', '2026-12-04'); f.set('signer', 'Anna de Vries'); });
+  assert.ok(r.text.includes('18,5'), 'decimal comma');
+  assert.ok(r.text.includes('4-12-2026'), 'date as d-m-yyyy: ' + r.text.slice(0, 300));
+  assert.ok(r.text.includes('Met zijn handtekening bevestigt de klant de ontvangst van de bovenstaande goederen.'));
+  assert.ok(r.text.includes('Voor ontvangst') && r.text.includes('Anna de Vries'));
+});
+
+test('Dutch receipt: amount, balance, words, method', () => {
+  const r = run('nl/kwitantie-maken/', GEN, (f) => {
+    f.set('amount', '1.234,56'); f.set('balance', '1960'); f.set('words', 'twaalfhonderdvierendertig euro en zesenvijftig cent');
+    f.set('method', 'card'); f.set('date', '2026-12-04');
+  });
+  assert.equal(nb(find(r.paper, (e) => e.className === 'amt')[0].textContent), '€ 1.234,56');
+  assert.ok(nb(r.text).includes('€ 1.960,00'), 'balance');
+  assert.ok(r.text.includes('Zegge: twaalfhonderdvierendertig euro en zesenvijftig cent'));
+  assert.ok(r.text.includes('Pin of kaart') && r.text.includes('Ontvangen van') && r.text.includes('Ontvangen bedrag'));
+  assert.ok(r.text.includes('4-12-2026'));
+});
 
 test('German receipt: tax contained in the amount', () => {
   const r = run('de/quittung-vorlage/', GEN, (f) => f.set('tax', '19'));

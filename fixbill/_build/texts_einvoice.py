@@ -10,9 +10,12 @@
 #          xml rechnung in pdf umwandeln (kostenlos), xml rechnung lesbar machen, xml rechnung öffnen / viewer /
 #          lesen, zugferd viewer online / kostenlos, zugferd xml viewer, xrechnung in pdf umwandeln.
 #   fr-FR  factur-x viewer.
-#   nl-NL  ubl factuur viewer, ubl factuur openen. Not built: the Fixbill pages have no Dutch language page
-#          (LANGS in texts_lang.py has no 'nl'), so a Dutch page would need a whole new language (landing page,
-#          footer, menu, store badges) or an English footer on a Dutch page. The English page covers UBL.
+#   nl-NL  (client=chrome, hl=nl, gl=nl) "ubl factuur " -> voorbeeld, maken, verplicht, wat is dat, peppol,
+#          viewer, exact online, openen, moneybird, lezen; "ubl viewer" -> online, free, offline, ubl invoice viewer,
+#          ubl xml viewer, ubl pdf viewer, ubl factuur viewer; "ubl openen" -> ubl bestand openen, ubl factuur
+#          openen; "ubl naar pdf" -> omzetten, omzetten naar pdf gratis, ubl pdf viewer; "xml factuur" -> maken,
+#          voorbeeld, omzetten naar pdf, lezen, openen, peppol. "e-factuur openen" and "e factuur openen": no
+#          suggestions. Built as a tool page without a Dutch language page (texts_lang.NL, TOOL_LANGS).
 #
 # Legal statements were checked on 6 December 2026 against these sources (read on that day):
 #   DE  § 14 Abs. 1 und 2 UStG (gesetze-im-internet.de/ustg_1980/__14.html): e-invoice = structured electronic
@@ -35,8 +38,18 @@
 #       compliant; invoices between French businesses go through a plateforme agréée.
 #       impots.gouv.fr, "Je passe à la facturation électronique" (modified 01/09/2026): in force since
 #       1 Sept 2026.
+#   NL  ondernemersplein.overheid.nl (published by RVO), "E-factureren aan de overheid"
+#       (/wetten-en-regels/een-e-factuur-versturen-naar-de-overheid/): suppliers of the Rijksoverheid must send an
+#       e-invoice; decentralised governments (gemeenten, provincies, waterschappen) sometimes require one; a PDF is
+#       not an e-invoice. Same site, wetswijziging "E-factuur verplicht bij transactie tussen ondernemers"
+#       (/wetswijzigingen/e-factuur-verplicht-bij-transactie-tussen-ondernemers/): e-invoices for transactions with
+#       businesses in other EU countries from 1 July 2030; the cabinet wants them for domestic B2B too, expected
+#       from 1 July 2030; it wants to exempt KOR participants; the Dutch rules for domestic transactions are not
+#       final. Both read on 6 December 2026.
 #   Not verified, therefore left out: retention and archiving rules (GoBD, art. L102 B LPF), penalties, the
-#   e-reporting details, the KoSIT viewer, the Dutch and Belgian rules, anything about Austria or Switzerland.
+#   e-reporting details, the KoSIT viewer, the Belgian rules, whether NLCIUS or Peppol is required for invoices to
+#   Dutch public bodies (no official page read today names a format), the Dutch retention period, anything
+#   about Austria or Switzerland.
 #
 # The Fixbill app does NOT create or open e-invoices yet. Each page has exactly one sentence about the app
 # (`in_app`: today's wording, wording once the app has it); EINVOICE_IN_APP switches all of them. The app box
@@ -44,6 +57,7 @@
 # because today's notes say plainly that Fixbill makes PDF invoices, not e-invoices. No FAQ answer mentions the
 # app. `body` is trusted HTML; everything else is escaped. No long dashes.
 from texts_intent2 import DE_RECHNUNG, EN_INVOICE, FR_FACTURE
+from texts_lang import NL_APP
 
 EINVOICE_IN_APP = False  # True once the released app creates or opens e-invoices: switches the app sentence
 
@@ -507,4 +521,158 @@ FR_VIEWER = viewer(
     ],
 )
 
-EINVOICE_PAGES = [EN_VIEWER, DE_VIEWER, FR_VIEWER]
+
+# ------------------------------------------------------------------------------------------------ Dutch
+# Vocabulary from the Fixbill app (l10n/app/nl.json einv_* and l10n/doc/nl.json in the docs-150 worktree):
+# Verkoper, Koper, Btw-id, Fiscaal nummer, Referentie koper, Bestelreferentie, Oorspronkelijke factuur,
+# Btw-specificatie, Totaal excl. btw, Al betaald, Afronding, Toeslag. Formal "u".
+
+NL_JS = dict(
+    number='Nr.', missing='niet vermeld', pct='{n}%', issueDate='Factuurdatum', dueDate='Vervaldatum',
+    deliveryDate='Leverdatum', period='Factuurperiode', currency='Valuta',
+    seller='Verkoper', buyer='Koper', vatId='Btw-id', taxNo='Fiscaal nummer', legalId='Registratienummer (KvK)',
+    partyId='Identificatie', legalInfo='Overige wettelijke gegevens', contact='Contactpersoon', phone='Telefoon',
+    email='E-mail', eAddress='Elektronisch adres',
+    buyerRef='Referentie koper', orderRef='Bestelreferentie', preceding='Oorspronkelijke factuur',
+    lines='Factuurregels', pos='Nr.', desc='Omschrijving', qty='Aantal', price='Prijs per eenheid excl. btw',
+    vat='Btw', amount='Bedrag excl. btw', lineAllowance='Korting op de regel', lineCharge='Toeslag op de regel',
+    noLines='Het bestand bevat geen factuurregels.',
+    allowCharge='Kortingen en toeslagen', kind='Soort', reason='Reden', charge='Toeslag', allowance='Korting',
+    vatBreakdown='Btw-specificatie', category='Categorie', rate='Tarief', basis='Grondslag', taxAmount='Btw-bedrag',
+    lineTotal='Totaal van de regels', allowanceTotal='Kortingen', chargeTotal='Toeslagen', taxBasis='Totaal excl. btw',
+    taxTotal='Btw', taxInCurrency='Btw in {cur}', grandTotal='Totaal incl. btw', prepaid='Al betaald',
+    rounding='Afronding', duePayable='Te betalen', dueCredit='Te crediteren bedrag',
+    payment='Betaling', means='Betaalwijze', meansText='Toelichting bij de betaling', code='Code', iban='IBAN',
+    bic='BIC', accountName='Rekeninghouder', payRef='Betalingskenmerk', terms='Betalingsvoorwaarden',
+    notes='Opmerkingen',
+    mismatch='Let op: de bedragen in dit bestand tellen niet precies op tot de totalen die erin staan. U ziet wat '
+             'er in het bestand staat. Vraag het bij twijfel na bij de afzender van de factuur.',
+    format='Formaat', container='Bestand', fromPdf='PDF met ingesloten XML-bestand (ZUGFeRD / Factur-X)',
+    fromXml='XML-bestand', spec='Specificatie-ID (BT-24)', file='Bestandsnaam',
+    disclaimer='Weergegeven met de e-factuur viewer op deriverge.com/fixbill. Deze weergave toont de inhoud van het '
+               'bestand. De factuur is daarbij niet getoetst aan een norm.',
+    shown='Weergegeven: {name}', reading='Bestand wordt gelezen …', exampleName='voorbeeld-xrechnung.xml',
+    errors=dict(
+        too_large='Het bestand is groter dan 50 MB. Een e-factuur is meestal veel kleiner.',
+        not_invoice='Dit is geen e-factuur die de viewer kan lezen. De viewer leest UBL 2.1 (ook NLCIUS en Peppol) '
+                    'en XRechnung, ZUGFeRD en Factur-X (CII), als XML-bestand of als PDF met ingesloten XML.',
+        no_xml_in_pdf='In deze PDF zit geen e-factuur. Het is waarschijnlijk een gewone PDF-factuur, die u met elk '
+                      'PDF-programma kunt openen.',
+        encrypted='Deze PDF is versleuteld. De viewer kan de ingesloten factuur niet lezen.',
+        bad_xml='Het XML-bestand is beschadigd of onvolledig en kan niet worden gelezen.',
+        dtd='Het XML-bestand bevat een DTD of entiteitsdeclaraties. Om veiligheidsredenen opent de viewer zulke '
+            'bestanden niet; in e-facturen komen ze niet voor.',
+        zugferd1='Deze factuur gebruikt het oude formaat ZUGFeRD 1.0. De viewer leest ZUGFeRD vanaf versie 2.',
+        read_error='Het bestand kon niet worden gelezen.'),
+    types={'380': 'Factuur', '381': 'Creditfactuur', '384': 'Gecorrigeerde factuur',
+           '389': 'Factuur opgesteld door de afnemer (self-billing)', '326': 'Deelfactuur', '386': 'Voorschotfactuur',
+           '875': 'Termijnfactuur (bouw)', '876': 'Deeleindfactuur (bouw)', '877': 'Eindfactuur (bouw)',
+           '261': 'Creditfactuur bij self-billing', '751': 'Factuurinformatie voor de boekhouding'},
+    units={'C62': ['stuk', 'stuks'], 'H87': ['stuk', 'stuks'], 'EA': ['stuk', 'stuks'],
+           'HUR': ['uur', 'uur'], 'MIN': ['minuut', 'minuten'], 'DAY': ['dag', 'dagen'],
+           'WEE': ['week', 'weken'], 'MON': ['maand', 'maanden'], 'ANN': ['jaar', 'jaar'],
+           'MTK': 'm²', 'MTQ': 'm³', 'MTR': 'm', 'KMT': 'km', 'CMT': 'cm', 'MMT': 'mm', 'KGM': 'kg', 'GRM': 'g',
+           'TNE': 't', 'LTR': 'l', 'MLT': 'ml', 'KWH': 'kWh', 'LS': 'vast bedrag', 'SET': ['set', 'sets'],
+           'PR': ['paar', 'paar'], 'XPK': ['pak', 'pakken'], 'P1': '%'},
+    cats={'S': 'belast', 'Z': 'nultarief', 'E': 'vrijgesteld', 'AE': 'btw verlegd',
+          'K': 'intracommunautaire levering', 'G': 'uitvoer buiten de EU', 'O': 'buiten de reikwijdte van de btw',
+          'L': 'IGIC (Canarische Eilanden)', 'M': 'IPSI (Ceuta en Melilla)'},
+    means_codes={'1': 'niet gespecificeerd', '10': 'contant', '20': 'cheque', '30': 'overboeking',
+                 '42': 'betaling op bankrekening', '48': 'bankkaart', '49': 'automatische incasso',
+                 '57': 'doorlopende opdracht', '58': 'SEPA-overboeking', '59': 'SEPA-incasso', '97': 'verrekening'},
+)
+
+NL_VIEWER = viewer(
+    id='nl-ubl-factuur-viewer', lang='nl', html_lang='nl', path='nl/ubl-factuur-viewer/', locale='nl-NL',
+    phrase='ubl factuur viewer, ubl factuur openen, ubl naar pdf omzetten',
+    title='UBL factuur viewer: UBL-factuur gratis openen en als PDF opslaan',
+    desc='Open een UBL-factuur gratis in uw browser: sleep het XML-bestand hierheen, lees de e-factuur als gewone '
+         'factuur en sla hem op als PDF. Zonder upload, het bestand blijft op uw apparaat.',
+    h1='UBL factuur openen: gratis viewer voor e-facturen',
+    lede='Hebt u een factuur als XML-bestand gekregen en ziet u alleen code? Sleep het bestand hierheen. De viewer '
+         'toont UBL-facturen (NLCIUS en Peppol) als leesbare factuur die u kunt printen of als PDF kunt opslaan. '
+         'Het bestand wordt niet geüpload: alles gebeurt in uw browser.',
+    jump='UBL-factuur openen',
+    card='UBL factuur viewer', card_text='UBL-facturen leesbaar maken, printen of als PDF opslaan. Zonder upload.',
+    base=NL_APP,
+    ui=dict(drop_h='Sleep uw e-factuur hierheen',
+            drop_p='Een XML-bestand (UBL, NLCIUS, Peppol, XRechnung) of een PDF met ingesloten factuur (ZUGFeRD, '
+                   'Factur-X), maximaal 50 MB.',
+            pick='Bestand kiezen', example='Voorbeeld bekijken', print='Printen of opslaan als PDF',
+            preview='Leesbare weergave van de e-factuur', raw='XML-broncode tonen',
+            privacy='Het bestand wordt alleen in uw browser gelezen. Het wordt niet geüpload en nergens opgeslagen. De '
+                    'viewer toont de inhoud en controleert niet of de factuur aan een norm voldoet.',
+            noscript='De viewer heeft JavaScript nodig. Zonder JavaScript kunt u het XML-bestand alleen als tekst in '
+                     'een editor openen.'),
+    js=NL_JS,
+    in_app=('Met de app Fixbill maakt u uw eigen offertes en facturen direct op uw telefoon:',
+            'Met de app Fixbill maakt u offertes en facturen op uw telefoon en opent u onderweg ook e-facturen:'),
+    note=(NL_APP['app']['note'], NL_APP['app']['note']),
+    app_h2='Offertes en facturen vanaf uw telefoon',
+    body='''
+<h2>Zo opent u een UBL-factuur</h2>
+<ol>
+<li>Sla de bijlage uit de e-mail of het bestand uit uw portaal op: een bestand dat eindigt op .xml, of een PDF.</li>
+<li>Sleep het bestand naar het vak hierboven of tik op ‘Bestand kiezen’. Dat werkt op Windows, Mac, iPhone en Android.</li>
+<li>Lees de factuur: verkoper, koper, factuurregels, btw, totalen en bankgegevens staan waar u ze van een papieren factuur kent.</li>
+<li>Wilt u een leesbare kopie bewaren, tik dan op ‘Printen of opslaan als PDF’ en kies ‘Opslaan als PDF’ in het printvenster.</li>
+</ol>
+<p>Is de pagina eenmaal geladen, dan werkt de viewer ook zonder internetverbinding. Het bestand verlaat uw apparaat niet.</p>
+
+<h2>Wat de viewer laat zien</h2>
+<ul>
+<li>soort en nummer van het document: factuur, creditfactuur, voorschotfactuur of eindfactuur,</li>
+<li>factuurdatum, vervaldatum, leverdatum of factuurperiode,</li>
+<li>verkoper en koper met adres, btw-id, KvK-nummer, contactpersoon en elektronisch adres,</li>
+<li>de referentie van de koper en de bestelreferentie,</li>
+<li>elke factuurregel met aantal, eenheid, prijs per eenheid en btw-tarief, zoals 21%, 9% of 0%, en kortingen en toeslagen,</li>
+<li>de btw-specificatie per tarief, de totalen excl. en incl. btw, wat al betaald is en het bedrag dat u moet betalen,</li>
+<li>betalingsvoorwaarden, IBAN, BIC en betalingskenmerk, en bij een creditfactuur het nummer van de oorspronkelijke factuur,</li>
+<li>het formaat (bijvoorbeeld NLCIUS of Peppol BIS Billing 3.0) en, als u wilt, de XML-broncode.</li>
+</ul>
+<p>Codes voor eenheden zoals C62, HUR of MTK en btw-categorieën zoals AE verschijnen als woorden: stuks, uur, m², btw verlegd.</p>
+
+<h2>Wat de viewer niet doet</h2>
+<p>De viewer toont wat er in het bestand staat. Hij controleert niet of de factuur voldoet aan de Europese norm EN 16931, aan NLCIUS of aan de regels van Peppol, en hij zegt niets over de vraag of de factuur inhoudelijk klopt. Tellen de bedragen niet op tot de totalen in het bestand, dan ziet u een zakelijke melding. Of u de factuur betaalt en hoe u hem boekt, beslist u of uw boekhouder.</p>
+
+<h2>UBL, NLCIUS, Peppol: wat is wat?</h2>
+<p><strong>UBL</strong> (Universal Business Language) is een XML-formaat voor facturen zonder afbeelding: zonder viewer ziet u alleen code. <strong>NLCIUS</strong>, ook SI-UBL 2.0 genoemd, is de Nederlandse uitwerking van de Europese norm EN 16931 in UBL. <strong>Peppol BIS Billing 3.0</strong> is de UBL-variant van het Peppol-netwerk, waarover veel e-facturen tussen boekhoudpakketten worden verstuurd. De viewer leest alle drie.</p>
+<p>Ook Duitse en Franse e-facturen kunt u hier openen: <strong>XRechnung</strong> (een XML-bestand), en <strong>ZUGFeRD</strong> en <strong>Factur-X</strong>, PDF-bestanden met de factuurgegevens als XML erin. Een gewone PDF-factuur zonder XML is geen e-factuur.</p>
+
+<h2>Wanneer is een e-factuur verplicht?</h2>
+<ul>
+<li>Levert u goederen of diensten aan de Rijksoverheid, dan moet u een e-factuur sturen. Gemeenten, provincies en waterschappen eisen soms ook een e-factuur.</li>
+<li>Een pdf is geen e-factuur.</li>
+<li>Voor transacties met ondernemers in andere EU-landen worden e-facturen verplicht vanaf 1 juli 2030.</li>
+<li>Het kabinet wil e-facturen ook verplicht stellen bij zakelijke transacties binnen Nederland, naar verwachting ook vanaf 1 juli 2030. Ondernemers die meedoen aan de kleineondernemersregeling (KOR) wil het kabinet daarvan vrijstellen. De Nederlandse regels voor binnenlandse transacties zijn nog niet definitief.</li>
+</ul>
+<p>Bron: Ondernemersplein van de overheid (RVO), ‘E-factureren aan de overheid’ en ‘E-factuur verplicht bij transactie tussen ondernemers’, geraadpleegd in december 2026.</p>
+<p>Een pakbon of kwitantie maakt u gratis met <a href="/fixbill/nl/pakbon-maken/">Pakbon maken</a> en <a href="/fixbill/nl/kwitantie-maken/">Kwitantie maken</a>.</p>
+''',
+    fine='De viewer geeft de inhoud van een e-factuur leesbaar weer. Hij controleert de factuur niet op juistheid of '
+         'op een norm en is geen belastingadvies. Stand van zaken: december 2026. Vraag bij twijfel uw boekhouder.',
+    faq=[
+        ('Wordt mijn factuur geüpload?',
+         'Nee. Het bestand wordt in uw browser gelezen en getoond. Het gaat niet naar deriverge of iemand anders en '
+         'wordt nergens opgeslagen. Is de pagina eenmaal geladen, dan werkt de viewer ook offline.'),
+        ('Hoe zet ik een UBL-factuur om naar PDF?',
+         'Open het XML-bestand hier, tik op ‘Printen of opslaan als PDF’ en kies ‘Opslaan als PDF’ in het '
+         'printvenster. Alleen de factuur wordt geprint. De PDF is een leesbare kopie, geen e-factuur: bewaar het '
+         'XML-bestand dus ook.'),
+        ('Controleert de viewer of de e-factuur geldig is?',
+         'Nee. De viewer toont de inhoud en controleert niet of het bestand voldoet aan EN 16931, NLCIUS of Peppol. '
+         'Hij meldt alleen als de bedragen niet optellen tot de totalen in het bestand.'),
+        ('Welke formaten kan ik openen?',
+         'UBL 2.1-facturen en -creditfacturen, waaronder NLCIUS (SI-UBL 2.0) en Peppol BIS Billing 3.0, en verder '
+         'XRechnung, ZUGFeRD vanaf versie 2 en Factur-X, als XML-bestand of als PDF met ingesloten XML. Het oude '
+         'ZUGFeRD 1.0 wordt niet ondersteund.'),
+        ('Werkt de viewer op een Mac en op mijn telefoon?',
+         'Ja, in actuele versies van Safari, Chrome, Firefox en Edge, op Windows, Mac, iPhone, iPad en Android. U '
+         'hoeft niets te installeren.'),
+        ('Is een pdf-factuur een e-factuur?',
+         'Nee. Volgens Ondernemersplein van de overheid is een pdf geen e-factuur. Een e-factuur bevat gestructureerde '
+         'gegevens die software automatisch kan inlezen, zoals een UBL-bestand.'),
+    ],
+)
+
+EINVOICE_PAGES = [EN_VIEWER, DE_VIEWER, FR_VIEWER, NL_VIEWER]

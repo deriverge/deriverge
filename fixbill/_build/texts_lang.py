@@ -723,3 +723,26 @@ PT = dict(
 )
 
 LANGS = [EN, EN_GB, CS, SK, DE, FR, ES, IT, PL, PT]
+
+# Dutch (added 6 December 2026) has only tool pages: the UBL invoice viewer, the delivery note (pakbon) and the
+# payment receipt (kwitantie). There is no Dutch language page, so NL is not in LANGS: it gets no landing page,
+# no entry in the language menus and no sitemap block of its own. It carries only what a tool page needs
+# (footer, store badges, the brand link). `path` is '' on purpose: the brand and breadcrumb link to the English
+# page /fixbill/, because /fixbill/nl/ does not exist.
+NL = dict(
+    code='nl', path='', hreflang='nl', html_lang='nl', og_locale='nl_NL', name='Nederlands', legal=None,
+    gp_badge='badge-googleplay-en.png', as_alt='Download in de App Store', gp_alt='Ontdek het op Google Play',
+    currency='EUR', brand_sub='Offertes en facturen',
+    f_support='Ondersteuning', f_privacy='Privacy', f_terms='Gebruiksvoorwaarden', f_operator='Aanbieder',
+    f_templates='Gratis sjablonen', f_langs='Talen', en_suffix=' (EN)',
+)
+# The app box of the Dutch pages: the facts of the released app (the same as the English invoice page), no
+# delivery notes, receipts or e-invoices.
+NL_APP = dict(app=dict(
+    bullets=['met één tik maakt u van een getekende offerte een factuur (Pro)',
+             'een QR-code voor uw eigen betaallink van PayPal of Stripe, die de klant scant om te betalen',
+             'betalingen uit uw bankafschrift (CAMT.053, MT940, CSV) gekoppeld aan uw facturen (Pro)',
+             'een melding als een factuur te laat is en een vriendelijke herinnering met één tik'],
+    note='Gratis voor 5 documenten per maand. Uw gegevens blijven op uw telefoon.'))
+
+TOOL_LANGS = [NL]

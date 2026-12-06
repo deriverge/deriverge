@@ -37,7 +37,17 @@
 #   pl-PL  "dowód dostawy" -> wzór pdf, wzór, druk do pobrania, wzór word, druk, pdf; "pokwitowanie odbioru
 #          pieniędzy" -> pdf, wzór, jak napisać, druk; "potwierdzenie zapłaty" -> gotówką, gotówką wzór, wzór. Both
 #          Polish pages built.
-#   nl has demand, but the site has no Dutch section: skipped.
+#   nl-NL  "pakbon maken" -> gratis, in excel, in snelstart, exact online, online, e boekhouden, in word, pakbon
+#          maker; "pakbon maken gratis" -> in word, pakbon online maken, pakbon maker; "pakbon voorbeeld" ->
+#          downloaden, voorbeelden, excel, word; "pakbon template" -> excel, word. "pakbon maken online gratis" and
+#          "pakbon invullen": no suggestions. "kwitantie maken" -> gratis, online, zonder kvk, online gratis, pdf,
+#          zonder kvk voorbeeld, belastingdienst, in excel, belgie; "kwitantie voorbeeld" -> pdf, leeg, ...;
+#          "kwitantie invullen" -> hoe kwitantie invullen, voorbeeld kwitantie invullen; "betalingsbewijs maken" ->
+#          rabobank, particulier, pdf (bank statements, not a receipt to fill in). Both Dutch pages built as tool
+#          pages without a Dutch language page (texts_lang.NL, TOOL_LANGS). Vocabulary from the app: l10n/doc/nl.json
+#          (Pakbon, Leverdatum, Afleveradres, Referentie, the confirmation sentence, Voor ontvangst, Kwitantie,
+#          Ontvangen van, Ontvangen bedrag, Betaalwijze, Contant, Bankoverschrijving, Pin of kaart) and
+#          l10n/app/nl.json receipt_note ("Vervangt geen kassabon waar de wet die verplicht stelt.").
 #
 # Legal statements, each opened and read on 6 December 2026 in the statute text:
 #   DE  § 368 BGB, sentence 1 (gesetze-im-internet.de/bgb/__368.html): "Der Gläubiger hat gegen Empfang der
@@ -53,6 +63,9 @@
 #       withhold payment if the creditor does not issue the kvitance at the same time.
 #   IT  art. 1199 comma 1 Codice civile (brocardi.it, aggiornato al 31/10/2026): "Il creditore che riceve il
 #       pagamento deve, a richiesta e a spese del debitore, rilasciare quietanza".
+# Dutch: art. 6:48 BW (kwitantie) could not be read: wetten.overheid.nl answers automated requests with a browser
+# check, which was not bypassed. The Dutch pages therefore make no legal statement; nor do they say anything about
+# Belastingdienst requirements for a kwitantie or about invoicing without a KvK number.
 # Candidates left out because they were not verified today: Italian stamp duty (marca da bollo) on receipts,
 # Polish art. 462 Kodeksu cywilnego (the official PDF could not be read), the Slovak civil code (no rule on a
 # receipt found in the text read), Spanish rules on the albarán and on receipts, French rules on receipts, cash
@@ -68,6 +81,7 @@ import html
 
 from texts_intent import DE, EN, ES, FR, GB, IT, PL
 from texts_intent2 import CS_NABIDKA, SK_PONUKA
+from texts_lang import NL_APP
 from texts_report import REPORT_IN_APP
 
 DOCS_IN_APP = False  # True once the released app makes delivery notes and payment receipts (Fixbill 1.5.0)
@@ -1771,8 +1785,198 @@ PL_POKWITOWANIE = receipt(
     ],
 )
 
+# ================================================================================================ Dutch
+# Tool pages only (no Dutch language page). Formal "u". Dates are drawn by gen.js with Intl nl-NL (4-12-2026),
+# amounts as € 1.234,56.
+
+_NL = dict(
+    locale='nl-NL', currency='EUR', decComma=True, no='Nr.', nr='Nr.',
+    cur=('Valuta', [('EUR', 'Euro (EUR)')]),
+    addr=('Adres', 'Straat en huisnummer\nPostcode en plaats'), contact=('Telefoon of e-mail', 'naam@example.com'),
+    made='Gemaakt met Fixbill · deriverge.com/fixbill',
+    print='Printen of opslaan als PDF', reset='Opnieuw beginnen',
+    resetAsk='Alle ingevulde gegevens en handtekeningen wissen en het voorbeeld terugzetten?',
+    privacy='Uw gegevens blijven in de browser (bewaard voor uw volgende bezoek op dit apparaat). Handtekeningen '
+            'worden niet bewaard en verdwijnen als u de pagina opnieuw laadt. Een PDF slaat u op in het printvenster '
+            'met ‘Opslaan als PDF’.',
+    remove='Regel verwijderen', sig_clear='Wissen',
+    sig_hint='Teken met uw vinger of de muis in het vak. Zonder handtekening blijft er op de afdruk een lege lijn '
+             'staan.',
+)
+_NL_APP_DOCS = ('offertes en facturen', 'offertes, facturen en getekende werkbonnen')
+
+NL_PAKBON = delivery(
+    id='nl-pakbon', lang='nl', html_lang='nl', path='nl/pakbon-maken/',
+    phrase='pakbon maken, pakbon maken gratis, pakbon online maken, pakbon voorbeeld',
+    title='Pakbon maken online gratis: invullen, laten tekenen, PDF',
+    desc='Maak gratis een pakbon in uw browser: leverancier, klant, geleverde goederen met aantal en zonder prijzen, '
+         'ontvangst bevestigd met een handtekening op het scherm. Printen of opslaan als PDF, zonder account.',
+    h1='Pakbon maken: online invullen en als PDF opslaan',
+    lede='Vul in wat u levert, laat de klant op uw telefoon of tablet tekenen voor ontvangst en sla de pakbon op als '
+         'PDF. Zonder account, uw gegevens blijven op uw apparaat.',
+    jump='Pakbon invullen',
+    card='Pakbon maken', card_text='Pakbon zonder prijzen, met handtekening voor ontvangst. Als PDF.',
+    base=NL_APP, u=_NL,
+    t=dict(
+        g_s='Leverancier', g_b='Klant', g_doc='Levering', g_end='Voor ontvangst', g_sig='Handtekeningen op het scherm',
+        s_name=('Bedrijfsnaam of naam', 'Bouwmaterialen Jansen'), b_name=('Naam of bedrijf', 'Naam van de klant'),
+        number=('Pakbonnummer', 'PB-2026-0001'), date='Leverdatum',
+        oref=('Referentie', 'Bijvoorbeeld order 4711 van 2 december'),
+        site=('Afleveradres', 'Alleen als het afwijkt van het adres van de klant'),
+        items=('Geleverde goederen', 'Geleverde goederen', 'Regel toevoegen', 'Omschrijving', 'Aantal', 'Eenheid'),
+        notes=('Opmerkingen', 'Bijvoorbeeld deellevering, de rest volgt volgende week'),
+        confirm=('Tekst boven de handtekening',
+                 'Met zijn handtekening bevestigt de klant de ontvangst van de bovenstaande goederen.'),
+        signer=('Naam van de ontvanger', 'Voor- en achternaam'), rdate='Ontvangen op',
+        doc_title='Pakbon', seller='Leverancier', buyer='Klant',
+        sign_contr='Handtekening leverancier', sign_cust='Voor ontvangst',
+        pads=[('cust', 'Handtekening ontvanger'), ('contr', 'Handtekening leverancier (niet verplicht)')],
+        preview='Voorbeeld van de pakbon',
+        noscript='Voor dit formulier is JavaScript nodig. Wat er op een pakbon hoort, leest u hieronder.'),
+    ex=dict(items=[['Flexibele tegellijm C2, 25 kg', '12', 'zak'],
+                   ['Vloertegel 60 x 60 cm, antraciet', '18,5', 'm²'],
+                   ['Sanitairkit grijs', '6', 'koker']]),
+    example=[('Leverancier', 'Bouwmaterialen Jansen, Dorpsstraat 3, 3511 AB Utrecht'),
+             ('Klant', 'Familie de Vries, Kerkweg 8, 3512 CD Utrecht'),
+             ('Pakbonnummer en leverdatum', 'PB-2026-0001, 4-12-2026'),
+             ('Referentie', 'Offerte 2026-118 van 3-11-2026'),
+             ('Goederen', '12 zakken tegellijm, 18,5 m² vloertegels, 6 kokers kit'),
+             ('Opmerkingen', 'Deellevering, de wandtegels volgen op 11-12-2026'),
+             ('Voor ontvangst', 'Anna de Vries, ontvangen op 4-12-2026, handtekening')],
+    app=dict(now='Deze pakbon vult u hier in de browser in. Met de app Fixbill maakt u {docs}:', docs=_NL_APP_DOCS,
+             later='Met de app Fixbill maakt u pakbonnen die de klant voor ontvangst tekent, en met één tik maakt u '
+                   'er een factuur van:',
+             h2=('Offertes en facturen vanaf uw telefoon', 'Pakbon en factuur vanaf uw telefoon')),
+    body='''
+<h2>Wat er op een pakbon staat</h2>
+<ul>
+<li>de leverancier, met adres en contactgegevens,</li>
+<li>de klant en, als dat ergens anders is, het afleveradres,</li>
+<li>het pakbonnummer en de leverdatum,</li>
+<li>de referentie van de klant: ordernummer, opdracht of offerte,</li>
+<li>elke regel met omschrijving, aantal en eenheid,</li>
+<li>opmerkingen, zoals ‘deellevering, rest volgt’,</li>
+<li>naam, datum en handtekening van wie de goederen in ontvangst neemt.</li>
+</ul>
+<p>Op deze pakbon staan geen prijzen: de pakbon laat zien wat er is geleverd, de prijzen staan op de factuur.</p>
+
+<h2>Zo vult u de pakbon in</h2>
+<ol>
+<li>Vul uw bedrijfsgegevens één keer in. De browser onthoudt ze voor de volgende pakbon.</li>
+<li>Vul de klant, de leverdatum en het ordernummer van de klant in.</li>
+<li>Zet elke regel apart: wat, hoeveel en in welke eenheid (stuks, m², zakken, rollen).</li>
+<li>Bij de levering controleert de klant de goederen, vult zijn naam in en tekent op het scherm.</li>
+<li>Print de pakbon of sla hem op als PDF en geef de klant een kopie.</li>
+</ol>
+
+<h2>Voorbeeld</h2>
+{example}
+<p>Het formulier hierboven is al ingevuld met de regels van dit voorbeeld. Met het × naast een regel verwijdert u die.</p>
+
+<h2>Van pakbon naar factuur</h2>
+<p>Zet het pakbonnummer op de factuur, dan is elke levering terug te vinden. Betaalt de klant contant, geef dan een <a href="/fixbill/nl/kwitantie-maken/">kwitantie</a>. Krijgt u zelf een factuur als XML-bestand, dan opent u die met de <a href="/fixbill/nl/ubl-factuur-viewer/">UBL factuur viewer</a>.</p>
+''',
+    fine='Dit formulier is bedoeld om een levering vast te leggen. Het is geen juridisch of fiscaal advies. Stand van '
+         'zaken: december 2026.',
+    faq=[
+        ('Hoe maak ik een lege pakbon om met de hand in te vullen?',
+         'Verwijder de voorbeeldregels met het × en laat de velden leeg. Op de afdruk staan dan lege regels voor de '
+         'goederen en een lege lijn voor de handtekening. Opgeslagen als PDF hebt u zo een blanco pakbon.'),
+        ('Staan er prijzen op de pakbon?',
+         'Op deze pakbon niet. De pakbon bevestigt welke goederen zijn geleverd; de prijzen staan op de factuur, '
+         'waarop u het pakbonnummer kunt vermelden.'),
+        ('Is het echt gratis?',
+         'Ja. Zonder account en zonder limiet, en wat u invult en tekent, verlaat uw browser niet.'),
+    ],
+)
+
+NL_KWITANTIE = receipt(
+    id='nl-kwitantie', lang='nl', html_lang='nl', path='nl/kwitantie-maken/',
+    phrase='kwitantie maken, kwitantie maken online gratis, kwitantie maken pdf, kwitantie maken zonder kvk',
+    title='Kwitantie maken online gratis: invullen, tekenen en printen',
+    desc='Maak gratis een kwitantie in uw browser, zonder account: bedrag, bedrag in letters, omschrijving, '
+         'betaalwijze en handtekening op het scherm. Printen of opslaan als PDF.',
+    h1='Kwitantie maken: online invullen, printen of als PDF opslaan',
+    lede='Wie heeft hoeveel betaald, en waarvoor: vul het in, teken op het scherm en sla de kwitantie op als PDF of '
+         'print hem. Een kwitantie bevestigt een betaling. Ze vervangt geen factuur, en geen kassabon waar de wet die '
+         'verplicht stelt.',
+    jump='Kwitantie invullen',
+    card='Kwitantie maken', card_text='Kwitantie met bedrag in letters, omschrijving en handtekening. Als PDF.',
+    base=NL_APP, u=_NL,
+    t=dict(
+        g_b='Ontvangen van', g_s='Ontvangen door', g_pay='Betaling', g_doc='Kwitantie', g_end='Bevestiging',
+        g_sig='Handtekening op het scherm',
+        b_name=('Naam of bedrijf', 'Wie heeft betaald?'), s_name=('Naam of bedrijf', 'Wie heeft het geld ontvangen?'),
+        amount='Bedrag', words=('Bedrag in letters (niet verplicht)', 'Bijvoorbeeld tweehonderdveertig euro'),
+        purpose=('Omschrijving', 'Waarvoor is betaald?'),
+        method='Betaalwijze', pm=dict(cash='Contant', bank='Bankoverschrijving', card='Pin of kaart'),
+        balance=('Nog te betalen (niet verplicht)', 'Bijvoorbeeld na een aanbetaling'),
+        number=('Kwitantienummer', 'K-2026-001'), date='Datum', place=('Plaats', 'Bijvoorbeeld Utrecht'),
+        notes=('Opmerkingen', ''), confirm=('Tekst boven de handtekening', 'Bedrag in goede orde ontvangen.'),
+        signer_c=('Naam van de ontvanger van het geld', 'Voor- en achternaam'),
+        doc_title='Kwitantie', seller='Ontvangen door', buyer='Ontvangen van', amount_h='Ontvangen bedrag',
+        words_l='Zegge:', sign_contr='Handtekening ontvanger', pads=[('contr', 'Handtekening ontvanger')],
+        preview='Voorbeeld van de kwitantie',
+        noscript='Voor dit formulier is JavaScript nodig. Wat er op een kwitantie hoort, leest u hieronder.'),
+    ex=dict(amount='240,00', purpose='Aanbetaling offerte 2026-118, verbouwing badkamer'),
+    example=[('Ontvangen van', 'Anna de Vries, Kerkweg 8, 3512 CD Utrecht'),
+             ('Ontvangen door', 'Klusbedrijf Jansen, Dorpsstraat 3, 3511 AB Utrecht'),
+             ('Bedrag', '€ 240,00, zegge: tweehonderdveertig euro'),
+             ('Omschrijving', 'Aanbetaling offerte 2026-118, verbouwing badkamer'),
+             ('Betaalwijze', 'Contant'), ('Nog te betalen', '€ 1.960,00'),
+             ('Plaats en datum', 'Utrecht, 4-12-2026'),
+             ('Handtekening', 'Peter Jansen, bedrag in goede orde ontvangen')],
+    app=dict(now='Deze kwitantie vult u hier in de browser in. Met de app Fixbill maakt u {docs}:', docs=_NL_APP_DOCS,
+             later='Met de app Fixbill maakt u van elke geregistreerde betaling op een factuur een kwitantie als PDF, '
+                   'naast offertes en facturen:',
+             h2=('Offertes en facturen vanaf uw telefoon', 'Factuur en kwitantie vanaf uw telefoon')),
+    body='''
+<h2>Wat er op een kwitantie staat</h2>
+<ul>
+<li>wie betaalt en wie het geld ontvangt,</li>
+<li>het bedrag met de valuta en, als u wilt, in letters,</li>
+<li>waarvoor is betaald, bijvoorbeeld het nummer van de factuur of de offerte,</li>
+<li>plaats, datum en betaalwijze,</li>
+<li>bij een aanbetaling het bedrag dat nog openstaat,</li>
+<li>naam en handtekening van wie het geld heeft ontvangen.</li>
+</ul>
+<p>De kwitantie bevestigt dat er is betaald. Ze vervangt geen factuur, en geen kassabon waar de wet die verplicht stelt.</p>
+
+<h2>Zo vult u de kwitantie in</h2>
+<ol>
+<li>Wie heeft betaald en wie het geld ontvangt.</li>
+<li>Bedrag en valuta. Het bedrag in letters schrijft u zelf, het wordt niet automatisch ingevuld.</li>
+<li>De omschrijving, zo precies dat later duidelijk is waarvoor de betaling was.</li>
+<li>Betaalwijze, plaats en datum, en bij een aanbetaling het bedrag dat nog openstaat.</li>
+<li>Tekenen, dan printen of opslaan als PDF. Wie betaald heeft, krijgt het origineel.</li>
+</ol>
+
+<h2>Voorbeeld</h2>
+{example}
+
+<h2>Andere hulpmiddelen</h2>
+<p>Voor geleverde goederen is er de <a href="/fixbill/nl/pakbon-maken/">pakbon</a>, voor een ontvangen e-factuur de <a href="/fixbill/nl/ubl-factuur-viewer/">UBL factuur viewer</a>.</p>
+''',
+    fine='Dit formulier is bedoeld om een betaling te bevestigen. Het vervangt geen factuur, en geen kassabon waar de '
+         'wet die verplicht stelt. Het is geen juridisch of fiscaal advies. Stand van zaken: december 2026.',
+    faq=[
+        ('Hoe schrijf ik het bedrag in letters?',
+         'Zoals u het uitspreekt, aan elkaar en met kleine letters: € 240 is ‘tweehonderdveertig euro’, met centen '
+         'bijvoorbeeld ‘tweehonderdveertig euro en vijftig cent’. Het formulier neemt precies over wat u typt.'),
+        ('Kan ik een kwitantie maken zonder KvK-nummer?',
+         'Het formulier vraagt geen KvK-nummer: u vult alleen namen, adressen, het bedrag en de omschrijving in. Of '
+         'u in uw situatie een factuur moet maken in plaats van een kwitantie, vraagt u bij twijfel aan uw '
+         'boekhouder.'),
+        ('Is het geschikt voor een contante betaling?',
+         'Ja. Kies ‘Contant’ als betaalwijze. De kwitantie legt de betaling vast, maar vervangt geen factuur, en geen '
+         'kassabon waar de wet die verplicht stelt.'),
+        ('Is het echt gratis?',
+         'Ja. Zonder account en zonder limiet, en wat u invult en tekent, verlaat uw browser niet.'),
+    ],
+)
+
 DELIVERY_PAGES = [EN_DELIVERY, GB_DELIVERY, CS_DODACI, SK_DODACI, DE_LIEFERSCHEIN, FR_BON_LIVRAISON, ES_ALBARAN,
-                  PL_DOWOD]
+                  PL_DOWOD, NL_PAKBON]
 RECEIPT_PAGES = [EN_RECEIPT, GB_RECEIPT, CS_PRIJMOVY, SK_PRIJMOVY, DE_QUITTUNG, FR_RECU, ES_RECIBO, IT_RICEVUTA,
-                 PL_POKWITOWANIE]
+                 PL_POKWITOWANIE, NL_KWITANTIE]
 DOC_PAGES = DELIVERY_PAGES + RECEIPT_PAGES

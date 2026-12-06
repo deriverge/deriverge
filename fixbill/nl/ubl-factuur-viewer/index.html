@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBL factuur viewer: UBL-factuur gratis openen en als PDF opslaan</title>
+<meta name="description" content="Open een UBL-factuur gratis in uw browser: sleep het XML-bestand hierheen, lees de e-factuur als gewone factuur en sla hem op als PDF. Zonder upload, het bestand blijft op uw apparaat.">
+<link rel="canonical" href="https://deriverge.com/fixbill/nl/ubl-factuur-viewer/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/e-invoice-viewer/">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/fixbill/de/e-rechnung-viewer/">
+<link rel="alternate" hreflang="fr" href="https://deriverge.com/fixbill/fr/lecteur-factur-x/">
+<link rel="alternate" hreflang="nl" href="https://deriverge.com/fixbill/nl/ubl-factuur-viewer/">
+<link rel="alternate" hreflang="x-default" href="https://deriverge.com/fixbill/e-invoice-viewer/">
+<link rel="icon" type="image/png" sizes="192x192" href="/fixbill/icon-192.png">
+<link rel="apple-touch-icon" href="/fixbill/icon-192.png">
+<meta name="apple-itunes-app" content="app-id=6819481858, affiliate-data=pt=129332661&amp;ct=tpl-nl-ubl-factuur-viewer-banner">
+<meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F18" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fixbill">
+<meta property="og:title" content="UBL factuur openen: gratis viewer voor e-facturen">
+<meta property="og:description" content="Open een UBL-factuur gratis in uw browser: sleep het XML-bestand hierheen, lees de e-factuur als gewone factuur en sla hem op als PDF. Zonder upload, het bestand blijft op uw apparaat.">
+<meta property="og:url" content="https://deriverge.com/fixbill/nl/ubl-factuur-viewer/">
+<meta property="og:image" content="https://deriverge.com/fixbill/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fixbill">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fixbill/fixbill.css?v=5">
+<link rel="stylesheet" href="/fixbill/einvoice-viewer.css?v=2">
+<script>(function(d,u){d.classList.add(/android/i.test(u)?'os-android':(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))?'os-ios':'os-desktop')})(document.documentElement,navigator.userAgent)</script>
+<script src="/fixbill/einvoice-viewer.js?v=2" defer></script>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UBL factuur openen: gratis viewer voor e-facturen",
+  "url": "https://deriverge.com/fixbill/nl/ubl-factuur-viewer/",
+  "description": "Open een UBL-factuur gratis in uw browser: sleep het XML-bestand hierheen, lees de e-factuur als gewone factuur en sla hem op als PDF. Zonder upload, het bestand blijft op uw apparaat.",
+  "inLanguage": "nl",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "EUR"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "deriverge s.r.o.",
+   "url": "https://deriverge.com/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Fixbill",
+    "item": "https://deriverge.com/fixbill/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "UBL factuur viewer",
+    "item": "https://deriverge.com/fixbill/nl/ubl-factuur-viewer/"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "nl",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Wordt mijn factuur geüpload?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nee. Het bestand wordt in uw browser gelezen en getoond. Het gaat niet naar deriverge of iemand anders en wordt nergens opgeslagen. Is de pagina eenmaal geladen, dan werkt de viewer ook offline."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Hoe zet ik een UBL-factuur om naar PDF?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Open het XML-bestand hier, tik op ‘Printen of opslaan als PDF’ en kies ‘Opslaan als PDF’ in het printvenster. Alleen de factuur wordt geprint. De PDF is een leesbare kopie, geen e-factuur: bewaar het XML-bestand dus ook."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Controleert de viewer of de e-factuur geldig is?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nee. De viewer toont de inhoud en controleert niet of het bestand voldoet aan EN 16931, NLCIUS of Peppol. Hij meldt alleen als de bedragen niet optellen tot de totalen in het bestand."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Welke formaten kan ik openen?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "UBL 2.1-facturen en -creditfacturen, waaronder NLCIUS (SI-UBL 2.0) en Peppol BIS Billing 3.0, en verder XRechnung, ZUGFeRD vanaf versie 2 en Factur-X, als XML-bestand of als PDF met ingesloten XML. Het oude ZUGFeRD 1.0 wordt niet ondersteund."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Werkt de viewer op een Mac en op mijn telefoon?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja, in actuele versies van Safari, Chrome, Firefox en Edge, op Windows, Mac, iPhone, iPad en Android. U hoeft niets te installeren."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is een pdf-factuur een e-factuur?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nee. Volgens Ondernemersplein van de overheid is een pdf geen e-factuur. Een e-factuur bevat gestructureerde gegevens die software automatisch kan inlezen, zoals een UBL-bestand."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body class="tpl">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 19.5v.5M19.5 14h.5"/></g></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l4.5 4.5L9 19H4.5v-4.5z"/><path d="M12.5 6.5L17 11M13 21h7"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a5.5 5.5 0 0 1 3 4.9v.9"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></g></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5zM5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/></g></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9M10 8h6M10 12h6"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></symbol>
+  <symbol id="qr" viewBox="0 0 25 25"><path fill="currentColor" shape-rendering="crispEdges" d="M0 0h7v1H0zM8 0h1v1H8zM13 0h1v1H13zM18 0h7v1H18zM0 1h1v1H0zM6 1h1v1H6zM9 1h4v1H9zM14 1h3v1H14zM18 1h1v1H18zM24 1h1v1H24zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h3v1H8zM12 2h5v1H12zM18 2h1v1H18zM20 2h3v1H20zM24 2h1v1H24zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h3v1H8zM12 3h1v1H12zM14 3h1v1H14zM16 3h1v1H16zM18 3h1v1H18zM20 3h3v1H20zM24 3h1v1H24zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h2v1H8zM12 4h1v1H12zM15 4h1v1H15zM18 4h1v1H18zM20 4h3v1H20zM24 4h1v1H24zM0 5h1v1H0zM6 5h1v1H6zM9 5h2v1H9zM12 5h5v1H12zM18 5h1v1H18zM24 5h1v1H24zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h7v1H18zM8 7h1v1H8zM10 7h4v1H10zM15 7h2v1H15zM1 8h1v1H1zM6 8h1v1H6zM8 8h1v1H8zM12 8h1v1H12zM15 8h1v1H15zM17 8h6v1H17zM24 8h1v1H24zM1 9h1v1H1zM3 9h1v1H3zM8 9h1v1H8zM10 9h4v1H10zM16 9h1v1H16zM19 9h1v1H19zM21 9h4v1H21zM0 10h2v1H0zM3 10h1v1H3zM5 10h2v1H5zM8 10h5v1H8zM16 10h1v1H16zM20 10h1v1H20zM24 10h1v1H24zM1 11h4v1H1zM13 11h1v1H13zM16 11h1v1H16zM19 11h3v1H19zM24 11h1v1H24zM0 12h3v1H0zM4 12h1v1H4zM6 12h2v1H6zM13 12h2v1H13zM16 12h7v1H16zM24 12h1v1H24zM1 13h5v1H1zM9 13h1v1H9zM11 13h2v1H11zM14 13h3v1H14zM18 13h1v1H18zM21 13h1v1H21zM24 13h1v1H24zM1 14h1v1H1zM6 14h1v1H6zM10 14h1v1H10zM12 14h3v1H12zM18 14h1v1H18zM21 14h1v1H21zM23 14h1v1H23zM1 15h5v1H1zM8 15h1v1H8zM11 15h5v1H11zM18 15h5v1H18zM24 15h1v1H24zM2 16h1v1H2zM6 16h2v1H6zM9 16h1v1H9zM11 16h1v1H11zM13 16h1v1H13zM15 16h6v1H15zM22 16h3v1H22zM10 17h1v1H10zM13 17h4v1H13zM20 17h2v1H20zM23 17h1v1H23zM0 18h7v1H0zM8 18h1v1H8zM10 18h2v1H10zM14 18h3v1H14zM18 18h1v1H18zM20 18h1v1H20zM23 18h1v1H23zM0 19h1v1H0zM6 19h1v1H6zM14 19h1v1H14zM16 19h1v1H16zM20 19h2v1H20zM23 19h2v1H23zM0 20h1v1H0zM2 20h3v1H2zM6 20h1v1H6zM10 20h5v1H10zM16 20h6v1H16zM24 20h1v1H24zM0 21h1v1H0zM2 21h3v1H2zM6 21h1v1H6zM9 21h1v1H9zM11 21h5v1H11zM20 21h2v1H20zM23 21h2v1H23zM0 22h1v1H0zM2 22h3v1H2zM6 22h1v1H6zM10 22h2v1H10zM13 22h2v1H13zM16 22h2v1H16zM21 22h1v1H21zM23 22h2v1H23zM0 23h1v1H0zM6 23h1v1H6zM11 23h4v1H11zM19 23h6v1H19zM0 24h7v1H0zM8 24h3v1H8zM14 24h1v1H14zM17 24h1v1H17zM19 24h6v1H19z"/></symbol>
+  <symbol id="sig" viewBox="0 0 120 40"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M4 30c8-10 14-20 19-19 6 1-6 21 0 21s12-22 19-21c6 1-5 17 1 17 5 0 8-9 13-9 4 0 2 7 7 7 6 0 10-6 17-7 8-1 14 1 36-3"/></symbol>
+</svg>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/fixbill/"><img class="logo" src="/fixbill/icon-192.png" alt="" width="46" height="46"><span><b>Fixbill</b><small>Offertes en facturen</small></span></a>
+    <span class="top-apps"><a class="top-app d" href="#app">Fixbill App</a><a class="top-app i" href="https://apps.apple.com/app/id6819481858?pt=129332661&amp;ct=tpl-nl-ubl-factuur-viewer-top&amp;mt=8">App Store</a><a class="top-app a" href="https://play.google.com/store/apps/details?id=com.deriverge.fixbill&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtpl-nl-ubl-factuur-viewer-top">Google Play</a></span>
+  </header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/fixbill/">Fixbill</a> &rsaquo; <span>UBL factuur viewer</span></nav>
+  <section class="intro">
+    <h1>UBL factuur openen: gratis viewer voor e-facturen</h1>
+    <p class="lede">Hebt u een factuur als XML-bestand gekregen en ziet u alleen code? Sleep het bestand hierheen. De viewer toont UBL-facturen (NLCIUS en Peppol) als leesbare factuur die u kunt printen of als PDF kunt opslaan. Het bestand wordt niet geüpload: alles gebeurt in uw browser.</p>
+    <a class="jump" href="#gen">UBL-factuur openen</a>
+  </section>
+
+  <section class="gen viewer" id="gen" aria-label="UBL-factuur openen">
+    <div class="ev-drop" id="ev-drop">
+      <span class="ev-ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+      <h2>Sleep uw e-factuur hierheen</h2>
+      <p>Een XML-bestand (UBL, NLCIUS, Peppol, XRechnung) of een PDF met ingesloten factuur (ZUGFeRD, Factur-X), maximaal 50 MB.</p>
+      <div class="gen-actions">
+        <button type="button" class="btn primary" id="ev-pick">Bestand kiezen</button>
+        <button type="button" class="btn" id="ev-example">Voorbeeld bekijken</button>
+      </div>
+      <input type="file" id="ev-file" class="ev-hide" accept=".xml,.pdf,application/xml,text/xml,application/pdf" tabindex="-1" aria-hidden="true">
+      <p class="gen-note">Het bestand wordt alleen in uw browser gelezen. Het wordt niet geüpload en nergens opgeslagen. De viewer toont de inhoud en controleert niet of de factuur aan een norm voldoet.</p>
+    </div>
+    <noscript><p class="ev-msg err">De viewer heeft JavaScript nodig. Zonder JavaScript kunt u het XML-bestand alleen als tekst in een editor openen.</p></noscript>
+    <p class="ev-msg" id="ev-msg" role="status" aria-live="polite"></p>
+    <div class="gen-side" id="ev-side" hidden>
+      <div class="gen-actions"><button type="button" class="btn primary ev-print">Printen of opslaan als PDF</button></div>
+      <div id="gen-doc" role="region" aria-label="Leesbare weergave van de e-factuur"></div>
+    </div>
+    <details class="ev-raw" id="ev-raw" hidden><summary>XML-broncode tonen</summary><pre id="ev-raw-pre"></pre></details>
+    <script type="application/json" id="ev-cfg">{"id": "nl-ubl-factuur-viewer", "locale": "nl-NL", "ui": {"number": "Nr.", "missing": "niet vermeld", "pct": "{n}%", "issueDate": "Factuurdatum", "dueDate": "Vervaldatum", "deliveryDate": "Leverdatum", "period": "Factuurperiode", "currency": "Valuta", "seller": "Verkoper", "buyer": "Koper", "vatId": "Btw-id", "taxNo": "Fiscaal nummer", "legalId": "Registratienummer (KvK)", "partyId": "Identificatie", "legalInfo": "Overige wettelijke gegevens", "contact": "Contactpersoon", "phone": "Telefoon", "email": "E-mail", "eAddress": "Elektronisch adres", "buyerRef": "Referentie koper", "orderRef": "Bestelreferentie", "preceding": "Oorspronkelijke factuur", "lines": "Factuurregels", "pos": "Nr.", "desc": "Omschrijving", "qty": "Aantal", "price": "Prijs per eenheid excl. btw", "vat": "Btw", "amount": "Bedrag excl. btw", "lineAllowance": "Korting op de regel", "lineCharge": "Toeslag op de regel", "noLines": "Het bestand bevat geen factuurregels.", "allowCharge": "Kortingen en toeslagen", "kind": "Soort", "reason": "Reden", "charge": "Toeslag", "allowance": "Korting", "vatBreakdown": "Btw-specificatie", "category": "Categorie", "rate": "Tarief", "basis": "Grondslag", "taxAmount": "Btw-bedrag", "lineTotal": "Totaal van de regels", "allowanceTotal": "Kortingen", "chargeTotal": "Toeslagen", "taxBasis": "Totaal excl. btw", "taxTotal": "Btw", "taxInCurrency": "Btw in {cur}", "grandTotal": "Totaal incl. btw", "prepaid": "Al betaald", "rounding": "Afronding", "duePayable": "Te betalen", "dueCredit": "Te crediteren bedrag", "payment": "Betaling", "means": "Betaalwijze", "meansText": "Toelichting bij de betaling", "code": "Code", "iban": "IBAN", "bic": "BIC", "accountName": "Rekeninghouder", "payRef": "Betalingskenmerk", "terms": "Betalingsvoorwaarden", "notes": "Opmerkingen", "mismatch": "Let op: de bedragen in dit bestand tellen niet precies op tot de totalen die erin staan. U ziet wat er in het bestand staat. Vraag het bij twijfel na bij de afzender van de factuur.", "format": "Formaat", "container": "Bestand", "fromPdf": "PDF met ingesloten XML-bestand (ZUGFeRD / Factur-X)", "fromXml": "XML-bestand", "spec": "Specificatie-ID (BT-24)", "file": "Bestandsnaam", "disclaimer": "Weergegeven met de e-factuur viewer op deriverge.com/fixbill. Deze weergave toont de inhoud van het bestand. De factuur is daarbij niet getoetst aan een norm.", "shown": "Weergegeven: {name}", "reading": "Bestand wordt gelezen …", "exampleName": "voorbeeld-xrechnung.xml", "errors": {"too_large": "Het bestand is groter dan 50 MB. Een e-factuur is meestal veel kleiner.", "not_invoice": "Dit is geen e-factuur die de viewer kan lezen. De viewer leest UBL 2.1 (ook NLCIUS en Peppol) en XRechnung, ZUGFeRD en Factur-X (CII), als XML-bestand of als PDF met ingesloten XML.", "no_xml_in_pdf": "In deze PDF zit geen e-factuur. Het is waarschijnlijk een gewone PDF-factuur, die u met elk PDF-programma kunt openen.", "encrypted": "Deze PDF is versleuteld. De viewer kan de ingesloten factuur niet lezen.", "bad_xml": "Het XML-bestand is beschadigd of onvolledig en kan niet worden gelezen.", "dtd": "Het XML-bestand bevat een DTD of entiteitsdeclaraties. Om veiligheidsredenen opent de viewer zulke bestanden niet; in e-facturen komen ze niet voor.", "zugferd1": "Deze factuur gebruikt het oude formaat ZUGFeRD 1.0. De viewer leest ZUGFeRD vanaf versie 2.", "read_error": "Het bestand kon niet worden gelezen."}, "types": {"380": "Factuur", "381": "Creditfactuur", "384": "Gecorrigeerde factuur", "389": "Factuur opgesteld door de afnemer (self-billing)", "326": "Deelfactuur", "386": "Voorschotfactuur", "875": "Termijnfactuur (bouw)", "876": "Deeleindfactuur (bouw)", "877": "Eindfactuur (bouw)", "261": "Creditfactuur bij self-billing", "751": "Factuurinformatie voor de boekhouding"}, "units": {"C62": ["stuk", "stuks"], "H87": ["stuk", "stuks"], "EA": ["stuk", "stuks"], "HUR": ["uur", "uur"], "MIN": ["minuut", "minuten"], "DAY": ["dag", "dagen"], "WEE": ["week", "weken"], "MON": ["maand", "maanden"], "ANN": ["jaar", "jaar"], "MTK": "m²", "MTQ": "m³", "MTR": "m", "KMT": "km", "CMT": "cm", "MMT": "mm", "KGM": "kg", "GRM": "g", "TNE": "t", "LTR": "l", "MLT": "ml", "KWH": "kWh", "LS": "vast bedrag", "SET": ["set", "sets"], "PR": ["paar", "paar"], "XPK": ["pak", "pakken"], "P1": "%"}, "cats": {"S": "belast", "Z": "nultarief", "E": "vrijgesteld", "AE": "btw verlegd", "K": "intracommunautaire levering", "G": "uitvoer buiten de EU", "O": "buiten de reikwijdte van de btw", "L": "IGIC (Canarische Eilanden)", "M": "IPSI (Ceuta en Melilla)"}, "means_codes": {"1": "niet gespecificeerd", "10": "contant", "20": "cheque", "30": "overboeking", "42": "betaling op bankrekening", "48": "bankkaart", "49": "automatische incasso", "57": "doorlopende opdracht", "58": "SEPA-overboeking", "59": "SEPA-incasso", "97": "verrekening"}}}</script>
+  </section>
+
+  <article class="prose">
+<h2>Zo opent u een UBL-factuur</h2>
+<ol>
+<li>Sla de bijlage uit de e-mail of het bestand uit uw portaal op: een bestand dat eindigt op .xml, of een PDF.</li>
+<li>Sleep het bestand naar het vak hierboven of tik op ‘Bestand kiezen’. Dat werkt op Windows, Mac, iPhone en Android.</li>
+<li>Lees de factuur: verkoper, koper, factuurregels, btw, totalen en bankgegevens staan waar u ze van een papieren factuur kent.</li>
+<li>Wilt u een leesbare kopie bewaren, tik dan op ‘Printen of opslaan als PDF’ en kies ‘Opslaan als PDF’ in het printvenster.</li>
+</ol>
+<p>Is de pagina eenmaal geladen, dan werkt de viewer ook zonder internetverbinding. Het bestand verlaat uw apparaat niet.</p>
+
+<h2>Wat de viewer laat zien</h2>
+<ul>
+<li>soort en nummer van het document: factuur, creditfactuur, voorschotfactuur of eindfactuur,</li>
+<li>factuurdatum, vervaldatum, leverdatum of factuurperiode,</li>
+<li>verkoper en koper met adres, btw-id, KvK-nummer, contactpersoon en elektronisch adres,</li>
+<li>de referentie van de koper en de bestelreferentie,</li>
+<li>elke factuurregel met aantal, eenheid, prijs per eenheid en btw-tarief, zoals 21%, 9% of 0%, en kortingen en toeslagen,</li>
+<li>de btw-specificatie per tarief, de totalen excl. en incl. btw, wat al betaald is en het bedrag dat u moet betalen,</li>
+<li>betalingsvoorwaarden, IBAN, BIC en betalingskenmerk, en bij een creditfactuur het nummer van de oorspronkelijke factuur,</li>
+<li>het formaat (bijvoorbeeld NLCIUS of Peppol BIS Billing 3.0) en, als u wilt, de XML-broncode.</li>
+</ul>
+<p>Codes voor eenheden zoals C62, HUR of MTK en btw-categorieën zoals AE verschijnen als woorden: stuks, uur, m², btw verlegd.</p>
+
+<h2>Wat de viewer niet doet</h2>
+<p>De viewer toont wat er in het bestand staat. Hij controleert niet of de factuur voldoet aan de Europese norm EN 16931, aan NLCIUS of aan de regels van Peppol, en hij zegt niets over de vraag of de factuur inhoudelijk klopt. Tellen de bedragen niet op tot de totalen in het bestand, dan ziet u een zakelijke melding. Of u de factuur betaalt en hoe u hem boekt, beslist u of uw boekhouder.</p>
+
+<h2>UBL, NLCIUS, Peppol: wat is wat?</h2>
+<p><strong>UBL</strong> (Universal Business Language) is een XML-formaat voor facturen zonder afbeelding: zonder viewer ziet u alleen code. <strong>NLCIUS</strong>, ook SI-UBL 2.0 genoemd, is de Nederlandse uitwerking van de Europese norm EN 16931 in UBL. <strong>Peppol BIS Billing 3.0</strong> is de UBL-variant van het Peppol-netwerk, waarover veel e-facturen tussen boekhoudpakketten worden verstuurd. De viewer leest alle drie.</p>
+<p>Ook Duitse en Franse e-facturen kunt u hier openen: <strong>XRechnung</strong> (een XML-bestand), en <strong>ZUGFeRD</strong> en <strong>Factur-X</strong>, PDF-bestanden met de factuurgegevens als XML erin. Een gewone PDF-factuur zonder XML is geen e-factuur.</p>
+
+<h2>Wanneer is een e-factuur verplicht?</h2>
+<ul>
+<li>Levert u goederen of diensten aan de Rijksoverheid, dan moet u een e-factuur sturen. Gemeenten, provincies en waterschappen eisen soms ook een e-factuur.</li>
+<li>Een pdf is geen e-factuur.</li>
+<li>Voor transacties met ondernemers in andere EU-landen worden e-facturen verplicht vanaf 1 juli 2030.</li>
+<li>Het kabinet wil e-facturen ook verplicht stellen bij zakelijke transacties binnen Nederland, naar verwachting ook vanaf 1 juli 2030. Ondernemers die meedoen aan de kleineondernemersregeling (KOR) wil het kabinet daarvan vrijstellen. De Nederlandse regels voor binnenlandse transacties zijn nog niet definitief.</li>
+</ul>
+<p>Bron: Ondernemersplein van de overheid (RVO), ‘E-factureren aan de overheid’ en ‘E-factuur verplicht bij transactie tussen ondernemers’, geraadpleegd in december 2026.</p>
+<p>Een pakbon of kwitantie maakt u gratis met <a href="/fixbill/nl/pakbon-maken/">Pakbon maken</a> en <a href="/fixbill/nl/kwitantie-maken/">Kwitantie maken</a>.</p>
+    <p class="fine">De viewer geeft de inhoud van een e-factuur leesbaar weer. Hij controleert de factuur niet op juistheid of op een norm en is geen belastingadvies. Stand van zaken: december 2026. Vraag bij twijfel uw boekhouder.</p>
+  </article>
+
+  <section class="faq">
+    <h2>Veelgestelde vragen</h2>
+    <details><summary>Wordt mijn factuur geüpload?</summary><p>Nee. Het bestand wordt in uw browser gelezen en getoond. Het gaat niet naar deriverge of iemand anders en wordt nergens opgeslagen. Is de pagina eenmaal geladen, dan werkt de viewer ook offline.</p></details>
+    <details><summary>Hoe zet ik een UBL-factuur om naar PDF?</summary><p>Open het XML-bestand hier, tik op ‘Printen of opslaan als PDF’ en kies ‘Opslaan als PDF’ in het printvenster. Alleen de factuur wordt geprint. De PDF is een leesbare kopie, geen e-factuur: bewaar het XML-bestand dus ook.</p></details>
+    <details><summary>Controleert de viewer of de e-factuur geldig is?</summary><p>Nee. De viewer toont de inhoud en controleert niet of het bestand voldoet aan EN 16931, NLCIUS of Peppol. Hij meldt alleen als de bedragen niet optellen tot de totalen in het bestand.</p></details>
+    <details><summary>Welke formaten kan ik openen?</summary><p>UBL 2.1-facturen en -creditfacturen, waaronder NLCIUS (SI-UBL 2.0) en Peppol BIS Billing 3.0, en verder XRechnung, ZUGFeRD vanaf versie 2 en Factur-X, als XML-bestand of als PDF met ingesloten XML. Het oude ZUGFeRD 1.0 wordt niet ondersteund.</p></details>
+    <details><summary>Werkt de viewer op een Mac en op mijn telefoon?</summary><p>Ja, in actuele versies van Safari, Chrome, Firefox en Edge, op Windows, Mac, iPhone, iPad en Android. U hoeft niets te installeren.</p></details>
+    <details><summary>Is een pdf-factuur een e-factuur?</summary><p>Nee. Volgens Ondernemersplein van de overheid is een pdf geen e-factuur. Een e-factuur bevat gestructureerde gegevens die software automatisch kan inlezen, zoals een UBL-bestand.</p></details>
+  </section>
+
+  <section class="app-box" id="app">
+    <div>
+      <h2>Offertes en facturen vanaf uw telefoon</h2>
+      <p>Met de app Fixbill maakt u uw eigen offertes en facturen direct op uw telefoon:</p>
+      <ul>
+        <li>met één tik maakt u van een getekende offerte een factuur (Pro)</li>
+        <li>een QR-code voor uw eigen betaallink van PayPal of Stripe, die de klant scant om te betalen</li>
+        <li>betalingen uit uw bankafschrift (CAMT.053, MT940, CSV) gekoppeld aan uw facturen (Pro)</li>
+        <li>een melding als een factuur te laat is en een vriendelijke herinnering met één tik</li>
+      </ul>
+      <div class="badges">
+        <a class="s-as" href="https://apps.apple.com/app/id6819481858?pt=129332661&amp;ct=tpl-nl-ubl-factuur-viewer&amp;mt=8"><img class="as" src="/fixbill/badge-appstore.svg" alt="Download in de App Store" width="144" height="48"></a>
+        <a class="s-gp" href="https://play.google.com/store/apps/details?id=com.deriverge.fixbill&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtpl-nl-ubl-factuur-viewer"><img class="gp" src="/fixbill/badge-googleplay-en.png" alt="Ontdek het op Google Play" width="184" height="71"></a>
+      </div>
+      <p class="dl-qr"><img src="/fixbill/qr-get.svg" alt="QR-code om Fixbill te downloaden" width="88" height="88" loading="lazy"><span>Richt de camera van uw telefoon op de code om Fixbill te downloaden.</span></p>
+      <p class="note">Gratis voor 5 documenten per maand. Uw gegevens blijven op uw telefoon.</p>
+    </div>
+    <img class="appicon" src="/fixbill/icon-512.png" alt="" width="96" height="96">
+  </section>
+
+  <nav class="related" aria-label="Meer gratis hulpmiddelen">
+    <h2>Meer gratis hulpmiddelen</h2>
+    <ul>
+    <li><a href="/fixbill/nl/pakbon-maken/">Pakbon maken</a></li>
+    <li><a href="/fixbill/nl/kwitantie-maken/">Kwitantie maken</a></li>
+    </ul>
+  </nav>
+</main>
+  <footer>
+    <p><a href="/fixbill/support.html">Ondersteuning (EN)</a> &middot; <a href="/fixbill/privacy.html">Privacy (EN)</a> &middot; <a href="/fixbill/terms.html">Gebruiksvoorwaarden (EN)</a></p>
+    <p>Gratis sjablonen: <a href="/fixbill/estimate-template/" lang="en">Estimate template for contractors</a> &middot; <a href="/fixbill/invoice-template/" lang="en">Invoice template</a> &middot; <a href="/fixbill/en-gb/tradesman-invoice-template/" lang="en-GB">Tradesman invoice template (UK)</a> &middot; <a href="/fixbill/en-gb/builders-quote-template/" lang="en-GB">Builders quote template (UK)</a> &middot; <a href="/fixbill/cs/faktura-vzor/" lang="cs">Faktura vzor</a> &middot; <a href="/fixbill/cs/cenova-nabidka-vzor/" lang="cs">Cenová nabídka vzor</a> &middot; <a href="/fixbill/sk/faktura-vzor/" lang="sk">Faktúra vzor</a> &middot; <a href="/fixbill/sk/cenova-ponuka-vzor/" lang="sk">Cenová ponuka vzor</a> &middot; <a href="/fixbill/de/kostenvoranschlag-vorlage/" lang="de">Kostenvoranschlag Vorlage</a> &middot; <a href="/fixbill/de/rechnung-kleinunternehmer/" lang="de">Rechnungsvorlage Kleinunternehmer</a> &middot; <a href="/fixbill/fr/modele-devis-artisan/" lang="fr">Modèle de devis artisan</a> &middot; <a href="/fixbill/fr/facture-auto-entrepreneur/" lang="fr">Modèle de facture auto-entrepreneur</a> &middot; <a href="/fixbill/es/modelo-presupuesto-obra/" lang="es">Modelo de presupuesto de obra</a> &middot; <a href="/fixbill/it/modello-preventivo-edile/" lang="it">Modello preventivo lavori edili</a> &middot; <a href="/fixbill/pl/kosztorys-wzor/" lang="pl">Kosztorys wzór</a> &middot; <a href="/fixbill/pt/modelo-orcamento-servico/" lang="pt-BR">Modelo de orçamento de serviço</a> &middot; <a href="/fixbill/work-order-template/" lang="en">Work order template</a> &middot; <a href="/fixbill/en-gb/job-sheet-template/" lang="en-GB">Job sheet template (UK)</a> &middot; <a href="/fixbill/cs/vykaz-prace-vzor/" lang="cs">Výkaz práce vzor</a> &middot; <a href="/fixbill/sk/vykaz-prace-vzor/" lang="sk">Výkaz práce vzor</a> &middot; <a href="/fixbill/de/regiebericht-vorlage/" lang="de">Regiebericht Vorlage</a> &middot; <a href="/fixbill/de/arbeitsbericht-vorlage/" lang="de">Arbeitsbericht Vorlage</a> &middot; <a href="/fixbill/fr/bon-intervention-modele/" lang="fr">Bon d&#x27;intervention modèle</a> &middot; <a href="/fixbill/es/parte-de-trabajo-plantilla/" lang="es">Parte de trabajo plantilla</a> &middot; <a href="/fixbill/it/rapportino-di-lavoro-modello/" lang="it">Rapportino di lavoro modello</a> &middot; <a href="/fixbill/pl/protokol-wykonania-prac-wzor/" lang="pl">Protokół wykonania prac wzór</a> &middot; <a href="/fixbill/pt/modelo-ordem-de-servico/" lang="pt-BR">Modelo de ordem de serviço</a> &middot; <a href="/fixbill/job-completion-form/" lang="en">Job completion form</a> &middot; <a href="/fixbill/en-gb/snag-list-template/" lang="en-GB">Snag list and sign-off sheet (UK)</a> &middot; <a href="/fixbill/cs/predavaci-protokol-dila-vzor/" lang="cs">Předávací protokol díla vzor</a> &middot; <a href="/fixbill/sk/preberaci-protokol-diela-vzor/" lang="sk">Preberací protokol diela vzor</a> &middot; <a href="/fixbill/de/abnahmeprotokoll-vorlage/" lang="de">Abnahmeprotokoll Vorlage</a> &middot; <a href="/fixbill/fr/pv-reception-travaux-modele/" lang="fr">PV de réception de travaux modèle</a> &middot; <a href="/fixbill/es/acta-recepcion-obra-modelo/" lang="es">Acta de recepción de obra modelo</a> &middot; <a href="/fixbill/it/verbale-fine-lavori-fac-simile/" lang="it">Verbale di fine lavori fac simile</a> &middot; <a href="/fixbill/pl/protokol-odbioru-robot-wzor/" lang="pl">Protokół odbioru robót wzór</a> &middot; <a href="/fixbill/pt/termo-de-entrega-de-obra-modelo/" lang="pt-BR">Termo de entrega de obra modelo</a> &middot; <a href="/fixbill/e-invoice-viewer/" lang="en">E-invoice viewer</a> &middot; <a href="/fixbill/de/e-rechnung-viewer/" lang="de">E-Rechnung Viewer</a> &middot; <a href="/fixbill/fr/lecteur-factur-x/" lang="fr">Lecteur Factur-X</a> &middot; <a href="/fixbill/nl/ubl-factuur-viewer/" lang="nl">UBL factuur viewer</a> &middot; <a href="/fixbill/de/xrechnung-erstellen/" lang="de">XRechnung erstellen</a> &middot; <a href="/fixbill/delivery-receipt-template/" lang="en">Delivery receipt template</a> &middot; <a href="/fixbill/en-gb/delivery-note-template/" lang="en-GB">Delivery note template (UK)</a> &middot; <a href="/fixbill/cs/dodaci-list-vzor/" lang="cs">Dodací list vzor</a> &middot; <a href="/fixbill/sk/dodaci-list-vzor/" lang="sk">Dodací list vzor</a> &middot; <a href="/fixbill/de/lieferschein-vorlage/" lang="de">Lieferschein Vorlage</a> &middot; <a href="/fixbill/fr/bon-de-livraison-vierge/" lang="fr">Bon de livraison vierge</a> &middot; <a href="/fixbill/es/albaran-online/" lang="es">Albarán online</a> &middot; <a href="/fixbill/pl/dowod-dostawy-wzor/" lang="pl">Dowód dostawy wzór</a> &middot; <a href="/fixbill/nl/pakbon-maken/" lang="nl">Pakbon maken</a> &middot; <a href="/fixbill/payment-receipt-template/" lang="en">Payment receipt template</a> &middot; <a href="/fixbill/en-gb/receipt-of-payment-template/" lang="en-GB">Receipt of payment template (UK)</a> &middot; <a href="/fixbill/cs/prijmovy-doklad-vzor/" lang="cs">Příjmový doklad vzor</a> &middot; <a href="/fixbill/sk/prijmovy-doklad-vzor/" lang="sk">Príjmový doklad vzor</a> &middot; <a href="/fixbill/de/quittung-vorlage/" lang="de">Quittung Vorlage</a> &middot; <a href="/fixbill/fr/recu-de-paiement-modele/" lang="fr">Reçu de paiement modèle</a> &middot; <a href="/fixbill/es/recibo-de-pago-para-rellenar/" lang="es">Recibo de pago</a> &middot; <a href="/fixbill/it/ricevuta-generica-non-fiscale/" lang="it">Ricevuta di pagamento</a> &middot; <a href="/fixbill/pl/pokwitowanie-odbioru-pieniedzy-wzor/" lang="pl">Pokwitowanie odbioru pieniędzy wzór</a> &middot; <a href="/fixbill/nl/kwitantie-maken/" lang="nl">Kwitantie maken</a></p>
+    <p>Talen: <a href="/fixbill/" lang="en" hreflang="en">English</a> &middot; <a href="/fixbill/en-gb/" lang="en-GB" hreflang="en-GB">English (UK)</a> &middot; <a href="/fixbill/cs/" lang="cs" hreflang="cs">Čeština</a> &middot; <a href="/fixbill/sk/" lang="sk" hreflang="sk">Slovenčina</a> &middot; <a href="/fixbill/de/" lang="de" hreflang="de">Deutsch</a> &middot; <a href="/fixbill/fr/" lang="fr" hreflang="fr">Français</a> &middot; <a href="/fixbill/es/" lang="es" hreflang="es">Español</a> &middot; <a href="/fixbill/it/" lang="it" hreflang="it">Italiano</a> &middot; <a href="/fixbill/pl/" lang="pl" hreflang="pl">Polski</a> &middot; <a href="/fixbill/pt/" lang="pt-BR" hreflang="pt">Português</a></p>
+    <p>Aanbieder: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
