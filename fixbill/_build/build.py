@@ -5,6 +5,7 @@
   /fixbill/<template>/...   template pages with an in-browser generator (texts_intent.py)
   e-invoice viewer pages    read XRechnung, ZUGFeRD, Factur-X and UBL in the browser (texts_einvoice.py)
   XRechnung generator       German form that writes an XRechnung 3.0 (CII) file in the browser (texts_xrechnung.py)
+  delivery notes, receipts  generator pages of the kinds 'delivery' and 'receipt' (texts_delivery_receipt.py)
 
 and replaces the /fixbill/ entries of /sitemap.xml (other entries stay as they are).
 privacy.html, support.html and terms.html are hand-written and not touched (the stores link to them).
@@ -28,9 +29,10 @@ from texts_report import REPORT_PAGES  # noqa: E402
 from texts_handover import HANDOVER_PAGES  # noqa: E402
 from texts_einvoice import EINVOICE_PAGES  # noqa: E402
 from texts_xrechnung import XRECHNUNG_PAGES  # noqa: E402
+from texts_delivery_receipt import DOC_PAGES  # noqa: E402
 
 PAGES = [EN, EN_INVOICE, GB, GB_QUOTE, CS, CS_NABIDKA, SK_FAKTURA, SK_PONUKA, DE, DE_RECHNUNG, FR, FR_FACTURE, ES,
-         IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES + EINVOICE_PAGES + XRECHNUNG_PAGES
+         IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES + EINVOICE_PAGES + XRECHNUNG_PAGES + DOC_PAGES
 
 FIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(FIX)
@@ -41,7 +43,7 @@ AS_PT = '129332661'  # App Store Connect provider id: public, it only names the 
 GP = 'https://play.google.com/store/apps/details?id=com.deriverge.fixbill'
 MAIL = 'info@deriverge.com'
 LEGAL_DATE = '2026-10-06'
-ASSET_V = '4'  # bump when fixbill.css or gen.js changes
+ASSET_V = '5'  # bump when fixbill.css or gen.js changes
 EV_V = '2'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (viewer and XRechnung pages load them)
 XR_V = '1'  # bump when xrechnung-gen.js changes
 
@@ -373,7 +375,7 @@ def lang_page(L):
 def field(f, G):
     name, label, kind, ph, default, extra = f
     wide = kind == 'area' or name in ('s_name', 'b_name', 'start', 'terms', 's_extra', 'method', 'tax', 'notes',
-                                      'job', 'signer', 'prices', 'signer_c', 'result')
+                                      'job', 'signer', 'prices', 'signer_c', 'result', 'words')
     cls = ' class="w"' if wide else ''
     attrs = f'name="{name}" id="f-{name}" data-f data-label="{e(label)}"'
     if ph:
@@ -387,7 +389,7 @@ def field(f, G):
         return (f'<label class="w chk"><input type="checkbox" {attrs} value="1"{" checked" if default else ""}>'
                 f'{e(label)}</label>')
     if kind == 'text':
-        mode = ' inputmode="decimal"' if name == 'taxrate' else ''
+        mode = ' inputmode="decimal"' if name in ('taxrate', 'amount', 'balance') else ''
         ctl = f'<input type="text" {attrs} value="{e(default)}"{mode}>'
     elif kind == 'area':
         rows = 4 if name == 'work' else 3 if '\n' in (ph or default or '') or name == 'notes' else 2
@@ -410,7 +412,8 @@ def field(f, G):
 
 def report_html(P):
     """Job report form: fields, three line lists, a price switch and signature pads (gen.js, kind 'report').
-    The handover protocol (kind 'handover') uses the same parts: fields, line lists and signature pads."""
+    The handover protocol (kind 'handover'), the delivery note (kind 'delivery') and the payment receipt (kind
+    'receipt', no line list) use the same parts: fields, line lists and signature pads."""
     G = P['gen']
     U = G['ui']
     parts = []
@@ -452,9 +455,9 @@ def report_html(P):
                dates=['date'], sign=G['sign'], made=G['made'], doc=G['doc'],
                ui={k: U[k] for k in ('remove', 'resetAsk')}, lists=lists)
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
-    form_cls = 'no-prices' if G['kind'] == 'report' else 'res-' + G.get('result', 'ok')
+    form_cls = {'report': ' no-prices', 'handover': ' res-' + G.get('result', 'ok')}.get(G['kind'], '')
     return f'''  <section class="gen" id="gen" aria-label="{e(P["jump"])}">
-    <form class="gen-form {form_cls}" id="gen-form" autocomplete="off" novalidate>
+    <form class="gen-form{form_cls}" id="gen-form" autocomplete="off" novalidate>
 {chr(10).join(parts)}
       <div class="gen-actions">
         <button type="button" class="btn primary gen-print">{e(U["print"])}</button>
@@ -585,7 +588,7 @@ def gen_html(P):
         return viewer_html(P)
     if G['kind'] == 'xrechnung':
         return xrechnung_html(P)
-    if G['kind'] in ('report', 'handover'):
+    if G['kind'] in ('report', 'handover', 'delivery', 'receipt'):
         return report_html(P)
     U = G['ui']
     parts = []
@@ -628,7 +631,8 @@ def gen_html(P):
 
 
 def alternates_of(P):
-    """hreflang only inside a set of pages that are translations of each other (job reports, handover protocols)."""
+    """hreflang only inside a set of pages that are translations of each other (job reports, handover protocols,
+    delivery notes, payment receipts)."""
     group = P.get('hreflang_group')
     if not group:
         return []

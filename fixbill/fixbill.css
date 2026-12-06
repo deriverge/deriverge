@@ -263,6 +263,18 @@ footer p{margin:0 0 8px}
 .d-list th,.d-list td{text-align:left}
 .d-list .n{width:26px;color:#6B7280}
 
+/* delivery note and payment receipt */
+.d-sign .dt{padding-top:0}
+.d-items.blank td{height:28px}
+.d-amount .amt{min-height:30px}
+.d-amount{margin:4px 0 16px;padding:12px 14px;border:1px solid #D1D5DB;border-left:3px solid #111827;border-radius:4px;background:#F9FAFB}
+.d-amount h3{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-bottom:2px}
+.d-amount .amt{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.d-amount .words{margin-top:4px;font-style:italic}
+.d-amount .tax{margin-top:4px;color:#374151}
+.d-sign.one{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.d-sign.one section{grid-column:2}
+
 @media (max-width:900px){
   .gen{grid-template-columns:minmax(0,1fr)}
   .gen-side{position:static}
@@ -296,8 +308,10 @@ footer p{margin:0 0 8px}
   .d-parties{grid-template-columns:minmax(0,1fr);gap:12px}
   .d-items th:nth-child(3),.d-items td:nth-child(3){display:none}
   .report .d-items th:nth-child(3),.report .d-items td:nth-child(3),
-  .handover .d-items th:nth-child(3),.handover .d-items td:nth-child(3){display:table-cell}
+  .handover .d-items th:nth-child(3),.handover .d-items td:nth-child(3),
+  .delivery .d-items th:nth-child(3),.delivery .d-items td:nth-child(3){display:table-cell}
   .pads{grid-template-columns:minmax(0,1fr)}
+  .d-sign.one section{grid-column:1/-1}
 }
 @media print{
   /* Template pages print only the document: no JavaScript needed, works with Ctrl+P too. */
@@ -310,8 +324,9 @@ footer p{margin:0 0 8px}
   .tpl .gen-side{position:static}
   .tpl .paper{border:0;border-radius:0;box-shadow:none;padding:0;font-size:10pt}
   .ph{display:none}
-  .d-items tr,.d-sign,.d-pay,.d-tot,.d-confirm,.d-result{break-inside:avoid}
+  .d-items tr,.d-sign,.d-pay,.d-tot,.d-confirm,.d-result,.d-amount{break-inside:avoid}
   .d-confirm{break-after:avoid}
   .report .d-items th:nth-child(3),.report .d-items td:nth-child(3),
-  .handover .d-items th:nth-child(3),.handover .d-items td:nth-child(3){display:table-cell}
+  .handover .d-items th:nth-child(3),.handover .d-items td:nth-child(3),
+  .delivery .d-items th:nth-child(3),.delivery .d-items td:nth-child(3){display:table-cell}
 }

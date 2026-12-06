@@ -1,8 +1,11 @@
-/* Fixbill template generator: fills a quote, invoice, job report or handover protocol in the browser and prints
-   it (Save as PDF). Nothing is sent anywhere. The form is rendered by fixbill/_build/build.py, the page config sits
-   in #gen-cfg. Job reports (C.kind == 'report') have three line lists, an optional price switch and signature pads;
-   handover protocols (C.kind == 'handover') have a result choice, a defects list, a list of handed-over items and
-   the same pads. The signatures live only in this page and are never written to localStorage. */
+/* Fixbill template generator: fills a quote, invoice, job report, handover protocol, delivery note or payment
+   receipt in the browser and prints it (Save as PDF). Nothing is sent anywhere. The form is rendered by
+   fixbill/_build/build.py, the page config sits in #gen-cfg. Job reports (C.kind == 'report') have three line lists,
+   an optional price switch and signature pads; handover protocols (C.kind == 'handover') have a result choice, a
+   defects list, a list of handed-over items and the same pads. Delivery notes (C.kind == 'delivery') have one list
+   of goods without prices and a "received by" block with name, date and pad; payment receipts (C.kind == 'receipt')
+   have no lines, an amount with an optional amount in words typed by the visitor, the payment method and one pad.
+   The signatures live only in this page and are never written to localStorage. */
 (function () {
   'use strict';
   var cfgEl = document.getElementById('gen-cfg');
@@ -13,7 +16,9 @@
   var D = C.doc, U = C.ui;
   var REPORT = C.kind === 'report';
   var HANDOVER = C.kind === 'handover';
-  var LINES = REPORT || HANDOVER;  // lists of lines that may be empty, signature pads
+  var DELIVERY = C.kind === 'delivery';
+  var RECEIPT = C.kind === 'receipt';
+  var LINES = REPORT || HANDOVER || DELIVERY || RECEIPT;  // lists of lines that may be empty, signature pads
   var KEY = 'fixbill-gen:' + C.id;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -131,7 +136,7 @@
   }
   function drawLists() { LISTS.forEach(drawList); }
 
-  // ---- signature pads (job reports, handover protocols) ----
+  // ---- signature pads (job reports, handover protocols, delivery notes, receipts) ----
   // Strokes are kept as points relative to the pad (0..1), so the pad can be resized and the signature
   // exported at a fixed size. Plain canvas and pointer events, no library.
   var pads = {};
@@ -260,6 +265,7 @@
     try { return new Intl.NumberFormat(C.locale, { maximumFractionDigits: 3 }).format(x); }
     catch (e) { return String(x); }
   }
+  function pct() { return /^(en|it|pl)/.test(C.locale) ? '%' : ' %'; }
   function taxInfo() {
     var s = byName.tax;
     if (!s) return { rate: 0, none: true, note: '', label: D.tax };
@@ -321,7 +327,7 @@
     } else {
       var t = r2(net * tax.rate / 100);
       row(D.net, money(net));
-      row(tax.label + ' ' + qty(tax.rate) + (/^(en|it|pl)/.test(C.locale) ? '%' : ' %'), money(t));
+      row(tax.label + ' ' + qty(tax.rate) + pct(), money(t));
       row(D.total, money(r2(net + t)), 'big');
     }
     paper.appendChild(tot);
@@ -344,6 +350,7 @@
       box.appendChild(el('p', null, label));
       if (withPads && s[0] === 'cust' && val('signer')) box.appendChild(el('p', 'nm', val('signer')));
       if (withPads && s[0] === 'contr' && val('signer_c')) box.appendChild(el('p', 'nm', val('signer_c')));
+      if (withPads && s[0] === 'cust' && byName.rdate && val('rdate')) box.appendChild(el('p', 'dt', date('rdate')));
       sg.appendChild(box);
     });
     paper.appendChild(sg);
@@ -511,8 +518,76 @@
     return paper;
   }
 
+  // Delivery note: supplier, recipient, delivery date, the customer's order or reference, delivery address, the
+  // goods with quantity and unit (no prices), a note, the confirmation sentence and the "received by" block.
+  function renderDelivery() {
+    var paper = el('div', 'paper delivery');
+    head(paper);
+    ['oref', 'site'].forEach(function (k) { block(paper, k); });
+    LISTS.forEach(function (L) {
+      if (filled(L).length) { lineTable(paper, L, true); return; }
+      // No lines: empty rows to fill in by hand (a blank delivery note).
+      paper.appendChild(el('h3', 'd-sub', L.title));
+      var tbl = el('table', 'd-items d-list blank'), thead = el('thead'), tr = el('tr'), tb = el('tbody');
+      tr.appendChild(el('th', 'n', D.nr));
+      L.head.forEach(function (h) { tr.appendChild(el('th', null, h)); });
+      thead.appendChild(tr);
+      tbl.appendChild(thead);
+      for (var i = 0; i < 8; i++) {
+        var r = el('tr');
+        r.appendChild(el('td', 'n'));
+        L.cols.forEach(function () { r.appendChild(el('td')); });
+        tb.appendChild(r);
+      }
+      tbl.appendChild(tb);
+      paper.appendChild(tbl);
+    });
+    if (val('notes')) block(paper, 'notes');
+    if (val('confirm')) paper.appendChild(el('p', 'd-confirm', val('confirm')));
+    signBoxes(paper, 'd-sign rep', true);
+    return paper;
+  }
+
+  // Payment receipt: who received and who paid, the amount (with the amount in words exactly as typed), the tax
+  // contained in it where the page offers a tax choice, what the payment is for, method, place, remaining balance.
+  function renderReceipt() {
+    var paper = el('div', 'paper receipt');
+    head(paper);
+    var amount = num(val('amount'));
+    var box = el('div', 'd-amount');
+    box.appendChild(el('h3', null, D.amountH));
+    box.appendChild(val('amount') ? el('p', 'amt', money(amount)) : v('p', 'amt', 'amount'));
+    if (val('words')) box.appendChild(el('p', 'words', D.wordsL + ' ' + val('words')));
+    var tax = taxInfo();
+    if (byName.tax && !tax.none && val('amount')) {
+      var t = r2(amount * tax.rate / (100 + tax.rate));
+      box.appendChild(el('p', 'tax', D.taxIncl + ' ' + qty(tax.rate) + pct() + ' ' + tax.label + ': ' + money(t)));
+    }
+    if (tax.note) box.appendChild(el('p', 'tax', tax.note));
+    paper.appendChild(box);
+    block(paper, 'purpose', true);
+    var pay = el('dl', 'd-pay'), any = false;
+    ['method', 'place', 'balance'].forEach(function (k) {
+      var t = val(k);
+      if (!byName[k] || !t) return;
+      if (k === 'method') t = (D.pm && D.pm[t]) || t;
+      if (k === 'balance') t = money(num(t));
+      any = true;
+      var w = el('div');
+      w.appendChild(el('dt', null, byName[k].dataset.label));
+      w.appendChild(el('dd', null, t));
+      pay.appendChild(w);
+    });
+    if (any) paper.appendChild(pay);
+    if (val('notes')) block(paper, 'notes');
+    if (val('confirm')) paper.appendChild(el('p', 'd-confirm', val('confirm')));
+    signBoxes(paper, 'd-sign rep one', true);
+    return paper;
+  }
+
   function render() {
-    var paper = REPORT ? renderReport() : HANDOVER ? renderHandover() : renderDoc();
+    var paper = REPORT ? renderReport() : HANDOVER ? renderHandover() : DELIVERY ? renderDelivery() :
+      RECEIPT ? renderReceipt() : renderDoc();
     paper.appendChild(el('p', 'd-made', C.made));
     out.textContent = '';
     out.appendChild(paper);
