@@ -125,6 +125,18 @@ const LOC = { protocol: 'https:', hostname: 'tapkasa.deriverge.com', host: 'tapk
     let sw = '';
     try { T.setSheet({ step: 'acswitch', tok: 'x', user: { id: 'u2', email: evil } }); sw = T.acswitchSheet(); } catch (e) { sw = 'ERR ' + e.stack; }
     ok('jiný účet: tři možnosti, e-mail escapovaný', /data-ac="clean"/.test(sw) && /data-ac="merge"/.test(sw) && sw.indexOf('<img') < 0, sw);
+    // tombola v účtu uložená není: dokud běží, zařízení o svá data přijít nesmí
+    let sr = '', kept = null;
+    try {
+      T.st().raffle = { v: 1, id: 'r1', ev: 'e1', item: 'i1', name: 'Los', prizes: [{ id: 'p1', name: 'Dort', qty: 1 }], asg: [], ranges: [], wins: [], skips: [] };
+      T.setSheet({ step: 'acswitch', tok: 'x', user: { id: 'u2', email: 'a@b.cz' } });
+      sr = T.acswitchSheet();
+      T.cloudAction('clean');
+      kept = T.st().raffle && T.getSheet() && T.getSheet().step === 'acswitch';
+      T.st().raffle = null;
+    } catch (e) { sr = 'ERR ' + e.stack; }
+    ok('jiný účet s rozběhnutou tombolou: začít s daty účtu se nenabízí', !/data-ac="clean"/.test(sr) && /data-ac="merge"/.test(sr) && /data-ac="nomerge"/.test(sr), sr);
+    ok('jiný účet s rozběhnutou tombolou: ani přímá akce tombolu nesmaže', kept === true, kept);
     let rr = null;
     try { T.setSheet(null); T.render(); rr = true; } catch (e) { rr = e; }
     ok('vykreslení bez chyby', rr === true, rr && rr.stack);
