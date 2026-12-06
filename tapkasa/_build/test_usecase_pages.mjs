@@ -96,7 +96,7 @@ test(`${TUNED}: title, H1, FAQ for Bonkasse and TSE, still the German club page 
   assert.ok(h.includes('<title>Kassen-App für Vereinsfeste: kostenlos bis 10 Bons am Tag | Tapkasa</title>'));
   assert.ok(h.includes('<h1>Kassen-App für Vereine: kassieren beim Vereinsfest und Schulfest</h1>'));
   assert.ok(h.includes('<summary>Ist Tapkasa eine Bonkasse? Druckt die App Bons?</summary>'));
-  assert.ok(h.includes('<summary>Reicht eine Kasse ohne TSE für unser Vereinsfest?</summary>'));
+  assert.ok(h.includes('<summary>Hat Tapkasa eine TSE?</summary>'));
   const langs = alternates(h).map(a => a[0]).sort();
   assert.deepEqual(langs, ['cs', 'de', 'en', 'es', 'fr', 'it', 'pl', 'pt', 'sk', 'x-default']);
 });

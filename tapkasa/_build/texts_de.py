@@ -219,8 +219,8 @@ T = dict(
                  'Bons mit Nummer kann ein zweites Handy an der Ausgabe die Bestellungen mit Nummer zeigen und '
                  'vorlesen (Tapkasa Pro). Die Umsatzübersicht für den Kassenwart speichern Sie als PDF; sie ist kein '
                  'Kassenbeleg und keine Rechnung.'),
-                ('Reicht eine Kasse ohne TSE für unser Vereinsfest?',
-                 'Das beurteilt Tapkasa nicht. Tapkasa hat keine technische Sicherheitseinrichtung (TSE) und ist kein '
+                ('Hat Tapkasa eine TSE?',
+                 'Nein. Tapkasa hat keine technische Sicherheitseinrichtung (TSE) und ist kein '
                  'zertifiziertes Kassensystem. Ob Sie Tapkasa bei Ihrer Veranstaltung einsetzen können, etwa als '
                  'Rechenhilfe neben einer offenen Ladenkasse, klären Sie bitte mit Ihrer Steuerberatung oder dem '
                  'Finanzamt.'),

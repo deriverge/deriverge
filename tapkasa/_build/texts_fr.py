@@ -350,11 +350,9 @@ T = dict(
                  "<p>À la relève, on passe le téléphone : les notes restent dessus. Quand la buvette sert aussi à "
                  "manger, un téléphone peut encaisser pendant qu'un second, en Comptoir, affiche les commandes "
                  "numérotées en cuisine.</p>"
-                 "<p>Deux téléphones peuvent aussi encaisser tous les deux. Ils se relient avec le même code "
-                 "d'appairage et restent tous les deux en Caisse : les notes de chacun arrivent aussi sur l'autre. "
-                 "Le code se crée sur un appareil avec Tapkasa Pro ; l'autre le rejoint gratuitement, mais sans Pro il "
-                 "garde sa limite de 10 notes payées par jour. Deux iPhone ou deux téléphones Android se relient "
-                 "directement, sans internet. Un iPhone avec un Android a besoin d'une connexion.</p>"),
+                 "<p>Deux bénévoles peuvent aussi encaisser chacun sur son téléphone, avec la même carte saisie sur "
+                 "les deux. Chaque téléphone garde alors ses notes et sa recette : le soir, on additionne les deux "
+                 "bilans. La limite gratuite de 10 notes payées par jour compte séparément sur chaque téléphone.</p>"),
                 ('Gobelets consignés',
                  "<p>Le bouton « + Ajouter une consigne » crée deux articles : Consigne et Retour consigne. Le "
                  "gobelet rendu est déduit de la note et le bilan affiche à part les consignes encaissées et rendues, "

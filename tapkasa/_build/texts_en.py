@@ -354,11 +354,10 @@ T = dict(
                  'reader, mark the sale as Card so the totals stay right. Tapped something by mistake? A long press '
                  'takes it off.</p>'),
                 ('A second phone for a helper',
-                 '<p>When the line gets long, a helper can check out buyers on a second phone. Link the two phones '
-                 'with a pairing code and leave both set to Register: the sales from each phone also reach the other. '
-                 'The code is created on a phone with Tapkasa Pro. The helper’s phone joins for free, but without Pro '
-                 'it keeps its own limit of 10 paid sales a day. Two iPhones or two Android phones link directly with '
-                 'no internet; an iPhone and an Android phone need a connection.</p>'),
+                 '<p>When the line gets long, a helper can check out buyers on a second phone with Tapkasa on it. '
+                 'Set up the same cards on both phones the night before. Each phone keeps its own sales and its own '
+                 'total, so at the end of the day you add the two totals together. The free limit of 10 paid sales '
+                 'a day counts on each phone separately.</p>'),
                 ('Several families, one sale',
                  '<p>Tapkasa does not know who brought which item. What it does show, under What sold in Stats, is '
                  'every card with how many sold and for how much. So if each family’s things go on cards of their '
