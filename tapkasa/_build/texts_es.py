@@ -301,3 +301,85 @@ T = dict(
         ),
     ),
 )
+
+# Página del generador de papeletas de rifa (tapkasa/raffle-tickets.js). Palabras según las sugerencias de Google del
+# 7 de diciembre de 2026, ver RAFFLE-KEYWORDS.md. Misma estructura que texts_en.py.
+T['tickets'] = dict(
+    path='es/papeletas-rifa-para-imprimir/', card='Papeletas de rifa para imprimir',
+    title='Papeletas de rifa para imprimir gratis, numeradas y con matriz | Tapkasa',
+    desc='Papeletas de rifa gratis: escribe el nombre del evento, elige los números e imprime papeletas numeradas '
+         'con matriz, o guárdalas en PDF. A4 o Letter, en el navegador.',
+    h1='Papeletas de rifa para imprimir: numeradas y con matriz',
+    lede='Escribe el nombre de tu rifa, elige el primer y el último número e imprime. Cada papeleta lleva su propio '
+         'número y la matriz lo repite para el sorteo. Gratis, sin registro y sin que nada salga de tu navegador.',
+    rules='Antes de vender papeletas, consulta las normas locales sobre rifas.',
+    form=dict(
+        g_text='Texto de la papeleta', ev='Nombre del evento o de la rifa', org='Organizador (opcional)',
+        when='Fecha y lugar (opcional)', price='Precio de la papeleta (opcional)', g_no='Números',
+        **{'from': 'Primer número'}, to='Último número', prefix='Prefijo o letra de serie (opcional)',
+        pad='Todos los números con el mismo ancho (001, 002, 003)', g_layout='Diseño', layout='Papeletas por página',
+        layouts={5: '5 papeletas grandes por página', 10: '10 papeletas por página',
+                 20: '20 papeletas pequeñas por página'},
+        stub='Matriz con el mismo número', lines='Líneas para nombre y teléfono en la matriz',
+        blanks='Papeletas sin premio',
+        blanks_help='Para rifas en las que cada papeleta tiene premio o no: los números de arriba son las papeletas '
+                    'premiadas y las que no tienen premio se imprimen después. Para un sorteo normal, deja 0.',
+        print='Imprimir o guardar en PDF', reset='Volver al ejemplo',
+        noscript='El generador necesita JavaScript. Actívalo para crear tus papeletas.',
+        preview='Vista previa de la primera página',
+        preview_note='Sirve para A4 y US Letter. En el cuadro de impresión deja la escala al 100 %.'),
+    ex=dict(ev='Rifa solidaria de fin de curso', org='AMPA del colegio', when='18 de junio de 2027, patio del colegio',
+            price='Papeleta 1 €'),
+    ui=dict(no='N.º', name='Nombre', phone='Teléfono', blank='Sin premio', status='Papeletas: {n} · Páginas: {p}',
+            err_num='Escribe números enteros de 0 a 999999.',
+            err_range='El último número no puede ser menor que el primero.',
+            err_cap='Como máximo 2000 papeletas a la vez, incluidas las que no tienen premio. Imprime el resto en otra '
+                    'tanda, por ejemplo desde el 2001.'),
+    sections=[
+        ('Cómo imprimir y recortar las papeletas',
+         '<ul><li>Pulsa Imprimir o guardar en PDF. El navegador imprime en el papel elegido en el cuadro de '
+         'impresión, A4 o US Letter. Deja la escala al 100 % y desactiva Ajustar a la página.</li>'
+         '<li>Si quieres un archivo, elige Guardar como PDF como impresora. Podrás imprimirlo más tarde o llevarlo '
+         'a una copistería.</li>'
+         '<li>Recorta por las líneas discontinuas. La línea de puntos separa la matriz: dóblala varias veces antes '
+         'del evento y se arranca limpia.</li>'
+         '<li>Un papel más grueso (de 120 a 160 g/m²) se maneja mejor, y un color de papel distinto para cada día o '
+         'precio evita confusiones.</li>'
+         '<li>¿Más de 2000 papeletas? Imprímelas por tandas: del 1 al 2000 y luego del 2001 al 4000.</li></ul>'),
+        ('Papeletas de rifa con y sin premio',
+         '<p>Algunas rifas no tienen sorteo: quien compra abre la papeleta y ve al momento si tiene premio. Para eso, '
+         'escribe las papeletas premiadas como rango de números, por ejemplo del 1 al 60 para 60 premios, y el número '
+         'de papeletas sin premio, por ejemplo 440. Las papeletas sin premio llevan el nombre del evento y «Sin '
+         'premio» en lugar del número, y no tienen matriz. Recorta, dobla y mezcla bien todas las papeletas en una '
+         'caja o un bombo.</p>'),
+    ],
+    app=('Papeletas impresas y la rifa en Tapkasa',
+         '<p>Tapkasa es nuestra app de caja para puestos, fiestas del colegio y asociaciones. También lleva la rifa: '
+         'las papeletas se venden en la caja como cualquier otro artículo, Tapkasa saca los números ganadores premio '
+         'a premio y controla qué premios ya se han entregado. Tapkasa no imprime papeletas; las de papel salen de '
+         'esta página.</p>'
+         '<p>Venta en una sola caja: en Ajustes de la rifa, pon como primer número el primer número de tus papeletas '
+         'impresas. Tras cada pago, Tapkasa muestra los números de las papeletas vendidas y entregas las papeletas '
+         'con esos mismos números. Venta anticipada o en varias cajas: desactiva la numeración en Ajustes de la rifa '
+         'y, antes del sorteo, introduce los rangos vendidos, por ejemplo del 1 al 150 y del 301 al 342. Deja el '
+         'prefijo vacío si las papeletas deben llevar exactamente los números con los que trabaja Tapkasa.</p>'
+         '<p>%AVAIL% <a href="%RAFFLE%">Cómo funciona la rifa en Tapkasa</a></p>'),
+    faq=[
+        ('¿El generador de papeletas de rifa es gratis?',
+         'Sí. Sin registro y sin marca de agua. Las papeletas se crean en tu navegador y no se envía nada. El '
+         'formulario solo lo recuerda este navegador, así que puedes volver e imprimir más.'),
+        ('¿Cómo guardo las papeletas de rifa en PDF?',
+         'Pulsa Imprimir o guardar en PDF y elige Guardar como PDF como impresora en el cuadro de impresión (en '
+         'Windows también sirve Microsoft Print to PDF).'),
+        ('¿Las papeletas caben en A4 y en US Letter?',
+         'Sí. Cada página de papeletas mide 186 × 250 mm, así que cabe en A4 y en el formato americano Letter. Elige '
+         'el papel en el cuadro de impresión y deja la escala al 100 %. Ninguna papeleta queda partida entre dos '
+         'páginas.'),
+        ('¿Cuántas papeletas puedo imprimir a la vez?',
+         'Hasta 2000 papeletas por tanda, con números hasta el 999999. Para una rifa más grande, empieza la siguiente '
+         'tanda por el número siguiente. Con 20 papeletas pequeñas por página, del 1 al 1000 ocupa 50 páginas.'),
+        ('¿Puede el comprador escribir su nombre en la matriz?',
+         'Sí. Activa las líneas para nombre y teléfono y la matriz tendrá dos líneas para rellenar. Guarda las '
+         'matrices en una caja y sabrás a quién llamar si un ganador ya se ha ido.'),
+    ],
+)

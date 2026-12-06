@@ -300,3 +300,82 @@ T = dict(
         ),
     ),
 )
+
+# Strona generatora losów (tapkasa/raffle-tickets.js). Słowa według podpowiedzi Google z 7.12.2026, zob.
+# RAFFLE-KEYWORDS.md. Budowa jak w texts_en.py.
+T['tickets'] = dict(
+    path='pl/losy-na-loterie-do-druku/', card='Losy na loterię fantową do druku',
+    title='Losy na loterię fantową do druku: z numerami, PDF za darmo | Tapkasa',
+    desc='Losy na loterię fantową za darmo: wpisz nazwę imprezy, wybierz numery i wydrukuj numerowane losy '
+         'z odcinkiem albo zapisz je jako PDF. A4 i Letter, prosto w przeglądarce.',
+    h1='Losy na loterię fantową do druku: z numerami i odcinkiem',
+    lede='Wpisz nazwę loterii, wybierz pierwszy i ostatni numer i drukuj. Każdy los dostaje własny numer, a odcinek '
+         'powtarza go do losowania. Za darmo, bez rejestracji i nic nie opuszcza przeglądarki.',
+    rules='Przed sprzedażą losów sprawdź lokalne zasady dotyczące loterii fantowych.',
+    form=dict(
+        g_text='Tekst na losie', ev='Nazwa imprezy lub loterii', org='Organizator (opcjonalnie)',
+        when='Data i miejsce (opcjonalnie)', price='Cena losu (opcjonalnie)', g_no='Numery',
+        **{'from': 'Pierwszy numer'}, to='Ostatni numer', prefix='Prefiks lub litera serii (opcjonalnie)',
+        pad='Wszystkie numery tej samej długości (001, 002, 003)', g_layout='Układ', layout='Losów na stronę',
+        layouts={5: '5 dużych losów na stronę', 10: '10 losów na stronę', 20: '20 małych losów na stronę'},
+        stub='Odcinek z tym samym numerem', lines='Linie na imię i telefon na odcinku',
+        blanks='Puste losy (bez wygranej)',
+        blanks_help='Do loterii, w której każdy los wygrywa albo jest pusty: numery powyżej to losy wygrywające, '
+                    'a puste drukują się po nich. Przy zwykłym losowaniu zostaw 0.',
+        print='Drukuj lub zapisz jako PDF', reset='Wróć do przykładu',
+        noscript='Generator potrzebuje JavaScriptu. Włącz go, żeby przygotować losy.',
+        preview='Podgląd pierwszej strony',
+        preview_note='Pasuje na A4 i US Letter. W oknie drukowania zostaw skalę 100%.'),
+    ex=dict(ev='Loteria fantowa na festynie szkolnym', org='Rada Rodziców', when='5 czerwca 2027, boisko szkolne',
+            price='Cena losu 5 zł'),
+    ui=dict(no='nr', name='Imię', phone='Telefon', blank='Pusty los', status='Losy: {n} · Strony: {p}',
+            err_num='Wpisz liczby całkowite od 0 do 999999.',
+            err_range='Ostatni numer nie może być mniejszy niż pierwszy.',
+            err_cap='Najwyżej 2000 losów naraz, razem z pustymi. Resztę wydrukuj w kolejnej partii, na przykład '
+                    'od 2001.'),
+    sections=[
+        ('Jak wydrukować i pociąć losy',
+         '<ul><li>Kliknij Drukuj lub zapisz jako PDF. Przeglądarka drukuje na papierze wybranym w oknie drukowania, '
+         'A4 albo US Letter. Zostaw skalę 100% i wyłącz dopasowanie do strony.</li>'
+         '<li>Potrzebujesz pliku? Jako drukarkę wybierz Zapisz jako PDF. Wydrukujesz go później albo zaniesiesz do '
+         'punktu ksero.</li>'
+         '<li>Tnij wzdłuż linii przerywanych. Linia kropkowana oddziela odcinek: przegnij ją kilka razy przed '
+         'imprezą, a odcinek ładnie się oderwie.</li>'
+         '<li>Grubszy papier (120 do 160 g/m²) lepiej leży w dłoni, a inny kolor papieru na każdy wieczór lub cenę '
+         'losu zapobiega pomyłkom.</li>'
+         '<li>Potrzebujesz ponad 2000 losów? Drukuj partiami: 1 do 2000, potem 2001 do 4000.</li></ul>'),
+        ('Losy na loterię fantową z pustymi losami',
+         '<p>Na wielu loteriach fantowych nie ma losowania: kupujący rozwija los i od razu widzi, czy wygrał. Wtedy '
+         'wpisz losy wygrywające jako zakres numerów, na przykład 1 do 60 dla 60 fantów, oraz liczbę pustych losów, '
+         'na przykład 440. Puste losy mają nazwę imprezy i zamiast numeru napis „Pusty los”, bez odcinka. Wszystkie '
+         'losy potnij, złóż i dobrze wymieszaj w pudełku albo w bębnie.</p>'),
+    ],
+    app=('Wydrukowane losy a loteria w Tapkasie',
+         '<p>Tapkasa to nasza aplikacja kasowa na stoiska, festyny szkolne i imprezy stowarzyszeń. Prowadzi też '
+         'loterię fantową: losy sprzedaje się przy kasie jak każdą inną pozycję, Tapkasa losuje zwycięskie numery '
+         'nagroda po nagrodzie i pilnuje, które nagrody zostały już odebrane. Losów Tapkasa nie drukuje, papierowe '
+         'przygotujesz na tej stronie.</p>'
+         '<p>Sprzedaż przy jednej kasie: w Ustawieniach loterii ustaw pierwszy numer na pierwszy numer '
+         'wydrukowanych losów. Po każdej płatności Tapkasa pokazuje numery sprzedanych losów, a Ty wydajesz losy '
+         'z tymi samymi numerami. Sprzedaż wcześniej albo przy kilku kasach: wyłącz nadawanie numerów '
+         'w Ustawieniach loterii i przed losowaniem wpisz sprzedane zakresy numerów, na przykład 1 do 150 i 301 do '
+         '342. Zostaw prefiks pusty, jeśli losy mają mieć dokładnie te numery, z którymi pracuje Tapkasa.</p>'
+         '<p>%AVAIL% <a href="%RAFFLE%">Jak działa loteria fantowa w Tapkasie</a></p>'),
+    faq=[
+        ('Czy generator losów jest darmowy?',
+         'Tak. Bez rejestracji i bez znaku wodnego. Losy powstają w Twojej przeglądarce i nic nie jest wysyłane. '
+         'Formularz zapamiętuje tylko ta przeglądarka, więc możesz wrócić i dodrukować kolejne.'),
+        ('Jak zapisać losy jako PDF?',
+         'Kliknij Drukuj lub zapisz jako PDF i w oknie drukowania wybierz jako drukarkę Zapisz jako PDF (w Windows '
+         'działa też Microsoft Print to PDF).'),
+        ('Czy losy zmieszczą się na A4 i na Letter?',
+         'Tak. Każda strona losów ma 186 × 250 mm, więc mieści się na A4 i na amerykańskim formacie Letter. Papier '
+         'wybierz w oknie drukowania, a skalę zostaw na 100%. Żaden los nie jest dzielony na dwie strony.'),
+        ('Ile losów wydrukuję naraz?',
+         'Do 2000 losów w jednej partii, numery do 999999. Przy większej loterii zacznij kolejną partię od '
+         'następnego numeru. Przy 20 małych losach na stronę zakres 1 do 1000 zajmuje 50 stron.'),
+        ('Czy kupujący może wpisać na odcinku swoje imię?',
+         'Tak. Włącz linie na imię i telefon, a odcinek dostanie dwie linie do wypełnienia. Odcinki trzymaj '
+         'w pudełku, a będziesz wiedzieć, do kogo zadzwonić, gdy zwycięzca poszedł już do domu.'),
+    ],
+)

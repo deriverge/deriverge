@@ -296,3 +296,86 @@ T = dict(
         ),
     ),
 )
+
+# Página do gerador de bilhetes de rifa (tapkasa/raffle-tickets.js). Palavras segundo as sugestões do Google de
+# 7 de dezembro de 2026, ver RAFFLE-KEYWORDS.md. Mesma estrutura de texts_en.py. Português europeu, como as outras
+# páginas; «talão» serve em Portugal e no Brasil (onde também se diz «canhoto»).
+T['tickets'] = dict(
+    path='pt/bilhetes-de-rifa-para-imprimir/', card='Bilhetes de rifa para imprimir',
+    title='Bilhetes de rifa para imprimir grátis: numerados, com talão, PDF | Tapkasa',
+    desc='Rifa para imprimir grátis: escreva o nome do evento, escolha os números e imprima bilhetes numerados com '
+         'talão, ou guarde-os em PDF. A4 ou Letter, no navegador.',
+    h1='Rifa para imprimir: bilhetes numerados com talão destacável',
+    lede='Escreva o nome da rifa, escolha o primeiro e o último número e imprima. Cada bilhete tem o seu número e o '
+         'talão repete-o para o sorteio. Grátis, sem registo, e nada sai do seu navegador.',
+    rules='Antes de vender bilhetes, informe-se sobre as regras locais para rifas.',
+    form=dict(
+        g_text='Texto do bilhete', ev='Nome do evento ou da rifa', org='Organizador (opcional)',
+        when='Data e local (opcional)', price='Preço do bilhete (opcional)', g_no='Números',
+        **{'from': 'Primeiro número'}, to='Último número', prefix='Prefixo ou letra de série (opcional)',
+        pad='Todos os números com a mesma largura (001, 002, 003)', g_layout='Disposição',
+        layout='Bilhetes por página',
+        layouts={5: '5 bilhetes grandes por página', 10: '10 bilhetes por página',
+                 20: '20 bilhetes pequenos por página'},
+        stub='Talão destacável com o mesmo número', lines='Linhas para nome e telefone no talão',
+        blanks='Bilhetes sem prémio',
+        blanks_help='Para rifas em que cada bilhete tem prémio ou não: os números acima são os bilhetes premiados e '
+                    'os sem prémio imprimem-se a seguir. Para um sorteio normal, deixe 0.',
+        print='Imprimir ou guardar em PDF', reset='Voltar ao exemplo',
+        noscript='O gerador precisa de JavaScript. Ative-o para criar os bilhetes.',
+        preview='Pré-visualização da primeira página',
+        preview_note='Serve para A4 e US Letter. Na janela de impressão mantenha a escala a 100%.'),
+    ex=dict(ev='Rifa do arraial da escola', org='Associação de Pais', when='19 de junho de 2027, recreio da escola',
+            price='1 bilhete 1 €'),
+    ui=dict(no='N.º', name='Nome', phone='Telefone', blank='Sem prémio', status='Bilhetes: {n} · Páginas: {p}',
+            err_num='Introduza números inteiros de 0 a 999999.',
+            err_range='O último número não pode ser menor do que o primeiro.',
+            err_cap='No máximo 2000 bilhetes de cada vez, incluindo os sem prémio. Imprima o resto noutra vez, por '
+                    'exemplo a partir do 2001.'),
+    sections=[
+        ('Como imprimir e recortar os bilhetes',
+         '<ul><li>Clique em Imprimir ou guardar em PDF. O navegador imprime no papel escolhido na janela de '
+         'impressão, A4 ou US Letter. Mantenha a escala a 100% e desative Ajustar à página.</li>'
+         '<li>Para ter um ficheiro, escolha Guardar como PDF como impressora. Pode imprimi-lo mais tarde ou levá-lo '
+         'a uma reprografia.</li>'
+         '<li>Recorte pelas linhas tracejadas. A linha pontilhada separa o talão: dobre-a algumas vezes antes do '
+         'evento e destaca-se bem.</li>'
+         '<li>Papel mais grosso (120 a 160 g/m²) é mais fácil de manusear, e uma cor de papel diferente para cada dia '
+         'ou preço evita trocas.</li>'
+         '<li>Mais de 2000 bilhetes? Imprima por partes: de 1 a 2000 e depois de 2001 a 4000.</li></ul>'),
+        ('Bilhetes de rifa com e sem prémio',
+         '<p>Algumas rifas não têm sorteio: quem compra abre o bilhete e vê logo se ganhou. Para isso, introduza os '
+         'bilhetes premiados como intervalo de números, por exemplo de 1 a 60 para 60 prémios, e o número de '
+         'bilhetes sem prémio, por exemplo 440. Os bilhetes sem prémio levam o nome do evento e «Sem prémio» no lugar '
+         'do número, sem talão. Recorte, dobre e misture bem todos os bilhetes numa caixa ou numa tômbola.</p>'),
+    ],
+    app=('Bilhetes impressos e a rifa na Tapkasa',
+         '<p>A Tapkasa é a nossa app de caixa para bancas, festas da escola e associações. Também trata da rifa: os '
+         'bilhetes vendem-se na caixa como qualquer outro artigo, a Tapkasa sorteia os números vencedores prémio a '
+         'prémio e acompanha a entrega dos prémios. A Tapkasa não imprime bilhetes; os de papel saem desta '
+         'página.</p>'
+         '<p>Venda numa só caixa: nas Definições da rifa, acerte o primeiro número pelo primeiro número dos bilhetes '
+         'impressos. Depois de cada pagamento a Tapkasa mostra os números dos bilhetes vendidos e entrega os bilhetes '
+         'com os mesmos números. Venda antecipada ou em várias caixas: desative a numeração nas Definições da rifa e, '
+         'antes do sorteio, introduza os intervalos vendidos, por exemplo de 1 a 150 e de 301 a 342. Deixe o prefixo '
+         'vazio se os bilhetes devem ter exatamente os números com que a Tapkasa trabalha.</p>'
+         '<p>%AVAIL% <a href="%RAFFLE%">Como funciona a rifa na Tapkasa</a></p>'),
+    faq=[
+        ('O gerador de bilhetes de rifa é grátis?',
+         'Sim. Sem registo e sem marca de água. Os bilhetes são criados no seu navegador e nada é enviado. O '
+         'formulário fica guardado apenas neste navegador, para poder voltar e imprimir mais.'),
+        ('Como guardo os bilhetes de rifa em PDF?',
+         'Clique em Imprimir ou guardar em PDF e, na janela de impressão, escolha Guardar como PDF como impressora '
+         '(no Windows também funciona Microsoft Print to PDF).'),
+        ('Os bilhetes cabem em A4 e em US Letter?',
+         'Sim. Cada página de bilhetes mede 186 × 250 mm, por isso cabe em A4 e no formato americano Letter. Escolha '
+         'o papel na janela de impressão e mantenha a escala a 100%. Nenhum bilhete fica dividido entre duas '
+         'páginas.'),
+        ('Quantos bilhetes posso imprimir de cada vez?',
+         'Até 2000 bilhetes de cada vez, com números até 999999. Para uma rifa maior, comece a vez seguinte no '
+         'número seguinte. Com 20 bilhetes pequenos por página, de 1 a 1000 ocupa 50 páginas.'),
+        ('O comprador pode escrever o nome no talão?',
+         'Sim. Ative as linhas para nome e telefone e o talão fica com duas linhas para preencher. Guarde os talões '
+         'numa caixa e fica a saber a quem ligar se um vencedor já tiver ido embora.'),
+    ],
+)

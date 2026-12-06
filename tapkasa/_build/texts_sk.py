@@ -282,3 +282,81 @@ T = dict(
         ),
     ),
 )
+
+# Stránka generátora tombolových lístkov (tapkasa/raffle-tickets.js). Slová podľa našepkávača Googlu zo 7. 12. 2026
+# (hl=sk, gl=sk), pozri RAFFLE-KEYWORDS.md. Štruktúra ako v texts_en.py.
+T['tickets'] = dict(
+    path='sk/tombolove-listky/', card='Tombolové lístky na vytlačenie',
+    title='Tombolové lístky na vytlačenie zadarmo: číslované, PDF | Tapkasa',
+    desc='Lístky do tomboly zadarmo: napíšete názov akcie, zvolíte čísla a vytlačíte číslované lístky s ústrižkom, '
+         'alebo ich uložíte ako PDF. Na A4 aj Letter, priamo v prehliadači.',
+    h1='Tombolové lístky na vytlačenie: číslované, s ústrižkom, aj v PDF',
+    lede='Napíšte názov tomboly, zvoľte prvé a posledné číslo a tlačte. Každý lístok dostane svoje číslo a ústrižok '
+         'ho opakuje na žrebovanie. Zadarmo, bez registrácie a nič neopustí váš prehliadač.',
+    rules='Skôr než začnete lístky predávať, overte si miestne pravidlá pre tomboly.',
+    form=dict(
+        g_text='Text na lístku', ev='Názov akcie alebo tomboly', org='Organizátor (nepovinné)',
+        when='Dátum a miesto (nepovinné)', price='Cena lístka (nepovinné)', g_no='Čísla', **{'from': 'Prvé číslo'},
+        to='Posledné číslo', prefix='Predpona alebo písmeno série (nepovinné)',
+        pad='Všetky čísla rovnako dlhé (001, 002, 003)', g_layout='Rozloženie', layout='Lístkov na stranu',
+        layouts={5: '5 veľkých lístkov na stranu', 10: '10 lístkov na stranu', 20: '20 malých lístkov na stranu'},
+        stub='Ústrižok s rovnakým číslom', lines='Riadky na meno a telefón na ústrižku',
+        blanks='Nevýherné lístky (bez výhry)',
+        blanks_help='Pre tombolu, kde každý lístok buď vyhráva, alebo je prázdny: čísla vyššie sú výherné lístky '
+                    'a nevýherné sa vytlačia za nimi. Pre bežné žrebovanie nechajte 0.',
+        print='Vytlačiť alebo uložiť ako PDF', reset='Späť na ukážku',
+        noscript='Generátor potrebuje JavaScript. Zapnite ho a lístky si vytvoríte.',
+        preview='Náhľad prvej strany',
+        preview_note='Sedí na A4 aj US Letter. V okne tlače nechajte mierku 100 %.'),
+    ex=dict(ev='Tombola plesu rodičov', org='Rada rodičov pri základnej škole', when='23. januára 2027, kultúrny dom',
+            price='Cena lístka 1 €'),
+    ui=dict(no='č.', name='Meno', phone='Telefón', blank='Bez výhry', status='Lístkov: {n} · Strán: {p}',
+            err_num='Zadajte celé čísla od 0 do 999999.',
+            err_range='Posledné číslo nesmie byť menšie ako prvé.',
+            err_cap='Naraz najviac 2 000 lístkov aj s nevýhernými. Zvyšok vytlačte v ďalšom behu, napríklad od '
+                    'čísla 2001.'),
+    sections=[
+        ('Ako lístky vytlačiť a nastrihať',
+         '<ul><li>Kliknite na Vytlačiť alebo uložiť ako PDF. Prehliadač tlačí na papier zvolený v okne tlače, A4 '
+         'alebo US Letter. Mierku nechajte na 100 % a prispôsobenie strane vypnite.</li>'
+         '<li>Chcete súbor? Ako tlačiareň zvoľte Uložiť ako PDF. Vytlačíte ho neskôr, alebo ho zanesiete do '
+         'kopírovacieho centra.</li>'
+         '<li>Strihajte pozdĺž čiarkovaných čiar. Bodkovaná čiara oddeľuje ústrižok: keď ju pred akciou niekoľkokrát '
+         'prehnete, ústrižok sa pekne odtrhne.</li>'
+         '<li>Hrubší papier (120 až 160 g/m²) sa lepšie drží a iná farba papiera pre každý večer alebo cenu lístka '
+         'zabráni zámene.</li>'
+         '<li>Potrebujete viac ako 2 000 lístkov? Tlačte po častiach: 1 až 2000, potom 2001 až 4000.</li></ul>'),
+        ('Tombolové lístky s nevýhernými lístkami',
+         '<p>Niektoré tomboly sa zaobídu bez žrebovania: kupujúci lístok rozbalí a hneď vidí, či vyhral. Pre takú '
+         'tombolu zadajte výherné lístky ako rozsah čísel, napríklad 1 až 60 pre 60 cien, a počet nevýherných '
+         'lístkov, napríklad 440. Nevýherné lístky nesú názov akcie a namiesto čísla „Bez výhry“, ústrižok nemajú. '
+         'Všetky lístky nastrihajte, preložte a dobre premiešajte v krabici alebo v osudí.</p>'),
+    ],
+    app=('Vytlačené lístky a tombola v Tapkase',
+         '<p>Tapkasa je naša pokladničná aplikácia pre stánky, školské akcie a plesy. Vie aj tombolu: žreby predávate '
+         'na pokladni ako každú inú položku, Tapkasa žrebuje výherné čísla cenu po cene a stráži, ktoré ceny si už '
+         'niekto vyzdvihol. Lístky Tapkasa netlačí, tie papierové vám urobí táto stránka.</p>'
+         '<p>Predaj na jednej pokladni: v Nastavení tomboly nastavte prvé číslo na prvé číslo vytlačených lístkov. Po '
+         'každom zaplatení Tapkasa ukáže čísla predaných žrebov a vy podáte lístky s rovnakými číslami. Predaj vopred '
+         'alebo na viacerých pokladniciach: prideľovanie čísel v Nastavení tomboly vypnite a pred žrebovaním zadajte '
+         'predané rozsahy čísel, napríklad 1 až 150 a 301 až 342. Predponu nechajte prázdnu, ak majú lístky niesť '
+         'presne tie čísla, s ktorými pracuje Tapkasa.</p>'
+         '<p>%AVAIL% <a href="%RAFFLE%">Ako funguje tombola v Tapkase</a></p>'),
+    faq=[
+        ('Je generátor tombolových lístkov zadarmo?',
+         'Áno. Bez registrácie a bez vodoznaku. Lístky vznikajú vo vašom prehliadači a nič sa nikam nenahráva. '
+         'Formulár si pamätá len tento prehliadač, takže sa môžete vrátiť a dotlačiť ďalšie.'),
+        ('Ako uložím lístky do tomboly ako PDF?',
+         'Kliknite na Vytlačiť alebo uložiť ako PDF a v okne tlače zvoľte ako tlačiareň Uložiť ako PDF (vo Windows '
+         'funguje aj Microsoft Print to PDF).'),
+        ('Zmestia sa lístky na A4 aj na Letter?',
+         'Áno. Každá strana lístkov má 186 × 250 mm, takže sa zmestí na A4 aj na americký formát Letter. Papier '
+         'zvoľte v okne tlače a mierku nechajte na 100 %. Žiadny lístok sa nerozdelí na dve strany.'),
+        ('Koľko lístkov vytlačím naraz?',
+         'Až 2 000 lístkov v jednom behu, čísla až do 999999. Na väčšiu tombolu začnite ďalší beh ďalším '
+         'číslom. Pri 20 malých lístkoch na stranu zaberie 1 až 1000 spolu 50 strán.'),
+        ('Môže kupujúci napísať na ústrižok svoje meno?',
+         'Áno. Zapnite riadky na meno a telefón a ústrižok dostane dva riadky na vyplnenie. Ústrižky odložte do '
+         'krabice a budete vedieť, komu zavolať, keď výherca už odišiel domov.'),
+    ],
+)

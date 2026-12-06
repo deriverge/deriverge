@@ -384,3 +384,83 @@ T = dict(
         ),
     ),
 )
+
+# Raffle ticket generator page (tapkasa/raffle-tickets.js). Wording from Google suggestions of 7 December 2026, see
+# RAFFLE-KEYWORDS.md. `form` labels the fields, `ex` fills the example, `ui` goes to the script (printed on the tickets
+# and in messages), `app` explains how printed tickets fit the raffle in Tapkasa (%AVAIL% comes from build.py).
+T['tickets'] = dict(
+    path='printable-raffle-tickets.html', card='Printable raffle tickets with numbers',
+    title='Printable Raffle Tickets with Numbers: Free Generator (PDF) | Tapkasa',
+    desc='Free raffle ticket generator: type your event, pick the numbers and print numbered raffle tickets with '
+         'tear-off stubs, or save them as a PDF. A4 or US Letter, right in your browser.',
+    h1='Printable raffle tickets with numbers and tear-off stubs',
+    lede='Type the name of your raffle, choose the first and last number and print. Every ticket gets its own number, '
+         'and the stub repeats it for the draw. Free, no sign-up, and nothing leaves your browser.',
+    rules='Check the local rules for raffles before you sell tickets.',
+    form=dict(
+        g_text='Ticket text', ev='Event or raffle name', org='Organiser (optional)', when='Date and place (optional)',
+        price='Ticket price (optional)', g_no='Numbers', **{'from': 'First number'}, to='Last number',
+        prefix='Prefix or series letter (optional)', pad='Same width for every number (001, 002, 003)',
+        g_layout='Layout', layout='Tickets per page',
+        layouts={5: '5 large tickets per page', 10: '10 tickets per page', 20: '20 small tickets per page'},
+        stub='Tear-off stub with the same number', lines='Name and phone lines on the stub',
+        blanks='Blank tickets (no prize)',
+        blanks_help='For raffles where every ticket either wins or is a blank: the numbers above are the winning '
+                    'tickets, and the blanks are printed after them. Leave 0 for a normal draw.',
+        print='Print or save as PDF', reset='Back to the example',
+        noscript='The generator needs JavaScript. Turn it on to make your tickets.',
+        preview='Preview of the first page',
+        preview_note='Fits A4 and US Letter. In the print dialog keep the scale at 100% (Actual size).'),
+    ex=dict(ev='Spring Fair Raffle', org='Parent Teacher Association', when='March 20, 2027, school gym',
+            price='$2 a ticket, 3 for $5'),
+    ui=dict(no='No.', name='Name', phone='Phone', blank='No prize', status='Tickets: {n} · Pages: {p}',
+            err_num='Enter whole numbers from 0 to 999999.',
+            err_range='The last number must not be lower than the first.',
+            err_cap='At most 2,000 tickets at a time, blanks included. Print the rest in a second run, for example '
+                    'starting at 2001.'),
+    sections=[
+        ('How to print and cut the tickets',
+         '<ul><li>Click Print or save as PDF. The browser prints on the paper chosen in its print dialog, A4 or US '
+         'Letter. Keep the scale at 100% and switch off Fit to page.</li>'
+         '<li>To keep a file, choose Save as PDF as the printer. You can print it again later or take it to a copy '
+         'shop.</li>'
+         '<li>Cut along the dashed lines. The dotted line marks the stub: fold it back and forth a few times before '
+         'the event and it tears off cleanly.</li>'
+         '<li>Thicker paper (120 to 160 g/m²) is easier to handle, and a different paper colour for each night or '
+         'price keeps tickets from getting mixed up.</li>'
+         '<li>Need more than 2,000 tickets? Print them in runs: 1 to 2000, then 2001 to 4000.</li></ul>'),
+        ('Raffle tickets with blanks',
+         '<p>Some raffles do without a draw: the buyer unfolds the ticket and sees right away whether it wins. For '
+         'that, enter the winning tickets as the number range, for example 1 to 60 for 60 prizes, and the number of '
+         'blanks, for example 440. The blanks carry the name of your event and “No prize” instead of a number, and '
+         'they have no stub. Cut and fold all the tickets and mix them well in a box or a drum.</p>'),
+    ],
+    app=('Printed tickets and the raffle in Tapkasa',
+         '<p>Tapkasa is our cash register app for stalls, school events and club nights. It also runs the raffle: '
+         'you sell tickets at the till like any other item, Tapkasa draws the winning numbers prize by prize and keeps '
+         'track of which prizes have been collected. Tapkasa does not print tickets, so the paper ones come from '
+         'this page.</p>'
+         '<p>Selling at one till: in Raffle settings, set the first number to the first number on your printed '
+         'tickets. After each payment Tapkasa shows the numbers of the tickets sold, and you hand over the tickets '
+         'with the same numbers. Selling in advance or at several tills: turn numbering off in Raffle settings and '
+         'enter the number ranges you sold before the draw, for example 1 to 150 and 301 to 342. Leave the prefix '
+         'empty if the paper tickets should carry exactly the numbers Tapkasa works with.</p>'
+         '<p>%AVAIL% <a href="%RAFFLE%">How the raffle in Tapkasa works</a></p>'),
+    faq=[
+        ('Is the raffle ticket generator free?',
+         'Yes. There is no sign-up and no watermark. The tickets are made in your browser and nothing is uploaded. '
+         'Only this browser remembers the form, so you can come back and print more.'),
+        ('How do I save the raffle tickets as a PDF?',
+         'Click Print or save as PDF and choose Save as PDF as the printer in the print dialog (on Windows, '
+         'Microsoft Print to PDF works too).'),
+        ('Do the tickets fit A4 and US Letter paper?',
+         'Yes. Each page of tickets is 186 by 250 mm, which fits both A4 and US Letter. Pick the paper in the print '
+         'dialog and keep the scale at 100%. No ticket is split across two pages.'),
+        ('How many raffle tickets can I print at once?',
+         'Up to 2,000 tickets per run, with numbers up to 999999. For a bigger raffle, start the next run with the '
+         'next number. With 20 small tickets per page, tickets 1 to 1000 take 50 pages.'),
+        ('Can buyers write their name on the stub?',
+         'Yes. Switch on the name and phone lines and the stub gets two lines to fill in. Keep the stubs in a box and '
+         'you know whom to call if a winner has already gone home.'),
+    ],
+)

@@ -383,3 +383,88 @@ T = dict(
         ),
     ),
 )
+
+# Page du générateur de billets de tombola (tapkasa/raffle-tickets.js). Mots d'après les suggestions Google du
+# 7 décembre 2026, voir RAFFLE-KEYWORDS.md. Même structure que texts_en.py.
+T['tickets'] = dict(
+    path='fr/billets-de-tombola-a-imprimer/', card='Billets de tombola à imprimer',
+    title='Billets de tombola à imprimer gratuits, numérotés avec souche | Tapkasa',
+    desc="Billets de tombola gratuits : saisissez votre fête, choisissez les numéros et imprimez des billets numérotés "
+         "avec souche, ou enregistrez-les en PDF. A4 ou Letter, dans le navigateur.",
+    h1='Billets de tombola à imprimer, numérotés et avec souche',
+    lede="Saisissez le nom de votre tombola, choisissez le premier et le dernier numéro, puis imprimez. Chaque billet "
+         "a son propre numéro et la souche le reprend pour le tirage. Gratuit, sans inscription, et rien ne quitte "
+         "votre navigateur.",
+    rules="Renseignez-vous sur les règles locales des tombolas avant de vendre les billets.",
+    form=dict(
+        g_text='Texte du billet', ev='Nom de la fête ou de la tombola', org='Organisateur (facultatif)',
+        when='Date et lieu (facultatif)', price='Prix du billet (facultatif)', g_no='Numéros',
+        **{'from': 'Premier numéro'}, to='Dernier numéro', prefix='Préfixe ou lettre de série (facultatif)',
+        pad='Tous les numéros de même longueur (001, 002, 003)', g_layout='Mise en page', layout='Billets par page',
+        layouts={5: '5 grands billets par page', 10: '10 billets par page', 20: '20 petits billets par page'},
+        stub='Souche détachable avec le même numéro', lines='Lignes nom et téléphone sur la souche',
+        blanks='Billets perdants (sans lot)',
+        blanks_help="Pour une tombola où chaque billet gagne ou perd : les numéros ci-dessus sont les billets "
+                    "gagnants, les perdants s'impriment après. Laissez 0 pour un tirage classique.",
+        print='Imprimer ou enregistrer en PDF', reset="Revenir à l'exemple",
+        noscript='Le générateur a besoin de JavaScript. Activez-le pour créer vos billets.',
+        preview='Aperçu de la première page',
+        preview_note="Convient au A4 et au US Letter. Dans la fenêtre d'impression, gardez l'échelle à 100 %."),
+    ex=dict(ev='Tombola de la kermesse', org="Association des parents d'élèves", when="19 juin 2027, cour de l'école",
+            price='2 € le billet, 5 € les 3'),
+    ui=dict(no='N°', name='Nom', phone='Téléphone', blank='Pas de lot', status='Billets : {n} · Pages : {p}',
+            err_num='Saisissez des nombres entiers de 0 à 999999.',
+            err_range='Le dernier numéro ne peut pas être inférieur au premier.',
+            err_cap="2 000 billets au plus à la fois, perdants compris. Imprimez le reste en une deuxième fois, "
+                    "par exemple à partir de 2001."),
+    sections=[
+        ('Imprimer et découper les billets',
+         "<ul><li>Cliquez sur Imprimer ou enregistrer en PDF. Le navigateur imprime sur le papier choisi dans la "
+         "fenêtre d'impression, A4 ou US Letter. Gardez l'échelle à 100 % et désactivez l'ajustement à la "
+         "page.</li>"
+         "<li>Pour garder un fichier, choisissez Enregistrer au format PDF comme imprimante. Vous pourrez "
+         "l'imprimer plus tard ou le confier à une imprimerie de quartier.</li>"
+         "<li>Découpez le long des traits en tirets. La ligne en pointillés sépare la souche : pliez-la plusieurs "
+         "fois avant la fête et elle se détache proprement.</li>"
+         "<li>Un papier plus épais (120 à 160 g/m²) se tient mieux, et une couleur de papier par soirée ou par prix "
+         "de billet évite les mélanges.</li>"
+         "<li>Plus de 2 000 billets ? Imprimez en plusieurs fois : 1 à 2000, puis 2001 à 4000.</li></ul>"),
+        ('Billets de tombola avec billets perdants',
+         "<p>Certaines tombolas se passent de tirage : on déplie le billet et on voit tout de suite s'il gagne. Dans "
+         "ce cas, saisissez les billets gagnants comme plage de numéros, par exemple 1 à 60 pour 60 lots, et le "
+         "nombre de billets perdants, par exemple 440. Les perdants portent le nom de la fête et « Pas de lot » à la "
+         "place du numéro, sans souche. Découpez, pliez et mélangez bien tous les billets dans une boîte ou une "
+         "urne.</p>"),
+    ],
+    app=('Billets imprimés et tombola dans Tapkasa',
+         "<p>Tapkasa est notre application de caisse pour stands, kermesses et fêtes d'association. Elle gère aussi "
+         "la tombola : les billets se vendent à la caisse comme n'importe quel article, Tapkasa tire les numéros "
+         "gagnants lot par lot et suit la remise des lots. Tapkasa n'imprime pas de billets, ceux en papier se font "
+         "sur cette page.</p>"
+         "<p>Vente à une seule caisse : dans les Réglages de la tombola, réglez le premier numéro sur le premier "
+         "numéro de vos billets imprimés. Après chaque paiement, Tapkasa affiche les numéros des billets vendus et "
+         "vous remettez les billets portant les mêmes numéros. Vente à l'avance ou à plusieurs caisses : désactivez "
+         "la numérotation dans les Réglages de la tombola et, avant le tirage, saisissez les plages vendues, par "
+         "exemple 1 à 150 et 301 à 342. Laissez le préfixe vide si les billets doivent porter exactement les numéros "
+         "avec lesquels Tapkasa travaille.</p>"
+         '<p>%AVAIL% <a href="%RAFFLE%">Comment fonctionne la tombola dans Tapkasa</a></p>'),
+    faq=[
+        ('Le générateur de billets de tombola est-il gratuit ?',
+         "Oui. Sans inscription et sans filigrane. Les billets sont créés dans votre navigateur et rien n'est "
+         "envoyé. Seul ce navigateur garde le formulaire en mémoire, vous pouvez donc revenir en imprimer d'autres."),
+        ('Comment enregistrer les billets de tombola en PDF ?',
+         "Cliquez sur Imprimer ou enregistrer en PDF et choisissez Enregistrer au format PDF comme imprimante dans "
+         "la fenêtre d'impression (sous Windows, Microsoft Print to PDF fonctionne aussi)."),
+        ('Les billets tiennent-ils sur A4 et sur US Letter ?',
+         "Oui. Chaque page de billets mesure 186 × 250 mm et tient donc sur A4 comme sur le format américain Letter. "
+         "Choisissez le papier dans la fenêtre d'impression et gardez l'échelle à 100 %. Aucun billet n'est "
+         "coupé entre deux pages."),
+        ('Combien de billets puis-je imprimer à la fois ?',
+         "Jusqu'à 2 000 billets par impression, avec des numéros jusqu'à 999999. Pour une tombola plus grande, "
+         "commencez l'impression suivante au numéro suivant. Avec 20 petits billets par page, les billets 1 à 1000 "
+         "tiennent sur 50 pages."),
+        ('Les acheteurs peuvent-ils écrire leur nom sur la souche ?',
+         "Oui. Activez les lignes nom et téléphone et la souche reçoit deux lignes à remplir. Gardez les souches "
+         "dans une boîte : vous saurez qui appeler si un gagnant est déjà parti."),
+    ],
+)

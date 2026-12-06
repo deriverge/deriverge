@@ -332,3 +332,89 @@ T = dict(
         ),
     ),
 )
+
+# Seite des Tombola-Los-Generators (tapkasa/raffle-tickets.js). Wörter nach den Google-Vorschlägen vom 7. 12. 2026,
+# siehe RAFFLE-KEYWORDS.md. Aufbau wie in texts_en.py.
+T['tickets'] = dict(
+    path='de/tombola-lose-drucken/', card='Tombola-Lose drucken',
+    title='Tombola-Lose drucken: kostenlose Vorlage mit Nummern als PDF | Tapkasa',
+    desc='Tombola-Lose kostenlos selber drucken: Fest eintragen, Losnummern wählen, nummerierte Lose mit Abriss '
+         'drucken oder als PDF speichern. Auch Lose mit Nieten. A4 und Letter, im Browser.',
+    h1='Tombola-Lose selber drucken: nummeriert, mit Abriss, auch mit Nieten',
+    lede='Tragen Sie den Namen Ihrer Tombola ein, wählen Sie die erste und die letzte Losnummer und drucken Sie. Jedes '
+         'Los bekommt seine eigene Nummer, der Abriss wiederholt sie für die Ziehung. Kostenlos, ohne Anmeldung, und '
+         'nichts verlässt Ihren Browser.',
+    rules='Prüfen Sie vor dem Losverkauf die örtlichen Regeln für Tombolas.',
+    form=dict(
+        g_text='Text auf dem Los', ev='Fest oder Name der Tombola', org='Veranstalter (optional)',
+        when='Datum und Ort (optional)', price='Lospreis (optional)', g_no='Losnummern',
+        **{'from': 'Erste Nummer'}, to='Letzte Nummer', prefix='Präfix oder Serienbuchstabe (optional)',
+        pad='Alle Nummern gleich lang (001, 002, 003)', g_layout='Aufteilung', layout='Lose pro Seite',
+        layouts={5: '5 große Lose pro Seite', 10: '10 Lose pro Seite', 20: '20 kleine Lose pro Seite'},
+        stub='Abriss mit derselben Nummer', lines='Zeilen für Name und Telefon auf dem Abriss',
+        blanks='Nieten (Lose ohne Gewinn)',
+        blanks_help='Für Tombolas, bei denen jedes Los gewinnt oder eine Niete ist: Die Nummern oben sind die '
+                    'Gewinnlose, die Nieten werden danach gedruckt. Für eine normale Ziehung 0 lassen.',
+        print='Drucken oder als PDF speichern', reset='Zurück zum Beispiel',
+        noscript='Der Generator braucht JavaScript. Schalten Sie es ein, um Ihre Lose zu erstellen.',
+        preview='Vorschau der ersten Seite',
+        preview_note='Passt auf A4 und US Letter. Im Druckdialog die Skalierung auf 100 % lassen.'),
+    ex=dict(ev='Tombola beim Sommerfest', org='Förderverein der Grundschule', when='12. Juni 2027, Schulhof',
+            price='1 Los 1 €'),
+    ui=dict(no='Nr.', name='Name', phone='Telefon', blank='Niete', status='Lose: {n} · Seiten: {p}',
+            err_num='Bitte ganze Zahlen von 0 bis 999999 eingeben.',
+            err_range='Die letzte Nummer darf nicht kleiner sein als die erste.',
+            err_cap='Höchstens 2.000 Lose auf einmal, Nieten mitgezählt. Drucken Sie den Rest in einem zweiten '
+                    'Durchgang, etwa ab 2001.'),
+    sections=[
+        ('So drucken und schneiden Sie die Lose',
+         '<ul><li>Klicken Sie auf Drucken oder als PDF speichern. Der Browser druckt auf das Papier, das im '
+         'Druckdialog eingestellt ist, A4 oder US Letter. Lassen Sie die Skalierung auf 100 % und schalten Sie '
+         'An Seite anpassen aus.</li>'
+         '<li>Für eine Datei wählen Sie als Drucker Als PDF speichern. Die können Sie später drucken oder in den '
+         'Copyshop geben.</li>'
+         '<li>Schneiden Sie entlang der gestrichelten Linien. Die gepunktete Linie trennt den Abriss: Vor dem Fest '
+         'ein paarmal hin und her falzen, dann reißt er sauber ab.</li>'
+         '<li>Dickeres Papier (120 bis 160 g/m²) liegt besser in der Hand, und eine eigene Papierfarbe pro Abend '
+         'oder Lospreis verhindert Verwechslungen.</li>'
+         '<li>Mehr als 2.000 Lose? Drucken Sie in Durchgängen: 1 bis 2000, dann 2001 bis 4000.</li></ul>'),
+        ('Tombola-Lose mit Nieten',
+         '<p>Bei vielen Tombolas gibt es keine Ziehung: Wer ein Los öffnet, sieht sofort, ob es gewinnt. Dafür '
+         'tragen Sie die Gewinnlose als Nummernbereich ein, zum Beispiel 1 bis 60 für 60 Gewinne, und die Zahl der '
+         'Nieten, zum Beispiel 440. Die Nieten tragen den Namen Ihres Festes und statt einer Nummer das Wort '
+         '„Niete“, einen Abriss haben sie nicht. Schneiden und falten Sie alle Lose und mischen Sie sie gut in '
+         'einer Kiste oder Lostrommel.</p>'),
+    ],
+    app=('Gedruckte Lose und die Tombola in Tapkasa',
+         '<p>Tapkasa ist unsere Kassen-App für Stände, Schulfeste und Vereinsfeste. Sie kann auch Tombola: Sie '
+         'verkaufen Lose an der Kasse wie jeden anderen Artikel, Tapkasa zieht die Gewinnnummern Gewinn für Gewinn '
+         'und behält im Blick, welche Gewinne schon abgeholt sind. Lose druckt Tapkasa nicht, die auf Papier kommen '
+         'von dieser Seite.</p>'
+         '<p>Verkauf an einer Kasse: Stellen Sie in den Einstellungen der Tombola die erste Nummer auf die erste '
+         'Nummer Ihrer gedruckten Lose. Nach jedem Bezahlen zeigt Tapkasa die Nummern der verkauften Lose, und Sie '
+         'geben die Lose mit denselben Nummern aus. Vorverkauf oder mehrere Kassen: Schalten Sie die Vergabe in den '
+         'Einstellungen der Tombola aus und geben Sie vor der Ziehung die verkauften Nummernbereiche ein, zum '
+         'Beispiel 1 bis 150 und 301 bis 342. Lassen Sie das Präfix leer, wenn die Lose genau die Nummern tragen '
+         'sollen, mit denen Tapkasa arbeitet.</p>'
+         '<p>%AVAIL% <a href="%RAFFLE%">So funktioniert die Tombola in Tapkasa</a></p>'),
+    faq=[
+        ('Ist der Generator für Tombola-Lose kostenlos?',
+         'Ja. Ohne Anmeldung und ohne Wasserzeichen. Die Lose entstehen in Ihrem Browser, hochgeladen wird nichts. '
+         'Das Formular merkt sich nur dieser Browser, so können Sie später weitere Lose nachdrucken.'),
+        ('Wie speichere ich die Tombola-Lose als PDF?',
+         'Klicken Sie auf Drucken oder als PDF speichern und wählen Sie im Druckdialog als Drucker Als PDF speichern '
+         '(unter Windows geht auch Microsoft Print to PDF).'),
+        ('Passen die Lose auf A4 und US Letter?',
+         'Ja. Jede Seite mit Losen misst 186 × 250 mm und passt damit auf A4 und auf das amerikanische Letter. Wählen '
+         'Sie das Papier im Druckdialog und lassen Sie die Skalierung auf 100 %. Kein Los wird auf zwei Seiten '
+         'geteilt.'),
+        ('Wie viele Lose kann ich auf einmal drucken?',
+         'Bis zu 2.000 Lose pro Durchgang, Nummern bis 999999. Für eine größere Tombola beginnen Sie den nächsten '
+         'Durchgang mit der nächsten Nummer. Mit 20 kleinen Losen pro Seite brauchen die Lose 1 bis 1000 genau 50 '
+         'Seiten.'),
+        ('Kann der Käufer seinen Namen auf den Abriss schreiben?',
+         'Ja. Schalten Sie die Zeilen für Name und Telefon ein, dann hat der Abriss zwei Zeilen zum Ausfüllen. '
+         'Sammeln Sie die Abrisse in einer Kiste, dann wissen Sie, wen Sie anrufen, wenn ein Gewinner schon gegangen '
+         'ist.'),
+    ],
+)

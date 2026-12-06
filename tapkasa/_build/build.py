@@ -28,6 +28,7 @@ AS_PT = '129332661'  # App Store Connect provider id: public, it only names the 
 GP = 'https://play.google.com/store/apps/details?id=com.deriverge.tapkasa'
 MAIL = 'info@deriverge.com'
 ASSET_V = '1'  # bump when landing.css or landing.js change: the app's service worker caches same-folder files
+TICKETS_V = '1'  # the same for raffle-tickets.css and raffle-tickets.js (only the ticket generator pages load them)
 LEGAL_DATE = '2026-09-07'
 CODES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'it', 'es', 'pt']
 # Screenshots per language: the first three store screenshots of that language (738x1600 WebP, shown at 369x800),
@@ -142,7 +143,7 @@ def fr_spaces(obj):
             obj = obj.replace(a, b)
         return obj
     if isinstance(obj, dict):
-        return {k: (v if k in ('path', 'html_lang', 'hreflang', 'og_locale', 'gp_badge') else fr_spaces(v))
+        return {k: (v if k in ('path', 'html_lang', 'hreflang', 'og_locale', 'gp_badge', 'locale') else fr_spaces(v))
                 for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
         return type(obj)(fr_spaces(v) for v in obj)
@@ -161,10 +162,13 @@ def fill(obj, token, value):
     return obj
 
 
+# One availability sentence per language, used by the raffle pages and the raffle ticket generator pages alike.
+AVAIL_NOW = {c: RAFFLE_AVAIL[c][1 if RAFFLE_IN_STORES else (2 if RAFFLE_ON_PLAY else 0)] for c in CODES}
 for _c in CODES:
+    if 'tickets' in LANGS[_c]:
+        LANGS[_c]['tickets'] = fill(LANGS[_c]['tickets'], '%AVAIL%', AVAIL_NOW[_c])
     if 'raffle' in LANGS[_c]['pages']:
-        LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%AVAIL%',
-                                            RAFFLE_AVAIL[_c][1 if RAFFLE_IN_STORES else (2 if RAFFLE_ON_PLAY else 0)])
+        LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%AVAIL%', AVAIL_NOW[_c])
         LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%RAFFLE_SHOT%', RAFFLE_SHOT[_c])
         if not os.path.exists(os.path.join(TAP, RAFFLE_SHOT[_c])):
             raise SystemExit(f'missing tapkasa/{RAFFLE_SHOT[_c]}')
@@ -282,6 +286,8 @@ def page(code, topic):
     faq_html = '\n'.join(f'    <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     more = '\n'.join(f'    <li><a href="{href(L["pages"][t]["path"])}">{e(L["pages"][t]["card"])}</a></li>'
                      for t in TOPICS if t in L['pages'] and t != topic)
+    if topic == 'raffle' and 'tickets' in L:  # the raffle page leads to the printable tickets of its language
+        more = f'    <li><a href="{href(L["tickets"]["path"])}">{e(L["tickets"]["card"])}</a></li>\n' + more
     anchor = '#' + code
     foot_langs = ' &middot; '.join(
         f'<a href="{href(LANGS[c]["pages"]["stall"]["path"])}" lang="{LANGS[c]["html_lang"]}" '
@@ -396,6 +402,187 @@ def page(code, topic):
 '''
 
 
+def tickets_page(code):
+    """The raffle ticket generator of one language: the tool first (form, preview of the first sheet, print), then
+    printing tips, how the tickets fit the raffle in Tapkasa, FAQ. The script and its CSS are shared by all languages;
+    the strings it needs come from texts_<lang>.py (T['tickets']) as JSON in #rt-cfg."""
+    L = LANGS[code]
+    P = L['tickets']
+    F, X = P['form'], P['ex']
+    u = url(P['path'])
+    home = L['pages']['stall']
+    raffle = L['pages']['raffle']
+    campaign = f'tapkasa-{code}-tickets'
+    alts = [(LANGS[c]['hreflang'], url(LANGS[c]['tickets']['path'])) for c in CODES]
+    alts.append(('x-default', url(LANGS['en']['tickets']['path'])))
+    alt_html = ''.join(f'\n<link rel="alternate" hreflang="{h}" href="{x}">' for h, x in alts)
+    items = []
+    for c in CODES:
+        M = LANGS[c]
+        if c == code:
+            items.append(f'<li><strong aria-current="page">{e(M["name"])}</strong></li>')
+        else:
+            items.append(f'<li><a href="{href(M["tickets"]["path"])}" lang="{M["html_lang"]}" '
+                         f'hreflang="{M["hreflang"]}">{e(M["name"])}</a></li>')
+    menu = (f'<nav aria-label="{e(L["menu"])}"><details class="lang"><summary aria-label="{e(L["menu"])}: '
+            f'{e(L["name"])}">{e(L["name"])}</summary><ul>{"".join(items)}</ul></details></nav>')
+    faq = list(P['faq'])
+    data = [
+        {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': P['card'], 'url': u,
+         'inLanguage': L['hreflang'], 'description': P['desc'], 'applicationCategory': 'UtilitiesApplication',
+         'operatingSystem': 'Any (web browser)', 'browserRequirements': 'Requires JavaScript', 'isAccessibleForFree': True,
+         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': L['currency']},
+         'publisher': {'@type': 'Organization', 'name': 'deriverge s.r.o.', 'url': SITE + '/'}},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': L['hreflang'], 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Tapkasa', 'item': url(home['path'])},
+            {'@type': 'ListItem', 'position': 2, 'name': raffle['card'], 'item': url(raffle['path'])},
+            {'@type': 'ListItem', 'position': 3, 'name': P['card'], 'item': u}]},
+    ]
+    cfg = {'lang': code, 'locale': L['og_locale'].replace('_', '-'), 'ui': P['ui']}
+    cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
+
+    def text(name, label, value, maxlength, extra=''):
+        return (f'<label>{e(label)}<input type="text" name="{name}" value="{e(value)}" maxlength="{maxlength}"'
+                f'{extra}></label>')
+
+    def number(name, label, value):
+        return (f'<label>{e(label)}<input type="number" name="{name}" value="{value}" min="0" max="999999" step="1" '
+                f'inputmode="numeric"></label>')
+
+    def check(name, label, on=True):
+        return (f'<label class="rt-check"><input type="checkbox" name="{name}"{" checked" if on else ""}>'
+                f'<span>{e(label)}</span></label>')
+
+    layouts = ''.join(f'<option value="{n}"{" selected" if n == 10 else ""}>{e(F["layouts"][n])}</option>'
+                      for n in (5, 10, 20))
+    form = f"""<form id="rt-form" class="rt-form" autocomplete="off">
+      <fieldset><legend>{e(F["g_text"])}</legend>
+        {text("ev", F["ev"], X["ev"], 80)}
+        {text("org", F["org"], X["org"], 80)}
+        {text("when", F["when"], X["when"], 80)}
+        {text("price", F["price"], X["price"], 60)}
+      </fieldset>
+      <fieldset><legend>{e(F["g_no"])}</legend>
+        <div class="rt-row">{number("from", F["from"], 1)}{number("to", F["to"], 200)}</div>
+        {text("prefix", F["prefix"], "", 6)}
+        {check("pad", F["pad"])}
+      </fieldset>
+      <fieldset><legend>{e(F["g_layout"])}</legend>
+        <label>{e(F["layout"])}<select name="layout">{layouts}</select></label>
+        {check("stub", F["stub"])}
+        {check("lines", F["lines"])}
+        {number("blanks", F["blanks"], 0)}
+        <p class="rt-help">{e(F["blanks_help"])}</p>
+      </fieldset>
+      <div class="rt-actions"><button type="button" class="btn primary" id="rt-printbtn">{e(F["print"])}</button><button type="button" class="btn" id="rt-reset">{e(F["reset"])}</button></div>
+      <p id="rt-status" class="rt-status" role="status" aria-live="polite"></p>
+      <noscript><p class="rt-status rt-err">{e(F["noscript"])}</p></noscript>
+    </form>"""
+    sections = '\n'.join(f'    <h2>{e(h)}</h2>\n    {body}' for h, body in P['sections'])
+    app_h, app_body = P['app']
+    app_body = app_body.replace('%RAFFLE%', href(raffle['path']))
+    faq_html = '\n'.join(f'    <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    more_t = [t for t in TOPICS if t in L['pages'] and t != 'raffle']
+    more = '\n'.join([f'    <li><a href="{href(raffle["path"])}">{e(raffle["card"])}</a></li>'] +
+                     [f'    <li><a href="{href(L["pages"][t]["path"])}">{e(L["pages"][t]["card"])}</a></li>'
+                      for t in more_t])
+    anchor = '#' + code
+    foot_langs = ' &middot; '.join(
+        f'<a href="{href(LANGS[c]["pages"]["stall"]["path"])}" lang="{LANGS[c]["html_lang"]}" '
+        f'hreflang="{LANGS[c]["hreflang"]}">{e(LANGS[c]["name"])}</a>' for c in CODES if c != code)
+    return f'''<!DOCTYPE html>
+<html lang="{L["html_lang"]}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(P["title"])}</title>
+<meta name="description" content="{e(P["desc"])}">
+<link rel="canonical" href="{u}">{alt_html}
+<link rel="icon" type="image/png" sizes="192x192" href="/tapkasa/icon-192.png">
+<link rel="apple-touch-icon" href="/tapkasa/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6807075649, affiliate-data={e(as_campaign(campaign + "-banner"))}">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapkasa">
+<meta property="og:title" content="{e(P["h1"])}">
+<meta property="og:description" content="{e(P["desc"])}">
+<meta property="og:url" content="{u}">
+<meta property="og:image" content="{BASE}og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Tapkasa">
+<meta property="og:locale" content="{L["og_locale"]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/tapkasa/landing.css?v={ASSET_V}">
+<link rel="stylesheet" href="/tapkasa/raffle-tickets.css?v={TICKETS_V}">
+{OS_JS}
+<script src="/tapkasa/landing.js?v={ASSET_V}" defer></script>
+<script src="/tapkasa/raffle-tickets.js?v={TICKETS_V}" defer></script>
+{ld(data)}
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="{href(home["path"])}"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Tapkasa</b><small>{e(L["brand_sub"])}</small></span></a>
+    {menu}
+  </header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{href(home["path"])}">Tapkasa</a> &rsaquo; <a href="{href(raffle["path"])}">{e(raffle["card"])}</a> &rsaquo; <span>{e(P["card"])}</span></nav>
+  <h1>{e(P["h1"])}</h1>
+  <p class="lede rt-intro">{e(P["lede"])}</p>
+  <p class="note">{e(P["rules"])}</p>
+  <div class="rt-tool">
+    {form}
+    <div class="rt-side">
+      <h2>{e(F["preview"])}</h2>
+      <p class="note">{e(F["preview_note"])}</p>
+      <div id="rt-preview" class="rt-preview"></div>
+    </div>
+  </div>
+  <script type="application/json" id="rt-cfg">{cfg_json}</script>
+
+  <article class="prose">
+{sections}
+  </article>
+
+  <section class="cta">
+    <h2>{e(app_h)}</h2>
+    <div class="prose">{app_body}</div>
+    {get_block(L, campaign)}
+    <p class="note">{e(L["note"])}</p>
+  </section>
+
+  <h2>{e(L["h_faq"])}</h2>
+  <div class="faq">
+{faq_html}
+  </div>
+
+  <section class="cta">
+    <h2>{e(L["cta_h"])}</h2>
+    {get_block(L, campaign + '-cta')}
+    <p class="note">{e(L["note"])}</p>
+  </section>
+
+  <h2>{e(L["h_more"])}</h2>
+  <ul class="more">
+{more}
+  </ul>
+</main>
+  <footer>
+    <p><a href="/tapkasa/support.html{anchor}">{e(L["f_support"])}</a> &middot; <a href="/tapkasa/privacy.html{anchor}">{e(L["f_privacy"])}</a> &middot; <a href="/tapkasa/terms.html{anchor}">{e(L["f_terms"])}</a> &middot; <a href="/tapkasa/">{e(L["f_app"])}</a></p>
+    <p>{e(L["f_langs"])}: {foot_langs}</p>
+    <p>{e(L["f_operator"])}: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
+  </footer>
+</div>
+<div id="rt-print"></div>
+<div class="sticky"><span><b>Tapkasa</b><small>{e(L["sticky"])}</small></span><a class="btn primary" href="{e(gp_link(campaign + "-bar"))}">Google Play</a></div>
+</body>
+</html>
+'''
+
+
 def update_sitemap(today):
     p = os.path.join(ROOT, 'sitemap.xml')
     xml = open(p, encoding='utf-8').read()
@@ -419,6 +606,13 @@ def update_sitemap(today):
                     else '0.8' if topic in ('stall', 'xmas', 'eet') else '0.7')
             blocks.append(f'  <url>\n    <loc>{url(LANGS[c]["pages"][topic]["path"])}</loc>\n    <lastmod>{today}</lastmod>\n'
                           f'    <priority>{prio}</priority>{alt}\n  </url>\n')
+    have = [c for c in CODES if 'tickets' in LANGS[c]]
+    alt = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{LANGS[c]["hreflang"]}" '
+                  f'href="{url(LANGS[c]["tickets"]["path"])}"/>' for c in have)
+    alt += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url(LANGS["en"]["tickets"]["path"])}"/>'
+    for c in have:
+        blocks.append(f'  <url>\n    <loc>{url(LANGS[c]["tickets"]["path"])}</loc>\n    <lastmod>{today}</lastmod>\n'
+                      f'    <priority>0.7</priority>{alt}\n  </url>\n')
     blocks.append(f'  <url><loc>{BASE}</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>\n')
     for name, prio in (('support', '0.5'), ('privacy', '0.3'), ('terms', '0.3')):
         blocks.append(f'  <url><loc>{BASE}{name}.html</loc><lastmod>{LEGAL_DATE}</lastmod>'
@@ -455,6 +649,13 @@ def main():
                 seen[P[k]] = f'{code}/{topic}'
             rel = P['path'] + ('index.html' if P['path'].endswith('/') else '')
             write(rel, page(code, topic))
+    for code in CODES:
+        P = LANGS[code]['tickets']
+        for k in ('title', 'desc'):
+            if P[k] in seen:
+                raise SystemExit(f'duplicate {k}: {code}/tickets and {seen[P[k]]}')
+            seen[P[k]] = f'{code}/tickets'
+        write(P['path'] + ('index.html' if P['path'].endswith('/') else ''), tickets_page(code))
     update_sitemap(dt.date.today().isoformat())
     print('sitemap.xml updated')
 

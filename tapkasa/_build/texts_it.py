@@ -304,3 +304,86 @@ T = dict(
         ),
     ),
 )
+
+# Pagina del generatore di biglietti della lotteria (tapkasa/raffle-tickets.js). Parole secondo i suggerimenti di
+# Google del 7 dicembre 2026, vedi RAFFLE-KEYWORDS.md. Stessa struttura di texts_en.py.
+T['tickets'] = dict(
+    path='it/biglietti-lotteria-da-stampare/', card='Biglietti della lotteria da stampare',
+    title='Biglietti lotteria da stampare gratis: numerati, con matrice, PDF | Tapkasa',
+    desc='Biglietti della lotteria gratis: scrivi il nome della festa, scegli i numeri e stampa biglietti numerati '
+         'con matrice, oppure salvali in PDF. A4 o Letter, nel browser.',
+    h1='Biglietti della lotteria da stampare: numerati e con matrice',
+    lede="Scrivi il nome della lotteria, scegli il primo e l'ultimo numero e stampa. Ogni biglietto ha il suo numero "
+         "e la matrice lo ripete per l'estrazione. Gratis, senza registrazione, e niente esce dal tuo browser.",
+    rules='Prima di vendere i biglietti verifica le regole locali sulle lotterie.',
+    form=dict(
+        g_text='Testo del biglietto', ev='Nome della festa o della lotteria', org='Organizzatore (facoltativo)',
+        when='Data e luogo (facoltativo)', price='Prezzo del biglietto (facoltativo)', g_no='Numeri',
+        **{'from': 'Primo numero'}, to='Ultimo numero', prefix='Prefisso o lettera di serie (facoltativo)',
+        pad='Tutti i numeri della stessa lunghezza (001, 002, 003)', g_layout='Impaginazione',
+        layout='Biglietti per pagina',
+        layouts={5: '5 biglietti grandi per pagina', 10: '10 biglietti per pagina',
+                 20: '20 biglietti piccoli per pagina'},
+        stub='Matrice staccabile con lo stesso numero', lines='Righe per nome e telefono sulla matrice',
+        blanks='Biglietti non vincenti',
+        blanks_help="Per lotterie in cui ogni biglietto vince oppure no: i numeri sopra sono i biglietti vincenti, "
+                    "quelli non vincenti si stampano dopo. Per un'estrazione normale lascia 0.",
+        print='Stampa o salva in PDF', reset="Torna all'esempio",
+        noscript='Il generatore ha bisogno di JavaScript. Attivalo per creare i biglietti.',
+        preview='Anteprima della prima pagina',
+        preview_note='Va bene per A4 e US Letter. Nella finestra di stampa lascia la scala al 100%.'),
+    ex=dict(ev='Lotteria della festa di primavera', org='Associazione genitori', when='23 maggio 2027, oratorio',
+            price='1 biglietto 2 €'),
+    ui=dict(no='N.', name='Nome', phone='Telefono', blank='Non vincente', status='Biglietti: {n} · Pagine: {p}',
+            err_num='Inserisci numeri interi da 0 a 999999.',
+            err_range="L'ultimo numero non può essere minore del primo.",
+            err_cap='Al massimo 2.000 biglietti alla volta, compresi i non vincenti. Stampa il resto in un secondo '
+                    'giro, per esempio dal 2001.'),
+    sections=[
+        ('Come stampare e ritagliare i biglietti',
+         "<ul><li>Clicca su Stampa o salva in PDF. Il browser stampa sulla carta scelta nella finestra di stampa, A4 "
+         "o US Letter. Lascia la scala al 100% e disattiva Adatta alla pagina.</li>"
+         "<li>Per avere un file scegli Salva come PDF come stampante. Puoi stamparlo più tardi o portarlo in "
+         "copisteria.</li>"
+         "<li>Ritaglia lungo le linee tratteggiate. La linea a puntini separa la matrice: piegala avanti e indietro "
+         "qualche volta prima della festa e si stacca bene.</li>"
+         "<li>Una carta più spessa (da 120 a 160 g/m²) si maneggia meglio, e un colore di carta diverso per ogni "
+         "serata o prezzo evita confusioni.</li>"
+         "<li>Più di 2.000 biglietti? Stampali in più giri: da 1 a 2000, poi da 2001 a 4000.</li></ul>"),
+        ('Biglietti della lotteria con biglietti non vincenti',
+         "<p>Alcune lotterie, come molte pesche di beneficenza, non hanno estrazione: chi compra apre il biglietto e "
+         "vede subito se ha vinto. In questo caso inserisci i biglietti vincenti come intervallo di numeri, per "
+         "esempio da 1 a 60 per 60 premi, e il numero di biglietti non vincenti, per esempio 440. I non vincenti "
+         "riportano il nome della festa e «Non vincente» al posto del numero, senza matrice. Ritaglia, piega e "
+         "mescola bene tutti i biglietti in una scatola o in un'urna.</p>"),
+    ],
+    app=('Biglietti stampati e la lotteria in Tapkasa',
+         "<p>Tapkasa è la nostra app di cassa per bancarelle, feste della scuola e associazioni. Gestisce anche la "
+         "lotteria: i biglietti si vendono alla cassa come qualsiasi altro articolo, Tapkasa estrae i numeri vincenti "
+         "premio per premio e segue la consegna dei premi. Tapkasa non stampa biglietti: quelli di carta li fai con "
+         "questa pagina.</p>"
+         "<p>Vendita a una sola cassa: nelle Impostazioni della lotteria imposta come primo numero il primo numero "
+         "dei biglietti stampati. Dopo ogni pagamento Tapkasa mostra i numeri dei biglietti venduti e tu consegni i "
+         "biglietti con gli stessi numeri. Vendita in anticipo o a più casse: disattiva la numerazione nelle "
+         "Impostazioni della lotteria e prima dell'estrazione inserisci gli intervalli venduti, per esempio da 1 a 150 "
+         "e da 301 a 342. Lascia vuoto il prefisso se i biglietti devono riportare esattamente i numeri con cui "
+         "lavora Tapkasa.</p>"
+         '<p>%AVAIL% <a href="%RAFFLE%">Come funziona la lotteria in Tapkasa</a></p>'),
+    faq=[
+        ('Il generatore di biglietti della lotteria è gratis?',
+         'Sì. Senza registrazione e senza filigrana. I biglietti nascono nel tuo browser e non viene inviato nulla. '
+         'Il modulo lo ricorda solo questo browser, così puoi tornare e stamparne altri.'),
+        ('Come salvo i biglietti della lotteria in PDF?',
+         'Clicca su Stampa o salva in PDF e nella finestra di stampa scegli Salva come PDF come stampante (su '
+         'Windows funziona anche Microsoft Print to PDF).'),
+        ('I biglietti vanno bene per A4 e US Letter?',
+         'Sì. Ogni pagina di biglietti misura 186 × 250 mm, quindi sta su A4 e sul formato americano Letter. Scegli '
+         'la carta nella finestra di stampa e lascia la scala al 100%. Nessun biglietto viene diviso tra due pagine.'),
+        ('Quanti biglietti posso stampare alla volta?',
+         'Fino a 2.000 biglietti per giro, con numeri fino a 999999. Per una lotteria più grande inizia il giro '
+         'successivo dal numero seguente. Con 20 biglietti piccoli per pagina, da 1 a 1000 servono 50 pagine.'),
+        ('Chi compra può scrivere il nome sulla matrice?',
+         'Sì. Attiva le righe per nome e telefono e la matrice avrà due righe da compilare. Tieni le matrici in una '
+         'scatola e saprai chi chiamare se un vincitore è già andato via.'),
+    ],
+)
