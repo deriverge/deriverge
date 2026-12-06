@@ -47,34 +47,56 @@ TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'raffle', 'eet', 'buvette
 # pages) and that the App Store and Google Play get it with the 1.4.0 update. Flip to True once 1.4.0 is live in both
 # stores and rebuild. The texts replace the token %AVAIL% in the raffle page texts.
 RAFFLE_IN_STORES = False
-RAFFLE_AVAIL = {  # (still coming to the stores, live in the stores)
+# Google Play released 1.4.0 on 6 December 2026 while the App Store was still reviewing it. Until RAFFLE_IN_STORES
+# flips, the pages then say that Android and the web version already have the raffle and the App Store gets it with
+# the update. Set to False to go back to the sentence that names both stores as still coming.
+RAFFLE_ON_PLAY = True
+RAFFLE_AVAIL = {  # (still coming to both stores, live in both stores, live on Google Play and coming to the App Store)
     'cs': ('Tombola je součástí verze 1.4.0. Ve webové verzi Tapkasy už funguje, do App Store a na Google Play přijde '
            's aktualizací 1.4.0.',
-           'Tombola je v Tapkase od verze 1.4.0, v iPhonu, v Androidu i ve webové verzi.'),
+           'Tombola je v Tapkase od verze 1.4.0, v iPhonu, v Androidu i ve webové verzi.',
+           'Tombola je součástí verze 1.4.0. V Androidu (Google Play) a ve webové verzi Tapkasy už funguje, do App Store '
+           'přijde s aktualizací 1.4.0.'),
     'sk': ('Tombola je súčasťou verzie 1.4.0. Vo webovej verzii Tapkasy už funguje, do App Store a na Google Play príde '
            's aktualizáciou 1.4.0.',
-           'Tombola je v Tapkase od verzie 1.4.0, v iPhone, v Androide aj vo webovej verzii.'),
+           'Tombola je v Tapkase od verzie 1.4.0, v iPhone, v Androide aj vo webovej verzii.',
+           'Tombola je súčasťou verzie 1.4.0. V Androide (Google Play) a vo webovej verzii Tapkasy už funguje, do App Store '
+           'príde s aktualizáciou 1.4.0.'),
     'en': ('The raffle is part of version 1.4.0. It already works in the web version of Tapkasa, and the App Store and '
            'Google Play get it with the 1.4.0 update.',
-           'The raffle is in Tapkasa from version 1.4.0, on iPhone, on Android and in the web version.'),
+           'The raffle is in Tapkasa from version 1.4.0, on iPhone, on Android and in the web version.',
+           'The raffle is part of version 1.4.0. It already works on Android (Google Play) and in the web version of '
+           'Tapkasa, and the App Store gets it with the 1.4.0 update.'),
     'de': ('Die Tombola gehört zu Version 1.4.0. In der Webversion von Tapkasa funktioniert sie schon, in den App Store '
            'und zu Google Play kommt sie mit dem Update 1.4.0.',
-           'Die Tombola gibt es in Tapkasa ab Version 1.4.0, auf dem iPhone, unter Android und in der Webversion.'),
+           'Die Tombola gibt es in Tapkasa ab Version 1.4.0, auf dem iPhone, unter Android und in der Webversion.',
+           'Die Tombola gehört zu Version 1.4.0. Unter Android (Google Play) und in der Webversion von Tapkasa funktioniert '
+           'sie schon, in den App Store kommt sie mit dem Update 1.4.0.'),
     'pl': ('Loteria fantowa jest częścią wersji 1.4.0. W wersji przeglądarkowej Tapkasy już działa, do App Store '
            'i Google Play trafi z aktualizacją 1.4.0.',
-           'Loteria fantowa jest w Tapkasie od wersji 1.4.0, na iPhonie, na Androidzie i w wersji przeglądarkowej.'),
+           'Loteria fantowa jest w Tapkasie od wersji 1.4.0, na iPhonie, na Androidzie i w wersji przeglądarkowej.',
+           'Loteria fantowa jest częścią wersji 1.4.0. Na Androidzie (Google Play) i w wersji przeglądarkowej Tapkasy już '
+           'działa, do App Store trafi z aktualizacją 1.4.0.'),
     'fr': ("La tombola fait partie de la version 1.4.0. Elle fonctionne déjà dans la version web de Tapkasa et arrive "
            "sur l'App Store et Google Play avec la mise à jour 1.4.0.",
-           "La tombola est dans Tapkasa depuis la version 1.4.0, sur iPhone, sur Android et dans la version web."),
+           "La tombola est dans Tapkasa depuis la version 1.4.0, sur iPhone, sur Android et dans la version web.",
+           "La tombola fait partie de la version 1.4.0. Elle fonctionne déjà sur Android (Google Play) et dans la version "
+           "web de Tapkasa, et arrive sur l'App Store avec la mise à jour 1.4.0."),
     'it': ("La lotteria fa parte della versione 1.4.0. Nella versione web di Tapkasa funziona già, su App Store e Google "
            "Play arriva con l'aggiornamento 1.4.0.",
-           'La lotteria è in Tapkasa dalla versione 1.4.0, su iPhone, su Android e nella versione web.'),
+           'La lotteria è in Tapkasa dalla versione 1.4.0, su iPhone, su Android e nella versione web.',
+           "La lotteria fa parte della versione 1.4.0. Su Android (Google Play) e nella versione web di Tapkasa funziona "
+           "già, su App Store arriva con l'aggiornamento 1.4.0."),
     'es': ('La rifa forma parte de la versión 1.4.0. En la versión web de Tapkasa ya funciona y a App Store y Google '
            'Play llega con la actualización 1.4.0.',
-           'La rifa está en Tapkasa desde la versión 1.4.0, en iPhone, en Android y en la versión web.'),
+           'La rifa está en Tapkasa desde la versión 1.4.0, en iPhone, en Android y en la versión web.',
+           'La rifa forma parte de la versión 1.4.0. En Android (Google Play) y en la versión web de Tapkasa ya funciona, '
+           'y a App Store llega con la actualización 1.4.0.'),
     'pt': ('A rifa faz parte da versão 1.4.0. Na versão web da Tapkasa já funciona, na App Store e no Google Play chega '
            'com a atualização 1.4.0.',
-           'A rifa está na Tapkasa desde a versão 1.4.0, no iPhone, no Android e na versão web.'),
+           'A rifa está na Tapkasa desde a versão 1.4.0, no iPhone, no Android e na versão web.',
+           'A rifa faz parte da versão 1.4.0. No Android (Google Play) e na versão web da Tapkasa já funciona, na App Store '
+           'chega com a atualização 1.4.0.'),
 }
 
 # Tapkasa Pro prices per page language (currency, month, year) and the sentence under "What it costs".
@@ -142,7 +164,7 @@ def fill(obj, token, value):
 for _c in CODES:
     if 'raffle' in LANGS[_c]['pages']:
         LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%AVAIL%',
-                                            RAFFLE_AVAIL[_c][1 if RAFFLE_IN_STORES else 0])
+                                            RAFFLE_AVAIL[_c][1 if RAFFLE_IN_STORES else (2 if RAFFLE_ON_PLAY else 0)])
         LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%RAFFLE_SHOT%', RAFFLE_SHOT[_c])
         if not os.path.exists(os.path.join(TAP, RAFFLE_SHOT[_c])):
             raise SystemExit(f'missing tapkasa/{RAFFLE_SHOT[_c]}')
