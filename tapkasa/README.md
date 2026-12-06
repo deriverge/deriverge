@@ -1,12 +1,12 @@
 # Tapkasa, pokladna do kapsy
 
 Pokladna pro prodej na stánku, trhu nebo akci, barevné karty položek, platba
-hotově, kartou nebo QR převodem, fronta objednávek, přehled tržby. Jeden soubor, žádný backend,
-žádná registrace. Dřívější „Kasa na stánek“, rozšířená na produkt pro App Store
+hotově, kartou nebo QR převodem, fronta objednávek, přehled tržby. Jeden soubor, registrace
+není potřeba; nepovinný účet se synchronizací viz kapitola Účet a synchronizace. Dřívější „Kasa na stánek“, rozšířená na produkt pro App Store
 a Google Play (nativní obal je v `../mobile/`, podklady pro obchody v `../store/`).
 
 Webová verze běží na `https://www.deriverge.com/tapkasa/`. Aktuální verze
-aplikace: **1.3.1**.
+aplikace: **1.4.0**.
 
 ## První spuštění
 
@@ -35,6 +35,10 @@ instalace úvod nikdy neuvidí.
   předplatné a dvě zařízení zdarma se spolu nespárují.
 - **Pas na akci** (od 1.3.0): jednorázový spotřebovatelný nákup
   `tapkasa.pass.event72` (99 Kč / 3,99 € / 2,99 $), viz kapitola níže.
+- **Tombola** (od 1.4.0): zdarma až 10 kusů cen, s Pro nebo běžícím pasem
+  na akci bez omezení (`isPro()`, paywall s důvodem `raffle`). Losování
+  ani předání se nikdy neblokuje, hlídá se jen přidávání cen. Žádný nový
+  nákup.
 - Paywall ukazuje 14denní zkušební dobu jen tomu, kdo na ni má nárok
   (z RevenueCat, viz `../mobile/billing.js`).
 - Instalace z doby před tarify (mají prodeje, archiv nebo párování) dostávají
@@ -235,6 +239,65 @@ Pro (pod předplatným); na webu se nenabízí, jen odkazy do obchodů.
 - Hlavička: `Pas 71 h` během pasu, `Pas ×2` s nevyužitými pasy (kasa bez
   předplatného). Konec pasu ohlásí hláška a limit platí znovu.
 
+## Tombola (od 1.4.0)
+
+Pomůcka pro pořadatele tomboly s papírovými losy na místě (ples, spolková
+zábava, školní akce). Aplikace losy neprodává online, nelosuje o peníze a nic
+nevyplácí. Výchozí stav je vypnuto; zapíná se v Menu → **Tombola** (pod
+položkami), vlastní obrazovka (`view = "raffle"`, jen v kase) je pod záložkou
+Menu. Rozběhnutá tombola má svůj blok v Menu hned nahoře pod tarifem.
+
+- **Los je běžná položka menu** (výchozí název „Los do tomboly“, 20 Kč).
+  Prodává se normálním placením, takže tržba, účtenky, QR platba, přehled,
+  denní limit, EET, párování i synchronizace se chovají jako u každé jiné
+  položky a položka nedostala žádné nové pole. Řádky losů se do fronty
+  objednávek nedávají (jsou rovnou vydané), účet jen s losy se uloží jako
+  vydaný. Nová akce položku losu nekopíruje.
+- **Čísla losů**: výchozí je přidělování aplikací. Po zaplacení se ukáže
+  „1 až 3“ a výherní čísla, která na účtence padla (okamžitá výhra). Čísla
+  jdou po sobě od prvního čísla (nastavení, výchozí 1). Vrácení účtenky
+  k úpravě nebo smazání: poslední přidělení se vrátí (čísla se použijí
+  znovu), starší se zneplatní a z losování vypadnou. Přidělování jde vypnout
+  (předtištěné bloky, prodej na víc zařízeních); pak pořadatel před losováním
+  zadá prodané rozsahy, bez nich se losuje z „první číslo + počet losů na
+  účtenkách“ (losy se poznají podle názvu řádku, i z uzavřených akcí).
+- **Ceny**: název, nepovinný dárce, počet kusů, hlavní cena (hvězda, losuje
+  se naposled), pořadí šipkou, smazání, vložení seznamu po řádcích
+  (`3x Poukaz; Kavárna`). Cena s výhercem smazat nejde.
+- **Slosování**: `crypto.getRandomValues` a zamítání hodnot nad posledním
+  násobkem (bez modulo bias), krátká animace (vypnutá při
+  `prefers-reduced-motion`). Ceny v pořadí seznamu, hlavní nakonec, nebo
+  cena vybraná ručně. Každý los vyhraje nejvýš jednou. „Výherce tu není,
+  losovat znovu“: číslo zůstane ve výsledcích jako nepřítomný a znovu se
+  nelosuje. Velké číslo pro sál na celou obrazovku.
+- **Okamžitá výhra**: výherní čísla se určí předem z rozsahu první až
+  poslední číslo (i z dosud neprodaných), kontrola losu podle čísla.
+  „Určit znovu“ jen s potvrzením; způsob nejde změnit, když už jsou výherci.
+- **Předání** přepínačem u výherce, počítadlo „předáno x z y“. Výsledky jako
+  text (sdílení) a PDF k tisku (stejné kreslení jako doklady).
+- **Stav `state.raffle`** (`null` = vypnuto, popis polí u `rfNorm`):
+  ukládá se se stavem, je v záloze dat a obnova zálohy ho nahradí.
+  Načítá se přes `rfNorm` (jen známá pole, poškozené části se zahodí), stav
+  z 1.3.1 bez tomboly zůstane `null`; starší verze neznámé pole ignorují.
+- **Jen na tomto zařízení**: do synchronizace s účtem ani do párování nejde
+  (`ckLocal` ho nezná, párovací protokol se neměnil). Tombola patří akci, kde
+  vznikla, čísla přiděluje jen tam; jde ji převést do jiné otevřené akce.
+  Druhé zařízení, které prodává losy, čísla nepřiděluje: obrazovka to
+  připomene, když je zařízení spárované, přihlášené nebo má víc akcí.
+  Přepnutí na jiný účet bez dat (`ckBlank`) by tombolu nezachovalo, proto se
+  volba „Začít s daty účtu“ nenabízí, dokud tombola běží (stejně jako při
+  spárovaném výdeji); nejdřív je třeba tombolu ukončit.
+- **Životní cyklus**: uzávěrka tombolu neukončí (potvrzení to řekne).
+  „Ukončit tombolu“ se zeptá vždy a vypíše nevylosované nebo nepředané ceny;
+  smaže tombolu i položku losu z menu, účtenky a tržba zůstávají.
+- **Texty**: pomůcka pro papírové losy na místě, nic neprodává online ani
+  nevyplácí; pravidla se liší podle země a obce, ohlášení nebo povolení je
+  na pořadateli (bez konkrétních zákonů). Se zapnutou EET jedna věta, že
+  los je běžná tržba. EET se neměnilo.
+- Jádro (čísla, osudí, losování, okamžitá výhra, kontrola, normalizace) je
+  mezi značkami `RAFFLE:CORE:START`/`END`, testy
+  `store/test/tombola.test.mjs`.
+
 ## Data
 
 Tři nezávislé kopie: `localStorage` (`kavakasa.v1`), IndexedDB (`kavakasa`)
@@ -248,6 +311,42 @@ starší verze, stav z 1.0.5 se navíc jednou odloží do IndexedDB (`pre106`).
 Menu → **Záloha dat** vypíše/načte celý stav jako text nebo soubor. Licence,
 denní počítadlo a pas na akci při obnově zůstávají zařízení; pas se do
 zálohy ani nezapisuje.
+
+## Účet a synchronizace
+
+Nepovinný účet deriverge (e-mailový kód, Apple, Google podle `GET /v1/config`
+serveru `deriverge-cloud`, viz jeho README). Bez přihlášení se nic neposílá.
+Přihlášené zařízení drží data i na serveru (EU) a srovnává je s ostatními
+zařízeními účtu a webem: po změně do 2 s, po návratu do aplikace, po návratu
+signálu a každých 30 s. Nikdy neblokuje prodej, chyby jsou tiché, stav je
+v Menu → Účet a synchronizace. Výdej se nesynchronizuje (drží frontu cizí kasy).
+Párování kódem běží dál nezávisle; změny z účtu jdou na spárovaný výdej.
+
+- **Záznamy** (`{c, id, u, d, v}`): `cfg/main` (jazyk, měna, DPH, daň,
+  spropitné, zaokrouhlení, fronta, hlas), `seller/main`, `qr/main`,
+  `pass/main` (kredity a konec pasu, slučuje se, delší pas vyhrává),
+  `ev/<id>` otevřená akce (název, menu, založení; aktivní si drží zařízení),
+  `s/<id>` otevřená účtenka (`u` = `updatedAt`; uzavřená do archivu má
+  `{x: id archivu}`, smazaná je náhrobek), `ah/<id>` hlavička uzavřené akce
+  a `ac/<id>:<i>` její účtenky po kusech do 150 000 znaků. Archiv se složí,
+  jen když jsou všechny kusy téže verze a sedí počet účtenek.
+- **Zůstává zařízení**: licence, potvrzení Pro u párování, denní počítadla,
+  rezerva a proužky, hodnocení, průvodce, role a párovací kód, EET, rozpracovaný
+  účet a `held`.
+- **Potvrzený stav** je v `localStorage` `kavakasa.v1.cloud` (token, `since`,
+  `ack` = co server drží, čas zjištění změn, výslovná smazání). Zmizet ze
+  zařízení na serveru smí jen to, co má vysvětlení (smazaná účtenka v `gone`,
+  uzavřená v archivu, smazaný archiv nebo akce); cokoli jiného spustí úplné
+  stažení, nikdy mazání. Obnova zálohy se s účtem sloučí jako první přihlášení.
+- **První přihlášení**: čerstvá instalace (nic neprodáno, ukázkové nebo prázdné
+  menu) převezme data účtu a přeskočí úvod; zařízení s daty se sloučí
+  (účtenky a uzavřené akce obou stran, menu a nastavení novější strany podle
+  `savedAt`), aktivní akce se spojí s odpovídající akcí účtu. Zařízení
+  naposledy synchronizované s jiným účtem se před sloučením zeptá.
+- **Testy**: `node store/test/cloud-sync.test.mjs tapkasa/index.html` (jádro
+  mezi `CLOUD:CORE:START` a `CLOUD:CORE:END` proti serveru v paměti). Jiný
+  server: `window.__KASA_CLOUD__` nebo `localStorage` `kavakasa.v1.cloud.base`.
+- **Nákupy** jdou s účtem: most volá RevenueCat `logIn(id účtu)` (`__kasaAccount`).
 
 ## Offline
 

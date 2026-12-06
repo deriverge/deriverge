@@ -193,5 +193,106 @@ T = dict(
                  'Não. Descarrega-se a Tapkasa e abre-se. Não se cria nenhuma conta e nada é verificado.'),
             ],
         ),
+        # Rifa (raffle) from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.pt (pt-PT).
+        raffle=dict(
+            path='pt/rifa/', card='Rifa para festas e associações',
+            title='App para rifas: bilhetes numerados, sorteio e lista de vencedores | Tapkasa',
+            desc='Uma rifa na festa da escola, no arraial ou no jantar da associação: os bilhetes vendem-se como um '
+                 'artigo, a Tapkasa numera-os, sorteia os vencedores e acompanha a entrega dos prémios.',
+            h1='Uma app para rifas: bilhetes numerados, sorteio e lista de vencedores',
+            eyebrow='Festas da escola, arraiais, coletividades, jantares solidários',
+            lede='Os bilhetes vendem-se na mesma caixa que o bar. A Tapkasa dá um número a cada bilhete vendido, '
+                 'sorteia os vencedores prémio a prémio, mostra o número em grande para toda a sala e acompanha os '
+                 'prémios já entregues.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'A rifa na Tapkasa: bilhetes vendidos, prémios e sorteio'),
+            sections=[
+                ('Para que serve a rifa da Tapkasa',
+                 '<p>Na festa da escola, no arraial, no jantar da coletividade ou numa gala solidária, a rifa '
+                 'funciona sempre da mesma maneira: os patrocinadores oferecem prémios, à entrada ou no bar vendem-se '
+                 'bilhetes de papel e mais tarde faz-se o sorteio. A Tapkasa põe ordem nisto. Sabe quantos bilhetes '
+                 'se venderam e com que números, que prémios faltam sortear e quem já levantou o seu.</p>'
+                 '<p>Na Tapkasa o bilhete é um artigo normal do menu. Vende-se como uma bebida ou uma fatia de bolo, '
+                 'por isso aparece na receita, no resumo e no relatório de vendas. Os bilhetes de papel numerados '
+                 'são seus: a Tapkasa não os imprime.</p>'),
+                ('Uma rifa com a Tapkasa, passo a passo',
+                 '<ol><li>No Menu toque em Rifa e em Ativar rifa. No menu aparece o artigo Bilhete de rifa. O nome, '
+                 'o preço do bilhete e o primeiro número mudam-se nas Definições da rifa.</li>'
+                 '<li>Introduza os prémios: nome, quantidade e, se quiser, quem ofereceu. Com Colar lista de prémios '
+                 'entra a lista inteira de uma vez. Um prémio por linha, a quantidade no início e quem ofereceu '
+                 'depois de um ponto e vírgula, por exemplo «3x Vale de café; Café Central». A estrela marca o '
+                 'prémio principal, sorteado no fim.</li>'
+                 '<li>Venda os bilhetes. Depois do pagamento a Tapkasa mostra os números dos bilhetes vendidos, por '
+                 'exemplo n.º 1 a 3, e entrega os bilhetes de papel com os mesmos números. Os números seguem por '
+                 'ordem a partir do primeiro número, que acerta de acordo com o seu bloco de bilhetes.</li>'
+                 '<li>Sorteie. Toque em Sortear e a Tapkasa tira um número para o prémio seguinte. Os prémios seguem '
+                 'a ordem da lista com o principal no fim, e com Sortear outro prémio pode mudar a ordem. Cada '
+                 'bilhete ganha no máximo uma vez.</li>'
+                 '<li>Se o vencedor não aparecer, toque em O vencedor não está, sortear de novo. O número fica nos '
+                 'resultados como ausente e não volta a sair.</li>'
+                 '<li>Mostrar número grande põe o número sorteado em ecrã inteiro, para toda a sala o ver.</li>'
+                 '<li>Verificar bilhete: escreva o número e a Tapkasa diz se ganhou, o que ganhou e se o prémio já '
+                 'foi entregue.</li>'
+                 '<li>Na entrega dos prémios toque em Entregar junto ao vencedor. Na lista de vencedores vê quantos '
+                 'prémios já foram entregues.</li>'
+                 '<li>No fim partilhe a lista de vencedores como texto ou guarde-a como PDF para imprimir, para o '
+                 'placard ou para a direção.</li></ol>'),
+                ('Prémio imediato: o bilhete verifica-se na hora',
+                 '<p>Em vez do sorteio no fim da noite pode escolher Prémio imediato nas Definições da rifa. '
+                 'Introduza o primeiro e o último número e toque em Definir números vencedores. A Tapkasa sorteia de '
+                 'antemão um número vencedor para cada prémio, em todo o intervalo, incluindo bilhetes ainda por '
+                 'vender. Quando é a Tapkasa a numerar os bilhetes, logo depois do pagamento mostra se algum dos '
+                 'bilhetes vendidos ganhou, e quem comprou leva o prémio logo. Qualquer outro bilhete verifica-se '
+                 'pelo número.</p>'
+                 '<p>Os números vencedores só podem ser definidos de novo depois de uma confirmação, e só faz sentido '
+                 'antes de publicar a lista de vencedores. Depois de definidos os vencedores, o tipo de rifa já não '
+                 'pode mudar.</p>'),
+                ('Blocos já impressos ou várias caixas',
+                 '<p>Os números são atribuídos por um só dispositivo: aquele onde corre a rifa. Se vender blocos já '
+                 'impressos, ou se uma segunda caixa também vender bilhetes, desative a numeração nas Definições da '
+                 'rifa. Antes do sorteio introduza os intervalos vendidos, por exemplo de 1 a 150 e de 301 a 342. Sem '
+                 'intervalos, a Tapkasa sorteia a partir do primeiro número de acordo com os bilhetes que estão nas '
+                 'contas.</p>'),
+                ('O que é grátis',
+                 '<p>Uma rifa com até 10 prémios é grátis. Os prémios contam-se à unidade, por isso «3x Vale» são '
+                 'três. Com a Tapkasa Pro ou com um passe de evento ativo pode adicionar todos os prémios que quiser. '
+                 'A Tapkasa nunca bloqueia o sorteio, a verificação de bilhetes nem a entrega de prémios: o limite só '
+                 'se aplica a adicionar prémios.</p>'
+                 '<p>Vender bilhetes é um pagamento normal, por isso na versão gratuita conta para as 10 contas pagas '
+                 'por dia. Uma conta pode ter quantos bilhetes quiser. Para uma noite inteira de venda costuma '
+                 'compensar a Tapkasa Pro, ou o passe de evento: uma compra única na app que desbloqueia a Pro neste '
+                 'dispositivo durante 72 horas.</p>'),
+                ('O que a rifa da Tapkasa não faz',
+                 '<ul><li>Os números são atribuídos por um só dispositivo. Um segundo dispositivo vende bilhetes mas '
+                 'não os numera, e o ecrã da rifa lembra isso.</li>'
+                 '<li>A rifa fica guardada só neste dispositivo. Não é sincronizada nem passa para um telemóvel '
+                 'emparelhado, mas faz parte da cópia de segurança dos dados.</li>'
+                 '<li>É uma ajuda para rifas com bilhetes de papel no local. A Tapkasa não vende bilhetes online, não '
+                 'os imprime, não organiza a sua rifa nem explora lotarias e não paga nada. Sorteiam-se os prémios '
+                 'que a organização entrega no local.</li>'
+                 '<li>As regras das rifas variam conforme o país e o município. A organização é responsável por '
+                 'qualquer comunicação ou licença.</li></ul>'),
+            ],
+            faq=[
+                ('A partir de que versão a Tapkasa tem a rifa?',
+                 '%AVAIL% Vem desativada e ativa-se no Menu.'),
+                ('O sorteio é justo?',
+                 'A Tapkasa sorteia com o gerador criptográfico de números aleatórios do dispositivo, sem favorecer '
+                 'nenhum número. Sorteia entre todos os bilhetes vendidos que ainda não ganharam nem ficaram de fora. '
+                 'Cada bilhete ganha no máximo uma vez e o bilhete de um vencedor ausente não volta a sair.'),
+                ('E se for preciso anular uma venda de bilhetes?',
+                 'Se reabrir para editar ou apagar uma conta com bilhetes, os números da última venda voltam e são '
+                 'atribuídos de novo. Os números de uma venda anterior são anulados e saem do sorteio.'),
+                ('A rifa termina quando se fecha o evento?',
+                 'Não. O fecho não termina a rifa; números, prémios e vencedores mantêm-se. Quando tudo estiver '
+                 'entregue, toque em Terminar a rifa. A Tapkasa mostra os prémios ainda por sortear ou por entregar '
+                 'e, depois de confirmar, apaga a rifa e o artigo do bilhete do menu. As contas e a receita '
+                 'mantêm-se.'),
+                ('É preciso uma licença para a rifa?',
+                 'A Tapkasa não avalia isso. As regras das rifas variam conforme o país e o município, e a '
+                 'organização é responsável por qualquer comunicação ou licença. Informe-se a tempo junto da sua '
+                 'câmara municipal ou junta de freguesia.'),
+            ],
+        ),
     ),
 )

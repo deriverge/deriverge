@@ -336,6 +336,34 @@
       .catch(function (e) { busy = false; reportFail("restore", e); });
   };
 
+  // Nákupy patří účtu deriverge: po přihlášení se RevenueCat přepne na id
+  // účtu (logIn), takže předplatné a pasy jdou s účtem na další zařízení.
+  // Anonymní uživatel, který už koupil, se k účtu připojí a RevenueCat jeho
+  // nákupy převede podle nastavení projektu (výchozí Transfer to new App
+  // User ID). syncPurchases se nevolá: na iOS (StoreKit 2) může chtít
+  // přihlášení do App Store a nákupy z obchodu RevenueCat stejně má.
+  // Odhlášení z účtu RevenueCat neodhlašuje, nákupy zůstávají zařízení
+  // (kdo si tu koupil Pro a jen se odhlásí, o Pro nepřijde).
+  var accountId = "";
+  window.__kasaAccount = function (id) {
+    id = typeof id === "string" ? id : "";
+    if (!id || id === accountId) { return; }
+    accountId = id;
+    ensureConfigured()
+      .then(function () { return call("logIn", { appUserID: id }); })
+      .then(function (res) {
+        var info = unwrapInfo(res);
+        push(levelOf(info), "start");
+        pushPass(info, "start");
+      })
+      .catch(function () { accountId = ""; });   // bez signálu: znovu při dalším startu
+  };
+  // Přihlášený účet už při startu (stránka nastaví window.__KASA_ACCOUNT_ID__).
+  // Stejné id podruhé RevenueCat jen potvrdí.
+  if (typeof window.__KASA_ACCOUNT_ID__ === "string" && window.__KASA_ACCOUNT_ID__) {
+    window.__kasaAccount(window.__KASA_ACCOUNT_ID__);
+  }
+
   // Po startu: skutečný stav předplatného, pasy z RevenueCat a ceny v měně
   // obchodu. Návrat do popředí stav srovná znovu (nejvýš jednou za minutu):
   // pas schválený později (rodič, platba v hotovosti) se tak připíše bez

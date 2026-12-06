@@ -19,7 +19,7 @@ export const us = {
     locale: 'en-US',
     name: 'Tapkasa: Booth Cash Register',
     subtitle: 'For craft fairs and bake sales',
-    keywords: 'simple,vendor,market,stall,concession,stand,farmers,tracker,pos,offline,order,queue,fundraiser,tally',
+    keywords: 'vendor,market,stall,concession,stand,farmers,pos,offline,fundraiser,tally,raffle,ticket,draw,prize',
   },
   play: {
     locale: 'en-US',
@@ -29,6 +29,8 @@ export const us = {
   },
   // Propagační text je první, co člověk na stránce čte: hned řekne, co aplikace neumí (karty, daň navíc), ať si ji nestahují lidé, kteří čekají platební terminál s výpočtem daně.
   promoXmas: 'Holiday bazaar, bake sale or craft fair? Tap items, get the change, see your totals. No card processing (cash or your own reader), prices include tax. Works offline.',
+  // Plesová sezóna (leden až březen), jen s verzí 1.4.0 a novější (tombola).
+  promoBall: 'School fundraiser, club night or gala? Sell raffle tickets as an item: the app numbers them and draws the winners prize by prize, main prize last. Works offline.',
   promoYear: 'Bake sale, fundraiser or craft fair? Tap items, get the change, see your totals. No card processing (cash or your own reader), prices include tax. Works offline.',
   ...wn('cup or mug'),
   desc: (store) => `A simple cash register for bake sales, school fundraisers, concession stands and craft fairs. It adds up each sale, works out the change and keeps your totals. It does not process cards and does not add sales tax: take cash, run cards on your own reader and enter prices with tax included.
@@ -64,6 +66,15 @@ TOTALS AND CLOSE-OUT
 • Run several events side by side; closing an event moves it to the archive.
 • 9 languages and 33 currencies.
 
+RAFFLE
+• Sell raffle tickets as a normal item. The app numbers them and shows which tickets to hand over after payment.
+• At the end of the event it draws the winners prize by prize, the main prize last. Winner not here? Draw again.
+• Show the winning number big for the whole room.
+• Instant win mode and a ticket check by number.
+• Tick off each prize as it is handed over; share the winners list as text or print it as a PDF.
+• Free for up to 10 prizes, unlimited with Tapkasa Pro or an event pass.
+• Tapkasa is a helper for raffles with paper tickets on site. It sells no tickets online and pays nothing out.
+
 YOUR DATA STAYS WITH YOU
 • Everything stays on your device. No accounts, no analytics, no ads.
 • Save a backup to a file for free and restore it any time, also on a new phone.
@@ -88,7 +99,7 @@ export const gb = {
     name: 'Tapkasa: Market Stall Till',
     subtitle: 'Christmas markets, craft fairs',
     // Druhá polovina jsou německá slova: en-GB se indexuje i v Německu a Rakousku. Jen výrazy, které obchod našeptává (měření 23. 11.).
-    keywords: 'cash,register,pos,fete,bake,sale,car,boot,school,vereinskasse,wechselgeld,rückgeldrechner,kassieren',
+    keywords: 'cash,pos,fete,bake,sale,school,tombola,raffle,prize,draw,vereinskasse,wechselgeld,rückgeldrechner',
   },
   // Google Play: vlastní listing en-GB (zatím tam není, ukazoval se americký). Americký text teď mluví o bake sales a sales tax,
   // evropským zařízením v britské angličtině sedí víc vánoční trhy, stánky a DPH v ceně.
@@ -99,6 +110,7 @@ export const gb = {
     shortYear: 'Till for market stalls, craft fairs and fetes. No card processing, offline.',
   },
   promoXmas: 'Christmas market, craft fair or school fete? Type in your menu and sell with no sign-up and no internet. Mug deposits in one tap, numbered orders on a second phone.',
+  promoBall: 'Ball, quiz night or school fete? Sell raffle or tombola tickets at the till: the app numbers them and draws the winners prize by prize, main prize last. Works offline.',
   promoYear: 'Market stall, craft fair or school fete? Type in your menu and start selling with no sign-up and no internet. Cup deposits in one tap, numbered orders on a second phone.',
   ...wn('mug or cup'),
   desc: (store) => `A simple till for market stalls, Christmas markets, craft fairs and school fetes. It adds up each sale, works out the change and keeps your takings. It does not process card payments: cash goes in your cash box and cards go through your own card reader.
@@ -133,6 +145,15 @@ TAKINGS AND CLOSE-OUT
 • Sales summary as a PDF for any period, with your details and a VAT breakdown if you need one.
 • Run several events side by side; closing an event moves it to the archive.
 • 9 languages and 33 currencies.
+
+RAFFLE, TOMBOLA OR PRIZE DRAW
+• Sell raffle tickets as a normal item. The app numbers them and shows which tickets to hand over after payment.
+• At the end of the event it draws the winners prize by prize, the main prize last. Winner not here? Draw again.
+• Show the winning number big for the whole room.
+• Instant win mode and a ticket check by number.
+• Tick off each prize as it is handed over; share the winners list as text or print it as a PDF.
+• Free for up to 10 prizes, unlimited with Tapkasa Pro or an event pass.
+• Tapkasa is a helper for raffles with paper tickets on site. It sells no tickets online and pays nothing out.
 
 YOUR DATA STAYS WITH YOU
 • Everything stays on your device. No accounts, no analytics, no ads.

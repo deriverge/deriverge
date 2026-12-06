@@ -18,7 +18,7 @@ const common = (where, text) => {
   if (/\{STORE\}|\$\{|undefined|TODO|DOPLŇ/.test(text)) err(where, 'nedoplněný zástupný text');
   if (/\s$|^\s/.test(text)) err(where, 'mezera na začátku nebo konci');
 };
-for (const season of ['xmas', 'year']) for (const version of ['1.0.8', '1.0.9']) {
+for (const season of ['xmas', 'year', 'ball']) for (const version of ['1.0.8', '1.0.9']) {
   const A = appstore({ season, version });
   for (const [loc, t] of Object.entries(A)) {
     const w = `App Store ${loc} [${season} ${version}]`;
@@ -33,7 +33,7 @@ for (const season of ['xmas', 'year']) for (const version of ['1.0.8', '1.0.9'])
     for (const x of words(t.subtitle)) add(x, 'podtitul');
     for (const k of kw) for (const x of words(k)) add(x, 'keywords');
     if (len(t.whatsNew) > 500) err(w, 'Co je nového přes 500 znaků (nevejde se do poznámek Google Play)');
-    if (season === 'xmas' && version === '1.0.9') console.log(`${loc.padEnd(6)} název ${String(len(t.name)).padStart(2)}/30  podtitul ${String(len(t.subtitle)).padStart(2)}/30  klíč. slova ${String(len(t.keywords)).padStart(3)}/100  promo vánoční ${len(t.promotionalText)}/170, celoroční ${len(appstore({ season: 'year', version })[loc].promotionalText)}/170  popis ${len(t.description)}/4000  novinky 1.0.8 ${len(appstore({ season, version: '1.0.8' })[loc].whatsNew)}, 1.0.9 ${len(t.whatsNew)}`);
+    if (season === 'xmas' && version === '1.0.9') console.log(`${loc.padEnd(6)} název ${String(len(t.name)).padStart(2)}/30  podtitul ${String(len(t.subtitle)).padStart(2)}/30  klíč. slova ${String(len(t.keywords)).padStart(3)}/100  promo vánoční ${len(t.promotionalText)}/170, celoroční ${len(appstore({ season: 'year', version })[loc].promotionalText)}/170, plesová ${len(appstore({ season: 'ball', version })[loc].promotionalText)}/170  popis ${len(t.description)}/4000  novinky 1.0.8 ${len(appstore({ season, version: '1.0.8' })[loc].whatsNew)}, 1.0.9 ${len(t.whatsNew)}`);
     if (print && season === 'xmas' && version === '1.0.9') console.log(JSON.stringify({ name: t.name, subtitle: t.subtitle, keywords: t.keywords, promo: t.promotionalText }, null, 1));
   }
 }

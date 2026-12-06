@@ -7,7 +7,7 @@ export default {
     locale: 'pl',
     name: 'Tapkasa: kasa na stoisko',
     subtitle: 'Jarmark świąteczny, kiermasz',
-    keywords: 'mobilna,stragan,targ,festyn,sprzedaż,zamówienia,kolejka,reszta,kaucja,kubek,grzaniec,utarg,offline',
+    keywords: 'mobilna,stragan,targ,festyn,sprzedaż,reszta,kaucja,grzaniec,utarg,offline,loteria,fantowa,losowanie',
   },
   play: {
     locale: 'pl-PL',
@@ -17,6 +17,8 @@ export default {
   },
   promoXmas: 'Jarmark świąteczny, kiermasz czy grzaniec? Wystarczy wpisać menu i sprzedawać bez rejestracji i internetu. Kaucja jednym stuknięciem, numery zamówień na drugim telefonie.',
   promoYear: 'Targ, kiermasz albo festyn? Wystarczy wpisać menu i sprzedawać bez rejestracji i internetu. Kaucja jednym stuknięciem, numery zamówień na drugim telefonie.',
+  // Sezon balów (styczeń do marca), tylko z wersją 1.4.0 lub nowszą (loteria fantowa).
+  promoBall: 'Bal, studniówka czy festyn? Losy na loterię fantową sprzedaje się jak zwykłą pozycję, aplikacja nadaje numery i losuje zwycięzców, nagrodę główną na końcu. Bez internetu.',
   wn108: `• Kaucje: kaucja za kubek lub kufel jako pozycja, zwrot jednym stuknięciem. Utarg pokazuje osobno kaucje pobrane i zwrócone.
 • Limit bez niespodzianek: darmowa wersja z wyprzedzeniem uprzedza o dziennym limicie.
 • Brak zasięgu na stoisku? Otwarty rachunek i tak można dokończyć, a jednorazowo dostaje się rezerwę 10 płatności.`,
@@ -50,7 +52,6 @@ KAUCJE
 KOLEJKA ZAMÓWIEŃ I WYDAWKA
 • Opłacony rachunek trafia do kolejki jako zamówienie z numerem.
 • Drugi telefon lub tablet przełącza się w rolę Wydawka: zamówienia pojawiają się na nim same, pozycje się odhacza, a „Wydano” zamyka zamówienie.
-• Wydawka może odczytywać nowe zamówienia na głos.
 • Dwa iPhone’y albo dwa telefony z Androidem (13 lub nowszym) łączą się także bez internetu. iPhone z Androidem potrzebują do połączenia internetu.
 
 UTARG I ZAMKNIĘCIE
@@ -59,10 +60,18 @@ UTARG I ZAMKNIĘCIE
 • Kilka imprez obok siebie, zamknięcie imprezy z archiwum.
 • 9 języków i 33 waluty.
 
+LOTERIA FANTOWA
+• Losy sprzedaje się jak zwykłą pozycję. Aplikacja nadaje im numery i po zapłacie pokazuje, które losy wydać.
+• Na koniec imprezy losuje zwycięzców nagroda po nagrodzie, nagrodę główną na końcu. Zwycięzcy nie ma? Losuje się ponownie.
+• Zwycięski numer można pokazać w dużym formacie dla całej sali.
+• Jest też wygrana od razu i sprawdzanie losu po numerze.
+• Wydanie nagród się odhacza, a listę zwycięzców wysyła jako tekst lub drukuje z PDF.
+• Za darmo do 10 nagród, bez limitu z Tapkasa Pro lub karnetem na imprezę.
+• Tapkasa to pomoc przy loterii fantowej z papierowymi losami na miejscu: nie sprzedaje losów przez internet i niczego nie wypłaca.
+
 DANE ZOSTAJĄ U SPRZEDAWCY
 • Wszystko zostaje na urządzeniu. Bez kont, bez analityki, bez reklam.
 • Kopię zapasową zapisuje się za darmo do pliku i w każdej chwili można z niej odtworzyć kasę, także na nowym telefonie.
-• Brak zasięgu nie zatrzymuje sprzedaży.
 
 ZA DARMO I PRO
 Za darmo: pełna kasa na jednym urządzeniu, 10 opłaconych rachunków dziennie. Aplikacja z wyprzedzeniem uprzedza o zbliżającym się limicie. Gdy akurat nie ma zasięgu, otwarty rachunek i tak można dokończyć, a jednorazowo dostaje się rezerwę 10 płatności.

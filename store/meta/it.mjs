@@ -7,7 +7,7 @@ export default {
     locale: 'it',
     name: 'Tapkasa: cassa per bancarelle',
     subtitle: 'Mercatini di Natale e sagre',
-    keywords: 'registratore,mercatino,sagra,festa,chiosco,ordini,resto,cauzione,bicchiere,vendite,incassi,fiera,bar',
+    keywords: 'registratore,mercatino,sagra,festa,chiosco,resto,cauzione,incassi,fiera,bar,lotteria,estrazione',
   },
   play: {
     locale: 'it-IT',
@@ -17,6 +17,8 @@ export default {
   },
   promoXmas: 'Mercatino di Natale, sagra o vin brulé? Scrivete il menu e incassate senza registrazione e senza internet. Cauzione con un tocco, ordini numerati su un secondo telefono.',
   promoYear: 'Mercatino, sagra o festa della scuola? Scrivete il menu e incassate senza registrazione e senza internet. Cauzione con un tocco, ordini numerati su un secondo telefono.',
+  // Stagione dei balli (gennaio-marzo), solo con la versione 1.4.0 o successiva (lotteria).
+  promoBall: 'Ballo, carnevale o festa della scuola? Vendete i biglietti della lotteria come un articolo: l’app li numera ed estrae i vincitori, il primo premio per ultimo. Offline.',
   wn108: `• Cauzioni: la cauzione per tazza o bicchiere è un articolo come gli altri e si restituisce con un tocco. Gli incassi mostrano separate le cauzioni incassate e restituite.
 • Limite senza sorprese: la versione gratuita avvisa per tempo prima del limite giornaliero.
 • Niente rete alla bancarella? Potete comunque chiudere il conto aperto e ricevete una sola volta una riserva di 10 pagamenti.`,
@@ -58,6 +60,15 @@ INCASSI E CHIUSURA
 • Riepilogo vendite in PDF per qualsiasi periodo, con i vostri dati e, se serve, il riepilogo IVA.
 • Più eventi in parallelo, chiusura con archivio.
 • 9 lingue e 33 valute.
+
+LOTTERIA
+• I biglietti si vendono come un articolo normale. L’app li numera e dopo il pagamento indica quali consegnare.
+• A fine evento estrae i vincitori premio per premio, il primo premio per ultimo. Vincitore assente? Si estrae di nuovo.
+• Il numero vincente si mostra in grande per tutta la sala.
+• C’è anche la vincita immediata, con controllo del biglietto per numero.
+• Segnate la consegna dei premi; l’elenco dei vincitori si condivide come testo o si stampa in PDF.
+• Gratis fino a 10 premi, senza limiti con Tapkasa Pro o un pass evento.
+• Tapkasa è un aiuto per lotterie con biglietti cartacei sul posto: non vende biglietti online e non paga nulla.
 
 I VOSTRI DATI SONO VOSTRI
 • Tutto resta sul dispositivo. Niente account, niente analytics, niente pubblicità.

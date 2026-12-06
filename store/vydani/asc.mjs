@@ -2,6 +2,8 @@
 //   node store/vydani/asc.mjs status
 //   node store/vydani/asc.mjs prep <verze>     založí verzi (když není) a zapíše „Co je nového“ ze store/vydani/whats_new_<verze>.json
 //   node store/vydani/asc.mjs attach <verze>   připojí nejnovější zpracované sestavení té verze
+//   node store/vydani/asc.mjs notes <verze>    zapíše poznámky pro kontrolu ze store/vydani/review_notes_<verze>.txt
+//                                              (nejvýš 4000 znaků; s --check jen zkontroluje délku a nic nezapíše)
 //   node store/vydani/asc.mjs submit <verze>   odešle verzi ke kontrole
 import fs from 'node:fs';
 import { asc, ASC_APP } from '../tool/clients.mjs';
@@ -41,6 +43,17 @@ if (cmd === 'status') {
   if (b.attributes.usesNonExemptEncryption == null) await api('PATCH', `/v1/builds/${b.id}`, { data: { type: 'builds', id: b.id, attributes: { usesNonExemptEncryption: false } } });
   await api('PATCH', `/v1/appStoreVersions/${v.id}/relationships/build`, { data: { type: 'builds', id: b.id } });
   console.log('připojeno sestavení', b.attributes.version, 'k verzi', version);
+} else if (cmd === 'notes') {
+  const text = fs.readFileSync(new URL(`./review_notes_${version}.txt`, import.meta.url), 'utf8').trim();
+  if ([...text].length > 4000) throw new Error(`Poznámky mají ${[...text].length} znaků, limit je 4000.`);
+  console.log('poznámky:', [...text].length, 'znaků');
+  if (process.argv.includes('--check')) process.exit(0);
+  const v = await find();
+  if (!v) throw new Error('Verze neexistuje, nejdřív prep.');
+  const d = (await api('GET', `/v1/appStoreVersions/${v.id}/appStoreReviewDetail`)).data;
+  if (d) await api('PATCH', `/v1/appStoreReviewDetails/${d.id}`, { data: { type: 'appStoreReviewDetails', id: d.id, attributes: { notes: text } } });
+  else await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: { notes: text, demoAccountRequired: false }, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
+  console.log('poznámky pro kontrolu zapsány k verzi', version);
 } else if (cmd === 'submit') {
   const v = await find();
   if (!v) throw new Error('Verze neexistuje.');
@@ -50,4 +63,4 @@ if (cmd === 'status') {
   await api('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: s.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
   const r = (await api('PATCH', `/v1/reviewSubmissions/${s.id}`, { data: { type: 'reviewSubmissions', id: s.id, attributes: { submitted: true } } })).data;
   console.log('odesláno ke kontrole:', r.attributes.state);
-} else console.log('status | prep <verze> | attach <verze> | submit <verze>');
+} else console.log('status | prep <verze> | attach <verze> | notes <verze> [--check] | submit <verze>');

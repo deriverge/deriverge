@@ -2,7 +2,7 @@
 
 „Pokladna do kapsy.“ Tenhle adresář balí webovou pokladnu `tapkasa/index.html`
 do nativních aplikací pro App Store a Google Play pomocí
-[Capacitoru](https://capacitorjs.com) 8. Aktuální verze: **1.3.1**
+[Capacitoru](https://capacitorjs.com) 8. Aktuální verze: **1.4.0**
 (Android versionCode 15).
 
 ```
@@ -17,6 +17,7 @@ mobile/
 │   ├── PeerLinkPlugin.swift        Multipeer + úložiště kasa.json a kasa-archive.json
 │   ├── DocSharePlugin.swift        PDF e-mailem, sdílením a do souborů
 │   ├── RateAppPlugin.swift         systémová žádost o hodnocení
+│   ├── AuthPlugin.swift            účet: Sign in with Apple a přihlášení v prohlížeči
 │   └── TapkasaViewController.swift registrace pluginů, boot skript, vzhled webview
 ├── www/                   zbuildovaný web (generuje sync-web.sh, je v repu, ať projekt hned běží)
 ├── ios/                   Xcode projekt (npx cap add ios)
@@ -26,7 +27,8 @@ mobile/
         ├── PeerLinkPlugin.java     Nearby Connections + úložiště kasa.json a kasa-archive.json
         ├── SpeakPlugin.java        čtení nahlas přes systémové TextToSpeech
         ├── DocSharePlugin.java     PDF e-mailem, sdílením a do souborů
-        └── RateAppPlugin.java      žádost o hodnocení přes Play In-App Review
+        ├── RateAppPlugin.java      žádost o hodnocení přes Play In-App Review
+        └── AuthPlugin.java         účet: přihlášení v prohlížeči, návrat přes com.deriverge.tapkasa://auth
 ```
 
 Pozor: **starý adresář `ios/` v kořeni repa je původní SwiftUI aplikace**
@@ -87,6 +89,8 @@ Projekt `mobile/ios/App/App.xcodeproj`:
   a `NSBonjourServices` `_kasa-order._tcp` a `_kasa-order._udp`
   (musí odpovídat service typu `kasa-order` v pluginu).
 - Verze: `MARKETING_VERSION` v `project.pbxproj`, Info.plist ji jen přebírá.
+- `App.entitlements` (Sign in with Apple) je v `CODE_SIGN_ENTITLEMENTS`
+  obou konfigurací; App ID musí mít schopnost Sign in with Apple.
 
 První spuštění se zeptá na přístup k místní síti, bez povolení párování bez
 internetu nefunguje. Simulátor Multipeer neumí pořádně; testujte na dvou
@@ -154,3 +158,5 @@ aplikaci) tlačítka jen odkážou do aplikace.
 ## Podpora
 
 Kontakt: info@deriverge.com · Provozovatel: deriverge s.r.o.
+
+Sestavení pro iOS z jiné větve než `main`: Xcode Cloud novou větev v seznamu pro ruční spuštění dlouho nevidí; spolehlivější je dočasně přidat větev do podmínky spuštění pracovního postupu a pushnout do ní změnu v `mobile/` nebo `tapkasa/`.

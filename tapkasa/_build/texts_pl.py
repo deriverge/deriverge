@@ -197,5 +197,106 @@ T = dict(
                  'Nie. Tapkasę wystarczy pobrać i otworzyć. Nie zakłada się konta i nic nie jest weryfikowane.'),
             ],
         ),
+        # Loteria fantowa (raffle) from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.pl.
+        raffle=dict(
+            path='pl/loteria-fantowa/', card='Loteria fantowa na festyn i bal',
+            title='Loteria fantowa w telefonie: numery losów i losowanie nagród | Tapkasa',
+            desc='Loteria fantowa na festyn szkolny, bal albo imprezę stowarzyszenia: losy sprzedaje się jak zwykłą '
+                 'pozycję, Tapkasa nadaje im numery, losuje zwycięzców i pilnuje wydawania nagród.',
+            h1='Loteria fantowa w telefonie: losy z numerami, losowanie i lista zwycięzców',
+            eyebrow='Festyny szkolne, bale, imprezy OSP, kiermasze charytatywne',
+            lede='Losy sprzedaje się przy tej samej kasie co bufet. Tapkasa nadaje każdemu sprzedanemu losowi numer, '
+                 'losuje zwycięzców nagroda po nagrodzie, pokazuje numer dużymi cyframi dla całej sali i pilnuje, '
+                 'które nagrody ktoś już odebrał.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'Loteria fantowa w Tapkasie: sprzedane losy, nagrody i losowanie'),
+            sections=[
+                ('Do czego służy loteria fantowa w Tapkasie',
+                 '<p>Na festynie szkolnym, balu, imprezie OSP czy wieczorze charytatywnym loteria fantowa wygląda '
+                 'zawsze podobnie: sponsorzy przynoszą fanty, przy wejściu albo przy bufecie sprzedaje się papierowe '
+                 'losy, a później odbywa się losowanie. Tapkasa wprowadza w to porządek. Wie, ile losów sprzedano '
+                 'i z jakimi numerami, które nagrody czekają jeszcze na losowanie i kto już odebrał wygraną.</p>'
+                 '<p>Los to w Tapkasie zwykła pozycja menu. Sprzedaje się go tak jak napój albo ciasto, więc trafia '
+                 'do utargu, podsumowania i zestawienia sprzedaży. Papierowe losy z numerami przygotowuje się samemu, '
+                 'Tapkasa ich nie drukuje.</p>'),
+                ('Jak przebiega loteria z Tapkasą',
+                 '<ol><li>W Menu dotknąć Loteria fantowa i Włączyć loterię. W menu pojawi się pozycja Los na '
+                 'loterię. Nazwę i cenę losu oraz pierwszy numer zmienia się w Ustawieniach loterii.</li>'
+                 '<li>Wpisać nagrody: nazwę, liczbę sztuk i opcjonalnie fundatora. Przycisk Wkleić listę nagród '
+                 'przyjmuje całą listę naraz. Każdy wiersz to jedna nagroda, liczbę sztuk wpisuje się na początku, '
+                 'a fundatora po średniku, na przykład „3x Bon na kawę; Kawiarnia pod Lipą”. Gwiazdką oznacza się '
+                 'nagrodę główną, losowaną na końcu.</li>'
+                 '<li>Sprzedawać losy. Po zapłacie Tapkasa pokazuje numery sprzedanych losów, na przykład nr 1 do 3, '
+                 'a sprzedający wydaje papierowe losy z tymi samymi numerami. Numery idą po kolei od pierwszego '
+                 'numeru, który ustawia się zgodnie z bloczkiem losów.</li>'
+                 '<li>Losować. Po dotknięciu Losuj Tapkasa losuje numer dla kolejnej nagrody. Nagrody idą '
+                 'w kolejności listy, nagroda główna na końcu, a przyciskiem Losować inną nagrodę można kolejność '
+                 'zmienić. Każdy los wygrywa najwyżej raz.</li>'
+                 '<li>Gdy zwycięzca się nie zgłasza, wystarczy dotknąć Zwycięzcy nie ma, losuj ponownie. Jego numer '
+                 'zostaje w wynikach jako nieobecny i nie jest losowany ponownie.</li>'
+                 '<li>Pokazać duży numer wyświetla wylosowany numer na całym ekranie, żeby widziała go cała '
+                 'sala.</li>'
+                 '<li>Sprawdzić los: po wpisaniu numeru Tapkasa mówi, czy los wygrał, co wygrał i czy nagroda została '
+                 'już wydana.</li>'
+                 '<li>Przy wydawaniu nagród dotyka się Wydać przy zwycięzcy. Przy liście zwycięzców widać, ile '
+                 'nagród już wydano.</li>'
+                 '<li>Na koniec listę zwycięzców można udostępnić jako tekst albo zapisać jako PDF do druku, na '
+                 'tablicę ogłoszeń albo dla zarządu.</li></ol>'),
+                ('Wygrana od razu: los sprawdzony na miejscu',
+                 '<p>Zamiast losowania na koniec imprezy można w Ustawieniach loterii wybrać Wygraną od razu. '
+                 'Wpisuje się pierwszy i ostatni numer losu i dotyka Ustalić numery wygrywające. Tapkasa z góry '
+                 'losuje numer wygrywający dla każdej nagrody, z całego zakresu, także spośród losów, które dopiero '
+                 'zostaną sprzedane. Gdy numery nadaje Tapkasa, zaraz po zapłacie pokazuje, czy któryś ze '
+                 'sprzedanych losów wygrywa, a kupujący od razu odbiera nagrodę. Każdy inny los sprawdza się po '
+                 'numerze.</p>'
+                 '<p>Numery wygrywające można ustalić od nowa tylko po potwierdzeniu i ma to sens tylko przed '
+                 'ogłoszeniem listy zwycięzców. Gdy zwycięzcy są już ustaleni, rodzaju loterii nie można zmienić.</p>'),
+                ('Gotowe bloczki losów albo kilka kas',
+                 '<p>Numery losów nadaje tylko jedno urządzenie, to, na którym prowadzi się loterię. Przy '
+                 'sprzedaży gotowych, wydrukowanych bloczków albo gdy losy sprzedaje też druga kasa, nadawanie '
+                 'numerów należy wyłączyć w Ustawieniach loterii. Przed losowaniem wpisuje się wtedy sprzedane '
+                 'zakresy numerów, na przykład 1 do 150 i 301 do 342. Bez zakresów Tapkasa losuje od pierwszego '
+                 'numeru według liczby losów na rachunkach.</p>'),
+                ('Co jest za darmo',
+                 '<p>Loteria z najwyżej 10 sztukami nagród jest za darmo. Liczą się sztuki, więc „3x Bon” to trzy. '
+                 'Z Tapkasa Pro albo z aktywnym karnetem na imprezę można dodać dowolnie wiele nagród. Losowania, '
+                 'sprawdzania losów ani wydawania nagród Tapkasa nigdy nie blokuje, limit dotyczy tylko dodawania '
+                 'nagród.</p>'
+                 '<p>Sprzedaż losów to zwykła płatność, więc w wersji darmowej liczy się do 10 opłaconych rachunków '
+                 'dziennie. Jeden rachunek może zawierać dowolnie wiele losów. Na cały wieczór sprzedaży losów '
+                 'zwykle lepiej sprawdza się Tapkasa Pro albo karnet na imprezę: jednorazowy zakup w aplikacji, '
+                 'który odblokowuje Pro na tym urządzeniu na 72 godziny.</p>'),
+                ('Czego loteria w Tapkasie nie robi',
+                 '<ul><li>Numery losów nadaje tylko jedno urządzenie. Drugie urządzenie sprzeda losy, ale nie nada '
+                 'im numerów. Ekran loterii o tym przypomina.</li>'
+                 '<li>Loteria jest zapisana tylko na tym urządzeniu. Nie synchronizuje się i nie przenosi na '
+                 'sparowany telefon, ale jest częścią kopii zapasowej danych.</li>'
+                 '<li>To pomoc przy loterii z papierowymi losami na miejscu. Tapkasa nie sprzedaje losów przez '
+                 'internet, nie drukuje ich, nie jest organizatorem ani operatorem loterii i niczego nie '
+                 'wypłaca. Losuje się nagrody, które organizator wydaje na miejscu.</li>'
+                 '<li>Zasady loterii różnią się w zależności od kraju i gminy. Za ewentualne zgłoszenie lub '
+                 'zezwolenie odpowiada organizator.</li></ul>'),
+            ],
+            faq=[
+                ('Od której wersji Tapkasa ma loterię fantową?',
+                 '%AVAIL% Domyślnie jest wyłączona i włącza się ją w Menu.'),
+                ('Czy losowanie jest uczciwe?',
+                 'Tapkasa losuje kryptograficznym generatorem liczb losowych urządzenia, bez faworyzowania '
+                 'którychkolwiek numerów. Losuje spośród wszystkich sprzedanych losów, które jeszcze nie wygrały ani '
+                 'nie odpadły. Każdy los wygrywa najwyżej raz, a los nieobecnego zwycięzcy nie jest losowany '
+                 'ponownie.'),
+                ('Co, jeśli sprzedaż losów trzeba cofnąć?',
+                 'Gdy rachunek z losami zostanie otwarty do poprawy albo usunięty, numery z ostatniej sprzedaży '
+                 'wracają i są nadawane ponownie. Numery ze starszej sprzedaży tracą ważność i odpadają '
+                 'z losowania.'),
+                ('Czy loteria kończy się z zamknięciem imprezy?',
+                 'Nie. Zamknięcie imprezy nie kończy loterii; numery losów, nagrody i zwycięzcy zostają. Na koniec '
+                 'wystarczy dotknąć Zakończyć loterię. Tapkasa wypisze nagrody jeszcze niewylosowane albo niewydane '
+                 'i po potwierdzeniu usunie loterię razem z pozycją losu w menu. Rachunki i utarg zostają.'),
+                ('Czy na loterię fantową potrzebne jest zgłoszenie?',
+                 'Tapkasa tego nie ocenia. Zasady loterii różnią się w zależności od kraju i gminy, a za ewentualne '
+                 'zgłoszenie lub zezwolenie odpowiada organizator. Warto sprawdzić to z wyprzedzeniem.'),
+            ],
+        ),
     ),
 )

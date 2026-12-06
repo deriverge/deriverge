@@ -98,3 +98,21 @@ most jen nakupuje a hlásí transakce. Bez `__kasaBuyPass` (web, starší most)
 se pas nenabízí. Po startu a po návratu do popředí (nejvýš jednou za
 minutu) most znovu načte CustomerInfo, takže se připíše i nákup schválený
 později.
+
+## Účet deriverge (přihlášení a synchronizace)
+
+Účet je nepovinný; synchronizaci dělá stránka sama přes `fetch` (server
+`deriverge-cloud`, viz jeho README). Most obstarává jen přihlášení a nákupy:
+
+| Hook | Směr | Co dělá |
+| --- | --- | --- |
+| `window.__kasaAppleSignIn()` | web → nativní (jen iOS) | `AuthPlugin.swift` `apple()`: Sign in with Apple, nonce vyrobí nativní vrstva (Applu jde jeho SHA-256 hex), příslib `{ identityToken, nonce, name }` |
+| `window.__kasaAuthBrowser(url)` | web → nativní | iOS `ASWebAuthenticationSession`, Android prohlížeč (`AuthPlugin.java`); návrat na `com.deriverge.tapkasa://auth?signin_code=…`, příslib `{ url }` |
+| `window.__kasaAccount(id)` | web → nativní | `billing.js`: RevenueCat `logIn(id)`, nákupy patří účtu; odhlášení ani smazání účtu RevenueCat neodhlašuje (Pro koupené v telefonu zůstává) |
+| `window.__KASA_ACCOUNT_ID__` | web → nativní, při startu | id přihlášeného účtu; `billing.js` podle něj při startu zavolá `__kasaAccount` |
+
+Chyby přihlášení mají `code` `"cancelled"` (zrušil uživatel) nebo `"failed"`.
+JS jméno pluginu je na obou platformách `TapkasaAuth`. iOS potřebuje
+oprávnění Sign in with Apple (`ios/App/App/App.entitlements`,
+`CODE_SIGN_ENTITLEMENTS`); Android filtr `com.deriverge.tapkasa://auth`
+u `MainActivity` (`launchMode="singleTask"`, návrat přes `onNewIntent`).

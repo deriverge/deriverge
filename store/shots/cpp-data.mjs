@@ -2,6 +2,32 @@
 // Zboží [název, cena] → položky g0…g5 v tomto pořadí; `dep` je cena zálohy (položky dep a ret), bez `dep` stánek zálohy nemá.
 // Průběh `flow(h)` klepe ve skutečné aplikaci a fotí obrazovky (h.shot('jméno')); obrazovka `counter` (výdej na druhém
 // zařízení) vzniká sama z prvních čtyř účtů. `shots`: co se z obrazovek složí, layout single/duo, barva a tři řádky titulku.
+// Tombola (od 1.4.0): stejný průběh pro všechny tombolové stránky. Zapne tombolu v Menu, vloží seznam cen (první je
+// hlavní, losuje se naposled), prodá 59 losů v šesti účtech, vylosuje všech 8 kusů cen (jednou „výherce tu není“),
+// předá prvních pět cen. Obrazovky: rf-prizes (ceny), rf-sold (čísla losů po zaplacení), rf-draw (vylosované číslo),
+// rf-big (velké číslo pro sál), rf-wins (výherní listina s předáním).
+const raffle = (prizes) => async (h) => {
+  await h.tab('menu'); await h.click('[data-rfon]');
+  await h.click('[data-rfpaste]'); await h.fill('#rfPaste', prizes); await h.click('[data-rfpastedo]');
+  await h.click('[data-rfpmain]');
+  await h.scroll('section.sec:has(.rfp)', 8); await h.shot('rf-prizes');
+  await h.top(); await h.tab('sell');
+  await h.ticket(6); await h.add('g0', 2); await h.payExact(); await h.click('[data-cancel]');
+  await h.ticket(3); await h.add('g1'); await h.add('g3'); await h.payExact(); await h.click('[data-cancel]');
+  await h.ticket(10); await h.add('g4'); await h.payExact(); await h.shot('rf-sold'); await h.click('[data-cancel]');
+  await h.ticket(20); await h.payExact(); await h.click('[data-cancel]');
+  await h.ticket(8); await h.add('g2', 2); await h.payExact(); await h.click('[data-cancel]');
+  await h.ticket(12); await h.payExact(); await h.click('[data-cancel]');
+  await h.tab('menu'); await h.click('[data-rfopen]'); await h.click('[data-rfdraw]');
+  await h.draw();
+  await h.draw('[data-rfskip]');
+  for (let i = 0; i < 7; i++) await h.draw();
+  await h.shot('rf-draw');
+  await h.click('[data-rfbig]'); await h.shot('rf-big');
+  await h.click('[data-cancel]'); await h.click('[data-cancel]');
+  for (let i = 0; i < 5; i++) await h.nth('[data-rfgive]', i);
+  await h.top(); await h.shot('rf-wins');
+};
 export const PAGES = {
   'de-weihnachtsmarkt': {
     lang: 'de', cur: 'EUR', as: 'de-DE', event: 'Weihnachtsmarkt',
@@ -89,6 +115,54 @@ export const PAGES = {
       { layout: 'duo', a: 'cash', b: 'history', tone: 'yellow', lines: ['Change worked out,', 'every dollar counted', 'Sales tax and tips shown separately'] },
       { layout: 'single', a: 'card', tone: 'ink', lines: ['Cash, or card on', 'your own reader', 'The app never handles your money'] },
       { layout: 'duo', a: 'kasa-after', b: 'counter', pills: true, bubble: true, tone: 'blue', lines: ['Numbered orders', 'on a second phone', 'The counter reads new orders aloud'] },
+    ],
+  },
+  'cs-tombola-ples': {
+    lang: 'cs', cur: 'CZK', as: 'cs', event: 'Hasičský ples',
+    goods: [['Víno', 60], ['Pivo', 45], ['Limonáda', 35], ['Chlebíček', 40], ['Zákusek', 50], ['Káva', 45]],
+    flow: raffle('Televize; Elektro Novák\nVíkend v Krkonoších; Penzion U Lesa\n3x Poukaz na kávu; Kavárna U Lípy\nKoš dobrot; Pekárna Dvořák\nDort; Cukrárna Jana\nDětské kolo; Sport Kříž'),
+    shots: [
+      { layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Tombola na ples', 'losuje za vás', 'Cenu po ceně, hlavní cenu naposled'] },
+      { layout: 'single', a: 'rf-sold', tone: 'yellow', lines: ['Čísla losů', 'přidělí sama', 'Po zaplacení ukáže, které lístky podat'] },
+      { layout: 'single', a: 'rf-wins', tone: 'green', lines: ['Výherní listina', 'a předání cen', 'Výherce tu není? Losujete znovu'] },
+      { layout: 'single', a: 'rf-prizes', tone: 'blue', lines: ['Ceny i s dárci', 'vložíte seznamem', 'Výsledky jako text nebo PDF k tisku'] },
+      { layout: 'single', a: 'rf-big', tone: 'ink', lines: ['Výherní číslo', 'pro celý sál', 'Papírové losy na místě, nic online'] },
+    ],
+  },
+  'de-tombola': {
+    lang: 'de', cur: 'EUR', as: 'de-DE', event: 'Feuerwehrball',
+    goods: [['Sekt', 4], ['Bier', 3.5], ['Wein', 4], ['Brezel', 2.5], ['Würstchen', 3.5], ['Wasser', 2]],
+    flow: raffle('Fernseher; Elektro Huber\nWellness-Wochenende; Hotel Seeblick\n3x Gutschein Café; Café am Markt\nPräsentkorb; Bäckerei Maier\nTorte; Konditorei Weber\nKinderfahrrad; Zweirad Schmid'),
+    shots: [
+      { layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Tombola', 'für Ball und Verein', 'Gewinn für Gewinn, Hauptgewinn zuletzt'] },
+      { layout: 'single', a: 'rf-sold', tone: 'yellow', lines: ['Losnummern', 'vergibt die App', 'Nach dem Bezahlen: welche Lose Sie ausgeben'] },
+      { layout: 'single', a: 'rf-wins', tone: 'green', lines: ['Gewinnliste', 'und Gewinnausgabe', 'Gewinner nicht da? Neu ziehen'] },
+      { layout: 'single', a: 'rf-prizes', tone: 'blue', lines: ['Gewinne mit Spendern', 'als Liste einfügen', 'Ergebnis als Text oder PDF zum Drucken'] },
+      { layout: 'single', a: 'rf-big', tone: 'ink', lines: ['Gewinnnummer', 'groß für den Saal', 'Papierlose vor Ort, nichts online'] },
+    ],
+  },
+  'us-raffle': {
+    lang: 'en', cur: 'USD', as: 'en-US', event: 'Spring fundraiser',
+    goods: [['Hot dog', 3], ['Pizza slice', 3], ['Soda', 1.5], ['Brownie', 2], ['Popcorn', 2], ['Coffee', 2]],
+    flow: raffle('Smart TV; Main Street Electronics\nWeekend getaway; Lakeside Inn\n3x Coffee gift card; Corner Café\nGift basket; Oak Street Bakery\nBirthday cake; Sweet Spot Bakery\nKids bike; Hometown Cycles'),
+    shots: [
+      { layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Raffle drawing,', 'prize by prize', 'Main prize drawn last'] },
+      { layout: 'single', a: 'rf-sold', tone: 'yellow', lines: ['Ticket numbers', 'assigned for you', 'After payment it shows which tickets to hand over'] },
+      { layout: 'single', a: 'rf-wins', tone: 'green', lines: ['Winners list', 'and prize handover', 'Winner not here? Draw again'] },
+      { layout: 'single', a: 'rf-prizes', tone: 'blue', lines: ['Prizes and donors', 'pasted as a list', 'Results as text or a printable PDF'] },
+      { layout: 'single', a: 'rf-big', tone: 'ink', lines: ['Winning number', 'big for the room', 'Paper tickets on site, nothing sold online'] },
+    ],
+  },
+  'gb-tombola': {
+    lang: 'en', cur: 'GBP', as: 'en-GB', event: 'Spring fair',
+    goods: [['Tea', 1.5], ['Coffee', 2], ['Cake slice', 2.5], ['Bacon roll', 3.5], ['Squash', 1], ['Hot dog', 3]],
+    flow: raffle('Smart TV; High Street Electronics\nSpa day for two; The Mill Spa\n3x Café voucher; The Corner Café\nHamper; Village Bakery\nCelebration cake; Rose Cottage Bakes\nKids bike; Town Cycles'),
+    shots: [
+      { layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Raffle or tombola,', 'drawn prize by prize', 'Main prize drawn last'] },
+      { layout: 'single', a: 'rf-sold', tone: 'yellow', lines: ['Ticket numbers', 'assigned for you', 'After payment it shows which tickets to hand over'] },
+      { layout: 'single', a: 'rf-wins', tone: 'green', lines: ['Winners list', 'and prize handover', 'Winner not here? Draw again'] },
+      { layout: 'single', a: 'rf-prizes', tone: 'blue', lines: ['Prizes and donors', 'pasted as a list', 'Results as text or a printable PDF'] },
+      { layout: 'single', a: 'rf-big', tone: 'ink', lines: ['Winning number', 'big for the hall', 'Paper tickets on site, nothing sold online'] },
     ],
   },
 };

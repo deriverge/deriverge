@@ -205,5 +205,109 @@ T = dict(
                  'Nein. Sie laden Tapkasa und öffnen die App. Es wird kein Konto angelegt und nichts geprüft.'),
             ],
         ),
+        # Tombola from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.de.
+        raffle=dict(
+            path='de/tombola/', card='Tombola für Verein und Schulfest',
+            title='Tombola-App für Verein und Schulfest: Losnummern und Ziehung | Tapkasa',
+            desc='Tombola beim Vereinsfest, Ball oder Schulfest mit dem Handy: Lose verkaufen Sie wie jeden Artikel, '
+                 'Tapkasa vergibt die Losnummern, zieht die Gewinner und behält die Gewinnausgabe im Blick.',
+            h1='Tombola-App für Verein und Schulfest: Lose, Ziehung, Gewinnliste',
+            eyebrow='Vereinsfest, Ball, Schulfest, Feuerwehrfest, Benefizabend',
+            lede='Die Lose verkaufen Sie an derselben Kasse wie die Getränke. Tapkasa gibt jedem verkauften Los eine '
+                 'Nummer, zieht die Gewinner Gewinn für Gewinn, zeigt die Nummer groß für den ganzen Saal und behält '
+                 'im Blick, welche Gewinne schon abgeholt sind.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'Die Tombola in Tapkasa: verkaufte Lose, Gewinne und Ziehung'),
+            sections=[
+                ('Wofür die Tombola in Tapkasa da ist',
+                 '<p>Beim Vereinsfest, Feuerwehrball, Schulfest oder Benefizabend läuft die Tombola immer gleich: '
+                 'Spender bringen Gewinne, am Eingang oder an der Theke werden Papierlose verkauft, und später wird '
+                 'gezogen. Tapkasa bringt Ordnung hinein. Die App weiß, wie viele Lose mit welchen Nummern verkauft '
+                 'wurden, welche Gewinne noch gezogen werden und wer seinen Gewinn schon abgeholt hat.</p>'
+                 '<p>Ein Los ist in Tapkasa ein ganz normaler Artikel. Es wird verkauft wie ein Getränk oder ein '
+                 'Stück Kuchen und steht deshalb in den Einnahmen, in der Übersicht und in der Umsatzübersicht. Die '
+                 'nummerierten Papierlose besorgen Sie selbst, Tapkasa druckt keine.</p>'),
+                ('So läuft die Tombola mit Tapkasa',
+                 '<ol><li>Tippen Sie im Menü auf Tombola und Tombola einschalten. Im Angebot erscheint der Artikel '
+                 'Tombola-Los. Namen, Preis und erste Nummer ändern Sie in den Einstellungen der Tombola.</li>'
+                 '<li>Gewinne eintragen: Name, Stückzahl und auf Wunsch der Spender. Mit Gewinnliste einfügen '
+                 'übernehmen Sie die ganze Liste auf einmal. Eine Zeile pro Gewinn, die Stückzahl an den Anfang, der '
+                 'Spender nach einem Semikolon, zum Beispiel „3x Kaffeegutschein; Café am Markt“. Den Hauptgewinn '
+                 'markieren Sie mit dem Stern, er wird zuletzt gezogen.</li>'
+                 '<li>Lose verkaufen. Nach dem Bezahlen zeigt Tapkasa die Nummern der verkauften Lose, etwa Nr. 1 bis '
+                 '3, und Sie geben Papierlose mit denselben Nummern aus. Die Nummern laufen fortlaufend ab der ersten '
+                 'Nummer, die Sie passend zu Ihrem Losblock einstellen.</li>'
+                 '<li>Ziehen. Sie tippen auf Ziehen und Tapkasa zieht eine Nummer für den nächsten Gewinn. Die '
+                 'Gewinne kommen in der Reihenfolge der Liste, der Hauptgewinn zum Schluss. Mit Für einen anderen '
+                 'Gewinn ziehen ändern Sie die Reihenfolge. Jedes Los gewinnt höchstens einmal.</li>'
+                 '<li>Meldet sich niemand, tippen Sie auf Gewinner nicht da, neu ziehen. Die Nummer bleibt als nicht '
+                 'anwesend in den Ergebnissen und wird nicht noch einmal gezogen.</li>'
+                 '<li>Große Nummer zeigen bringt die gezogene Nummer auf den ganzen Bildschirm, damit der Saal sie '
+                 'sieht.</li>'
+                 '<li>Los prüfen: Nummer eingeben, und Tapkasa sagt, ob und was das Los gewonnen hat und ob der '
+                 'Gewinn schon ausgegeben ist.</li>'
+                 '<li>Bei der Gewinnausgabe tippen Sie beim Gewinner auf Ausgeben. An der Gewinnliste sehen Sie, wie '
+                 'viele Gewinne schon ausgegeben sind.</li>'
+                 '<li>Zum Schluss teilen Sie die Gewinnliste als Text oder speichern sie als PDF zum Drucken, etwa '
+                 'für den Aushang oder den Vorstand.</li></ol>'),
+                ('Sofortgewinn: das Los gleich prüfen',
+                 '<p>Statt einer Ziehung am Ende können Sie in den Einstellungen der Tombola Sofortgewinn wählen. '
+                 'Sie geben die erste und die letzte Losnummer ein und tippen auf Gewinnnummern festlegen. Tapkasa '
+                 'legt vorab für jeden Gewinn eine zufällige Gewinnnummer fest, aus dem ganzen Bereich, also auch aus '
+                 'Losen, die erst noch verkauft werden. Vergibt Tapkasa die Losnummern, zeigt die App gleich nach dem '
+                 'Bezahlen, ob eines der verkauften Lose gewinnt, und der Käufer holt den Gewinn sofort ab. Jedes '
+                 'andere Los prüfen Sie über die Nummer.</p>'
+                 '<p>Die Gewinnnummern lassen sich nur nach einer Bestätigung neu festlegen, und das ist nur vor dem '
+                 'Aushang der Gewinnliste sinnvoll. Sobald Gewinner feststehen, lässt sich die Art der Tombola nicht '
+                 'mehr ändern.</p>'),
+                ('Vorgedruckte Losblöcke oder mehrere Kassen',
+                 '<p>Losnummern vergibt nur ein Gerät, nämlich das, auf dem die Tombola läuft. Verkaufen Sie '
+                 'vorgedruckte Losblöcke oder verkauft auch eine zweite Kasse Lose, schalten Sie die Vergabe in den '
+                 'Einstellungen der Tombola aus. Vor der Ziehung geben Sie dann die verkauften Nummernbereiche ein, '
+                 'zum Beispiel 1 bis 150 und 301 bis 342. Ohne Bereiche zieht Tapkasa ab der ersten Nummer, so viele '
+                 'Lose wie auf den Bons stehen.</p>'),
+                ('Was kostenlos ist',
+                 '<p>Eine Tombola mit bis zu 10 Gewinnen ist kostenlos. Gezählt wird nach Stück, „3x Gutschein“ sind '
+                 'also drei. Mit Tapkasa Pro oder einem laufenden Event-Pass tragen Sie so viele Gewinne ein, wie Sie '
+                 'möchten. Ziehung, Losprüfung und Gewinnausgabe sperrt Tapkasa nie, die Grenze gilt nur fürs '
+                 'Eintragen von Gewinnen.</p>'
+                 '<p>Der Losverkauf ist ein normaler Bezahlvorgang und zählt in der kostenlosen Version zu den 10 '
+                 'bezahlten Bons pro Tag. Ein Bon kann beliebig viele Lose enthalten. Für einen ganzen Abend '
+                 'Losverkauf passt deshalb meist Tapkasa Pro, oder der Event-Pass: ein einmaliger Kauf in der App, '
+                 'der Pro auf diesem Gerät für 72 Stunden freischaltet.</p>'),
+                ('Was die Tombola in Tapkasa nicht macht',
+                 '<ul><li>Losnummern vergibt nur ein Gerät. Ein zweites Gerät verkauft Lose, nummeriert sie aber '
+                 'nicht. Der Tombola-Bildschirm weist darauf hin.</li>'
+                 '<li>Die Tombola ist nur auf diesem Gerät gespeichert. Sie wird nicht synchronisiert und nicht auf '
+                 'ein gekoppeltes Handy übertragen, ist aber Teil der Datensicherung.</li>'
+                 '<li>Tapkasa hilft bei einer Tombola mit Papierlosen vor Ort. Die App verkauft keine Lose online, '
+                 'druckt keine Lose, ist weder Veranstalter Ihrer Tombola noch Lotterieanbieter und zahlt nichts '
+                 'aus. Gezogen wird um die Gewinne, die der Veranstalter vor Ort ausgibt.</li>'
+                 '<li>Die Regeln für Tombolas unterscheiden sich je nach Land und Gemeinde. Für eine eventuelle '
+                 'Anzeige oder Genehmigung ist der Veranstalter verantwortlich.</li></ul>'),
+            ],
+            faq=[
+                ('Ab welcher Version hat Tapkasa die Tombola?',
+                 '%AVAIL% Sie ist zunächst ausgeschaltet und wird im Menü eingeschaltet.'),
+                ('Ist die Ziehung fair?',
+                 'Tapkasa zieht mit dem kryptografischen Zufallszahlengenerator des Geräts, ohne einzelne Nummern '
+                 'zu bevorzugen. Gezogen wird aus allen verkauften Losen, die noch nicht gewonnen haben oder '
+                 'ausgeschieden sind. Jedes Los gewinnt höchstens einmal, und das Los eines abwesenden Gewinners wird '
+                 'nicht erneut gezogen.'),
+                ('Was, wenn ein Losverkauf rückgängig gemacht werden muss?',
+                 'Öffnen Sie einen Bon mit Losen zum Bearbeiten oder löschen ihn, gehen die Nummern des letzten '
+                 'Verkaufs zurück und werden wieder vergeben. Nummern aus einem früheren Verkauf werden ungültig und '
+                 'fallen aus der Ziehung.'),
+                ('Endet die Tombola mit dem Abschluss des Events?',
+                 'Nein. Der Abschluss beendet die Tombola nicht; Losnummern, Gewinne und Gewinner bleiben. Wenn alles '
+                 'erledigt ist, tippen Sie auf Tombola beenden. Tapkasa listet noch nicht gezogene oder nicht '
+                 'ausgegebene Gewinne auf und löscht nach Ihrer Bestätigung die Tombola und den Los-Artikel. Bons '
+                 'und Einnahmen bleiben.'),
+                ('Brauchen wir eine Genehmigung für die Tombola?',
+                 'Das beurteilt Tapkasa nicht. Die Regeln für Tombolas unterscheiden sich je nach Land und Gemeinde, '
+                 'und für eine eventuelle Anzeige oder Genehmigung ist der Veranstalter verantwortlich. Fragen Sie '
+                 'rechtzeitig bei Ihrer Gemeinde nach.'),
+            ],
+        ),
     ),
 )

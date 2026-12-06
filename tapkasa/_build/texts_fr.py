@@ -205,5 +205,110 @@ T = dict(
                  "Non. Vous téléchargez Tapkasa et vous l'ouvrez. Aucun compte n'est créé et rien n'est vérifié."),
             ],
         ),
+        # Tombola from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.fr.
+        raffle=dict(
+            path='fr/tombola/', card="Tombola pour association et kermesse",
+            title="Application tombola pour association : billets numérotés et tirage | Tapkasa",
+            desc="Une tombola pour la kermesse, le bal ou la fête de l'association sur téléphone : les billets se "
+                 "vendent comme un article, Tapkasa les numérote, tire les gagnants et suit la remise des lots.",
+            h1="Une application de tombola : billets numérotés, tirage et liste des gagnants",
+            eyebrow="Kermesses, bals, fêtes d'association, soirées caritatives",
+            lede="Les billets se vendent à la même caisse que la buvette. Tapkasa donne un numéro à chaque billet "
+                 "vendu, tire les gagnants lot après lot, affiche le numéro en grand pour toute la salle et suit les "
+                 "lots déjà remis.",
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', "La tombola dans Tapkasa : billets vendus, lots et tirage"),
+            sections=[
+                ("À quoi sert la tombola dans Tapkasa",
+                 "<p>À la kermesse de l'école, au bal des pompiers, à la fête de l'association ou lors d'une soirée "
+                 "caritative, la tombola se passe toujours de la même façon : des donateurs offrent des lots, on vend "
+                 "des billets papier à l'entrée ou à la buvette, puis on procède au tirage. Tapkasa y met de l'ordre. "
+                 "L'application sait combien de billets ont été vendus et avec quels numéros, quels lots restent à "
+                 "tirer et qui est déjà reparti avec le sien.</p>"
+                 "<p>Dans Tapkasa, un billet de tombola est un article comme un autre. Il se vend comme une boisson "
+                 "ou une part de gâteau et apparaît donc dans la recette, le récapitulatif et le résumé des ventes. "
+                 "Les billets papier numérotés, c'est vous qui les fournissez : Tapkasa ne les imprime pas.</p>"),
+                ("Une tombola avec Tapkasa, étape par étape",
+                 "<ol><li>Dans Menu, touchez Tombola puis Activer la tombola. L'article Billet de tombola apparaît "
+                 "dans votre carte. Le nom, le prix du billet et le premier numéro se changent dans les Réglages de "
+                 "la tombola.</li>"
+                 "<li>Saisissez les lots : un nom, une quantité et, si vous voulez, le donateur. Coller la liste des "
+                 "lots reprend toute la liste d'un coup. Un lot par ligne, la quantité au début et le donateur après "
+                 "un point-virgule, par exemple « 3x Bon pour un café ; Café de la Place ». L'étoile désigne le gros "
+                 "lot, tiré en dernier.</li>"
+                 "<li>Vendez les billets. Après le paiement, Tapkasa affiche les numéros des billets vendus, par "
+                 "exemple n° 1 à 3, et vous remettez les billets papier portant les mêmes numéros. Les numéros se "
+                 "suivent à partir du premier numéro, que vous réglez selon votre carnet.</li>"
+                 "<li>Tirez. Vous touchez Tirer et Tapkasa tire un numéro pour le lot suivant. Les lots suivent "
+                 "l'ordre de la liste, le gros lot à la fin, et Tirer pour un autre lot permet de changer l'ordre. "
+                 "Chaque billet gagne au plus une fois.</li>"
+                 "<li>Si personne ne se présente, touchez Gagnant absent, tirer à nouveau. Le numéro reste dans les "
+                 "résultats comme absent et n'est plus tiré.</li>"
+                 "<li>Afficher en grand met le numéro tiré sur tout l'écran, pour que toute la salle le voie.</li>"
+                 "<li>Vérifier un billet : vous tapez le numéro et Tapkasa indique s'il a gagné, ce qu'il a gagné et "
+                 "si le lot a déjà été remis.</li>"
+                 "<li>À la remise des lots, touchez Remettre à côté du gagnant. La liste des gagnants indique combien "
+                 "de lots sont déjà remis.</li>"
+                 "<li>Pour finir, partagez la liste des gagnants en texte ou enregistrez-la en PDF à imprimer, pour "
+                 "le panneau d'affichage ou le bureau de l'association.</li></ol>"),
+                ("Gain immédiat : le billet vérifié sur place",
+                 "<p>Au lieu d'un tirage en fin de soirée, vous pouvez choisir Gain immédiat dans les Réglages de la "
+                 "tombola. Vous saisissez le premier et le dernier numéro, puis touchez Fixer les numéros gagnants. "
+                 "Tapkasa tire à l'avance un numéro gagnant pour chaque lot, sur toute la plage, y compris les "
+                 "billets pas encore vendus. Quand Tapkasa numérote les billets, l'application indique juste après "
+                 "le paiement si l'un des billets vendus gagne, et l'acheteur repart tout de suite avec son lot. "
+                 "Tout autre billet se vérifie par son numéro.</p>"
+                 "<p>Les numéros gagnants ne peuvent être refaits qu'après confirmation, et seulement avant de "
+                 "publier la liste des gagnants. Une fois les gagnants fixés, le type de tombola ne peut plus "
+                 "changer.</p>"),
+                ("Carnets préimprimés ou plusieurs caisses",
+                 "<p>Un seul appareil attribue les numéros : celui sur lequel tourne la tombola. Si vous vendez des "
+                 "carnets préimprimés, ou si une deuxième caisse vend aussi des billets, désactivez la numérotation "
+                 "dans les Réglages de la tombola. Avant le tirage, vous saisissez alors les plages vendues, par "
+                 "exemple 1 à 150 et 301 à 342. Sans plages, Tapkasa tire à partir du premier numéro selon le "
+                 "nombre de billets sur les notes.</p>"),
+                ("Ce qui est gratuit",
+                 "<p>Une tombola de 10 lots au plus est gratuite. Les lots se comptent à l'unité : « 3x Bon » en fait "
+                 "trois. Avec Tapkasa Pro ou un pass événement en cours, vous ajoutez autant de lots que vous "
+                 "voulez. Tapkasa ne bloque jamais le tirage, la vérification des billets ni la remise des lots, la "
+                 "limite ne porte que sur l'ajout de lots.</p>"
+                 "<p>La vente de billets est un paiement normal : dans la version gratuite, elle compte dans les 10 "
+                 "notes payées par jour. Une note peut contenir autant de billets qu'on veut. Pour une soirée entière "
+                 "de vente, Tapkasa Pro convient donc mieux en général, ou le pass événement : un achat unique dans "
+                 "l'application qui débloque Pro sur cet appareil pendant 72 heures.</p>"),
+                ("Ce que la tombola de Tapkasa ne fait pas",
+                 "<ul><li>Un seul appareil attribue les numéros. Un deuxième appareil vend des billets sans les "
+                 "numéroter, et l'écran de la tombola le rappelle.</li>"
+                 "<li>La tombola est enregistrée sur cet appareil uniquement. Elle n'est pas synchronisée et ne passe "
+                 "pas sur un téléphone associé, mais elle fait partie de la sauvegarde des données.</li>"
+                 "<li>C'est une aide pour les tombolas avec billets papier sur place. Tapkasa ne vend pas de billets "
+                 "en ligne, ne les imprime pas, n'est ni l'organisateur de votre tombola ni un opérateur de loterie, "
+                 "et ne verse rien. Le tirage porte sur les lots que l'organisateur remet sur place.</li>"
+                 "<li>Les règles des tombolas varient selon le pays et la commune. L'organisateur est responsable de "
+                 "toute déclaration ou autorisation.</li></ul>"),
+            ],
+            faq=[
+                ("Depuis quelle version Tapkasa propose-t-elle la tombola ?",
+                 "%AVAIL% Elle est désactivée par défaut et s'active dans Menu."),
+                ("Le tirage est-il équitable ?",
+                 "Tapkasa tire au sort avec le générateur cryptographique de nombres aléatoires de l'appareil, sans "
+                 "favoriser aucun numéro. Le tirage se fait parmi tous les billets vendus qui n'ont pas encore gagné "
+                 "ni été écartés. Chaque billet gagne au plus une fois et le billet d'un gagnant absent n'est pas "
+                 "tiré une seconde fois."),
+                ("Et si une vente de billets doit être annulée ?",
+                 "Si vous rouvrez une note avec des billets pour la modifier ou si vous la supprimez, les numéros de "
+                 "la dernière vente reviennent et sont réattribués. Les numéros d'une vente plus ancienne sont "
+                 "annulés et sortent du tirage."),
+                ("La tombola se termine-t-elle à la clôture de l'événement ?",
+                 "Non. La clôture ne termine pas la tombola ; numéros, lots et gagnants restent. Une fois tout remis, "
+                 "touchez Terminer la tombola. Tapkasa liste les lots pas encore tirés ou pas encore remis et, après "
+                 "confirmation, supprime la tombola et l'article Billet de la carte. Les notes et la recette "
+                 "restent."),
+                ("Faut-il une autorisation pour organiser une tombola ?",
+                 "Tapkasa n'en juge pas. Les règles des tombolas varient selon le pays et la commune, et "
+                 "l'organisateur est responsable de toute déclaration ou autorisation. Renseignez-vous à temps "
+                 "auprès de votre mairie."),
+            ],
+        ),
     ),
 )

@@ -7,7 +7,7 @@ export default {
     locale: 'fr-FR',
     name: 'Tapkasa : caisse pour stands',
     subtitle: 'Marché de Noël, kermesse, bar',
-    keywords: 'buvette,association,enregistreuse,brocante,vide-grenier,consigne,gobelet,commandes,monnaie,fête,club',
+    keywords: 'buvette,association,enregistreuse,brocante,vide-grenier,consigne,monnaie,fête,tombola,tirage,lot',
   },
   play: {
     locale: 'fr-FR',
@@ -17,6 +17,8 @@ export default {
   },
   promoXmas: 'Marché de Noël, kermesse ou vin chaud ? Saisissez le menu et encaissez sans inscription ni internet. Consigne en un geste, commandes numérotées sur un second téléphone.',
   promoYear: 'Marché, kermesse ou buvette de club ? Saisissez le menu et encaissez sans inscription ni internet. Consigne en un geste, commandes numérotées sur un second téléphone.',
+  // Saison des bals (janvier à mars), seulement avec la version 1.4.0 (tombola).
+  promoBall: 'Bal, soirée d’association ou kermesse : vendez les billets de tombola comme un article, l’app les numérote et tire les gagnants, le gros lot en dernier. Sans internet.',
   wn108: `• Consignes : la consigne d’un gobelet ou d’une tasse devient un article, le retour se fait d’un geste. Le bilan affiche séparément les consignes encaissées et rendues.
 • Pas de surprise à la limite : la version gratuite vous prévient avant la limite du jour.
 • Pas de réseau sur le stand ? Vous terminez quand même l’addition en cours et recevez une seule fois une réserve de 10 paiements.`,
@@ -36,7 +38,6 @@ UNE VENTE EN TROIS GESTES
 • Chaque article est une carte de couleur. L’équipe la reconnaît avant même de lire le nom.
 • Un appui ajoute l’article à l’addition, un appui long en retire un.
 • « + Autre montant » pour tout ce qui n’est pas au menu.
-• Une erreur ? Un appui annule la dernière addition.
 
 ESPÈCES ET CARTE
 • En espèces, saisissez ce que le client vous donne et Tapkasa affiche la monnaie à rendre.
@@ -45,12 +46,10 @@ ESPÈCES ET CARTE
 CONSIGNES
 • La consigne d’un gobelet ou d’une tasse de vin chaud est une carte comme les autres, le retour de consigne une carte à prix négatif.
 • Le retour est déduit de l’addition. Une addition qui ne contient que des retours ne compte pas dans la limite du jour et n’apparaît pas dans les commandes.
-• Le bilan affiche séparément les consignes encaissées et celles rendues aux clients.
 
 COMMANDES ET COMPTOIR
 • Chaque addition payée devient une commande numérotée.
 • Un second téléphone ou une tablette passe en rôle Comptoir : les commandes y arrivent toutes seules, vous cochez les articles et « Servie » clôt la commande.
-• Le comptoir peut lire les nouvelles commandes à voix haute.
 • Deux iPhone ou deux téléphones Android (Android 13 ou plus récent) s’appairent même sans internet. Un iPhone et un Android ont besoin d’internet pour s’appairer.
 
 BILAN ET CLÔTURE
@@ -59,13 +58,21 @@ BILAN ET CLÔTURE
 • Plusieurs événements en parallèle, clôture avec archive.
 • 9 langues et 33 devises.
 
+TOMBOLA
+• Les billets se vendent comme un article normal. L’application les numérote et indique après le paiement quels billets remettre.
+• En fin de soirée, elle tire les gagnants lot par lot, le gros lot en dernier. Gagnant absent ? Tirez à nouveau.
+• Le numéro gagnant s’affiche en grand pour toute la salle.
+• Gain immédiat et vérification d’un billet par numéro.
+• La remise des lots se coche, la liste des gagnants se partage en texte ou s’imprime en PDF.
+• Gratuit jusqu’à 10 lots, sans limite avec Tapkasa Pro ou un pass événement.
+• Tapkasa est une aide pour les tombolas avec billets papier sur place : aucun billet vendu en ligne, rien n’est versé.
+
 VOS DONNÉES VOUS APPARTIENNENT
 • Tout reste sur l’appareil. Pas de compte, pas d’analytique, pas de publicité.
 • La sauvegarde s’enregistre gratuitement dans un fichier et se restaure à tout moment, y compris sur un nouveau téléphone.
-• Une coupure de réseau n’arrête pas la vente.
 
 GRATUIT ET PRO
-Gratuit : la caisse complète sur un appareil, 10 additions payées par jour. L’application vous prévient avant d’atteindre la limite. Si vous n’avez pas de réseau à ce moment-là, vous terminez quand même l’addition en cours et recevez une seule fois une réserve de 10 paiements.
+Gratuit : la caisse complète sur un appareil, 10 additions payées par jour. L’application vous prévient avant d’atteindre la limite.
 Tapkasa Pro (abonnement) : encaissements illimités et appairage d’un second appareil. Un seul abonnement suffit pour le stand, le comptoir se connecte gratuitement. Les nouveaux abonnés profitent de 14 jours d’essai gratuit. Facturé via ${store}, résiliable à tout moment dans les réglages de votre compte.
 
 CE QUE TAPKASA N’EST PAS

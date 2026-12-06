@@ -7,7 +7,7 @@ export default {
     locale: 'de-DE',
     name: 'Tapkasa: Kasse für den Stand',
     subtitle: 'Weihnachtsmarkt, Verein, Pfand',
-    keywords: 'festkasse,vereinsfest,marktstand,glühwein,basar,flohmarkt,rückgeld,kassa,punsch,kassen,app,einfache',
+    keywords: 'festkasse,vereinsfest,marktstand,glühwein,basar,flohmarkt,rückgeld,punsch,tombola,los,ziehung,ball',
   },
   play: {
     locale: 'de-DE',
@@ -17,6 +17,8 @@ export default {
   },
   promoXmas: 'Weihnachtsmarkt, Glühweinstand, Vereinsfest: Menü eintippen und kassieren, ohne Konto, ohne Netz. Tassenpfand mit einem Tipp, das zweite Handy zeigt die Bestellungen.',
   promoYear: 'Markt, Vereinsfest oder Basar: Menü eintippen und kassieren, ohne Konto und ohne Netz. Pfand mit einem Tipp, das zweite Handy zeigt die Bestellungen mit Nummer.',
+  // Ballsaison (Januar bis März), nur ab Version 1.4.0 (Tombola).
+  promoBall: 'Ball, Fasching oder Vereinsfest: Lose wie einen Artikel verkaufen, die App nummeriert sie und zieht am Ende die Gewinner, den Hauptgewinn zuletzt. Ohne Konto, ohne Netz.',
   wn108: `• Pfand: Tassen- oder Becherpfand als Artikel, die Rückgabe mit einem Tipp. Die Übersicht zeigt eingenommenes und ausgezahltes Pfand getrennt.
 • Limit ohne Überraschung: Die Gratisversion weist rechtzeitig auf das Tageslimit hin.
 • Kein Netz am Stand? Den offenen Bon schließen Sie trotzdem ab und erhalten einmalig eine Reserve von 10 Zahlungen.`,
@@ -36,7 +38,6 @@ VERKAUF IN DREI TIPPS
 • Jeder Artikel ist eine Farbkarte. Das Team erkennt sie schneller, als es den Namen lesen kann.
 • Antippen legt den Artikel auf den Bon, gedrückt halten nimmt ein Stück wieder herunter.
 • „+ Anderer Betrag“ für alles, was nicht auf der Karte steht.
-• Falsch gespeichert? Ein Tipp macht den letzten Bon rückgängig.
 
 BAR UND KARTE
 • Bei Barzahlung tippen Sie ein, was der Kunde gibt, und Tapkasa zeigt das Rückgeld.
@@ -45,12 +46,10 @@ BAR UND KARTE
 PFAND
 • Das Pfand für Glühweintasse oder Becher ist eine Karte wie jede andere, die Pfandrückgabe eine Karte mit negativem Preis.
 • Die Rückgabe wird vom Bon abgezogen. Ein Bon nur mit Rückgaben zählt nicht zum Tageslimit und erscheint nicht bei den Bestellungen.
-• In der Übersicht stehen eingenommenes und ausgezahltes Pfand getrennt.
 
 BESTELLUNGEN UND AUSGABE
 • Jeder bezahlte Bon wird zur Bestellung mit Nummer.
 • Ein zweites Handy oder Tablet wird zur Ausgabe: Bestellungen erscheinen dort von selbst, Sie haken Artikel ab und „Ausgegeben“ schließt die Bestellung.
-• Die Ausgabe kann neue Bestellungen vorlesen.
 • Zwei iPhones oder zwei Android-Handys (ab Android 13) koppeln sich auch ohne Internet. iPhone und Android zusammen brauchen dafür Internet.
 
 ÜBERSICHT UND ABSCHLUSS
@@ -59,10 +58,18 @@ BESTELLUNGEN UND AUSGABE
 • Mehrere Events nebeneinander, Abschluss mit Archiv.
 • 9 Sprachen und 33 Währungen.
 
+TOMBOLA FÜR BALL UND VEREINSFEST
+• Lose verkaufen Sie wie einen normalen Artikel. Die App nummeriert sie und zeigt nach dem Bezahlen, welche Lose Sie ausgeben.
+• Am Ende zieht sie die Gewinner Gewinn für Gewinn, den Hauptgewinn zuletzt. Gewinner nicht da? Neu ziehen.
+• Die Gewinnnummer zeigen Sie groß für den ganzen Saal.
+• Auch Sofortgewinn und Losprüfung nach Nummer.
+• Die Gewinnausgabe haken Sie ab, die Gewinnliste teilen Sie als Text oder drucken sie als PDF.
+• Kostenlos bis 10 Gewinne, mit Tapkasa Pro oder Event-Pass ohne Grenze.
+• Tapkasa ist eine Hilfe für eine Tombola mit Papierlosen vor Ort. Die App verkauft keine Lose online und zahlt nichts aus.
+
 IHRE DATEN GEHÖREN IHNEN
 • Alles bleibt auf dem Gerät. Keine Konten, keine Analytik, keine Werbung.
 • Die Datensicherung speichern Sie kostenlos als Datei und stellen daraus die Kasse wieder her, auch auf einem neuen Handy.
-• Fällt das Netz aus, verkaufen Sie weiter.
 
 GRATIS UND PRO
 Gratis: die komplette Kasse auf einem Gerät, 10 bezahlte Bons pro Tag. Vor dem Limit weist die App rechtzeitig darauf hin. Haben Sie gerade kein Netz, schließen Sie den offenen Bon trotzdem ab und erhalten einmalig eine Reserve von 10 Zahlungen.

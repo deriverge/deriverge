@@ -1,0 +1,32 @@
+Version 1.4.0 adds a raffle (tombola) helper for in-person events. No account or login is needed; every feature works right after opening the app. The app follows the device language and you can pick English on the first screen.
+
+NEW IN 1.4.0: RAFFLE HELPER
+Organisers of school balls, club parties and fairs often run a raffle with paper tickets on site. The app helps them keep track of it:
+- The ticket is an ordinary menu item ("Raffle ticket"). Its sale is recorded like any other item (cash at the table or the organiser's own card terminal). As before, the app does not process or verify any payment.
+- After the sale the app assigns ticket numbers (for example 1 to 3) and tells the seller which paper tickets to hand over.
+- At the end the organiser draws the winners from the sold ticket numbers on their own device, prize by prize, the main prize last. "Winner not here, draw again" redraws the same prize. Random numbers come from the device (crypto.getRandomValues).
+- Optional instant-win mode: winning numbers are fixed in advance and a ticket can be checked by number.
+- Prize handover is ticked off per winner; the winners list can be shared as text or as a PDF to print.
+
+What the raffle helper does NOT do:
+- No tickets, entries or chances are sold through the app or online. Buyers never use the app; only the organiser's staff do.
+- The app collects no money and pays nothing out. Prizes are physical goods or vouchers donated for the event and handed over in person. There is no real-money gaming, no betting and no in-app currency.
+- The raffle screen tells the organiser that raffle rules differ by country and local authority and that the organiser is responsible for any notification or permit.
+
+Free tier: a raffle can hold up to 10 prizes (pieces in the prize list); Tapkasa Pro or the Event Pass removes that limit. The limit applies only when prizes are added, never to selling tickets or drawing.
+
+TRY IT IN TWO MINUTES (one device, English)
+1. Menu tab: scroll below the product list to "Raffle" and tap "Turn on raffle". The raffle screen opens and a "Raffle ticket" item is added to the menu.
+2. Tap "Paste prize list" and enter three lines, for example: TV / 3x Coffee voucher; Corner Cafe / Cake. Tap "Add prizes". Tap the star next to "TV" to make it the main prize.
+3. Sell tab: tap the "Raffle ticket" card a few times, then Charge, Cash, Exact, Done. The app shows the assigned ticket numbers.
+4. Menu tab: tap "Open raffle" (now at the top), then "Draw" and "Draw" again in the sheet. The winning number appears; "Show big number" displays it full screen. Keep drawing; the main prize comes last.
+5. In the winners list tap "Hand over" next to a winner.
+
+OPTIONAL ACCOUNT: PRESENT IN THE CODE, SWITCHED OFF IN THIS VERSION
+The code contains an optional account for a later release. It is switched off on our server, so this version shows no sign-in and no account anywhere, exactly as 1.3.1. While the Menu tab or the first-launch screen is open, the app occasionally asks our server which optional online features are available (GET /v1/config, no identifier, no token, no user data); the answer is that sign-in is not available. No demo account is needed.
+
+UNCHANGED FROM EARLIER VERSIONS
+- The Pro subscription and the Event Pass (tapkasa.pass.event72, consumable, unlocks Pro on this device for 72 hours) can be tested with a sandbox account.
+- Pairing a second device (Pickup role) needs two devices: on the first open Menu and create a pairing code as Pro, on the second choose Pickup and enter the code.
+- EET 2.0 (Czech electronic sales records) is optional and only offered for the CZK currency; without the seller's own certificate nothing is sent.
+- "QR transfer" only displays the seller's own bank details as a QR code; the app does not process or verify payments.

@@ -221,5 +221,106 @@ T = dict(
                  'totals add up.'),
             ],
         ),
+        # Raffle from app version 1.4.0: facts from tapkasa/README.md "Tombola (od 1.4.0)" and RF_I18N.en in
+        # tapkasa/index.html, button names as the app shows them. %AVAIL% is filled in by build.py (RAFFLE_IN_STORES).
+        # No laws, no thresholds, no cash prizes (so no 50/50): the organiser handles permits.
+        raffle=dict(
+            path='raffle-app.html', card='Raffle app for fundraisers and events',
+            title='Raffle App: Ticket Numbers, Prize Draw and Winners List | Tapkasa',
+            desc='A raffle app for your fundraiser, school fair or club night: sell tickets at the till, Tapkasa numbers '
+                 'them, draws the winners prize by prize and tracks prize handover. Winners list as a PDF.',
+            h1='A raffle app for paper tickets: numbers, prize draw, winners list',
+            eyebrow='Fundraisers, school fairs, club nights, galas and dances',
+            lede='Sell raffle tickets at the same till as the drinks. Tapkasa gives every ticket sold a number, draws '
+                 'the winners prize by prize, shows the number big enough for the whole hall and keeps track of '
+                 'which prizes have been collected.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'The raffle screen in Tapkasa: tickets sold, prizes and the draw'),
+            sections=[
+                ('What the raffle in Tapkasa is for',
+                 '<p>At a school fair, a club dance, a gala or a fundraising night the raffle always goes the same '
+                 'way: people donate prizes, paper tickets are sold at the door or the bar, and later in the evening '
+                 'the winners are drawn. Tapkasa keeps it in order. It knows how many tickets were sold and with '
+                 'which numbers, which prizes are still to be drawn and who has already collected theirs.</p>'
+                 '<p>In Tapkasa a raffle ticket is an ordinary menu item. You sell it like a drink or a slice of '
+                 'cake, so it shows up in your takings, the overview and the sales summary. You bring the numbered '
+                 'paper tickets yourself; Tapkasa does not print them.</p>'),
+                ('How a raffle night goes with Tapkasa',
+                 '<ol><li>In Menu, tap Raffle and Turn on raffle. A Raffle ticket item appears in your menu. You can '
+                 'change the ticket name, the price and the first number in Raffle settings.</li>'
+                 '<li>Add the prizes: a name, the quantity and, if you like, the donor. Paste prize list takes the '
+                 'whole list at once: one prize per line, the quantity first and the donor after a semicolon, for '
+                 'example “3x Coffee voucher; Corner Café”. Mark the main prize with the star and it is drawn '
+                 'last.</li>'
+                 '<li>Sell tickets. After payment Tapkasa shows the numbers of the tickets sold, for example no. 1 '
+                 'to 3, and you hand over paper tickets with the same numbers. Numbers run in order from the first '
+                 'number, which you set to match your ticket book.</li>'
+                 '<li>Draw. Tap Draw and Tapkasa draws a number for the next prize. Prizes go in list order with '
+                 'the main prize last, and Draw for another prize lets you change the order. Each ticket wins at '
+                 'most once.</li>'
+                 '<li>If nobody comes forward, tap Winner not here, draw again. The number stays in the results as '
+                 'not present and is not drawn again.</li>'
+                 '<li>Show big number puts the winning number on the whole screen so the hall can see it.</li>'
+                 '<li>Check a ticket: type the number and Tapkasa tells you whether it won, what it won and whether '
+                 'the prize has been handed over.</li>'
+                 '<li>When a prize is collected, tap Hand over next to the winner. The winners list shows how many '
+                 'prizes have been handed over.</li>'
+                 '<li>At the end, share the winners list as text or save it as a PDF to print, for the notice board '
+                 'or the committee.</li></ol>'),
+                ('Instant win: check the ticket on the spot',
+                 '<p>Instead of a draw at the end of the night you can choose Instant win in Raffle settings. Enter '
+                 'the first and last ticket number and tap Set winning numbers. Tapkasa picks a random winning '
+                 'number for every prize in advance, from the whole range, including tickets not sold yet. When '
+                 'Tapkasa numbers the tickets, it shows right after payment whether one of the tickets just sold is '
+                 'a winner, and the buyer can collect the prize straight away. Any other ticket can be checked by '
+                 'its number.</p>'
+                 '<p>Winning numbers can only be set again after a confirmation, and that only makes sense before '
+                 'you publish the winners list. Once winners are set, the raffle type can no longer be changed.</p>'),
+                ('Pre-printed ticket books or several tills',
+                 '<p>Only one device gives out ticket numbers: the one that runs the raffle. If you sell pre-printed '
+                 'ticket books, or a second till sells tickets too, turn numbering off in Raffle settings. Before '
+                 'the draw you then enter the number ranges you sold, for example 1 to 150 and 301 to 342. Without '
+                 'ranges, Tapkasa draws from the first number onwards, based on the tickets on your receipts.</p>'),
+                ('What is free',
+                 '<p>A raffle with up to 10 prizes is free. Prizes count by quantity, so “3x Voucher” is three. With '
+                 'Tapkasa Pro or a running event pass you can add as many prizes as you like. Tapkasa never blocks '
+                 'the draw, ticket checks or prize handover; the limit only applies to adding prizes.</p>'
+                 '<p>Selling tickets is a normal payment, so on the free plan it counts towards the 10 paid bills a '
+                 'day. One bill can hold any number of tickets. For an evening of ticket sales Tapkasa Pro is '
+                 'usually the better fit, or the event pass: a one-time in-app purchase that unlocks Pro on this '
+                 'device for 72 hours.</p>'),
+                ('What the raffle in Tapkasa does not do',
+                 '<ul><li>Only one device gives out ticket numbers. A second device can sell tickets but does not '
+                 'number them, and the raffle screen reminds you of that.</li>'
+                 '<li>The raffle is stored on this device only. It is not synced and does not move to a linked '
+                 'phone, but it is part of the data backup.</li>'
+                 '<li>It is a helper for paper ticket raffles on site. Tapkasa does not sell tickets online, does '
+                 'not print them, is not the organiser of your raffle or a lottery operator, and pays nothing out. '
+                 'The draw is for the prizes the organiser hands over at the event.</li>'
+                 '<li>Raffle rules differ by country and local authority. The organiser is responsible for any '
+                 'notification or permit.</li></ul>'),
+            ],
+            faq=[
+                ('Which version of Tapkasa has the raffle?',
+                 '%AVAIL% It is off by default; you turn it on in Menu.'),
+                ('Is the draw fair?',
+                 'Tapkasa draws with the device’s cryptographic random number generator, without favouring any '
+                 'numbers. It draws from all tickets sold that have not won or dropped out yet. Each ticket wins at '
+                 'most once, and the ticket of an absent winner is not drawn again.'),
+                ('What if a ticket sale has to be undone?',
+                 'If you reopen a receipt with tickets for editing or delete it, the numbers of the latest sale go '
+                 'back and are used again. Numbers from an earlier sale are cancelled and drop out of the draw.'),
+                ('Can I run a 50/50 raffle with it?',
+                 'No. Tapkasa draws winners for the prizes on your prize list. It has no cash pot and pays nothing '
+                 'out.'),
+                ('Does the raffle end when I close the event?',
+                 'No. Closing does not end the raffle; ticket numbers, prizes and winners stay. When you are done, '
+                 'tap End raffle. Tapkasa lists any prizes not yet drawn or handed over and, after you confirm, '
+                 'deletes the raffle and the ticket item from the menu. Receipts and sales stay.'),
+                ('Do we need a permit for a raffle?',
+                 'Tapkasa does not judge that. Raffle rules differ by country and local authority, and the organiser '
+                 'is responsible for any notification or permit. Check with your local authority in good time.'),
+            ],
+        ),
     ),
 )
