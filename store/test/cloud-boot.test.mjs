@@ -168,6 +168,10 @@ const signedIn = (user, extra) => {
   const evil = '<b>x</b>@privaterelay.appleid.com';
   const b = signedIn({ id: 'uAbc', email: evil, providers: ['apple'] });
   const T = b.win.__T;
+  // dokud server neumí posílat kódy e-mailem, přidání e-mailu se nenabízí
+  const ab0 = T.acctBlock();
+  ok('účet přes Apple, server bez e-mailů: přidání e-mailu se nenabízí', /Přihlašování: Apple/.test(ab0) && !/data-ac="addmail"/.test(ab0), ab0);
+  T.cm().cfgc = { p: { email: true, apple: true, apple_web: false, google: false }, at: Date.now() };
   const ab = T.acctBlock();
   ok('účet přes Apple: ukazuje cestu přihlášení a nabídku e-mailu', /Přihlašování: Apple/.test(ab) && /data-ac="addmail"/.test(ab) && ab.indexOf('<b>x') < 0, ab);
   T.cloudAction('addmail');
@@ -196,7 +200,14 @@ const signedIn = (user, extra) => {
 }
 {
   // nápověda pro Apple: na webu ano, v aplikaci pro iPhone ne
-  const web = boot(new Map(), LOC).win.__T.acctBlock();
+  const wT = boot(new Map(), LOC).win.__T;
+  // účet se nepřihlášenému nabízí, až když server potvrdí aspoň jednu cestu přihlášení
+  ok('odhlášeno na webu, server nic nepotvrdil: účet se nenabízí', wT.acctBlock() === '', wT.acctBlock());
+  wT.cm().cfgc = { p: { email: false, apple: true, apple_web: false, google: false }, at: Date.now() };
+  ok('odhlášeno na webu, server umí jen Apple v iPhonu: účet se nenabízí', wT.acctBlock() === '', wT.acctBlock());
+  wT.cm().cfgc = { p: { email: true, apple: true, apple_web: false, google: false }, at: Date.now() };
+  const web = wT.acctBlock();
+  ok('odhlášeno na webu, e-mail zapnutý: tlačítko e-mailu', /data-ac="open"/.test(web), web);
   ok('odhlášeno na webu: nápověda pro Apple z iPhonu', /přidejte e-mail/.test(web), web);
   const ios = boot(new Map(), LOC, { Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' } }).win.__T.acctBlock();
   ok('odhlášeno v aplikaci pro iPhone: bez nápovědy', !/přidejte e-mail/.test(ios));
