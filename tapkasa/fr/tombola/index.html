@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application tombola pour association : billets numérotés et tirage | Tapkasa</title>
+<meta name="description" content="Une tombola pour la kermesse, le bal ou la fête de l&#x27;association sur téléphone : les billets se vendent comme un article, Tapkasa les numérote, tire les gagnants et suit la remise des lots.">
+<link rel="canonical" href="https://deriverge.com/tapkasa/fr/tombola/">
+<link rel="alternate" hreflang="cs" href="https://deriverge.com/tapkasa/tombola-na-ples.html">
+<link rel="alternate" hreflang="sk" href="https://deriverge.com/tapkasa/sk/tombola-na-ples/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/tapkasa/raffle-app.html">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/tapkasa/de/tombola/">
+<link rel="alternate" hreflang="pl" href="https://deriverge.com/tapkasa/pl/loteria-fantowa/">
+<link rel="alternate" hreflang="fr" href="https://deriverge.com/tapkasa/fr/tombola/">
+<link rel="alternate" hreflang="it" href="https://deriverge.com/tapkasa/it/lotteria-di-beneficenza/">
+<link rel="alternate" hreflang="es" href="https://deriverge.com/tapkasa/es/rifa-solidaria/">
+<link rel="alternate" hreflang="pt" href="https://deriverge.com/tapkasa/pt/rifa/">
+<link rel="alternate" hreflang="x-default" href="https://deriverge.com/tapkasa/raffle-app.html">
+<link rel="icon" type="image/png" sizes="192x192" href="/tapkasa/icon-192.png">
+<link rel="apple-touch-icon" href="/tapkasa/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6807075649, affiliate-data=pt=129332661&amp;ct=fr-raffle-banner">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tapkasa">
+<meta property="og:title" content="Une application de tombola : billets numérotés, tirage et liste des gagnants">
+<meta property="og:description" content="Une tombola pour la kermesse, le bal ou la fête de l&#x27;association sur téléphone : les billets se vendent comme un article, Tapkasa les numérote, tire les gagnants et suit la remise des lots.">
+<meta property="og:url" content="https://deriverge.com/tapkasa/fr/tombola/">
+<meta property="og:image" content="https://deriverge.com/tapkasa/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Tapkasa">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/tapkasa/landing.css?v=1">
+<script>(function(d,u){d.classList.add(/android/i.test(u)?'os-android':(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))?'os-ios':'os-desktop')})(document.documentElement,navigator.userAgent)</script>
+<script src="/tapkasa/landing.js?v=1" defer></script>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Tapkasa",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "BusinessApplication",
+  "inLanguage": "fr",
+  "description": "Une caisse simple sur téléphone pour les stands de marché, marchés de Noël, kermesses et fêtes d'association. Elle calcule la monnaie à rendre, numérote les commandes, gère les consignes et fonctionne sans internet. Les données restent sur l'appareil.",
+  "url": "https://deriverge.com/tapkasa/fr/tombola/",
+  "downloadUrl": "https://apps.apple.com/app/id6807075649",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.deriverge.tapkasa",
+  "sameAs": [
+   "https://apps.apple.com/app/id6807075649",
+   "https://play.google.com/store/apps/details?id=com.deriverge.tapkasa"
+  ],
+  "image": "https://deriverge.com/tapkasa/icon-512.png",
+  "offers": [
+   {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "description": "Gratuit pour 10 notes payées par jour. Tapkasa Pro est un abonnement dans l'application (mensuel ou annuel)."
+   },
+   {
+    "@type": "Offer",
+    "name": "Tapkasa Pro (1 month)",
+    "price": "5.99",
+    "priceCurrency": "EUR",
+    "category": "in-app subscription"
+   },
+   {
+    "@type": "Offer",
+    "name": "Tapkasa Pro (1 year)",
+    "price": "44.99",
+    "priceCurrency": "EUR",
+    "category": "in-app subscription"
+   }
+  ],
+  "publisher": {
+   "@type": "Organization",
+   "name": "deriverge s.r.o.",
+   "url": "https://deriverge.com/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Depuis quelle version Tapkasa propose-t-elle la tombola ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "La tombola fait partie de la version 1.4.0. Elle fonctionne déjà dans la version web de Tapkasa et arrive sur l'App Store et Google Play avec la mise à jour 1.4.0. Elle est désactivée par défaut et s'active dans Menu."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Le tirage est-il équitable ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Tapkasa tire au sort avec le générateur cryptographique de nombres aléatoires de l'appareil, sans favoriser aucun numéro. Le tirage se fait parmi tous les billets vendus qui n'ont pas encore gagné ni été écartés. Chaque billet gagne au plus une fois et le billet d'un gagnant absent n'est pas tiré une seconde fois."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Et si une vente de billets doit être annulée ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Si vous rouvrez une note avec des billets pour la modifier ou si vous la supprimez, les numéros de la dernière vente reviennent et sont réattribués. Les numéros d'une vente plus ancienne sont annulés et sortent du tirage."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "La tombola se termine-t-elle à la clôture de l'événement ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Non. La clôture ne termine pas la tombola ; numéros, lots et gagnants restent. Une fois tout remis, touchez Terminer la tombola. Tapkasa liste les lots pas encore tirés ou pas encore remis et, après confirmation, supprime la tombola et l'article Billet de la carte. Les notes et la recette restent."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Faut-il une autorisation pour organiser une tombola ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Tapkasa n'en juge pas. Les règles des tombolas varient selon le pays et la commune, et l'organisateur est responsable de toute déclaration ou autorisation. Renseignez-vous à temps auprès de votre mairie."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Tapkasa est-il gratuit ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Oui, jusqu'à 10 notes payées par jour sur un appareil. Les notes illimitées et la liaison de deux appareils demandent l'abonnement Tapkasa Pro, que les nouveaux abonnés peuvent essayer gratuitement pendant 14 jours."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Est-ce un logiciel de caisse certifié ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Non. Tapkasa compte et enregistre vos ventes, mais ce n'est pas un logiciel de caisse certifié, il ne transmet rien à l'administration et n'émet ni tickets ni factures."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Où sont mes données ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Uniquement sur votre appareil. Tapkasa n'a ni comptes ni cloud. Vous pouvez enregistrer une sauvegarde dans un fichier et la charger sur un nouveau téléphone."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quelles langues et quelles devises ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Neuf langues (français, anglais, allemand, espagnol, italien, portugais, polonais, tchèque et slovaque) et 33 devises, dont l'euro et le franc suisse."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Tapkasa",
+    "item": "https://deriverge.com/tapkasa/fr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tombola pour association et kermesse",
+    "item": "https://deriverge.com/tapkasa/fr/tombola/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/tapkasa/fr/"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Tapkasa</b><small>La caisse de poche</small></span></a>
+    <nav aria-label="Langue"><details class="lang"><summary aria-label="Langue: Français">Français</summary><ul><li><a href="/tapkasa/tombola-na-ples.html" lang="cs" hreflang="cs">Čeština</a></li><li><a href="/tapkasa/sk/tombola-na-ples/" lang="sk" hreflang="sk">Slovenčina</a></li><li><a href="/tapkasa/raffle-app.html" lang="en" hreflang="en">English</a></li><li><a href="/tapkasa/de/tombola/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/tapkasa/pl/loteria-fantowa/" lang="pl" hreflang="pl">Polski</a></li><li><strong aria-current="page">Français</strong></li><li><a href="/tapkasa/it/lotteria-di-beneficenza/" lang="it" hreflang="it">Italiano</a></li><li><a href="/tapkasa/es/rifa-solidaria/" lang="es" hreflang="es">Español</a></li><li><a href="/tapkasa/pt/rifa/" lang="pt-PT" hreflang="pt">Português</a></li></ul></details></nav>
+  </header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/tapkasa/fr/">Tapkasa</a> &rsaquo; <span>Tombola pour association et kermesse</span></nav>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Kermesses, bals, fêtes d&#x27;association, soirées caritatives</p>
+      <h1>Une application de tombola : billets numérotés, tirage et liste des gagnants</h1>
+      <p class="lede">Les billets se vendent à la même caisse que la buvette. Tapkasa donne un numéro à chaque billet vendu, tire les gagnants lot après lot, affiche le numéro en grand pour toute la salle et suit les lots déjà remis.</p>
+      <p class="note">La tombola fait partie de la version 1.4.0. Elle fonctionne déjà dans la version web de Tapkasa et arrive sur l&#x27;App Store et Google Play avec la mise à jour 1.4.0.</p>
+      <div class="get">
+        <div class="stores">
+          <a class="as" href="https://apps.apple.com/app/id6807075649?pt=129332661&amp;ct=fr-raffle&amp;mt=8"><img src="/tapkasa/badge-appstore.svg" alt="Télécharger dans l&#x27;App Store" width="156" height="52"></a>
+          <a class="gp" href="https://play.google.com/store/apps/details?id=com.deriverge.tapkasa&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtapkasa-fr-raffle"><img src="/tapkasa/badge-googleplay-en.png" alt="Disponible sur Google Play" width="199" height="77"></a>
+        </div>
+        <a class="btn try" href="/tapkasa/">Essayer dans le navigateur</a>
+      </div>
+      <p class="qr"><img src="/tapkasa/qr-get.svg" alt="Code QR pour télécharger l&#x27;application Tapkasa" width="92" height="92" loading="lazy"><span>Visez le code avec l&#x27;appareil photo de votre téléphone pour télécharger Tapkasa.</span></p>
+      <p class="note">Gratuit pour 10 notes payées par jour. Sans inscription.</p>
+    </div>
+    <div class="heroimg"><img src="/tapkasa/shot-tombola.png" alt="La tombola dans Tapkasa : billets vendus, lots et tirage" width="369" height="800" fetchpriority="high"></div>
+  </section>
+
+  <article class="prose">
+    <h2>À quoi sert la tombola dans Tapkasa</h2>
+    <p>À la kermesse de l'école, au bal des pompiers, à la fête de l'association ou lors d'une soirée caritative, la tombola se passe toujours de la même façon : des donateurs offrent des lots, on vend des billets papier à l'entrée ou à la buvette, puis on procède au tirage. Tapkasa y met de l'ordre. L'application sait combien de billets ont été vendus et avec quels numéros, quels lots restent à tirer et qui est déjà reparti avec le sien.</p><p>Dans Tapkasa, un billet de tombola est un article comme un autre. Il se vend comme une boisson ou une part de gâteau et apparaît donc dans la recette, le récapitulatif et le résumé des ventes. Les billets papier numérotés, c'est vous qui les fournissez : Tapkasa ne les imprime pas.</p>
+    <h2>Une tombola avec Tapkasa, étape par étape</h2>
+    <ol><li>Dans Menu, touchez Tombola puis Activer la tombola. L'article Billet de tombola apparaît dans votre carte. Le nom, le prix du billet et le premier numéro se changent dans les Réglages de la tombola.</li><li>Saisissez les lots : un nom, une quantité et, si vous voulez, le donateur. Coller la liste des lots reprend toute la liste d'un coup. Un lot par ligne, la quantité au début et le donateur après un point-virgule, par exemple « 3x Bon pour un café ; Café de la Place ». L'étoile désigne le gros lot, tiré en dernier.</li><li>Vendez les billets. Après le paiement, Tapkasa affiche les numéros des billets vendus, par exemple n° 1 à 3, et vous remettez les billets papier portant les mêmes numéros. Les numéros se suivent à partir du premier numéro, que vous réglez selon votre carnet.</li><li>Tirez. Vous touchez Tirer et Tapkasa tire un numéro pour le lot suivant. Les lots suivent l'ordre de la liste, le gros lot à la fin, et Tirer pour un autre lot permet de changer l'ordre. Chaque billet gagne au plus une fois.</li><li>Si personne ne se présente, touchez Gagnant absent, tirer à nouveau. Le numéro reste dans les résultats comme absent et n'est plus tiré.</li><li>Afficher en grand met le numéro tiré sur tout l'écran, pour que toute la salle le voie.</li><li>Vérifier un billet : vous tapez le numéro et Tapkasa indique s'il a gagné, ce qu'il a gagné et si le lot a déjà été remis.</li><li>À la remise des lots, touchez Remettre à côté du gagnant. La liste des gagnants indique combien de lots sont déjà remis.</li><li>Pour finir, partagez la liste des gagnants en texte ou enregistrez-la en PDF à imprimer, pour le panneau d'affichage ou le bureau de l'association.</li></ol>
+    <h2>Gain immédiat : le billet vérifié sur place</h2>
+    <p>Au lieu d'un tirage en fin de soirée, vous pouvez choisir Gain immédiat dans les Réglages de la tombola. Vous saisissez le premier et le dernier numéro, puis touchez Fixer les numéros gagnants. Tapkasa tire à l'avance un numéro gagnant pour chaque lot, sur toute la plage, y compris les billets pas encore vendus. Quand Tapkasa numérote les billets, l'application indique juste après le paiement si l'un des billets vendus gagne, et l'acheteur repart tout de suite avec son lot. Tout autre billet se vérifie par son numéro.</p><p>Les numéros gagnants ne peuvent être refaits qu'après confirmation, et seulement avant de publier la liste des gagnants. Une fois les gagnants fixés, le type de tombola ne peut plus changer.</p>
+    <h2>Carnets préimprimés ou plusieurs caisses</h2>
+    <p>Un seul appareil attribue les numéros : celui sur lequel tourne la tombola. Si vous vendez des carnets préimprimés, ou si une deuxième caisse vend aussi des billets, désactivez la numérotation dans les Réglages de la tombola. Avant le tirage, vous saisissez alors les plages vendues, par exemple 1 à 150 et 301 à 342. Sans plages, Tapkasa tire à partir du premier numéro selon le nombre de billets sur les notes.</p>
+    <h2>Ce qui est gratuit</h2>
+    <p>Une tombola de 10 lots au plus est gratuite. Les lots se comptent à l'unité : « 3x Bon » en fait trois. Avec Tapkasa Pro ou un pass événement en cours, vous ajoutez autant de lots que vous voulez. Tapkasa ne bloque jamais le tirage, la vérification des billets ni la remise des lots, la limite ne porte que sur l'ajout de lots.</p><p>La vente de billets est un paiement normal : dans la version gratuite, elle compte dans les 10 notes payées par jour. Une note peut contenir autant de billets qu'on veut. Pour une soirée entière de vente, Tapkasa Pro convient donc mieux en général, ou le pass événement : un achat unique dans l'application qui débloque Pro sur cet appareil pendant 72 heures.</p>
+    <h2>Ce que la tombola de Tapkasa ne fait pas</h2>
+    <ul><li>Un seul appareil attribue les numéros. Un deuxième appareil vend des billets sans les numéroter, et l'écran de la tombola le rappelle.</li><li>La tombola est enregistrée sur cet appareil uniquement. Elle n'est pas synchronisée et ne passe pas sur un téléphone associé, mais elle fait partie de la sauvegarde des données.</li><li>C'est une aide pour les tombolas avec billets papier sur place. Tapkasa ne vend pas de billets en ligne, ne les imprime pas, n'est ni l'organisateur de votre tombola ni un opérateur de loterie, et ne verse rien. Le tirage porte sur les lots que l'organisateur remet sur place.</li><li>Les règles des tombolas varient selon le pays et la commune. L'organisateur est responsable de toute déclaration ou autorisation.</li></ul>
+  </article>
+
+  <h2>Comment ça marche</h2>
+  <ol class="steps">
+    <li><h3>Saisissez votre carte</h3><p>Chaque article a un nom, un prix et une couleur. Quelques minutes suffisent à la maison, ou partez de la carte d&#x27;exemple.</p></li>
+    <li><h3>Touchez les cartes</h3><p>Un appui ajoute un article, un appui long en retire un. Le montant à payer reste affiché en bas de l&#x27;écran.</p></li>
+    <li><h3>Espèces ou carte</h3><p>En espèces, Tapkasa calcule la monnaie à rendre. La carte bancaire passe sur votre propre terminal et vous indiquez simplement le paiement dans Tapkasa.</p></li>
+  </ol>
+
+  <h2>Ce que fait Tapkasa</h2>
+  <div class="grid">
+    <div class="card"><h3>La monnaie sans calcul mental</h3><p>Touchez le billet que vous avez reçu et vous voyez combien rendre.</p></div>
+    <div class="card"><h3>File de commandes numérotées</h3><p>Chaque note payée reçoit un numéro et attend dans la file jusqu&#x27;à ce que vous la marquiez comme servie.</p></div>
+    <div class="card"><h3>Caisse et comptoir sur deux téléphones</h3><p>Le second appareil affiche les commandes et peut les lire à voix haute. La liaison fait partie de Tapkasa Pro.</p></div>
+    <div class="card"><h3>Fonctionne sans réseau</h3><p>Tout tourne sur le téléphone. Deux iPhone ou deux téléphones Android se relient même sans internet.</p></div>
+    <div class="card"><h3>Consignes</h3><p>La consigne du gobelet ou de la tasse et son retour sont des articles à part, séparés des ventes dans le récapitulatif.</p></div>
+    <div class="card"><h3>Vos données restent chez vous</h3><p>Ni compte ni cloud. Vous enregistrez une sauvegarde dans un fichier, où vous voulez.</p></div>
+  </div>
+
+  <h2>À quoi ressemble Tapkasa</h2>
+  <div class="shots">
+    <img src="/tapkasa/shot-prodej.png" alt="Écran de vente de Tapkasa : cartes d&#x27;articles en couleur avec les prix et le montant à payer" width="369" height="800" loading="lazy">
+    <img src="/tapkasa/shot-fronta.png" alt="File de commandes numérotées sur le second téléphone" width="369" height="800" loading="lazy">
+    <img src="/tapkasa/shot-dph.png" alt="Récapitulatif des ventes avec le détail de la TVA" width="369" height="800" loading="lazy">
+  </div>
+
+  <section class="isnot">
+    <h2>Ce que Tapkasa n&#x27;est pas</h2>
+    <ul>
+      <li>Ce n&#x27;est pas un logiciel de caisse certifié (NF525 ou équivalent) et il ne transmet rien à l&#x27;administration fiscale. Le récapitulatif des ventes n&#x27;est ni un ticket de caisse ni une facture.</li>
+      <li>Il n&#x27;encaisse pas les paiements par carte. Vous prenez la carte sur votre propre terminal, Tapkasa note seulement la vente.</li>
+      <li>Il n&#x27;imprime ni tickets ni jetons.</li>
+    </ul>
+    <p>Il convient aux associations, aux kermesses et aux ventes occasionnelles qui n&#x27;ont pas l&#x27;obligation d&#x27;utiliser un logiciel de caisse certifié, ou comme aide à côté de celui-ci. Vérifiez vos obligations auprès de votre comptable ou du service des impôts.</p>
+  </section>
+
+  <h2>Combien ça coûte</h2>
+  <div class="prose">
+    <p>Gratuit : toute la carte, les récapitulatifs, les consignes et la sauvegarde sur un appareil, avec 10 notes payées par jour. Une note qui ne fait que rendre une consigne ne compte pas dans la limite.</p>
+    <p>Tapkasa Pro : notes illimitées et liaison entre la caisse et le comptoir. C&#x27;est un abonnement mensuel ou annuel via l&#x27;App Store ou Google Play, avec 14 jours d&#x27;essai gratuit pour les nouveaux abonnés. Le prix dans votre devise s&#x27;affiche dans l&#x27;application avant l&#x27;achat et vous pouvez résilier à tout moment dans les réglages de la boutique.</p>
+    <p>Un seul abonnement suffit pour un stand : le second téléphone se relie gratuitement à l&#x27;appareil qui a Tapkasa Pro.</p>
+    <p><strong>Tapkasa Pro coûte 5,99 € par mois ou 44,99 € par an (prix sur l&#x27;App Store et Google Play en novembre 2026). Le prix en vigueur s&#x27;affiche toujours avant l&#x27;achat.</strong></p>
+  </div>
+
+  <h2>Questions fréquentes</h2>
+  <div class="faq">
+    <details><summary>Depuis quelle version Tapkasa propose-t-elle la tombola ?</summary><p>La tombola fait partie de la version 1.4.0. Elle fonctionne déjà dans la version web de Tapkasa et arrive sur l&#x27;App Store et Google Play avec la mise à jour 1.4.0. Elle est désactivée par défaut et s&#x27;active dans Menu.</p></details>
+    <details><summary>Le tirage est-il équitable ?</summary><p>Tapkasa tire au sort avec le générateur cryptographique de nombres aléatoires de l&#x27;appareil, sans favoriser aucun numéro. Le tirage se fait parmi tous les billets vendus qui n&#x27;ont pas encore gagné ni été écartés. Chaque billet gagne au plus une fois et le billet d&#x27;un gagnant absent n&#x27;est pas tiré une seconde fois.</p></details>
+    <details><summary>Et si une vente de billets doit être annulée ?</summary><p>Si vous rouvrez une note avec des billets pour la modifier ou si vous la supprimez, les numéros de la dernière vente reviennent et sont réattribués. Les numéros d&#x27;une vente plus ancienne sont annulés et sortent du tirage.</p></details>
+    <details><summary>La tombola se termine-t-elle à la clôture de l&#x27;événement ?</summary><p>Non. La clôture ne termine pas la tombola ; numéros, lots et gagnants restent. Une fois tout remis, touchez Terminer la tombola. Tapkasa liste les lots pas encore tirés ou pas encore remis et, après confirmation, supprime la tombola et l&#x27;article Billet de la carte. Les notes et la recette restent.</p></details>
+    <details><summary>Faut-il une autorisation pour organiser une tombola ?</summary><p>Tapkasa n&#x27;en juge pas. Les règles des tombolas varient selon le pays et la commune, et l&#x27;organisateur est responsable de toute déclaration ou autorisation. Renseignez-vous à temps auprès de votre mairie.</p></details>
+    <details><summary>Tapkasa est-il gratuit ?</summary><p>Oui, jusqu&#x27;à 10 notes payées par jour sur un appareil. Les notes illimitées et la liaison de deux appareils demandent l&#x27;abonnement Tapkasa Pro, que les nouveaux abonnés peuvent essayer gratuitement pendant 14 jours.</p></details>
+    <details><summary>Est-ce un logiciel de caisse certifié ?</summary><p>Non. Tapkasa compte et enregistre vos ventes, mais ce n&#x27;est pas un logiciel de caisse certifié, il ne transmet rien à l&#x27;administration et n&#x27;émet ni tickets ni factures.</p></details>
+    <details><summary>Où sont mes données ?</summary><p>Uniquement sur votre appareil. Tapkasa n&#x27;a ni comptes ni cloud. Vous pouvez enregistrer une sauvegarde dans un fichier et la charger sur un nouveau téléphone.</p></details>
+    <details><summary>Quelles langues et quelles devises ?</summary><p>Neuf langues (français, anglais, allemand, espagnol, italien, portugais, polonais, tchèque et slovaque) et 33 devises, dont l&#x27;euro et le franc suisse.</p></details>
+  </div>
+
+  <section class="cta">
+    <h2>Essayez Tapkasa avant votre événement</h2>
+    <div class="get">
+        <div class="stores">
+          <a class="as" href="https://apps.apple.com/app/id6807075649?pt=129332661&amp;ct=fr-raffle-cta&amp;mt=8"><img src="/tapkasa/badge-appstore.svg" alt="Télécharger dans l&#x27;App Store" width="156" height="52"></a>
+          <a class="gp" href="https://play.google.com/store/apps/details?id=com.deriverge.tapkasa&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtapkasa-fr-raffle-cta"><img src="/tapkasa/badge-googleplay-en.png" alt="Disponible sur Google Play" width="199" height="77"></a>
+        </div>
+        <a class="btn try" href="/tapkasa/">Essayer dans le navigateur</a>
+      </div>
+      <p class="qr"><img src="/tapkasa/qr-get.svg" alt="Code QR pour télécharger l&#x27;application Tapkasa" width="92" height="92" loading="lazy"><span>Visez le code avec l&#x27;appareil photo de votre téléphone pour télécharger Tapkasa.</span></p>
+    <p class="note">Gratuit pour 10 notes payées par jour. Sans inscription.</p>
+  </section>
+
+  <h2>Autres guides</h2>
+  <ul class="more">
+    <li><a href="/tapkasa/fr/">Caisse pour stand de marché</a></li>
+    <li><a href="/tapkasa/fr/marche-de-noel/">Caisse pour marché de Noël</a></li>
+    <li><a href="/tapkasa/fr/kermesse/">Caisse pour kermesse et fête d&#x27;association</a></li>
+  </ul>
+</main>
+  <footer>
+    <p><a href="/tapkasa/support.html#fr">Assistance</a> &middot; <a href="/tapkasa/privacy.html#fr">Confidentialité</a> &middot; <a href="/tapkasa/terms.html#fr">Conditions d&#x27;utilisation</a> &middot; <a href="/tapkasa/">Ouvrir Tapkasa dans le navigateur</a></p>
+    <p>Langues: <a href="/tapkasa/pokladna.html" lang="cs" hreflang="cs">Čeština</a> &middot; <a href="/tapkasa/sk/" lang="sk" hreflang="sk">Slovenčina</a> &middot; <a href="/tapkasa/pos.html" lang="en" hreflang="en">English</a> &middot; <a href="/tapkasa/de/" lang="de" hreflang="de">Deutsch</a> &middot; <a href="/tapkasa/pl/" lang="pl" hreflang="pl">Polski</a> &middot; <a href="/tapkasa/it/" lang="it" hreflang="it">Italiano</a> &middot; <a href="/tapkasa/es/" lang="es" hreflang="es">Español</a> &middot; <a href="/tapkasa/pt/" lang="pt-PT" hreflang="pt">Português</a></p>
+    <p>Éditeur: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></p>
+  </footer>
+</div>
+<div class="sticky"><span><b>Tapkasa</b><small>La caisse de poche</small></span><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.deriverge.tapkasa&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtapkasa-fr-raffle-bar">Google Play</a></div>
+</body>
+</html>

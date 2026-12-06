@@ -184,5 +184,101 @@ T = dict(
                  'Nie. Tapkasu len stiahnete a otvoríte. Nezakladá sa žiadny účet a nič sa neoveruje.'),
             ],
         ),
+        # Raffle (tombola) from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.sk.
+        raffle=dict(
+            path='sk/tombola-na-ples/', card='Tombola na ples a spolkovú akciu',
+            title='Tombola na ples a stužkovú: žreby s číslami a žrebovanie | Tapkasa',
+            desc='Tombola na ples, stužkovú, hasičskú zábavu alebo školskú akciu v mobile: žreby predáte ako bežnú '
+                 'položku, Tapkasa im pridelí čísla, vyžrebuje výhercov a postráži odovzdanie cien.',
+            h1='Tombola na ples v mobile: žreby, žrebovanie aj výherná listina',
+            eyebrow='Plesy, stužkové, hasičské zábavy, školské akcie, benefície',
+            lede='Žreby predávate pri tej istej kase ako občerstvenie. Tapkasa každému predanému žrebu pridelí '
+                 'číslo, vyžrebuje výhercov cenu po cene, ukáže číslo veľkým písmom pre celú sálu a postráži, ktoré '
+                 'ceny si už niekto odniesol.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'Obrazovka tomboly v Tapkase: predané žreby, ceny a žrebovanie'),
+            sections=[
+                ('Na čo je tombola v Tapkase',
+                 '<p>Na plese, stužkovej, hasičskej zábave či benefícii prebieha tombola stále rovnako: darcovia '
+                 'prinesú ceny, pri vchode alebo pri bare sa predávajú papierové žreby a večer sa žrebuje. Tapkasa '
+                 'do toho vnesie poriadok. Vie, koľko žrebov sa predalo a s akými číslami, ktoré ceny ešte čakajú '
+                 'na žrebovanie a kto si výhru už vyzdvihol.</p>'
+                 '<p>Žreb je v Tapkase obyčajná položka menu. Predáva sa rovnako ako pivo alebo chlebíček, takže je '
+                 'v tržbe, v prehľade aj v súhrne tržieb. Papierové lístky s číslami si pripravujete sami, Tapkasa '
+                 'ich netlačí.</p>'),
+                ('Ako prebieha tombola s Tapkasou',
+                 '<ol><li>V Menu ťuknite na Tombola a Zapnúť tombolu. Do menu pribudne položka Žreb do tomboly. '
+                 'Názov a cenu žrebu aj prvé číslo zmeníte v Nastavení tomboly.</li>'
+                 '<li>Zadajte ceny: názov, počet kusov a nepovinne darcu. Celý zoznam vložíte naraz tlačidlom '
+                 'Vložiť zoznam cien. Každý riadok je jedna cena, počet kusov napíšete na začiatok a darcu za '
+                 'bodkočiarku, napríklad „3x Poukaz na kávu; Kaviareň pri Lipe“. Hviezdičkou označíte hlavnú cenu, '
+                 'tá sa žrebuje naposledy.</li>'
+                 '<li>Predávajte žreby. Po zaplatení Tapkasa ukáže čísla predaných žrebov, napríklad č. 1 až 3, '
+                 'a vy podáte papierové lístky s rovnakými číslami. Čísla idú po sebe od prvého čísla, ktoré si '
+                 'nastavíte podľa svojho bloku lístkov.</li>'
+                 '<li>Žrebujte. Ťuknete na Žrebovať a Tapkasa vyžrebuje číslo pre ďalšiu cenu. Ceny idú v poradí '
+                 'zoznamu a hlavná cena nakoniec, tlačidlom Žrebovať o inú cenu môžete poradie zmeniť. Každý žreb '
+                 'vyhrá najviac raz.</li>'
+                 '<li>Keď sa výherca nehlási, ťuknite na Výherca tu nie je, žrebovať znova. Jeho číslo zostane vo '
+                 'výsledkoch ako neprítomný a znova sa nežrebuje.</li>'
+                 '<li>Ukázať veľké číslo zobrazí vyžrebované číslo cez celú obrazovku, aby ho videla celá sála.</li>'
+                 '<li>Skontrolovať žreb: napíšete číslo a Tapkasa povie, či vyhral, čo vyhral a či už cena bola '
+                 'odovzdaná.</li>'
+                 '<li>Pri výdaji cien ťuknete pri výhercovi na Odovzdať. Pri výhernej listine vidíte, koľko cien je '
+                 'už odovzdaných.</li>'
+                 '<li>Výhernú listinu nakoniec zdieľate ako text alebo uložíte ako PDF na tlač, napríklad na '
+                 'nástenku alebo pre výbor.</li></ol>'),
+                ('Okamžitá výhra: žreb skontrolujete hneď',
+                 '<p>Namiesto žrebovania na konci večera môžete v Nastavení tomboly zvoliť Okamžitú výhru. Zadáte '
+                 'prvé a posledné číslo žrebu a ťuknete na Určiť výherné čísla. Tapkasa vopred náhodne určí výherné '
+                 'číslo pre každú cenu, a to z celého rozsahu, teda aj zo žrebov, ktoré sa ešte len predajú. Keď '
+                 'čísla žrebov prideľuje Tapkasa, ukáže hneď po zaplatení, či niektorý z predaných žrebov vyhráva. '
+                 'Kupujúci si potom výhru rovno vyzdvihne. Ostatné žreby skontrolujete podľa čísla.</p>'
+                 '<p>Výherné čísla sa dajú určiť znova len s potvrdením a hodí sa to len pred zverejnením výhernej '
+                 'listiny. Keď sú výhercovia určení, spôsob tomboly sa už zmeniť nedá.</p>'),
+                ('Predtlačené bloky alebo viac pokladníc',
+                 '<p>Čísla žrebov prideľuje len jedno zariadenie, to, na ktorom tombolu vediete. Ak predávate '
+                 'predtlačené bloky lístkov alebo žreby predáva aj druhá kasa, prideľovanie čísel v Nastavení '
+                 'tomboly vypnite. Pred žrebovaním potom zadáte predané rozsahy čísel, napríklad 1 až 150 a 301 až '
+                 '342. Bez zadaných rozsahov Tapkasa žrebuje od prvého čísla podľa počtu žrebov na účtenkách.</p>'),
+                ('Čo je zadarmo',
+                 '<p>Tombola s najviac 10 kusmi cien je zadarmo. Počítajú sa kusy, takže „3x Poukaz“ sú tri. '
+                 'S Tapkasa Pro alebo s bežiacim pasom na akciu môžete pridať cien, koľko chcete. Žrebovanie, '
+                 'kontrolu žrebov ani výdaj cien Tapkasa neblokuje nikdy, stráži len pridávanie cien.</p>'
+                 '<p>Predaj žrebov je bežné platenie, takže sa vo verzii zadarmo počíta do 10 zaplatených účtov '
+                 'denne. Jeden účet môže obsahovať ľubovoľný počet žrebov. Na ples, kde sa žreby predávajú celý '
+                 'večer, sa preto zvyčajne hodí Tapkasa Pro alebo pas na akciu: jednorazový nákup v aplikácii, ktorý '
+                 'na tomto zariadení odomkne Pro na 72 hodín.</p>'),
+                ('Čo tombola v Tapkase nevie',
+                 '<ul><li>Čísla žrebov prideľuje len jedno zariadenie. Druhé zariadenie žreby predá, ale čísla im '
+                 'nepridelí. Obrazovka tomboly to pripomenie.</li>'
+                 '<li>Tombola je uložená len v tomto zariadení. Nesynchronizuje sa a do spárovaného telefónu sa '
+                 'neprenáša. Je však súčasťou zálohy dát.</li>'
+                 '<li>Je to pomôcka pre papierové žreby na mieste. Tapkasa žreby nepredáva online, lístky netlačí, '
+                 'nie je organizátorom tomboly ani prevádzkovateľom lotérie a nič nevypláca. Žrebuje sa o ceny, '
+                 'ktoré organizátor na mieste odovzdá.</li>'
+                 '<li>Pravidlá pre tomboly sa líšia podľa krajiny aj obce. Za prípadné ohlásenie alebo povolenie '
+                 'zodpovedá organizátor.</li></ul>'),
+            ],
+            faq=[
+                ('Od ktorej verzie Tapkasa tombolu vie?',
+                 '%AVAIL% V predvolenom stave je vypnutá a zapína sa v Menu.'),
+                ('Je žrebovanie spravodlivé?',
+                 'Tapkasa žrebuje kryptografickým generátorom náhodných čísel v zariadení, bez zvýhodnenia niektorých '
+                 'čísel. Žrebuje sa zo všetkých predaných žrebov, ktoré ešte nevyhrali ani nevypadli. Každý žreb '
+                 'vyhrá najviac raz a žreb neprítomného výhercu sa znova nežrebuje.'),
+                ('Čo ak sa predaj žrebov musí vrátiť?',
+                 'Keď účtenku so žrebmi vrátite na úpravu alebo zmažete, čísla z posledného predaja sa vrátia '
+                 'a použijú sa znova. Čísla zo staršieho predaja sa zneplatnia a zo žrebovania vypadnú.'),
+                ('Skončí tombola s uzavretím akcie?',
+                 'Nie. Uzávierka tombolu neukončí, čísla žrebov, ceny aj výhercovia zostanú. Keď je hotovo, ťuknete '
+                 'na Ukončiť tombolu. Tapkasa vypíše nevyžrebované alebo neodovzdané ceny a po potvrdení zmaže '
+                 'tombolu aj položku žrebu z menu. Účtenky a tržba zostávajú.'),
+                ('Potrebujeme na tombolu povolenie?',
+                 'To Tapkasa neposudzuje. Pravidlá pre tomboly sa líšia podľa krajiny aj obce a za prípadné '
+                 'ohlásenie alebo povolenie zodpovedá organizátor. Overte si to včas na obci, kde akciu '
+                 'organizujete.'),
+            ],
+        ),
     ),
 )

@@ -196,5 +196,111 @@ T = dict(
                  'No. Si scarica Tapkasa e si apre. Non si crea nessun account e non viene verificato nulla.'),
             ],
         ),
+        # Lotteria (raffle) from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.it. Not
+        # "tombola": in Italian that is the bingo-like family game, the app itself says "Lotteria".
+        raffle=dict(
+            path='it/lotteria-di-beneficenza/', card='Lotteria per feste e associazioni',
+            title='Lotteria di beneficenza sul telefono: biglietti numerati ed estrazione | Tapkasa',
+            desc="Lotteria di beneficenza alla festa della scuola, alla sagra o all'evento dell'associazione: i "
+                 "biglietti si vendono come un articolo, Tapkasa li numera, estrae i vincitori e segue la consegna dei "
+                 "premi.",
+            h1='Lotteria di beneficenza sul telefono: biglietti, estrazione ed elenco dei vincitori',
+            eyebrow='Feste della scuola, sagre, oratori, serate di beneficenza',
+            lede='I biglietti si vendono alla stessa cassa del bar. Tapkasa dà un numero a ogni biglietto venduto, '
+                 'estrae i vincitori premio per premio, mostra il numero in grande per tutta la sala e tiene traccia '
+                 'dei premi già consegnati.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'La lotteria in Tapkasa: biglietti venduti, premi ed estrazione'),
+            sections=[
+                ('A cosa serve la lotteria in Tapkasa',
+                 "<p>Alla festa della scuola, alla sagra, in oratorio o a una serata di beneficenza la lotteria va "
+                 "sempre allo stesso modo: i donatori portano i premi, all'ingresso o al bar si vendono i biglietti "
+                 "di carta e più tardi si fa l'estrazione. Tapkasa ci mette ordine. Sa quanti biglietti sono stati "
+                 "venduti e con quali numeri, quali premi restano da estrarre e chi ha già ritirato il suo.</p>"
+                 "<p>In Tapkasa il biglietto è un normale articolo del menu. Si vende come una bibita o una fetta di "
+                 "torta, quindi compare nell'incasso, nel riepilogo e nel resoconto delle vendite. I biglietti di "
+                 "carta numerati li procurate voi: Tapkasa non li stampa.</p>"),
+                ("Com'è una lotteria con Tapkasa, passo per passo",
+                 "<ol><li>Nel Menu tocca Lotteria e poi Attivare la lotteria. Nel menu compare l'articolo Biglietto "
+                 "della lotteria. Nome, prezzo del biglietto e primo numero si cambiano nelle Impostazioni della "
+                 "lotteria.</li>"
+                 "<li>Inserisci i premi: nome, quantità e, se vuoi, il donatore. Con Incollare elenco premi entra "
+                 "tutta la lista in una volta. Un premio per riga, la quantità all'inizio e il donatore dopo un punto "
+                 "e virgola, per esempio «3x Buono caffè; Bar Centrale». La stella indica il primo premio, estratto "
+                 "per ultimo.</li>"
+                 "<li>Vendi i biglietti. Dopo il pagamento Tapkasa mostra i numeri dei biglietti venduti, per esempio "
+                 "n. 1 a 3, e consegni i biglietti di carta con gli stessi numeri. I numeri vanno in ordine dal primo "
+                 "numero, che imposti in base al tuo blocchetto.</li>"
+                 "<li>Estrai. Tocchi Estrarre e Tapkasa estrae un numero per il premio successivo. I premi seguono "
+                 "l'ordine dell'elenco con il primo premio alla fine, e con Estrarre un altro premio puoi cambiare "
+                 "l'ordine. Ogni biglietto vince al massimo una volta.</li>"
+                 "<li>Se il vincitore non si presenta, tocca Vincitore assente, estrarre di nuovo. Il numero resta "
+                 "nei risultati come assente e non viene più estratto.</li>"
+                 "<li>Mostrare il numero in grande porta il numero estratto a tutto schermo, così lo vede tutta la "
+                 "sala.</li>"
+                 "<li>Controllare un biglietto: scrivi il numero e Tapkasa dice se ha vinto, che cosa ha vinto e se "
+                 "il premio è già stato consegnato.</li>"
+                 "<li>Alla consegna dei premi tocchi Consegnare accanto al vincitore. L'elenco dei vincitori mostra "
+                 "quanti premi sono già stati consegnati.</li>"
+                 "<li>Alla fine condividi l'elenco dei vincitori come testo o salvalo come PDF da stampare, per la "
+                 "bacheca o per il direttivo.</li></ol>"),
+                ('Vincita immediata: il biglietto si controlla subito',
+                 "<p>Invece dell'estrazione a fine serata puoi scegliere Vincita immediata nelle Impostazioni della "
+                 "lotteria. Inserisci il primo e l'ultimo numero e tocchi Stabilire i numeri vincenti. Tapkasa "
+                 "sorteggia in anticipo un numero vincente per ogni premio, su tutto l'intervallo, compresi i "
+                 "biglietti non ancora venduti. Quando è Tapkasa a numerare i biglietti, subito dopo il pagamento "
+                 "mostra se uno dei biglietti venduti vince, e chi compra ritira subito il premio. Ogni altro "
+                 "biglietto si controlla dal numero.</p>"
+                 "<p>I numeri vincenti si possono stabilire di nuovo solo dopo una conferma, e ha senso solo prima di "
+                 "pubblicare l'elenco dei vincitori. Una volta stabiliti i vincitori, il tipo di lotteria non si può "
+                 "più cambiare.</p>"),
+                ('Blocchetti prestampati o più casse',
+                 "<p>I numeri li assegna un solo dispositivo: quello su cui gira la lotteria. Se vendete blocchetti "
+                 "prestampati, o se anche una seconda cassa vende biglietti, disattivate la numerazione nelle "
+                 "Impostazioni della lotteria. Prima dell'estrazione inserite gli intervalli venduti, per esempio da "
+                 "1 a 150 e da 301 a 342. Senza intervalli Tapkasa estrae dal primo numero in poi, in base ai "
+                 "biglietti presenti nei conti.</p>"),
+                ('Cosa è gratis',
+                 "<p>Una lotteria con al massimo 10 premi è gratis. I premi si contano a pezzi, quindi «3x Buono» "
+                 "sono tre. Con Tapkasa Pro o con un pass evento attivo aggiungi tutti i premi che vuoi. Tapkasa non "
+                 "blocca mai l'estrazione, il controllo dei biglietti o la consegna dei premi: il limite riguarda "
+                 "solo l'aggiunta di premi.</p>"
+                 "<p>La vendita dei biglietti è un normale pagamento, quindi nella versione gratuita conta nei 10 "
+                 "conti pagati al giorno. Un conto può contenere quanti biglietti vuoi. Per una serata intera di "
+                 "vendita di solito conviene Tapkasa Pro, oppure il pass evento: un acquisto singolo nell'app che "
+                 "sblocca Pro su questo dispositivo per 72 ore.</p>"),
+                ('Cosa la lotteria di Tapkasa non fa',
+                 "<ul><li>I numeri li assegna un solo dispositivo. Un secondo dispositivo vende i biglietti ma non li "
+                 "numera, e la schermata della lotteria lo ricorda.</li>"
+                 "<li>La lotteria è salvata solo su questo dispositivo. Non si sincronizza e non passa a un telefono "
+                 "abbinato, ma fa parte del backup dei dati.</li>"
+                 "<li>È un aiuto per lotterie con biglietti di carta sul posto. Tapkasa non vende biglietti online, "
+                 "non li stampa, non è l'organizzatore della vostra lotteria né un gestore di lotterie e non paga "
+                 "nulla. Si estraggono i premi che l'organizzatore consegna sul posto.</li>"
+                 "<li>Le regole per le lotterie cambiano a seconda del paese e del comune. Eventuali comunicazioni o "
+                 "autorizzazioni spettano all'organizzatore.</li></ul>"),
+            ],
+            faq=[
+                ('Da quale versione Tapkasa ha la lotteria?',
+                 "%AVAIL% All'inizio è disattivata e si attiva dal Menu."),
+                ("L'estrazione è equa?",
+                 "Tapkasa estrae con il generatore crittografico di numeri casuali del dispositivo, senza favorire "
+                 "alcun numero. Estrae fra tutti i biglietti venduti che non hanno ancora vinto e non sono stati "
+                 "esclusi. Ogni biglietto vince al massimo una volta e il biglietto di un vincitore assente non viene "
+                 "estratto di nuovo."),
+                ('E se una vendita di biglietti va annullata?',
+                 "Se riapri per modificarlo o elimini un conto con dei biglietti, i numeri dell'ultima vendita "
+                 "tornano disponibili e vengono riassegnati. I numeri di una vendita precedente vengono annullati ed "
+                 "escono dall'estrazione."),
+                ("La lotteria finisce con la chiusura dell'evento?",
+                 "No. La chiusura non termina la lotteria; numeri, premi e vincitori restano. Per terminarla davvero, "
+                 "toccate Chiudere la lotteria. Tapkasa elenca i premi non ancora estratti o non consegnati e, dopo "
+                 "la conferma, elimina la lotteria e l'articolo del biglietto dal menu. Conti e incasso restano."),
+                ('Serve un permesso per la lotteria?',
+                 "Tapkasa non lo valuta. Le regole per le lotterie cambiano a seconda del paese e del comune, ed "
+                 "eventuali comunicazioni o autorizzazioni spettano all'organizzatore. Informatevi per tempo presso "
+                 "il vostro comune."),
+            ],
+        ),
     ),
 )

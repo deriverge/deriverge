@@ -196,5 +196,108 @@ T = dict(
                  'No. Se descarga Tapkasa y se abre. No se crea ninguna cuenta y no se verifica nada.'),
             ],
         ),
+        # Rifa (raffle) from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.es.
+        raffle=dict(
+            path='es/rifa-solidaria/', card='Rifa solidaria para colegio y asociación',
+            title='App para rifas solidarias: papeletas numeradas y sorteo de premios | Tapkasa',
+            desc='Una rifa solidaria en la fiesta del colegio, la cena de la asociación o la verbena: las papeletas '
+                 'se venden como un artículo, Tapkasa las numera, sortea los ganadores y controla la entrega de '
+                 'premios.',
+            h1='Una app para rifas solidarias: papeletas numeradas, sorteo y lista de ganadores',
+            eyebrow='Fiestas del colegio, AMPA, peñas, cenas benéficas',
+            lede='Las papeletas se venden en la misma caja que la barra. Tapkasa da un número a cada papeleta '
+                 'vendida, sortea los ganadores premio a premio, muestra el número en grande para toda la sala '
+                 'y controla qué premios ya se han entregado.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'La rifa en Tapkasa: papeletas vendidas, premios y sorteo'),
+            sections=[
+                ('Para qué sirve la rifa de Tapkasa',
+                 '<p>En la fiesta del colegio, la verbena de la peña, la cena de la asociación o una gala benéfica, '
+                 'la rifa siempre funciona igual: los donantes aportan premios, en la entrada o en la barra se venden '
+                 'papeletas de papel y más tarde se hace el sorteo. Tapkasa pone orden. Sabe cuántas papeletas se '
+                 'han vendido y con qué números, qué premios quedan por sortear y quién ha recogido ya el suyo.</p>'
+                 '<p>En Tapkasa la papeleta es un artículo más de la carta. Se vende igual que una bebida o un trozo '
+                 'de bizcocho, así que aparece en la recaudación, en el resumen y en el informe de ventas. Las '
+                 'papeletas de papel numeradas las pones tú: Tapkasa no las imprime.</p>'),
+                ('Así va una rifa con Tapkasa, paso a paso',
+                 '<ol><li>En Menú toca Rifa y Activar rifa. En la carta aparece el artículo Papeleta de rifa. El '
+                 'nombre, el precio de la papeleta y el primer número se cambian en Ajustes de la rifa.</li>'
+                 '<li>Añade los premios: nombre, cantidad y, si quieres, el donante. Con Pegar lista de premios entra '
+                 'la lista entera de una vez. Un premio por línea, la cantidad al principio y el donante después de '
+                 'un punto y coma, por ejemplo «3x Vale para un café; Bar La Plaza». La estrella marca el premio '
+                 'principal, que se sortea al final.</li>'
+                 '<li>Vende papeletas. Tras el pago, Tapkasa muestra los números de las papeletas vendidas, por '
+                 'ejemplo n.º 1 a 3, y entregas las papeletas de papel con esos mismos números. Los números van '
+                 'seguidos desde el primer número, que ajustas según tu talonario.</li>'
+                 '<li>Sortea. Tocas Sortear y Tapkasa saca un número para el siguiente premio. Los premios van en el '
+                 'orden de la lista con el principal al final, y con Sortear otro premio puedes cambiar el orden. '
+                 'Cada papeleta gana como mucho una vez.</li>'
+                 '<li>Si el ganador no aparece, toca El ganador no está, sortear de nuevo. El número queda en los '
+                 'resultados como ausente y no vuelve a salir.</li>'
+                 '<li>Mostrar número grande pone el número premiado a pantalla completa para que lo vea toda la '
+                 'sala.</li>'
+                 '<li>Comprobar papeleta: escribes el número y Tapkasa dice si ha ganado, qué ha ganado y si el premio '
+                 'ya se ha entregado.</li>'
+                 '<li>Al entregar los premios tocas Entregar junto al ganador. En la lista de ganadores ves cuántos '
+                 'premios se han entregado ya.</li>'
+                 '<li>Al final compartes la lista de ganadores como texto o la guardas como PDF para imprimir, para '
+                 'el tablón o para la junta.</li></ol>'),
+                ('Premio al instante: la papeleta se comprueba en el momento',
+                 '<p>En lugar del sorteo al final de la noche puedes elegir Premio al instante en Ajustes de la rifa. '
+                 'Introduces el primer y el último número y tocas Fijar números ganadores. Tapkasa sortea de antemano '
+                 'un número ganador para cada premio, entre todo el rango, también entre papeletas que aún no se han '
+                 'vendido. Cuando Tapkasa numera las papeletas, justo después del pago indica si alguna de las '
+                 'vendidas tiene premio, y quien compra lo recoge en el acto. Cualquier otra papeleta se comprueba '
+                 'por su número.</p>'
+                 '<p>Los números ganadores solo se pueden volver a fijar tras una confirmación, y solo tiene sentido '
+                 'antes de publicar la lista de ganadores. Una vez fijados los ganadores, el tipo de rifa ya no se '
+                 'puede cambiar.</p>'),
+                ('Talonarios impresos o varias cajas',
+                 '<p>Los números los asigna un solo dispositivo: el que lleva la rifa. Si vendéis talonarios ya '
+                 'impresos, o si una segunda caja también vende papeletas, desactivad la numeración en Ajustes de la '
+                 'rifa. Antes del sorteo introducís los rangos vendidos, por ejemplo del 1 al 150 y del 301 al 342. '
+                 'Sin rangos, Tapkasa sortea desde el primer número según las papeletas que hay en las cuentas.</p>'),
+                ('Qué es gratis',
+                 '<p>Una rifa con hasta 10 premios es gratis. Los premios cuentan por unidades, así que «3x Vale» son '
+                 'tres. Con Tapkasa Pro o con un pase de evento activo puedes añadir todos los premios que quieras. '
+                 'Tapkasa nunca bloquea el sorteo, la comprobación de papeletas ni la entrega de premios: el límite '
+                 'solo afecta a añadir premios.</p>'
+                 '<p>Vender papeletas es un cobro normal, así que en la versión gratuita cuenta dentro de las 10 '
+                 'cuentas cobradas al día. Una cuenta puede llevar tantas papeletas como quieras. Para una noche '
+                 'entera de venta suele convenir Tapkasa Pro, o el pase de evento: una compra única en la app que '
+                 'desbloquea Pro en este dispositivo durante 72 horas.</p>'),
+                ('Lo que la rifa de Tapkasa no hace',
+                 '<ul><li>Los números los asigna un solo dispositivo. Un segundo dispositivo vende papeletas pero no '
+                 'las numera, y la pantalla de la rifa lo recuerda.</li>'
+                 '<li>La rifa se guarda solo en este dispositivo. No se sincroniza ni pasa a un móvil emparejado, '
+                 'pero forma parte de la copia de seguridad de los datos.</li>'
+                 '<li>Es una ayuda para rifas con papeletas de papel en persona. Tapkasa no vende papeletas por '
+                 'internet, no las imprime, no organiza tu rifa ni gestiona loterías y no paga nada. Se sortean los '
+                 'premios que la organización entrega en el lugar.</li>'
+                 '<li>Las normas sobre rifas varían según el país y el municipio. La organización es responsable de '
+                 'cualquier comunicación o permiso.</li></ul>'),
+            ],
+            faq=[
+                ('¿Desde qué versión tiene Tapkasa la rifa?',
+                 '%AVAIL% Viene desactivada y se activa en Menú.'),
+                ('¿El sorteo es justo?',
+                 'Tapkasa sortea con el generador criptográfico de números aleatorios del dispositivo, sin favorecer '
+                 'ningún número. Sortea entre todas las papeletas vendidas que aún no han ganado ni han quedado '
+                 'fuera. Cada papeleta gana como mucho una vez y la papeleta de un ganador ausente no vuelve a '
+                 'salir.'),
+                ('¿Y si hay que anular una venta de papeletas?',
+                 'Si reabres para editar o borras una cuenta con papeletas, los números de la última venta vuelven '
+                 'y se asignan de nuevo. Los números de una venta anterior se anulan y salen del sorteo.'),
+                ('¿La rifa termina al cerrar el evento?',
+                 'No. El cierre no termina la rifa; números, premios y ganadores se mantienen. Cuando hayáis '
+                 'acabado, tocad Terminar la rifa. Tapkasa muestra los premios aún sin sortear o sin entregar y, '
+                 'tras confirmar, borra la rifa y el artículo de la papeleta de la carta. Las cuentas y la '
+                 'recaudación se mantienen.'),
+                ('¿Hace falta un permiso para la rifa?',
+                 'Tapkasa no lo valora. Las normas sobre rifas varían según el país y el municipio, y la '
+                 'organización es responsable de cualquier comunicación o permiso. Infórmate con tiempo en tu '
+                 'ayuntamiento.'),
+            ],
+        ),
     ),
 )
