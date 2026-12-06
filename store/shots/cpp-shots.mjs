@@ -78,6 +78,23 @@ async function capture(key, P) {
       commit: async () => { await tap('[data-commit]'); toast = true; },
       tab: async (t) => { await hideToast(); await tap(`[data-tab="${t}"]`); },
       shot: async (name, o = {}) => { if (!o.keepToast) await hideToast(); await p.waitForTimeout(450); await p.screenshot({ path: path.join(dir, `${dev}-${name}.png`) }); },
+      // tombola (od 1.4.0): obecné ťuknutí, n-tý prvek, vyplnění pole, losy podle id položky, posun obrazovky, losování
+      click: async (sel, n = 1) => { await hideToast(); await tap(sel, n); toast = true; }, // může ukázat hlášku (např. „Přidáno 8 cen“)
+      nth: async (sel, i) => { await hideToast(); await p.locator(sel).nth(i).click(); await p.waitForTimeout(150); },
+      fill: (sel, v) => p.locator(sel).first().fill(v),
+      ticket: async (n = 1) => {
+        const id = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('kavakasa.v1')); return s.raffle && s.raffle.item; });
+        if (!id) throw new Error(key + ': tombola není zapnutá, položka losu chybí');
+        await hideToast(); await tap(`[data-add="${id}"]`, n);
+      },
+      // prvek k horní hraně obrazovky; posouvá se obsah .view (gap = kolik px nad prvkem nechat, např. pro nadpis sekce)
+      scroll: async (sel, gap = 0) => {
+        await p.evaluate(([s, g]) => { const v = document.querySelector('.view'), el = document.querySelector(s); if (!v || !el) return; v.scrollTop += el.getBoundingClientRect().top - v.getBoundingClientRect().top - g; }, [sel, gap]);
+        await p.waitForTimeout(300);
+      },
+      top: async () => { await p.evaluate(() => { const v = document.querySelector('.view'); if (v) v.scrollTop = 0; }); await p.waitForTimeout(200); },
+      // ťuknutí na Losovat a počkat na doběhnutí animace čísel (1,2 s)
+      draw: async (sel = '[data-rfdo]') => { await tap(sel); await p.waitForTimeout(1500); },
     };
     h.payCash = async (notes) => { await h.pay(); await h.method('cash'); await h.notes(notes); };
     h.payCard = async () => { await h.pay(); await h.method('card'); };

@@ -7,7 +7,7 @@ export default {
     locale: 'sk',
     name: 'Tapkasa: Pokladňa na stánok',
     subtitle: 'Vianočný trh, jarmok, festival',
-    keywords: 'kasa,punč,varené,víno,záloha,pohár,trhy,hody,burza,bufet,výdaj,objednávky,offline,tržba,škola,ples',
+    keywords: 'kasa,punč,varené,víno,záloha,trhy,tombola,žreb,žrebovanie,výdaj,objednávky,offline,tržba,škola,ples',
   },
   play: {
     locale: 'sk',
@@ -17,6 +17,8 @@ export default {
   },
   promoXmas: 'Vianočné trhy, jarmok alebo punč pri škole? Naťukajte menu a účtujte bez registrácie a internetu. Záloha na hrnček jedným ťuknutím, druhý telefón ukáže čísla objednávok.',
   promoYear: 'Predávate na trhu, jarmoku či festivale? Naťukajte menu a účtujte bez registrácie a internetu. Vratné zálohy jedným ťuknutím, druhý telefón ukáže čísla objednávok.',
+  // Plesová sezóna (január až marec), len s verziou 1.4.0 a novšou (tombola).
+  promoBall: 'Ples, tombola a bar: žreby predáte ako bežnú položku, aplikácia im pridelí čísla a na konci vyžrebuje výhercov, hlavnú cenu naposledy. Bez registrácie aj internetu.',
   wn108: `• Vratné zálohy: záloha na hrnček alebo pohár ako položka, vrátenie jedným ťuknutím. Prehľad ukazuje zálohy vybrané a vrátené zvlášť.
 • Limit bez prekvapenia: na denný limit bezplatnej verzie aplikácia upozorní vopred.
 • Nemáte na stánku signál? Rozpracovaný účet dokončíte aj tak a raz dostanete rezervu 10 platieb navyše.`,
@@ -58,6 +60,15 @@ PREHĽAD A UZÁVIERKA
 • Súhrn tržieb za zvolené obdobie ako PDF s vašimi údajmi a rozpisom DPH.
 • Viac akcií vedľa seba, uzávierka akcie s archívom.
 • 9 jazykov a 33 mien.
+
+TOMBOLA NA PLES A SPOLKOVÚ AKCIU
+• Žreby predávate ako bežnú položku. Aplikácia im pridelí čísla a po zaplatení ukáže, ktoré lístky podať.
+• Na konci akcie vyžrebuje výhercov cenu po cene, hlavnú cenu naposledy. Výherca v sále nie je? Žrebujete znova.
+• Výherné číslo ukáže veľké pre celú sálu.
+• Zvláda aj okamžitú výhru a kontrolu žrebu podľa čísla.
+• Odovzdanie cien odškrtávate, výhernú listinu zdieľate ako text alebo vytlačíte z PDF.
+• Zadarmo do 10 cien, s Tapkasa Pro alebo pasom na akciu bez obmedzenia.
+• Tapkasa je pomôcka pre tombolu s papierovými žrebmi na mieste. Žreby nepredáva online a nič nevypláca.
 
 VAŠE DÁTA SÚ VAŠE
 • Všetko zostáva vo vašom zariadení. Žiadne účty, žiadna analytika, žiadne reklamy.

@@ -7,6 +7,7 @@
 //                           (konkrétní body od vydání), bere se z něj; texty ze store/meta jsou jen obecná záloha.
 //   … --keep-whats-new      „Co je nového“ vůbec neměnit
 //   … --season xmas|year    propagační text vánoční, nebo celoroční (výchozí podle data: 15. 11. až 26. 12. vánoční)
+//                           ball = plesový s tombolou (promoBall), jen když je 1.4.0 v prodeji
 //   … --locales de,cs       jen některá locale (de bere de-DE, en obě anglická)
 //   … --no-shots            jen texty      … --shots <složka>   jiná složka se snímky
 //   … --promo-only          jen propagační text u verze v prodeji (jde bez kontroly Applu), např. návrat po Vánocích:
@@ -28,7 +29,7 @@ const season = opt('--season') || seasonNow(), wnVersion = opt('--whats-new') ||
 const shotsRoot = path.join(opt('--shots') || SHOTS_DIR, 'appstore');
 const want = (opt('--locales') || '').split(',').filter(Boolean);
 const wanted = (loc) => !want.length || want.some((w) => loc === w || loc.startsWith(w + '-'));
-if (!['xmas', 'year'].includes(season)) throw new Error('--season xmas|year');
+if (!['xmas', 'year', 'ball'].includes(season)) throw new Error('--season xmas|year|ball');
 const T = appstore({ season, version: wnVersion });
 const KEEP_WN = args.includes('--keep-whats-new');
 // „Co je nového“ s konkrétními body píše vydání (store/vydani/whats_new_<verze>.json, klíč = jazyk); má přednost před obecným textem.

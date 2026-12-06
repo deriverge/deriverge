@@ -7,7 +7,7 @@ export default {
     locale: 'pt-PT',
     name: 'Tapkasa: caixa para bancas',
     subtitle: 'Mercado de Natal, feira, bar',
-    keywords: 'registadora,pos,venda,vendas,feiras,festival,pedidos,troco,caução,copo,quermesse,arraial,tasquinha',
+    keywords: 'registadora,pos,vendas,feiras,festival,pedidos,troco,caução,quermesse,arraial,rifa,sorteio,bilhete',
   },
   play: {
     locale: 'pt-PT',
@@ -17,6 +17,8 @@ export default {
   },
   promoXmas: 'Mercado de Natal, feira ou banca de vinho quente? Escreva o menu e cobre sem registo e sem internet. Caução com um toque, pedidos numerados num segundo telemóvel.',
   promoYear: 'Mercado, feira ou festa da escola? Escreva o menu e cobre sem registo e sem internet. Caução com um toque, pedidos numerados num segundo telemóvel.',
+  // Época de bailes (janeiro a março), só com a versão 1.4.0 ou posterior (rifa).
+  promoBall: 'Baile, jantar solidário ou festa da escola? Venda os bilhetes da rifa como um artigo: a app numera-os e sorteia os vencedores, o prémio principal no fim. Sem internet.',
   wn108: `• Cauções: a caução de um copo ou de uma caneca é um artigo como os outros e devolve-se com um toque. O resumo mostra em separado as cauções cobradas e devolvidas.
 • Limite sem surpresas: a versão gratuita avisa com antecedência antes do limite diário.
 • Sem rede na banca? Pode terminar a conta aberta e recebe uma única vez uma reserva de 10 pagamentos.`,
@@ -58,6 +60,15 @@ RESUMO E FECHO
 • Resumo de vendas em PDF de qualquer período, com os seus dados e, se precisar, o resumo do IVA.
 • Vários eventos em paralelo, fecho com arquivo.
 • 9 idiomas e 33 moedas.
+
+RIFA
+• Os bilhetes vendem-se como um artigo normal. A app numera-os e, após o pagamento, mostra que bilhetes entregar.
+• No fim do evento sorteia os vencedores prémio a prémio, o prémio principal por último. O vencedor não está? Sorteie de novo.
+• O número vencedor aparece em grande para toda a sala.
+• Também há prémio imediato e verificação do bilhete pelo número.
+• Assinale a entrega de cada prémio; partilhe a lista de vencedores como texto ou imprima-a em PDF.
+• Grátis até 10 prémios, sem limite com Tapkasa Pro ou um passe de evento.
+• A Tapkasa é uma ajuda para rifas com bilhetes de papel no local: não vende bilhetes online nem paga nada.
 
 OS SEUS DADOS SÃO SEUS
 • Tudo fica no aparelho. Sem contas, sem análises, sem publicidade.

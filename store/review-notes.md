@@ -79,6 +79,97 @@ RevenueCat, (b) the optional pairing messages described above.
 
 ---
 
+## Doplněk pro verzi 1.4.0: tombola (NÁVRH, čeká na souhlas)
+
+Při odeslání 1.4.0 vložit do pole „Notes“ **za** text výše. Odstavec „NO ACCOUNTS“ výše
+platí i pro 1.4.0 (přihlášení se nezobrazuje), podrobnosti v posledním odstavci bloku.
+
+```
+WHAT IS NEW IN 1.4.0: RAFFLE (TOMBOLA) HELPER FOR IN-PERSON EVENTS
+Organisers of in-person events (school balls, club parties, fairs) often
+run a raffle with paper tickets on site. Version 1.4.0 helps them keep
+track of it:
+- The ticket is an ordinary menu item ("Raffle ticket"). The organiser
+  records its sale like any other item: cash handed over at the table, a
+  card on the organiser's own terminal, or a bank-transfer QR code that the
+  buyer scans in their own banking app to pay the organiser's account
+  directly. As before, the app does not process or verify any payment.
+- After the sale the app assigns ticket numbers (for example 10 to 19) and
+  tells the seller which paper tickets to hand over.
+- At the end of the event the organiser draws the winners among the sold
+  ticket numbers, on the organiser's own device, prize by prize, the main
+  prize last. "Winner not here, draw again" redraws for the same prize.
+  Random numbers come from the device (crypto.getRandomValues).
+- Optional instant-win mode: winning numbers are fixed in advance and a
+  ticket can be checked by number.
+- Prize handover is ticked off per winner; the winners list can be shared
+  as text or as a PDF to print.
+
+What the app does NOT do:
+- No tickets, entries or chances are sold through the app or online. A
+  buyer never uses the app; only the organiser's staff do.
+- The app collects no money and pays nothing out. Prizes are physical
+  goods or vouchers donated for the event and handed over in person.
+- There is no real-money gaming, no betting and no in-app currency.
+- The in-app text says the rules for raffles differ by country and
+  municipality and that the organiser is responsible for any notification
+  or permit.
+
+Pro limit: without Tapkasa Pro or an event pass, a raffle can hold up to 10
+prizes (counted as pieces in the prize list). The limit only applies when
+prizes are added. It never blocks selling tickets or drawing winners.
+
+TRY IT IN TWO MINUTES (one device)
+1. Open the Menu tab, scroll below the product list to "Raffle" and tap
+   "Turn on raffle". The raffle screen opens and a "Raffle ticket" item
+   is added to the menu.
+2. Tap "Paste prize list", paste for example
+     TV
+     3x Coffee voucher; Corner Cafe
+     Cake
+   and tap "Add prizes". Tap the star next to "TV" to make it the main
+   prize.
+3. Go to the Sell tab, tap the "Raffle ticket" card a few times, tap
+   Charge, Cash, Exact and Done. The app shows the assigned
+   ticket numbers.
+4. Back in Menu, tap "Open raffle", then "Draw" and "Draw" again in the
+   sheet. The winning number appears; "Show big number" displays it full
+   screen. Keep drawing; the main prize comes last.
+5. In the winners list tap "Hand over" next to a winner.
+(Czech labels if you keep Czech: Tombola, Zapnout tombolu, Vložit seznam
+cen, Přidat ceny, Los do tomboly, Prodej, Zaplatit, Hotově, Přesně,
+Hotovo, Otevřít tombolu, Losovat, Ukázat velké číslo, Předat.)
+
+ACCOUNTS IN THIS VERSION
+The code contains an optional account feature for a later release. It is
+switched off on our server for this version, so the app shows no sign-in
+and no account anywhere, exactly as in 1.3.x. The only related network
+traffic is one configuration request (GET /v1/config to our server) when
+the Menu or the first-launch screen is opened. It carries no identifiers,
+no token and no user data; the server answers that sign-in is not
+available, and the app then hides the account section. No demo account
+is needed.
+```
+
+Interní poznámky k bloku 1.4.0:
+
+- Ověřeno proti `tapkasa/index.html` (větev `tapkasa-tombola`, f4c81dc): položka losu je běžná
+  položka (`rfAddItemHere`), čísla přiděluje `rfAfterSale`/`rfAssign` po zaplacení, losování
+  `rfDraw` s `crypto.getRandomValues`, limit `RF_FREE = 10` kusů jen v `rfCanAdd` (přidání ceny,
+  vložení seznamu, zvýšení počtu kusů), losování ani prodej limit nekontrolují. Text o pravidlech
+  podle země a obce je `rfLegal`. Pas na akci je jednorázový nákup na 72 hodin (`passTerms`).
+- Konfigurační požadavek: `ckLoadConfig` → `cloudReq("GET", "/v1/config", undefined, "")`, bez těla
+  a bez tokenu (jen hlavičky prohlížeče, jako každý požadavek, a IP adresa). Účet se nabízí jen
+  když server vrátí `providers.email === true` (`ckOffered`).
+- **Neověřeno**: že server opravdu vrací e-mailové přihlášení vypnuté (ověřit jedním GET na
+  `/v1/config` před odesláním, při psaní návrhu jsem byl offline). Pokud ho mezitím zapneme,
+  odstavec ACCOUNTS neplatí a recenze potřebuje demo účet.
+- Starší odstavec DATA & PRIVACY výše nezmiňuje EET (od 1.2.0, jen čeština a koruny, vypnuté,
+  dokud ho uživatel nezapne). Do bloku 1.4.0 jsem to nedával, aby se neřešilo víc věcí najednou;
+  rozhodnutí na Davidovi.
+
+---
+
 ## Interní komentář (nevkládat do formuláře)
 
 ### Proč je tam odstavec o platbách
