@@ -49,6 +49,9 @@
   border-radius: var(--radius);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent) inset;
 }
+#feed-picker { margin: 20px 0 24px; }
+.fp-out { margin: 18px 0 18px; max-width: 72ch; color: var(--ink-2); line-height: 1.6; }
+.fp-out strong { color: var(--ink); font-weight: 600; }
 .field { margin-bottom: 18px; }
 .field:last-child { margin-bottom: 0; }
 .label { display: block; margin-bottom: 8px; font: 450 0.74rem/1.3 var(--mono); letter-spacing: 0.04em; color: var(--ink-3); }

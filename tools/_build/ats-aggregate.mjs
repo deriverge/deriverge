@@ -80,7 +80,7 @@ const cstat = new Map();
 const glob = { jobs: 0, remote: 0, new7: 0, cat: {}, sen: {}, employers: new Set() };
 function cs(cc) {
   let s = cstat.get(cc);
-  if (!s) { s = { jobs: 0, remote: 0, new7: 0, emp: new Map(), cat: {}, sen: {}, ats: {}, city: new Map(), cc: {}, latest: [], floor: null }; cstat.set(cc, s); }
+  if (!s) { s = { jobs: 0, remote: 0, new7: 0, emp: new Map(), cat: {}, catNew7: {}, sen: {}, ats: {}, city: new Map(), cc: {}, latest: [], floor: null }; cstat.set(cc, s); }
   return s;
 }
 const inc = (o, k) => { o[k] = (o[k] ?? 0) + 1; };
@@ -131,7 +131,7 @@ for await (const line of rl) {
     const s = cs(cc);
     s.jobs++;
     if (wa === 'remote') s.remote++;
-    if (isNew) s.new7++;
+    if (isNew) { s.new7++; inc(s.catNew7, cat); }
     s.emp.set(id, (s.emp.get(id) ?? 0) + 1);
     inc(s.cat, cat); inc(s.sen, sen); inc(s.ats, r.a);
     if (cc === 'REMOTE') for (const x of ccs) inc(s.cc, x);
@@ -191,7 +191,7 @@ for (const [cc, s] of cstat) {
   const cities = [...s.city.values()].sort((x, y) => y.n - x.n).slice(0, 12)
     .map((e) => [[...e.spell.entries()].sort((x, y) => y[1] - x[1])[0][0], e.n]);
   countries[cc] = {
-    jobs: s.jobs, remote: s.remote, new7: s.new7, employers: s.emp.size, cat: s.cat, sen: s.sen, ats: s.ats, cities, top,
+    jobs: s.jobs, remote: s.remote, new7: s.new7, employers: s.emp.size, cat: s.cat, catNew7: s.catNew7, sen: s.sen, ats: s.ats, cities, top,
     cc: cc === 'REMOTE' ? s.cc : undefined,
     latest: s.latest.slice(0, LATEST).map(({ k, ...j }) => j),
   };

@@ -1515,13 +1515,36 @@ def page_job_feed():
         return (f'<tr><td><a href="/tools/job-postings-data/{slug}/">{esc(label)}</a></td><td class="num">{st["jobs"]:,}</td><td class="num">{max(1, per_day):,}</td>'
                 f'<td>{pname}, ${price} a month</td><td class="nowrap">{start}</td></tr>')
     feed_rows = feed_row('REMOTE') + ''.join(feed_row(cc) for cc in JOBS['pages'])
+    # The picker: where (remote or a country) and what (all jobs or one category). The script reads the same numbers as the tables.
+    where = []
+    for cc in ['REMOTE'] + JOBS['pages']:
+        st = JOBS['countries'][cc]
+        where.append({'k': 'remote' if cc == 'REMOTE' else f'country:{cc}', 'n': 'Remote jobs worldwide' if cc == 'REMOTE' else cname(cc),
+                      'in': '' if cc == 'REMOTE' else in_country(cc), 's': 'remote' if cc == 'REMOTE' else cslug(cc), 'j': st['jobs'], 'd': max(1, feed_plan(cc)[0]),
+                      'c': {cat: [n, pd] for cat, n, pd, _ in cat_feeds(cc)}})
+    picker_data = json.dumps({'billing': BILLING_URL if BILLING_LIVE else '', 'catLive': bool(BILLING_LIVE and CATEGORY_FEEDS_LIVE),
+                              'prices': FEED_PRICES, 'cats': {c: [CAT_LABEL[c], cat_low(c)] for c in CAT_LABEL if c != 'other'}, 'where': where},
+                             ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    picker = f'''      <div class="panel" id="feed-picker" hidden>
+        <div class="row">
+          <div class="grow"><label class="label" for="fp-where"><span class="key">where</span>: remote or one country</label><select id="fp-where"></select></div>
+          <div class="grow"><label class="label" for="fp-what"><span class="key">what</span>: all jobs or one job category</label><select id="fp-what"></select></div>
+        </div>
+        <p class="fp-out" id="fp-out" aria-live="polite"></p>
+        <div class="cta-row"><a class="btn" id="fp-go" href="#h-start-online">Start the free trial</a> <a class="btn btn--ghost" id="fp-data-link" href="/tools/job-postings-data/">See the numbers and a free sample</a></div>
+      </div>
+      <script type="application/json" id="fp-data">{picker_data}</script>'''
     n_remote_to = len(REMOTE_TO_PER_DAY)
-    start_online = section('// start today', 'Feeds you can start today', f'''      <div class="prose"><p>Pick your feed and start the free two-week trial. You get every open job on the first day, then the jobs added and closed each day, with descriptions, as JSON Lines, CSV and an XML feed for job board software. A card is needed to start; cancel before the trial ends and you pay nothing.</p></div>
+    pick = section('// start today', 'Pick your feed', f'''      <div class="prose"><p>Choose where the jobs are and, if your audience is one profession, the job category. You get every open job on the first day, then the jobs added and closed each day, with descriptions, as JSON Lines, CSV and an XML feed for job board software. Every feed starts with a free two-week trial: a card is needed to start, and if you cancel before the trial ends you pay nothing.</p></div>
+{picker}
+      <p class="note">Numbers from the index of {esc(built)}. <a href="#h-start-online">Every country feed in one table</a>, and <a href="#h-start">what happens after the checkout</a>.</p>''', hid='pick')
+    start_online = section('// all feeds', 'Every country feed', f'''      <div class="prose"><p>All open jobs of one country, or all remote jobs. For one job category in a country, use <a href="#h-pick">the picker at the top</a> or the table on the country's page.</p></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Feed</th><th class="num">Open jobs</th><th class="num">New jobs a day</th><th>Plan</th><th></th></tr></thead><tbody>{feed_rows}</tbody></table></div>
       <p class="note">Open jobs and new jobs a day from the index of {esc(built)}, the daily average of the last 7 days. Each country name opens its numbers and a free CSV sample. Running a remote job board for one country? <a href="/tools/job-postings-data/remote/#h-remote-to">{n_remote_to} feeds of remote jobs open to candidates in one country</a> start online too.</p>''', hid='start-online')
     mail = ('mailto:info@deriverge.com?subject=' + urllib.parse.quote('Job data feed') + '&body=' + urllib.parse.quote(
         'Company:\nWhat the data is for:\nCountries, systems or job categories you need:\nDelivery (daily file or API) and format (JSON Lines or CSV):\n'))
     body = '\n'.join([
+        pick,
         section('// what you get', 'What is in the feed', f'''      <div class="prose">
         <p>Every open job our index finds on the public career sites of more than {c} companies, on 14 applicant tracking systems from Workday to Recruitee. The build of {built} held {jobs:,} open jobs. Each job is one record with the fields below; there is no candidate data and no recruiter contact list.</p>
       </div>
@@ -1554,11 +1577,11 @@ def page_job_feed():
         <tr><td class="k">Full index</td><td>Every open job in the index, more than 1.7 million, as a daily file with added and closed files.</td><td>$299 per month</td></tr>
         <tr><td class="k">Custom</td><td>Other fields, a feed for named companies, or files in your own storage.</td><td>on request</td></tr>
       </tbody></table></div>
-      <div class="prose"><p>Feeds of one country or of all remote jobs start online in two minutes: <a href="#h-start-online">pick your feed in the table below</a> and start the free trial. Every feed starts with a free two-week trial. After that you pay monthly by card through Stripe, or by invoice from deriverge s.r.o., a Czech company with an EU VAT number, and you can cancel at the end of any month. <a href="/tools/job-data-feed/terms/">Terms, cancellation and refunds</a>. <a href="/tools/job-data-feed/alternatives/">How we compare with other providers</a>.</p></div>''', hid='plans'),
+      <div class="prose"><p>Feeds of one country or of all remote jobs start online in two minutes: <a href="#h-pick">pick your feed at the top of this page</a> and start the free trial. Every feed starts with a free two-week trial. After that you pay monthly by card through Stripe, or by invoice from deriverge s.r.o., a Czech company with an EU VAT number, and you can cancel at the end of any month. <a href="/tools/job-data-feed/terms/">Terms, cancellation and refunds</a>. <a href="/tools/job-data-feed/alternatives/">How we compare with other providers</a>.</p></div>''', hid='plans'),
         start_online,
         section('// how to start', 'From checkout to daily delivery', '''      <div class="prose">
         <ol>
-          <li>Pick a feed in the table above and start the free trial. The checkout takes about two minutes.</li>
+          <li>Pick a feed at the top of this page or in the table above and start the free trial. The checkout takes about two minutes.</li>
           <li>The page after the checkout shows your private addresses: the feed page, the XML feed and the files. The first delivery is built at once; it takes 5 to 30 minutes for most feeds and up to an hour for a large country.</li>
           <li>Paste the XML address into your job board software, or point your import script at <code>manifest.json</code>. The feed is updated every morning at the same addresses.</li>
           <li>After 14 days the first monthly payment follows. Cancel before that and you pay nothing.</li>
@@ -1569,7 +1592,7 @@ def page_job_feed():
       <p class="cmt">// start</p>
       <h2>Start a feed or get a sample</h2>
       <p>Feeds of one country and of remote jobs start online with a free two-week trial. Or download the free sample first: 1,050 real jobs added to the index in the three days before {esc(built)}, 75 from each system, without descriptions. For a feed picked for your audience, write to us and we reply with a sample of your exact feed and an offer, usually within one or two working days.</p>
-      <div class="cta-row"><a class="btn" href="#h-start-online">Pick a feed and start the trial</a> <a class="btn btn--ghost" href="/tools/data/job-feed-sample.jsonl.gz" download>Download the sample (JSON Lines, gzip)</a> <a class="btn btn--ghost" href="{esc(mail)}">Ask for a feed</a></div>
+      <div class="cta-row"><a class="btn" href="#h-pick">Pick a feed and start the trial</a> <a class="btn btn--ghost" href="/tools/data/job-feed-sample.jsonl.gz" download>Download the sample (JSON Lines, gzip)</a> <a class="btn btn--ghost" href="{esc(mail)}">Ask for a feed</a></div>
       <p class="more">Prefer to pay per request? The same index is behind {actor_link('career-site-jobs-search', camp, 'ATS Jobs API on Apify', cls='')} and our <a href="https://rapidapi.com/David%C4%8Cag%C3%A1nek/api/job-search-career-sites-and-ats" target="_blank" rel="noopener">Job Search API on RapidAPI</a>.</p>
     </aside>''',
     ])
@@ -1590,6 +1613,7 @@ def page_job_feed():
            'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/x-ndjson', 'contentUrl': SITE + '/tools/data/job-feed-sample.jsonl.gz', 'name': 'Free sample'}]},
           faq_ld(faq)]
     layout(path=path, title=title, desc=desc, tab='job-data-feed', kicker='// data feed · for job boards and HR tech', h1='Job data feed',
+           scripts=['<script src="/tools/js/feed-picker.js" defer></script>'],
            lede=f'Every open job from the career sites of more than {c} companies on 14 applicant tracking systems, or just the ones your audience needs, delivered daily. For job boards, HR tech products and labour market research. Free sample and a two-week trial.',
            body=body, ld=ld, campaign=camp)
 
@@ -2046,6 +2070,74 @@ def feed_plan(cc):
     return per_day, plan_for(per_day)
 
 
+# ── Feeds of one job category in one country, or remote ────────────────────────────────────────────────────────────
+# The billing Worker starts a feed only when its key is in feed-plans.json AND passes findFeed (gateway/src/billing/
+# feeds.ts). Category keys ("country:US:software", "remote:design") pass from the Worker commit that widens findFeed;
+# until that commit is deployed the pages offer these feeds by email. Set to True after the deploy and rebuild.
+CATEGORY_FEEDS_LIVE = False
+CAT_FEED_MIN_JOBS, CAT_FEED_MIN_PER_DAY = 100, 2
+
+
+def cat_low(cat):
+    """'Software engineering' -> 'software engineering'; 'IT and security' and 'HR and recruiting' keep their capitals."""
+    label = CAT_LABEL[cat]
+    return label if label.split()[0].isupper() else label[0].lower() + label[1:]
+
+
+def cat_feed_title(cc, cat):
+    return f'Remote {cat_low(cat)} jobs' if cc == 'REMOTE' else f'{CAT_LABEL[cat]} jobs in {in_country(cc)}'
+
+
+def cat_feed_key(cc, cat):
+    return f'remote:{cat}' if cc == 'REMOTE' else f'country:{cc}:{cat}'
+
+
+def cat_feeds(cc):
+    """[(category, open jobs, new jobs a day, plan)] of one country or of remote jobs, largest first."""
+    s = JOBS['countries'][cc]
+    out = []
+    for cat, n in s['cat'].items():
+        per_day = s.get('catNew7', {}).get(cat, 0) / 7
+        if cat != 'other' and n >= CAT_FEED_MIN_JOBS and per_day >= CAT_FEED_MIN_PER_DAY:
+            out.append((cat, n, max(1, round(per_day)), plan_for(round(per_day))))
+    return sorted(out, key=lambda x: -x[1])
+
+
+def by_hand(plan, per_day):
+    """The same rule as tooLargeForOnline in the billing Worker: the largest feeds are set up by hand."""
+    return plan == 'scale' or per_day > 2000
+
+
+def feed_mail(title):
+    return ('mailto:info@deriverge.com?subject=' + urllib.parse.quote(f'Job data feed: {title}') + '&body=' + urllib.parse.quote(
+        f'Feed: {title}\nCompany:\nWhat the data is for:\nFormat (XML for job board software, JSON Lines or CSV):\n'))
+
+
+def cat_start(cc, cat, per_day, plan):
+    title = cat_feed_title(cc, cat)
+    if BILLING_LIVE and CATEGORY_FEEDS_LIVE and not by_hand(plan, per_day):
+        return f'<a href="{BILLING_URL}/checkout?feed={urllib.parse.quote(cat_feed_key(cc, cat))}" rel="nofollow">Start the free trial</a>'
+    return f'<a href="{esc(feed_mail(title))}">Ask for this feed</a>'
+
+
+def category_feeds_section(cc):
+    feeds = cat_feeds(cc)
+    if not feeds:
+        return ''
+    remote = cc == 'REMOTE'
+    rows = ''
+    for cat, n, per_day, plan in feeds:
+        pname, price = FEED_PRICES[plan]
+        rows += (f'<tr><td>{esc(cat_feed_title(cc, cat))}</td><td class="num">{n:,}</td><td class="num">{per_day:,}</td>'
+                 f'<td>{pname}, ${price} a month</td><td class="nowrap">{cat_start(cc, cat, per_day, plan)}</td></tr>')
+    who = 'A remote job board for one profession' if remote else 'A job board for one profession'
+    how = ('Start online in two minutes' if BILLING_LIVE and CATEGORY_FEEDS_LIVE else 'Write to us and your feed runs within one working day')
+    inner = (f'''      <div class="prose"><p>{who} needs only its own jobs. Each feed below holds one job category{"" if remote else " in " + esc(in_country(cc))}: every open job on the first day (the newest 5,000 on Starter, 20,000 on the larger plans), then the jobs added and closed each day, with descriptions, as JSON Lines, CSV and an XML feed for job board software. {how}; every feed starts with a free two-week trial.</p></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Feed</th><th class="num">Open jobs</th><th class="num">New jobs a day</th><th>Plan</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>
+      <p class="note">Open jobs on {fmt_date(JOBS["generatedAt"][:10])} and the daily average of new jobs over the 7 days before. The category is read from the job title, or from the department when the title says nothing.</p>''')
+    return section('by category', f'{"Remote job" if remote else cname(cc) + " job"} feeds by category', inner, hid='by-category')
+
+
 def write_feed_plans(date):
     """feed-plans.json: the feeds a customer can start online and the plan each fits. The billing Worker reads it and
     never trusts a plan from a link."""
@@ -2066,6 +2158,13 @@ def write_feed_plans(date):
             'page': f'/tools/job-postings-data/{cslug(cc)}/' if cc in JOBS['pages'] else '/tools/job-postings-data/remote/',
             'searches': remote_to_searches(cc), 'remoteOpenTo': {'country': cc, 'names': d['names'], 'regions': d['regions']}, 'maxPerCompanyPerDay': 3,
         }
+    for cc in ['REMOTE'] + JOBS['pages']:
+        for cat, _, per_day, plan in cat_feeds(cc):
+            base = {'workArrangement': ['remote']} if cc == 'REMOTE' else {'countries': [cc]}
+            feeds[cat_feed_key(cc, cat)] = {
+                'title': cat_feed_title(cc, cat), 'plan': plan, 'perDay': per_day, 'maxItems': 5000 if plan == 'starter' else 20000,
+                'page': f'/tools/job-postings-data/{cslug(cc)}/', 'search': {**base, 'categories': [cat]},
+            }
     out = os.path.join(TOOLS, 'data', 'feed-plans.json')
     with open(out, 'w', encoding='utf-8') as f:
         json.dump({'updated': date, 'feeds': feeds}, f, ensure_ascii=False, separators=(',', ':'))
@@ -2325,6 +2424,7 @@ def page_country(cc, date):
       </div>
     </section>''',
         jobs_cta(cc, s, sample, camp),
+        category_feeds_section(cc),
         *([remote_to_section()] if remote and BILLING_LIVE and REMOTE_TO_PER_DAY else []),
         section('who hires', 'Employers with the most open jobs', employers_table(emps) + emp_note, hid='employers'),
         f'''    <section class="block" aria-label="Level and systems">
@@ -2343,7 +2443,7 @@ def page_country(cc, date):
                **({} if remote else {'spatialCoverage': {'@type': 'Place', 'name': cname(cc)}}),
                'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': SITE + sample, 'name': 'Free sample'}]}
     layout(path=path, title=title, desc=desc, tab=slug, kicker=f'// job postings data · updated {nice}', h1=h1, lede=lede,
-           body='\n'.join(blocks), campaign=camp, ld=[dataset, faq_ld(faq)],
+           body='\n'.join(b for b in blocks if b), campaign=camp, ld=[dataset, faq_ld(faq)],
            trail=[('deriverge', '/'), ('Tools', '/tools/'), ('Job postings data', '/tools/job-postings-data/'), ('Remote jobs' if remote else cname(cc), path)])
 
 
