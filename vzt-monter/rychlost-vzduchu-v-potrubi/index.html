@@ -116,16 +116,16 @@
       <div class="calc-body">
         <div class="fields">
           <div class="field wide"><span class="lbl" id="kalkulacka-rychlosti-mode">Co počítat</span>
-            <div class="seg" role="radiogroup" aria-labelledby="kalkulacka-rychlosti-mode"><label><input type="radio" name="mode" value="Q" checked><span>Průtok</span></label><label><input type="radio" name="mode" value="v"><span>Rychlost</span></label><label><input type="radio" name="mode" value="D"><span>Průměr</span></label></div>
+            <div class="seg" role="radiogroup" aria-labelledby="kalkulacka-rychlosti-mode"><label><input type="radio" name="mode" value="Q"><span>Průtok</span></label><label><input type="radio" name="mode" value="v" checked><span>Rychlost</span></label><label><input type="radio" name="mode" value="D"><span>Průměr</span></label></div>
           </div>
-          <div class="field" data-hide="Q" hidden><label for="kalkulacka-rychlosti-Q">Průtok Q (m³/h)</label><input id="kalkulacka-rychlosti-Q" name="Q" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
-          <div class="field" data-hide="v"><label for="kalkulacka-rychlosti-v">Rychlost vzduchu v (m/s)</label><input id="kalkulacka-rychlosti-v" name="v" type="text" inputmode="decimal" autocomplete="off" value="5"></div>
+          <div class="field" data-hide="Q"><label for="kalkulacka-rychlosti-Q">Průtok Q (m³/h)</label><input id="kalkulacka-rychlosti-Q" name="Q" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+          <div class="field" data-hide="v" hidden><label for="kalkulacka-rychlosti-v">Rychlost vzduchu v (m/s)</label><input id="kalkulacka-rychlosti-v" name="v" type="text" inputmode="decimal" autocomplete="off" value="5"></div>
           <div class="field" data-hide="D"><label for="kalkulacka-rychlosti-D">Průměr D (mm)</label><input id="kalkulacka-rychlosti-D" name="D" type="text" inputmode="decimal" autocomplete="off" value="315"></div>
         </div>
         <div>
           <ul class="results" aria-live="polite">
-            <li class="main"><span>Průtok Q</span><output data-out="Q">1403 m³/h</output></li>
-            <li><span>Rychlost v</span><output data-out="v">5,00 m/s</output></li>
+            <li><span>Průtok Q</span><output data-out="Q">1000 m³/h</output></li>
+            <li class="main"><span>Rychlost v</span><output data-out="v">3,56 m/s</output></li>
             <li><span>Průměr D</span><output data-out="D">315,0 mm</output></li>
             <li><span>Plocha průřezu S</span><output data-out="S">0,0779 m²</output></li>
             <li data-mode="D" hidden><span>Nejbližší menší Spiro, s rychlostí</span><output data-out="lo"></output></li>
@@ -135,7 +135,7 @@
           <details class="how"><summary>Jak se to počítá</summary><p><code>Q = v · S · 3600</code>, <code>S = π · d² / 4</code> (d v metrech). Obráceně <code>v = Q / (3600 · S)</code> a <code>d = √(4 · Q / (π · v · 3600))</code>. U průměru ukáže kalkulačka nejbližší rozměry řady Spiro 63 až 1250 mm a rychlost, která v nich skutečně bude.</p></details>
         </div>
       </div>
-      <div class="app-cta"><p><b>Celá trasa s odbočkami</b>Aplikace nadimenzuje každý úsek trasy, sečte tlakovou ztrátu s tvarovkami a navrhne ventilátor.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+      <div class="app-cta"><p><b>Celá trasa s odbočkami</b>Aplikace nadimenzuje každý úsek trasy, sečte tlakovou ztrátu s tvarovkami a navrhne ventilátor.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438?pt=129332661&amp;ct=cs-rychlost-vzduchu-v-potrubi&amp;mt=8">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dvzt-cs-rychlost-vzduchu-v-potrubi">Google Play</a></span></div>
     </form>
   <form class="calc" id="hranate-potrubi" data-calc="velocity" novalidate>
       <h3>Hranaté potrubí: rychlost vzduchu z průtoku</h3>
@@ -164,7 +164,7 @@
           <details class="how"><summary>Jak se to počítá</summary><p><code>v = Q / (3600 · S)</code>. Ztráta třením podle Darcyho a Weisbacha se součinitelem tření podle Swameeho a Jaina, hustota vzduchu 1,2 kg/m³, viskozita 15,11 · 10⁻⁶ m²/s, drsnost 0,09 mm pro Spiro a 0,15 mm pro hranatý pozinkovaný kanál. U hranatého kanálu se počítá s hydraulickým průměrem <code>2ab / (a + b)</code> a skutečnou rychlostí.</p></details>
         </div>
       </div>
-      <div class="app-cta"><p><b>Celá trasa i s tvarovkami</b>Aplikace nadimenzuje úseky trasy s odbočkami, sečte tlakovou ztrátu s tvarovkami, najde kritickou cestu a navrhne ventilátor.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+      <div class="app-cta"><p><b>Celá trasa i s tvarovkami</b>Aplikace nadimenzuje úseky trasy s odbočkami, sečte tlakovou ztrátu s tvarovkami, najde kritickou cestu a navrhne ventilátor.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438?pt=129332661&amp;ct=cs-rychlost-vzduchu-v-potrubi&amp;mt=8">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dvzt-cs-rychlost-vzduchu-v-potrubi">Google Play</a></span></div>
     </form>
 
   <section class="prose" aria-labelledby="vzorec">
@@ -244,8 +244,8 @@
     <h2>Průtok a trasa v aplikaci</h2>
     <p class="sub">VZT Montér počítá průtok, rychlost a průměr zdarma, offline a bez účtu. Trasa, tlakové ztráty a ventilátor v PRO jako jednorázový nákup.</p>
     <div class="badges">
-        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../badge-appstore.svg" alt="Stáhnout v App Store" width="144" height="48"></a>
-        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../badge-googleplay-cs.png" alt="Nyní na Google Play" width="184" height="71"></a>
+        <a href="https://apps.apple.com/app/id6806400438?pt=129332661&amp;ct=cs-rychlost-vzduchu-v-potrubi&amp;mt=8"><img class="as" src="../badge-appstore.svg" alt="Stáhnout v App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dvzt-cs-rychlost-vzduchu-v-potrubi"><img class="gp" src="../badge-googleplay-cs.png" alt="Nyní na Google Play" width="184" height="71"></a>
       </div>
   </div>
   </main>

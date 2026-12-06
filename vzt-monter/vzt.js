@@ -12,6 +12,10 @@
 
   function rad(d) { return d * Math.PI / 180; }
 
+  // Centreline radius of the bend: factor k times the diameter. The standard bend (k = 1) of ducts up to 100 mm has
+  // R = 100 mm, the same rule as standardBendRadiusMm in the app (src/config/fittings.ts).
+  function bendRadius(D, k) { return (k === 1 && D <= 100) ? 100 : k * D; }
+
   // Planar offset on round duct: C = O / sin a, A = O / tan a, arm = R * tan(a/2), L = C - 2 * arm.
   function offset(D, O, alphaDeg, R) {
     var a = rad(alphaDeg);
@@ -102,7 +106,7 @@
     };
   }
 
-  var api = { offset: offset, rolling: rolling, huebscher: huebscher, friction: friction, frictionPerM: frictionPerM, velocity: velocity,
+  var api = { offset: offset, bendRadius: bendRadius, rolling: rolling, huebscher: huebscher, friction: friction, frictionPerM: frictionPerM, velocity: velocity,
     flow: flow, nearestSpiro: nearestSpiro, rectToRound: rectToRound, elbow: elbow,
     RHO: RHO, NU: NU, K_ROUND: K_ROUND, K_RECT: K_RECT, SPIRO: SPIRO };
 
@@ -144,9 +148,10 @@
     offset: function (f) {
       var D = num(f, 'D'), O = num(f, 'O'), al = num(f, 'alpha'), k = num(f, 'rk');
       if (!pos(D) || !pos(O) || !pos(al) || al > 90 || !pos(k)) return setOut(f, null, T.invalid, true);
-      var r = offset(D, O, al, k * D);
+      var R = bendRadius(D, k);
+      var r = offset(D, O, al, R);
       var mm = ' mm';
-      var vals = { C: fmt(r.C, 0) + mm, A: fmt(r.A, 0) + mm, arm: fmt(r.arm, 0) + mm, R: fmt(k * D, 0) + mm,
+      var vals = { C: fmt(r.C, 0) + mm, A: fmt(r.A, 0) + mm, arm: fmt(r.arm, 0) + mm, R: fmt(R, 0) + mm,
         L: fmt(r.L, 0) + mm, total: fmt(r.total, 0) + mm };
       var msg = '';
       if (!r.ok) msg = r.suggest !== null ? sub(T.offsetSuggest, { a: fmt(al, al % 1 ? 1 : 0), s: fmt(r.suggest, r.suggest % 1 ? 1 : 0) })

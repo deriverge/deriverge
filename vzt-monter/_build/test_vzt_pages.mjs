@@ -100,10 +100,13 @@ for (const p of PAGES) {
         assert.equal(out(f, 'spiro'), `Ø${r.spiro.lo} / Ø${r.spiro.hi} mm`);
         checks += 2;
       } else if (kind === 'flow') {
-        const r = V.flow('Q', 0, 5, 315);
-        assert.equal(out(f, 'Q'), num(lang, r.Q, 0) + ' m³/h');
+        // The form starts in the mode whose radio is checked, with Q 1000 m3/h, v 5 m/s, D 315 mm in the fields.
+        const mode = f.match(/name="mode" value="(\w)" checked/)[1];
+        const r = V.flow(mode, 1000, 5, 315);
+        assert.equal(out(f, 'Q'), num(lang, r.Q, 0) + ' m³/h');  // prerendered without digit grouping
+        assert.equal(out(f, 'v'), num(lang, r.v, 2) + ' m/s');
         assert.equal(out(f, 'S'), num(lang, r.S, 4) + ' m²');
-        checks += 2;
+        checks += 3;
       }
     }
   });
@@ -130,6 +133,13 @@ test('app offset.test.ts:76  O=50 R=1000 30° -> no suggestion', () => {
 });
 test('app offset.test.ts:328 D=200 O=100: 90° L=-300, 15° L=333,7', () => {
   close(V.offset(200, 100, 90, 200).L, -300, 6); close(V.offset(200, 100, 15, 200).L, 333.7, 1);
+});
+test('app fittings.ts standardBendRadiusMm: standard bend up to 100 mm has R = 100 mm, above it R = D', () => {
+  assert.equal(V.bendRadius(63, 1), 100); assert.equal(V.bendRadius(80, 1), 100); assert.equal(V.bendRadius(100, 1), 100);
+  assert.equal(V.bendRadius(125, 1), 125); assert.equal(V.bendRadius(200, 1), 200);
+  assert.equal(V.bendRadius(80, 1.5), 120); assert.equal(V.bendRadius(80, 0.6), 48);
+  // Ø80, 45°: leg 100 * tan 22.5° = 41.4 mm (not 33.1 mm)
+  close(V.offset(80, 300, 45, V.bendRadius(80, 1)).arm, 41.421, 3); checks += 8;
 });
 test('app offset.test.ts:369 overall length 500 + 2 x 82,84 = 665,69', () => {
   close(V.offset(200, 500, 45, 200).total, 665.685, 3);

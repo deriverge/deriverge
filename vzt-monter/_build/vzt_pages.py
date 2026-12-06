@@ -8,7 +8,7 @@ test_vzt_pages.mjs can recompute it with vzt.js and compare the printed text.
 import html, json, math, os, re
 
 from build_vzt import (AS, BASE, GP, LOGO, MAIL, OUT, SPIRO, app_cta, badges, calc_offset, calc_rect, calc_velocity,
-                       field, fmt, friction_full, how, huebscher, offset, res)
+                       field, fmt, friction_full, how, huebscher, offset, res, set_campaign)
 from vzt_texts import LANGS, NAMES
 from vzt_pages_texts import MORE, PAGES
 
@@ -111,7 +111,7 @@ def calc_flow(L, fid, c):
     """Round duct: airflow, velocity or diameter from the other two (the app's Volumenstrom / Geschwindigkeit /
     Größe screen). Default: Q from v = 5 m/s and D = 315 mm (the app's control value 1402.8 m3/h)."""
     code = L['code']
-    mode, Q, v, D = 'Q', 1000, 5, 315
+    mode, Q, v, D = c.get('mode0', 'Q'), 1000, 5, 315  # mode0: which value the page asks for first
     r = flow(mode, Q, v, D)
     p = fid + '-'
     radios = ''.join(
@@ -316,6 +316,7 @@ def build():
     for P in PAGES:
         d = os.path.join(OUT, page_path(P))
         os.makedirs(d, exist_ok=True)
+        set_campaign(P['code'] + '-' + P['slug'])
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(render(P))
         print('wrote', os.path.join(d, 'index.html'))

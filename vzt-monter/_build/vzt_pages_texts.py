@@ -527,7 +527,7 @@ EQUIVALENT_EN = dict(
 FLOW_CS = dict(
     h3='Průtok, rychlost nebo průměr kruhového potrubí',
     intro='Zadejte dvě hodnoty, třetí se dopočítá. Pro Spiro i jiné kruhové potrubí. Desetinná čísla můžete psát s čárkou.',
-    mode='Co počítat', mQ='Průtok', mv='Rychlost', mD='Průměr',
+    mode='Co počítat', mQ='Průtok', mv='Rychlost', mD='Průměr', mode0='v',
     Q='Průtok Q (m³/h)', v='Rychlost vzduchu v (m/s)', D='Průměr D (mm)',
     rQ='Průtok Q', rv='Rychlost v', rD='Průměr D', rS='Plocha průřezu S',
     lo='Nejbližší menší Spiro, s rychlostí', hi='Nejbližší větší Spiro, s rychlostí',

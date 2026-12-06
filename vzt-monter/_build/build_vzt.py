@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds /vzt-monter/index.html (cs) and /vzt-monter/<lang>/index.html for sk, de, pl, en."""
-import html, json, math, os, sys
+import html, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from vzt_texts import LANGS, NAMES
 
@@ -8,11 +8,27 @@ OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://deriverge.com/vzt-monter/'
 AS = 'https://apps.apple.com/app/id6806400438'
 GP = 'https://play.google.com/store/apps/details?id=cz.vztmonter.app'
+AS_PT = '129332661'  # App Store Connect provider id: public, it only names the account in campaign links
 MAIL = 'info@deriverge.com'
 SPIRO = [63, 80, 100, 125, 150, 160, 180, 200, 224, 250, 280, 300, 315, 355, 400, 450, 500, 560, 630, 710,
          800, 900, 1000, 1120, 1250]
 
 e = html.escape
+CAMPAIGN = ['']  # name of the page being built, set by set_campaign(), read by as_link() and gp_link()
+
+
+def set_campaign(name):
+    assert len(name) <= 40 and re.fullmatch(r'[a-z0-9-]+', name), name
+    CAMPAIGN[0] = name
+
+
+def as_link():
+    """App Analytics > Campaigns in App Store Connect: pt is the provider, ct the campaign (at most 40 characters)."""
+    return f'{AS}?pt={AS_PT}&ct={CAMPAIGN[0]}&mt=8'
+
+
+def gp_link():
+    return f'{GP}&referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dvzt-{CAMPAIGN[0]}'
 
 
 def fmt(L, x, d):
@@ -55,14 +71,14 @@ def elbow(D, R, T, n):
 def badges(L, pre):
     gp = L['gp_badge']
     return (f'<div class="badges">\n'
-            f'        <a href="{AS}"><img class="as" src="{pre}badge-appstore.svg" alt="{e(L["as_alt"])}" width="144" height="48"></a>\n'
-            f'        <a href="{GP}"><img class="gp" src="{pre}{gp}" alt="{e(L["gp_alt"])}" width="184" height="71"></a>\n'
+            f'        <a href="{e(as_link())}"><img class="as" src="{pre}badge-appstore.svg" alt="{e(L["as_alt"])}" width="144" height="48"></a>\n'
+            f'        <a href="{e(gp_link())}"><img class="gp" src="{pre}{gp}" alt="{e(L["gp_alt"])}" width="184" height="71"></a>\n'
             f'      </div>')
 
 
 def app_cta(L, c):
     return (f'<div class="app-cta"><p><b>{e(c["cta_b"])}</b>{e(c["cta"])}</p>'
-            f'<span class="links"><a href="{AS}">App Store</a><a href="{GP}">Google Play</a></span></div>')
+            f'<span class="links"><a href="{e(as_link())}">App Store</a><a href="{e(gp_link())}">Google Play</a></span></div>')
 
 
 def how(L, c):
@@ -420,6 +436,7 @@ def main():
     for L in LANGS:
         d = os.path.join(OUT, L['path'])
         os.makedirs(d, exist_ok=True)
+        set_campaign(L['code'] + '-landing')
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(page(L, vzt_pages.landing_links(L)))
         print('wrote', os.path.join(d, 'index.html'))
