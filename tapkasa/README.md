@@ -243,8 +243,9 @@ Pro (pod předplatným); na webu se nenabízí, jen odkazy do obchodů.
 
 Pomůcka pro pořadatele tomboly s papírovými losy na místě (ples, spolková
 zábava, školní akce). Aplikace losy neprodává online, nelosuje o peníze a nic
-nevyplácí. Výchozí stav je vypnuto; zapíná se v Menu → **Tombola**, vlastní
-obrazovka (`view = "raffle"`, jen v kase) je pod záložkou Menu.
+nevyplácí. Výchozí stav je vypnuto; zapíná se v Menu → **Tombola** (pod
+položkami), vlastní obrazovka (`view = "raffle"`, jen v kase) je pod záložkou
+Menu. Rozběhnutá tombola má svůj blok v Menu hned nahoře pod tarifem.
 
 - **Los je běžná položka menu** (výchozí název „Los do tomboly“, 20 Kč).
   Prodává se normálním placením, takže tržba, účtenky, QR platba, přehled,
@@ -283,7 +284,9 @@ obrazovka (`view = "raffle"`, jen v kase) je pod záložkou Menu.
   vznikla, čísla přiděluje jen tam; jde ji převést do jiné otevřené akce.
   Druhé zařízení, které prodává losy, čísla nepřiděluje: obrazovka to
   připomene, když je zařízení spárované, přihlášené nebo má víc akcí.
-  Přepnutí na jiný účet bez dat (`ckBlank`) tombolu nezachová.
+  Přepnutí na jiný účet bez dat (`ckBlank`) by tombolu nezachovalo, proto se
+  volba „Začít s daty účtu“ nenabízí, dokud tombola běží (stejně jako při
+  spárovaném výdeji); nejdřív je třeba tombolu ukončit.
 - **Životní cyklus**: uzávěrka tombolu neukončí (potvrzení to řekne).
   „Ukončit tombolu“ se zeptá vždy a vypíše nevylosované nebo nepředané ceny;
   smaže tombolu i položku losu z menu, účtenky a tržba zůstávají.
