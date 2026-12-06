@@ -30,8 +30,9 @@ MAIL = 'info@deriverge.com'
 ASSET_V = '1'  # bump when landing.css or landing.js change: the app's service worker caches same-folder files
 LEGAL_DATE = '2026-09-07'
 CODES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'it', 'es', 'pt']
-TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'raffle', 'eet']  # every language has stall, xmas, club and
-# raffle; eet is Czech only
+TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'raffle', 'eet', 'buvette', 'garage']  # every language has
+# stall, xmas, club and raffle; eet is Czech only, buvette French only, garage English only (single-language topics get
+# no hreflang and no language menu, see page() and update_sitemap())
 
 # The raffle (tombola) arrives with app version 1.4.0. While the stores still carry 1.3.x, keep this False: the raffle
 # pages then say it already works in the web version (/tapkasa/ is deployed from this repository together with the

@@ -310,5 +310,78 @@ T = dict(
                  "auprès de votre mairie."),
             ],
         ),
+        # Buvette of a club or association, French only (no hreflang). Google autocomplete fr-FR, client=chrome,
+        # measured 6 Dec 2026: "caisse buvette" -> caisse buvette association, application caisse buvette, caisse
+        # enregistreuse buvette, fond de caisse buvette (association); "appli buvette" -> application buvette
+        # association; "logiciel caisse buvette" -> logiciel buvette, logiciel gestion buvette; "caisse enregistreuse
+        # association" -> caisse enregistreuse association gratuit, application caisse enregistreuse pour association;
+        # "fond de caisse" -> fond de caisse vide grenier, fond de caisse brocante, fond de caisse calcul.
+        # Facts: no opening float in the app (no field for it, index.html has none); the Bilan tab ("Ce qui s'est
+        # vendu") lists every item with quantity and amount (renderHistory/ckSalesStats); two tills on one pairing
+        # code receive each other's receipts (onMessage, branch "druhá kasa"); a till that joins without Pro keeps its
+        # own 10 bills a day (limitHit uses the device's own isPro). Button names as in I18N.fr.
+        buvette=dict(
+            path='fr/buvette/', card="Caisse pour la buvette d'une association",
+            title="Application caisse pour buvette d'association, sans réseau | Tapkasa",
+            desc="Une caisse sur téléphone pour la buvette du club ou de l'association : les prix sur des boutons, la "
+                 "monnaie calculée, la recette par article le soir. Fonctionne sans internet, sans inscription.",
+            h1="Une caisse pour la buvette de l'association",
+            eyebrow='Buvette du club, match, tournoi, fête de village, vide-greniers',
+            lede="Les bénévoles se relaient derrière le comptoir et le trésorier veut savoir ce qui est rentré. "
+                 "Tapkasa met les prix sur des boutons de couleur, calcule la monnaie à rendre et donne le soir la "
+                 "recette article par article. Sur le téléphone, sans réseau et sans inscription.",
+            sections=[
+                ('Les prix sur des boutons',
+                 "<p>Vous saisissez une fois ce que vend la buvette : bière, soda, café, crêpe, sandwich, chacun avec "
+                 "son prix et sa couleur. Au comptoir, on touche ce que le client demande et le total s'affiche en "
+                 "bas. Un article ajouté par erreur s'enlève par un appui long. Pour un prix qui n'est pas sur la "
+                 "carte, « + Autre montant » ouvre le pavé numérique.</p>"),
+                ('La monnaie à rendre',
+                 "<p>Le client doit 7 € et tend un billet de 20 : vous choisissez Espèces, vous touchez 20 et Tapkasa "
+                 "affiche ce qu'il faut rendre. La carte bancaire passe sur votre propre terminal ; dans Tapkasa, vous "
+                 "choisissez simplement Carte pour que les totaux restent justes.</p>"),
+                ('Et le fond de caisse ?',
+                 "<p>Le fond de caisse, c'est la monnaie qu'on met dans la caisse avant d'ouvrir, pour pouvoir rendre "
+                 "dès le premier client : quelques pièces et petits billets. Tapkasa ne le gère pas, il n'y a pas de "
+                 "champ pour le saisir. Comptez-le à la main au début et notez le montant sur papier.</p>"
+                 "<p>Le soir, l'onglet Bilan donne les espèces encaissées. Dans la caisse, il doit donc y avoir le "
+                 "fond de caisse plus ces espèces. Des prix ronds (1, 2, 3 €) demandent moins de petite monnaie.</p>"),
+                ('Plusieurs bénévoles, un ou deux téléphones',
+                 "<p>À la relève, on passe le téléphone : les notes restent dessus. Quand la buvette sert aussi à "
+                 "manger, un téléphone peut encaisser pendant qu'un second, en Comptoir, affiche les commandes "
+                 "numérotées en cuisine.</p>"
+                 "<p>Deux téléphones peuvent aussi encaisser tous les deux. Ils se relient avec le même code "
+                 "d'appairage et restent tous les deux en Caisse : les notes de chacun arrivent aussi sur l'autre. "
+                 "Le code se crée sur un appareil avec Tapkasa Pro ; l'autre le rejoint gratuitement, mais sans Pro il "
+                 "garde sa limite de 10 notes payées par jour. Deux iPhone ou deux téléphones Android se relient "
+                 "directement, sans internet. Un iPhone avec un Android a besoin d'une connexion.</p>"),
+                ('Gobelets consignés',
+                 "<p>Le bouton « + Ajouter une consigne » crée deux articles : Consigne et Retour consigne. Le "
+                 "gobelet rendu est déduit de la note et le bilan affiche à part les consignes encaissées et rendues, "
+                 "sans les mélanger aux ventes.</p>"),
+                ('Le soir, la recette article par article',
+                 "<p>Le Bilan donne la recette totale, les espèces et la carte séparément, et pour chaque article le "
+                 "nombre vendu et le montant. Vous voyez combien de bières et de crêpes sont parties. Envoyez le "
+                 "récapitulatif des ventes en PDF au trésorier, puis choisissez « Clôturer l’événement » : la recette "
+                 "part dans les archives et le match suivant repart de zéro.</p>"),
+            ],
+            faq=[
+                ("Existe-t-il une application de caisse gratuite pour une buvette d'association ?",
+                 "Tapkasa est gratuit jusqu'à 10 notes payées par jour sur un appareil, sans inscription. Une buvette "
+                 "qui tourne tout l'après-midi dépasse vite cette limite. Il faut alors Tapkasa Pro, que les nouveaux "
+                 "abonnés essaient gratuitement pendant 14 jours, ou le pass événement : un achat unique dans "
+                 "l'application qui débloque Pro sur cet appareil pendant 72 heures."),
+                ('Comment gérer le fond de caisse avec Tapkasa ?',
+                 "Tapkasa n'enregistre pas de fond de caisse. Comptez-le à la main avant d'ouvrir et notez-le. Le "
+                 "soir, la caisse doit contenir ce fond plus les espèces affichées dans le Bilan."),
+                ('Tapkasa remplace-t-il une caisse enregistreuse à la buvette ?',
+                 "Il fait le calcul : prix, total, monnaie à rendre et recette. Ce n'est pas un logiciel de caisse "
+                 "certifié et il n'imprime ni tickets ni jetons. Vérifiez vos obligations auprès de votre comptable "
+                 "ou du service des impôts."),
+                ('Faut-il du réseau à la buvette du stade ?',
+                 "Non. La vente, le bilan et la sauvegarde fonctionnent sur le téléphone. Internet ne sert qu'à "
+                 "télécharger l'application, à acheter Tapkasa Pro et à relier un iPhone à un Android."),
+            ],
+        ),
     ),
 )

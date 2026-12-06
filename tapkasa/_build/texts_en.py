@@ -322,5 +322,66 @@ T = dict(
                  'is responsible for any notification or permit. Check with your local authority in good time.'),
             ],
         ),
+        # Garage and yard sales, English (US) only (no hreflang). Google autocomplete en-US, client=chrome, measured
+        # 6 Dec 2026: "garage sale cashier" -> garage sale cashier app, garage sale cash register, garage sale cash
+        # box; "garage sale checkout" -> garage sale checkout app, garage sale checkout app free; "yard sale checkout"
+        # -> garage sale checkout app; "garage sale cash register" -> yard sale cash register app; "apps for garage
+        # sales" -> best apps for garage sales, app for rummage sales; "garage sale app" -> garage sale app free.
+        # American spelling here because the app itself switches to US English with the dollar (EN_US in index.html).
+        # Facts: "+ Other amount" adds a line named "Other item" (index.html, d.addcustom); Stats > "What sold" shows
+        # every card with quantity and amount, keyed by name and price (ckSalesStats); no starting-cash field; two
+        # registers on one pairing code receive each other's receipts; a joined device without Pro keeps its own 10
+        # bills a day. No sales tax statements.
+        garage=dict(
+            path='garage-sale-cashier-app.html', card='Garage sale cashier app',
+            title='Garage Sale Cashier App: Totals and Change on Your Phone | Tapkasa',
+            desc='A cashier app for your garage or yard sale: tap what sold or type the price, see the total and the '
+                 'change, and know what the sale made at the end. Works offline, free for 10 sales a day.',
+            h1='A cashier app for your garage sale or yard sale',
+            eyebrow='Garage sales, yard sales, moving sales, rummage sales',
+            lede='Price stickers, a cash box and a line at the end of the driveway. Tapkasa adds up what each buyer '
+                 'takes, shows the change to give back and keeps a running total, so at the end of the day you know '
+                 'what the sale brought in.',
+            sections=[
+                ('Set it up the night before',
+                 '<p>Make a card for each price you use a lot ($1, $2, $5) or for each kind of thing: books, kids’ '
+                 'clothes, toys. Every card has a name, a price and a color. For anything priced on its own, like a '
+                 'bike or a lamp, tap “+ Other amount” at the sale and type the price.</p>'),
+                ('Checking out a buyer',
+                 '<p>A neighbor brings three books, a lamp and a jacket. Tap Books three times, tap “+ Other amount” '
+                 'and type 15 for the lamp, then tap the $5 card for the jacket. The total is at the bottom. They hand '
+                 'you a fifty: tap Cash, tap 50, and Tapkasa shows the change. If someone pays by card on your own '
+                 'reader, mark the sale as Card so the totals stay right. Tapped something by mistake? A long press '
+                 'takes it off.</p>'),
+                ('A second phone for a helper',
+                 '<p>When the line gets long, a helper can check out buyers on a second phone. Link the two phones '
+                 'with a pairing code and leave both set to Register: the sales from each phone also reach the other. '
+                 'The code is created on a phone with Tapkasa Pro. The helper’s phone joins for free, but without Pro '
+                 'it keeps its own limit of 10 paid sales a day. Two iPhones or two Android phones link directly with '
+                 'no internet; an iPhone and an Android phone need a connection.</p>'),
+                ('Several families, one sale',
+                 '<p>Tapkasa does not know who brought which item. What it does show, under What sold in Stats, is '
+                 'every card with how many sold and for how much. So if each family’s things go on cards of their '
+                 'own, for example “Kim $1” and “Kim $5”, each family’s share is there to read. Prices typed with '
+                 '“+ Other amount” show up as Other item, without a family name.</p>'
+                 '<p>The other simple way: each family checks out its own buyers on its own phone, without linking. '
+                 'Each phone then has its own total.</p>'),
+                ('At the end of the day',
+                 '<p>Stats shows the total, cash and card separately, and how many of each card sold. Tapkasa does '
+                 'not track the starting cash you put in the box, so take that out before you compare. Save the sales '
+                 'summary as a PDF or share it, then tap Close event and the next sale starts from zero.</p>'),
+            ],
+            faq=[
+                ('Is there a free garage sale checkout app?',
+                 'Tapkasa is free for up to 10 paid sales a day on one phone, with no sign-up. A busy sale often goes '
+                 'past that. Then you need Tapkasa Pro, which new subscribers can try free for 14 days, or the event '
+                 'pass: a one-time in-app purchase that unlocks Pro on that phone for 72 hours.'),
+                ('Does it work with no Wi-Fi in the driveway?',
+                 'Yes. Selling, change and totals run on the phone. You only need internet to download the app, to '
+                 'buy Tapkasa Pro and to link an iPhone with an Android phone.'),
+                ('Can it print receipts or price tags?',
+                 'No. Tapkasa does not print receipts or tickets. Price your things with your own stickers.'),
+            ],
+        ),
     ),
 )

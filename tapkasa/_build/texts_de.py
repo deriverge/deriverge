@@ -168,16 +168,25 @@ T = dict(
                  'rechtzeitig darauf hin, wenn das Limit näher rückt.'),
             ],
         ),
+        # Tuned 6 Dec 2026 to Google autocomplete de-DE (client=chrome): "kassen app verein" -> kassen app für vereine
+        # kostenlos, kassen app für vereinsfeste; "kasse vereinsfest" -> vereinsfest kasse app, vereinsfest
+        # kartenzahlung; "kasse für vereinsfest" -> kasse für vereinsfeste; "digitale kasse verein" -> digitale kasse
+        # für vereine, digitales kassensystem verein; "kassen app kostenlos" -> kassen app für feste kostenlos, kassen
+        # app ohne anmeldung; "bonkasse app" -> bonkasse software. Free and paid exactly as in `price` and the raffle
+        # page (event pass). The two new FAQ entries only repeat what `nots`, `not_p` and `faq` already say: no prints,
+        # no TSE, ask the tax adviser. Nothing about what the law requires or allows.
         club=dict(
             path='de/vereinsfest/', card='Kassieren beim Vereinsfest und Schulfest',
-            title='Kasse fürs Vereinsfest: App für Helfer, ohne Anmeldung | Tapkasa',
-            desc='Kassieren beim Vereinsfest, Schulfest oder Basar mit dem Handy: Helfer tippen die Artikel an, die '
-                 'App rechnet das Rückgeld aus, der Kassenwart bekommt die Übersicht als PDF. Keine TSE-Kasse.',
-            h1='Kassieren beim Vereinsfest und Schulfest',
+            title='Kassen-App für Vereinsfeste: kostenlos bis 10 Bons am Tag | Tapkasa',
+            desc='Kassen-App für Vereine: Beim Vereinsfest, Schulfest oder Basar tippen Helfer die Artikel an, die App '
+                 'rechnet das Rückgeld aus, der Kassenwart bekommt die Übersicht als PDF. Ohne Anmeldung, keine '
+                 'TSE-Kasse.',
+            h1='Kassen-App für Vereine: kassieren beim Vereinsfest und Schulfest',
             eyebrow='Vereinsfest, Schulfest, Basar, Feuerwehrfest',
             lede='An der Kasse wechseln sich Helfer ab, und am Abend will der Kassenwart wissen, was eingenommen '
                  'wurde. Tapkasa merkt sich auf dem Handy die Preise, rechnet das Rückgeld aus und zählt die '
-                 'Einnahmen zusammen. Ohne Anmeldung und ohne Einweisung.',
+                 'Einnahmen zusammen. Ohne Anmeldung und ohne Einweisung. Kostenlos für 10 bezahlte Bons pro Tag, '
+                 'für mehr gibt es Tapkasa Pro.',
             sections=[
                 ('Jeder Helfer kommt damit zurecht',
                  '<p>Die Artikel sind große farbige Karten. Niemand sucht in einer Liste oder rechnet im Kopf. Man '
@@ -198,11 +207,23 @@ T = dict(
                  'kostenlos testen.</p>'),
             ],
             faq=[
-                ('Reicht die kostenlose Version für ein Schulfest?',
-                 'Für ein kleines Fest ja: 10 bezahlte Bons pro Tag sind kostenlos. Wenn Sie mehr Gäste erwarten, '
-                 'starten Sie vorher Tapkasa Pro; neue Abonnenten testen 14 Tage kostenlos.'),
+                ('Ist die Kassen-App für Vereinsfeste kostenlos?',
+                 'Für ein kleines Fest ja: 10 bezahlte Bons pro Tag sind kostenlos, auf einem Gerät und ohne '
+                 'Anmeldung. Wenn Sie mehr Gäste erwarten, starten Sie vorher Tapkasa Pro; neue Abonnenten testen 14 '
+                 'Tage kostenlos. Für ein einzelnes Fest gibt es auch den Event-Pass: ein einmaliger Kauf in der App, '
+                 'der Pro auf diesem Gerät für 72 Stunden freischaltet.'),
                 ('Muss sich der Verein registrieren?',
                  'Nein. Sie laden Tapkasa und öffnen die App. Es wird kein Konto angelegt und nichts geprüft.'),
+                ('Ist Tapkasa eine Bonkasse? Druckt die App Bons?',
+                 'Nein. Tapkasa druckt keine Bons und keine Wertmarken und stellt keine Belege aus. Statt eines '
+                 'Bons mit Nummer kann ein zweites Handy an der Ausgabe die Bestellungen mit Nummer zeigen und '
+                 'vorlesen (Tapkasa Pro). Die Umsatzübersicht für den Kassenwart speichern Sie als PDF; sie ist kein '
+                 'Kassenbeleg und keine Rechnung.'),
+                ('Reicht eine Kasse ohne TSE für unser Vereinsfest?',
+                 'Das beurteilt Tapkasa nicht. Tapkasa hat keine technische Sicherheitseinrichtung (TSE) und ist kein '
+                 'zertifiziertes Kassensystem. Ob Sie Tapkasa bei Ihrer Veranstaltung einsetzen können, etwa als '
+                 'Rechenhilfe neben einer offenen Ladenkasse, klären Sie bitte mit Ihrer Steuerberatung oder dem '
+                 'Finanzamt.'),
             ],
         ),
         # Tombola from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.de.
