@@ -53,7 +53,7 @@ export const CPP = [
     name: 'Tombola na ples',
     locale: 'cs',
     minVersion: '1.4.0', // tombola od 1.4.0
-    keywords: ['tombola', 'los', 'slosování'],
+    keywords: ['tombola', 'losy', 'losování'],
     promotionalText: 'Tombola na ples: losy prodáte u kasy, aplikace jim přidělí čísla a na konci vylosuje výherce cenu po ceně, hlavní cenu naposled. Výherní listinu vytisknete z PDF.',
   },
   {

@@ -8,7 +8,7 @@ export default {
     name: 'Tapkasa: Pokladna na stánek',
     subtitle: 'Vánoční trh, jarmark, festival',
     // 1.4.0: návrh z EET-TEXTY-NAVRH.md spojený s tombolou (store/TOMBOLA-TEXTY-NAVRH.md).
-    keywords: 'eet,evidence,tržeb,2027,tombola,los,slosování,spolek,školní,akce,ples,zdarma,offline,objednávky,punč',
+    keywords: 'eet,evidence,tržeb,2027,tombola,losy,losování,spolek,školní,akce,ples,zdarma,offline,objednávky,punč',
   },
   play: {
     locale: 'cs-CZ',

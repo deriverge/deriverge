@@ -34,7 +34,7 @@ tombola/žreb/žrebovanie. Texty nic neříkají o zákonnosti, o účtu ani o s
 
 ## Klíčová slova: zdůvodnění výměn
 
-- **cs** (vychází z EET návrhu): přibyla `tombola`, `los`, `slosování` (termíny aplikace); proti EET návrhu
+- **cs** (vychází z EET návrhu): přibyla `tombola`, `losy`, `losování` (tvary, které lidé hledají: „losy do tomboly“, „losování“); proti EET návrhu
   vypadla `svařák` (vánoční, v plesové sezóně nehledané), `záloha` a `výdej` (popisují funkce, ne to, co lidé
   hledají). Z EET návrhu zůstala `eet`, `evidence`, `tržeb`, `2027`, `zdarma`. `ples` zůstává stránce `cs-spolky`.
 - **sk**: přibyla `tombola`, `žreb`, `žrebovanie`; vypadla `pohár` (zdvojuje `záloha`), `hody` a `burza`
@@ -74,7 +74,7 @@ tombola/žreb/žrebovanie. Texty nic neříkají o zákonnosti, o účtu ani o s
 
 | klíč | locale | název (interní) | klíčová slova | propagační text |
 |---|---|---|---|---|
-| `cs-tombola-ples` | cs | Tombola na ples | tombola, los, slosování | 162 znaků |
+| `cs-tombola-ples` | cs | Tombola na ples | tombola, losy, losování | 162 znaků |
 | `de-tombola` | de-DE | Tombola für Ball und Verein | tombola, los, ziehung, ball | 162 |
 | `us-raffle` | en-US | Raffle & fundraiser | raffle, ticket, draw, prize | 163 |
 | `gb-tombola` | en-GB | Tombola & prize draw | tombola, raffle, prize, draw | 165 |
@@ -146,11 +146,11 @@ nebyl připojený; snímky jsou proto mimo repozitář a pro nahrání je potře
 Klíčová slova (100/100):
 
 ```
-eet,evidence,tržeb,2027,tombola,los,slosování,spolek,školní,akce,ples,zdarma,offline,objednávky,punč
+eet,evidence,tržeb,2027,tombola,losy,losování,spolek,školní,akce,ples,zdarma,offline,objednávky,punč
 ```
 
 - Dnes (97): `kasa,mobilní,svařák,punč,záloha,spolek,školní,akce,bufet,výdej,objednávky,offline,tržba,trhy,ples`
-- Přibyla: `eet`, `evidence`, `tržeb`, `2027`, `tombola`, `los`, `slosování`, `zdarma`
+- Přibyla: `eet`, `evidence`, `tržeb`, `2027`, `tombola`, `losy`, `losování`, `zdarma`
 - Vypadla: `kasa`, `mobilní`, `svařák`, `záloha`, `bufet`, `výdej`, `tržba`, `trhy`
 
 Propagační text na plesovou sezónu, `promoBall` (164/170):
