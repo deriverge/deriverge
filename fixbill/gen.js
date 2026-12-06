@@ -574,7 +574,8 @@
       if (k === 'balance') t = money(num(t));
       any = true;
       var w = el('div');
-      w.appendChild(el('dt', null, byName[k].dataset.label));
+      // the form label may end with "(optional)"; the printed document shows the label without it
+      w.appendChild(el('dt', null, byName[k].dataset.label.replace(/\s*\([^)]*\)\s*$/, '')));
       w.appendChild(el('dd', null, t));
       pay.appendChild(w);
     });
