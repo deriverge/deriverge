@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raffle App: Ticket Numbers, Prize Draw and Winners List | Tapkasa</title>
+<meta name="description" content="A raffle app for your fundraiser, school fair or club night: sell tickets at the till, Tapkasa numbers them, draws the winners prize by prize and tracks prize handover. Winners list as a PDF.">
+<link rel="canonical" href="https://deriverge.com/tapkasa/raffle-app.html">
+<link rel="alternate" hreflang="cs" href="https://deriverge.com/tapkasa/tombola-na-ples.html">
+<link rel="alternate" hreflang="sk" href="https://deriverge.com/tapkasa/sk/tombola-na-ples/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/tapkasa/raffle-app.html">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/tapkasa/de/tombola/">
+<link rel="alternate" hreflang="pl" href="https://deriverge.com/tapkasa/pl/loteria-fantowa/">
+<link rel="alternate" hreflang="fr" href="https://deriverge.com/tapkasa/fr/tombola/">
+<link rel="alternate" hreflang="it" href="https://deriverge.com/tapkasa/it/lotteria-di-beneficenza/">
+<link rel="alternate" hreflang="es" href="https://deriverge.com/tapkasa/es/rifa-solidaria/">
+<link rel="alternate" hreflang="pt" href="https://deriverge.com/tapkasa/pt/rifa/">
+<link rel="alternate" hreflang="x-default" href="https://deriverge.com/tapkasa/raffle-app.html">
+<link rel="icon" type="image/png" sizes="192x192" href="/tapkasa/icon-192.png">
+<link rel="apple-touch-icon" href="/tapkasa/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6807075649, affiliate-data=pt=129332661&amp;ct=en-raffle-banner">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tapkasa">
+<meta property="og:title" content="A raffle app for paper tickets: numbers, prize draw, winners list">
+<meta property="og:description" content="A raffle app for your fundraiser, school fair or club night: sell tickets at the till, Tapkasa numbers them, draws the winners prize by prize and tracks prize handover. Winners list as a PDF.">
+<meta property="og:url" content="https://deriverge.com/tapkasa/raffle-app.html">
+<meta property="og:image" content="https://deriverge.com/tapkasa/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Tapkasa">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/tapkasa/landing.css?v=1">
+<script>(function(d,u){d.classList.add(/android/i.test(u)?'os-android':(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))?'os-ios':'os-desktop')})(document.documentElement,navigator.userAgent)</script>
+<script src="/tapkasa/landing.js?v=1" defer></script>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Tapkasa",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "BusinessApplication",
+  "inLanguage": "en",
+  "description": "A simple point of sale on your phone for market stalls, craft fairs, school events and fundraisers. It works out change, queues orders, tracks cup deposits and works offline. Data stays on the device.",
+  "url": "https://deriverge.com/tapkasa/raffle-app.html",
+  "downloadUrl": "https://apps.apple.com/app/id6807075649",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.deriverge.tapkasa",
+  "sameAs": [
+   "https://apps.apple.com/app/id6807075649",
+   "https://play.google.com/store/apps/details?id=com.deriverge.tapkasa"
+  ],
+  "image": "https://deriverge.com/tapkasa/icon-512.png",
+  "offers": [
+   {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free for 10 paid bills a day. Tapkasa Pro is an in-app subscription (monthly or yearly)."
+   },
+   {
+    "@type": "Offer",
+    "name": "Tapkasa Pro (1 month)",
+    "price": "4.99",
+    "priceCurrency": "USD",
+    "category": "in-app subscription"
+   },
+   {
+    "@type": "Offer",
+    "name": "Tapkasa Pro (1 year)",
+    "price": "39.99",
+    "priceCurrency": "USD",
+    "category": "in-app subscription"
+   }
+  ],
+  "publisher": {
+   "@type": "Organization",
+   "name": "deriverge s.r.o.",
+   "url": "https://deriverge.com/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Which version of Tapkasa has the raffle?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "The raffle is part of version 1.4.0. It already works in the web version of Tapkasa, and the App Store and Google Play get it with the 1.4.0 update. It is off by default; you turn it on in Menu."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is the draw fair?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Tapkasa draws with the device’s cryptographic random number generator, without favouring any numbers. It draws from all tickets sold that have not won or dropped out yet. Each ticket wins at most once, and the ticket of an absent winner is not drawn again."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What if a ticket sale has to be undone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "If you reopen a receipt with tickets for editing or delete it, the numbers of the latest sale go back and are used again. Numbers from an earlier sale are cancelled and drop out of the draw."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I run a 50/50 raffle with it?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Tapkasa draws winners for the prizes on your prize list. It has no cash pot and pays nothing out."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does the raffle end when I close the event?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Closing does not end the raffle; ticket numbers, prizes and winners stay. When you are done, tap End raffle. Tapkasa lists any prizes not yet drawn or handed over and, after you confirm, deletes the raffle and the ticket item from the menu. Receipts and sales stay."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Do we need a permit for a raffle?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Tapkasa does not judge that. Raffle rules differ by country and local authority, and the organiser is responsible for any notification or permit. Check with your local authority in good time."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is Tapkasa free?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes, for up to 10 paid bills a day on one device. Unlimited bills and linking two devices need the Tapkasa Pro subscription, which new subscribers can try free for 14 days."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it a certified or fiscal cash register?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Tapkasa counts and records your sales, but it is not a certified register, sends nothing to tax authorities and does not issue tax invoices."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Where is my data?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Only on your device. Tapkasa has no accounts and no cloud. You can save a backup file and load it on a new phone."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Which languages and currencies does it support?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nine languages (English, German, French, Spanish, Italian, Portuguese, Polish, Czech and Slovak) and 33 currencies, each with its own notes for working out change."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Tapkasa",
+    "item": "https://deriverge.com/tapkasa/pos.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Raffle app for fundraisers and events",
+    "item": "https://deriverge.com/tapkasa/raffle-app.html"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/tapkasa/pos.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Tapkasa</b><small>Pocket POS</small></span></a>
+    <nav aria-label="Language"><details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="/tapkasa/tombola-na-ples.html" lang="cs" hreflang="cs">Čeština</a></li><li><a href="/tapkasa/sk/tombola-na-ples/" lang="sk" hreflang="sk">Slovenčina</a></li><li><strong aria-current="page">English</strong></li><li><a href="/tapkasa/de/tombola/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/tapkasa/pl/loteria-fantowa/" lang="pl" hreflang="pl">Polski</a></li><li><a href="/tapkasa/fr/tombola/" lang="fr" hreflang="fr">Français</a></li><li><a href="/tapkasa/it/lotteria-di-beneficenza/" lang="it" hreflang="it">Italiano</a></li><li><a href="/tapkasa/es/rifa-solidaria/" lang="es" hreflang="es">Español</a></li><li><a href="/tapkasa/pt/rifa/" lang="pt-PT" hreflang="pt">Português</a></li></ul></details></nav>
+  </header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/tapkasa/pos.html">Tapkasa</a> &rsaquo; <span>Raffle app for fundraisers and events</span></nav>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Fundraisers, school fairs, club nights, galas and dances</p>
+      <h1>A raffle app for paper tickets: numbers, prize draw, winners list</h1>
+      <p class="lede">Sell raffle tickets at the same till as the drinks. Tapkasa gives every ticket sold a number, draws the winners prize by prize, shows the number big enough for the whole hall and keeps track of which prizes have been collected.</p>
+      <p class="note">The raffle is part of version 1.4.0. It already works in the web version of Tapkasa, and the App Store and Google Play get it with the 1.4.0 update.</p>
+      <div class="get">
+        <div class="stores">
+          <a class="as" href="https://apps.apple.com/app/id6807075649?pt=129332661&amp;ct=en-raffle&amp;mt=8"><img src="/tapkasa/badge-appstore.svg" alt="Download on the App Store" width="156" height="52"></a>
+          <a class="gp" href="https://play.google.com/store/apps/details?id=com.deriverge.tapkasa&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtapkasa-en-raffle"><img src="/tapkasa/badge-googleplay-en.png" alt="Get it on Google Play" width="199" height="77"></a>
+        </div>
+        <a class="btn try" href="/tapkasa/">Try it in your browser</a>
+      </div>
+      <p class="qr"><img src="/tapkasa/qr-get.svg" alt="QR code to download the Tapkasa app" width="92" height="92" loading="lazy"><span>Point your phone camera at the code to get Tapkasa.</span></p>
+      <p class="note">Free for 10 paid bills a day. No sign-up.</p>
+    </div>
+    <div class="heroimg"><img src="/tapkasa/shot-tombola.png" alt="The raffle screen in Tapkasa: tickets sold, prizes and the draw" width="369" height="800" fetchpriority="high"></div>
+  </section>
+
+  <article class="prose">
+    <h2>What the raffle in Tapkasa is for</h2>
+    <p>At a school fair, a club dance, a gala or a fundraising night the raffle always goes the same way: people donate prizes, paper tickets are sold at the door or the bar, and later in the evening the winners are drawn. Tapkasa keeps it in order. It knows how many tickets were sold and with which numbers, which prizes are still to be drawn and who has already collected theirs.</p><p>In Tapkasa a raffle ticket is an ordinary menu item. You sell it like a drink or a slice of cake, so it shows up in your takings, the overview and the sales summary. You bring the numbered paper tickets yourself; Tapkasa does not print them.</p>
+    <h2>How a raffle night goes with Tapkasa</h2>
+    <ol><li>In Menu, tap Raffle and Turn on raffle. A Raffle ticket item appears in your menu. You can change the ticket name, the price and the first number in Raffle settings.</li><li>Add the prizes: a name, the quantity and, if you like, the donor. Paste prize list takes the whole list at once: one prize per line, the quantity first and the donor after a semicolon, for example “3x Coffee voucher; Corner Café”. Mark the main prize with the star and it is drawn last.</li><li>Sell tickets. After payment Tapkasa shows the numbers of the tickets sold, for example no. 1 to 3, and you hand over paper tickets with the same numbers. Numbers run in order from the first number, which you set to match your ticket book.</li><li>Draw. Tap Draw and Tapkasa draws a number for the next prize. Prizes go in list order with the main prize last, and Draw for another prize lets you change the order. Each ticket wins at most once.</li><li>If nobody comes forward, tap Winner not here, draw again. The number stays in the results as not present and is not drawn again.</li><li>Show big number puts the winning number on the whole screen so the hall can see it.</li><li>Check a ticket: type the number and Tapkasa tells you whether it won, what it won and whether the prize has been handed over.</li><li>When a prize is collected, tap Hand over next to the winner. The winners list shows how many prizes have been handed over.</li><li>At the end, share the winners list as text or save it as a PDF to print, for the notice board or the committee.</li></ol>
+    <h2>Instant win: check the ticket on the spot</h2>
+    <p>Instead of a draw at the end of the night you can choose Instant win in Raffle settings. Enter the first and last ticket number and tap Set winning numbers. Tapkasa picks a random winning number for every prize in advance, from the whole range, including tickets not sold yet. When Tapkasa numbers the tickets, it shows right after payment whether one of the tickets just sold is a winner, and the buyer can collect the prize straight away. Any other ticket can be checked by its number.</p><p>Winning numbers can only be set again after a confirmation, and that only makes sense before you publish the winners list. Once winners are set, the raffle type can no longer be changed.</p>
+    <h2>Pre-printed ticket books or several tills</h2>
+    <p>Only one device gives out ticket numbers: the one that runs the raffle. If you sell pre-printed ticket books, or a second till sells tickets too, turn numbering off in Raffle settings. Before the draw you then enter the number ranges you sold, for example 1 to 150 and 301 to 342. Without ranges, Tapkasa draws from the first number onwards, based on the tickets on your receipts.</p>
+    <h2>What is free</h2>
+    <p>A raffle with up to 10 prizes is free. Prizes count by quantity, so “3x Voucher” is three. With Tapkasa Pro or a running event pass you can add as many prizes as you like. Tapkasa never blocks the draw, ticket checks or prize handover; the limit only applies to adding prizes.</p><p>Selling tickets is a normal payment, so on the free plan it counts towards the 10 paid bills a day. One bill can hold any number of tickets. For an evening of ticket sales Tapkasa Pro is usually the better fit, or the event pass: a one-time in-app purchase that unlocks Pro on this device for 72 hours.</p>
+    <h2>What the raffle in Tapkasa does not do</h2>
+    <ul><li>Only one device gives out ticket numbers. A second device can sell tickets but does not number them, and the raffle screen reminds you of that.</li><li>The raffle is stored on this device only. It is not synced and does not move to a linked phone, but it is part of the data backup.</li><li>It is a helper for paper ticket raffles on site. Tapkasa does not sell tickets online, does not print them, is not the organiser of your raffle or a lottery operator, and pays nothing out. The draw is for the prizes the organiser hands over at the event.</li><li>Raffle rules differ by country and local authority. The organiser is responsible for any notification or permit.</li></ul>
+  </article>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Type in your menu</h3><p>Each item gets a name, a price and a colour. It takes a few minutes at home, or start from the sample menu.</p></li>
+    <li><h3>Tap the cards</h3><p>A tap adds one, a long press takes one off. The amount due is always at the bottom.</p></li>
+    <li><h3>Cash or card</h3><p>For cash, Tapkasa works out the change. Take cards on your own reader and just mark the sale as card in Tapkasa.</p></li>
+  </ol>
+
+  <h2>What Tapkasa does</h2>
+  <div class="grid">
+    <div class="card"><h3>Change without mental maths</h3><p>Tap the note you were handed and see what to give back.</p></div>
+    <div class="card"><h3>Numbered order queue</h3><p>Every paid bill gets a number and waits in the queue until you mark it as served.</p></div>
+    <div class="card"><h3>Till and pickup on two phones</h3><p>A second device shows the orders and can read them aloud. Linking devices is part of Tapkasa Pro.</p></div>
+    <div class="card"><h3>Works with no signal</h3><p>Everything runs on the phone. Two iPhones or two Android phones link up even without internet.</p></div>
+    <div class="card"><h3>Refundable deposits</h3><p>A cup or mug deposit and its return as separate items, kept apart from your sales in the totals.</p></div>
+    <div class="card"><h3>Your data stays with you</h3><p>No account and no cloud. Save a backup file wherever you like.</p></div>
+  </div>
+
+  <h2>What Tapkasa looks like</h2>
+  <div class="shots">
+    <img src="/tapkasa/shot-prodej.png" alt="Tapkasa selling screen: coloured item cards with prices and the amount due" width="369" height="800" loading="lazy">
+    <img src="/tapkasa/shot-fronta.png" alt="Numbered order queue on a second phone" width="369" height="800" loading="lazy">
+    <img src="/tapkasa/shot-dph.png" alt="Sales summary with a tax breakdown" width="369" height="800" loading="lazy">
+  </div>
+
+  <section class="isnot">
+    <h2>What Tapkasa is not</h2>
+    <ul>
+      <li>It is not a certified or fiscal cash register and it reports nothing to tax authorities. The sales summary is not a tax invoice or a customer receipt.</li>
+      <li>It does not process card payments. You take cards on your own reader and Tapkasa only records the sale.</li>
+      <li>It does not print receipts or tickets.</li>
+    </ul>
+    <p>For stalls, fairs and occasional selling that is usually all you need. Check with your accountant or tax office which rules apply to you.</p>
+  </section>
+
+  <h2>What it costs</h2>
+  <div class="prose">
+    <p>Free: the whole menu, totals, deposits and data backup on one device, with 10 paid bills a day. A bill that only returns a deposit does not count towards the limit.</p>
+    <p>Tapkasa Pro: unlimited bills and linking the till with a pickup device. It is a monthly or yearly subscription through the App Store or Google Play, with a 14-day free trial for new subscribers. You see the price in your currency in the app before you buy, and you can cancel any time in your store account.</p>
+    <p>One subscription is enough for a stall: the second phone joins a device with Tapkasa Pro for free.</p>
+    <p><strong>Tapkasa Pro costs $4.99 a month or $39.99 a year in the US (App Store and Google Play, November 2026; other countries differ). You always see the current price before you buy.</strong></p>
+  </div>
+
+  <h2>Questions people ask</h2>
+  <div class="faq">
+    <details><summary>Which version of Tapkasa has the raffle?</summary><p>The raffle is part of version 1.4.0. It already works in the web version of Tapkasa, and the App Store and Google Play get it with the 1.4.0 update. It is off by default; you turn it on in Menu.</p></details>
+    <details><summary>Is the draw fair?</summary><p>Tapkasa draws with the device’s cryptographic random number generator, without favouring any numbers. It draws from all tickets sold that have not won or dropped out yet. Each ticket wins at most once, and the ticket of an absent winner is not drawn again.</p></details>
+    <details><summary>What if a ticket sale has to be undone?</summary><p>If you reopen a receipt with tickets for editing or delete it, the numbers of the latest sale go back and are used again. Numbers from an earlier sale are cancelled and drop out of the draw.</p></details>
+    <details><summary>Can I run a 50/50 raffle with it?</summary><p>No. Tapkasa draws winners for the prizes on your prize list. It has no cash pot and pays nothing out.</p></details>
+    <details><summary>Does the raffle end when I close the event?</summary><p>No. Closing does not end the raffle; ticket numbers, prizes and winners stay. When you are done, tap End raffle. Tapkasa lists any prizes not yet drawn or handed over and, after you confirm, deletes the raffle and the ticket item from the menu. Receipts and sales stay.</p></details>
+    <details><summary>Do we need a permit for a raffle?</summary><p>Tapkasa does not judge that. Raffle rules differ by country and local authority, and the organiser is responsible for any notification or permit. Check with your local authority in good time.</p></details>
+    <details><summary>Is Tapkasa free?</summary><p>Yes, for up to 10 paid bills a day on one device. Unlimited bills and linking two devices need the Tapkasa Pro subscription, which new subscribers can try free for 14 days.</p></details>
+    <details><summary>Is it a certified or fiscal cash register?</summary><p>No. Tapkasa counts and records your sales, but it is not a certified register, sends nothing to tax authorities and does not issue tax invoices.</p></details>
+    <details><summary>Where is my data?</summary><p>Only on your device. Tapkasa has no accounts and no cloud. You can save a backup file and load it on a new phone.</p></details>
+    <details><summary>Which languages and currencies does it support?</summary><p>Nine languages (English, German, French, Spanish, Italian, Portuguese, Polish, Czech and Slovak) and 33 currencies, each with its own notes for working out change.</p></details>
+  </div>
+
+  <section class="cta">
+    <h2>Try Tapkasa before your next event</h2>
+    <div class="get">
+        <div class="stores">
+          <a class="as" href="https://apps.apple.com/app/id6807075649?pt=129332661&amp;ct=en-raffle-cta&amp;mt=8"><img src="/tapkasa/badge-appstore.svg" alt="Download on the App Store" width="156" height="52"></a>
+          <a class="gp" href="https://play.google.com/store/apps/details?id=com.deriverge.tapkasa&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtapkasa-en-raffle-cta"><img src="/tapkasa/badge-googleplay-en.png" alt="Get it on Google Play" width="199" height="77"></a>
+        </div>
+        <a class="btn try" href="/tapkasa/">Try it in your browser</a>
+      </div>
+      <p class="qr"><img src="/tapkasa/qr-get.svg" alt="QR code to download the Tapkasa app" width="92" height="92" loading="lazy"><span>Point your phone camera at the code to get Tapkasa.</span></p>
+    <p class="note">Free for 10 paid bills a day. No sign-up.</p>
+  </section>
+
+  <h2>More guides</h2>
+  <ul class="more">
+    <li><a href="/tapkasa/pos.html">Market stall POS</a></li>
+    <li><a href="/tapkasa/christmas-market-till.html">Christmas market and craft fair till</a></li>
+    <li><a href="/tapkasa/bake-sale-cash-register.html">Bake sale and school fair cash register</a></li>
+    <li><a href="/tapkasa/festival-pos.html">Festival POS</a></li>
+  </ul>
+</main>
+  <footer>
+    <p><a href="/tapkasa/support.html#en">Support</a> &middot; <a href="/tapkasa/privacy.html#en">Privacy</a> &middot; <a href="/tapkasa/terms.html#en">Terms</a> &middot; <a href="/tapkasa/">Open Tapkasa in the browser</a></p>
+    <p>Languages: <a href="/tapkasa/pokladna.html" lang="cs" hreflang="cs">Čeština</a> &middot; <a href="/tapkasa/sk/" lang="sk" hreflang="sk">Slovenčina</a> &middot; <a href="/tapkasa/de/" lang="de" hreflang="de">Deutsch</a> &middot; <a href="/tapkasa/pl/" lang="pl" hreflang="pl">Polski</a> &middot; <a href="/tapkasa/fr/" lang="fr" hreflang="fr">Français</a> &middot; <a href="/tapkasa/it/" lang="it" hreflang="it">Italiano</a> &middot; <a href="/tapkasa/es/" lang="es" hreflang="es">Español</a> &middot; <a href="/tapkasa/pt/" lang="pt-PT" hreflang="pt">Português</a></p>
+    <p>Operator: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></p>
+  </footer>
+</div>
+<div class="sticky"><span><b>Tapkasa</b><small>Pocket POS for stalls</small></span><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.deriverge.tapkasa&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtapkasa-en-raffle-bar">Google Play</a></div>
+</body>
+</html>

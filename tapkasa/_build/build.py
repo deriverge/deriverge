@@ -30,7 +30,43 @@ MAIL = 'info@deriverge.com'
 ASSET_V = '1'  # bump when landing.css or landing.js change: the app's service worker caches same-folder files
 LEGAL_DATE = '2026-09-07'
 CODES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'it', 'es', 'pt']
-TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'eet']  # every language has the first three; eet is Czech only
+TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'raffle', 'eet']  # every language has stall, xmas, club and
+# raffle; eet is Czech only
+
+# The raffle (tombola) arrives with app version 1.4.0. While the stores still carry 1.3.x, keep this False: the raffle
+# pages then say it already works in the web version (/tapkasa/ is deployed from this repository together with the
+# pages) and that the App Store and Google Play get it with the 1.4.0 update. Flip to True once 1.4.0 is live in both
+# stores and rebuild. The texts replace the token %AVAIL% in the raffle page texts.
+RAFFLE_IN_STORES = False
+RAFFLE_AVAIL = {  # (still coming to the stores, live in the stores)
+    'cs': ('Tombola je součástí verze 1.4.0. Ve webové verzi Tapkasy už funguje, do App Store a na Google Play přijde '
+           's aktualizací 1.4.0.',
+           'Tombola je v Tapkase od verze 1.4.0, v iPhonu, v Androidu i ve webové verzi.'),
+    'sk': ('Tombola je súčasťou verzie 1.4.0. Vo webovej verzii Tapkasy už funguje, do App Store a na Google Play príde '
+           's aktualizáciou 1.4.0.',
+           'Tombola je v Tapkase od verzie 1.4.0, v iPhone, v Androide aj vo webovej verzii.'),
+    'en': ('The raffle is part of version 1.4.0. It already works in the web version of Tapkasa, and the App Store and '
+           'Google Play get it with the 1.4.0 update.',
+           'The raffle is in Tapkasa from version 1.4.0, on iPhone, on Android and in the web version.'),
+    'de': ('Die Tombola gehört zu Version 1.4.0. In der Webversion von Tapkasa funktioniert sie schon, in den App Store '
+           'und zu Google Play kommt sie mit dem Update 1.4.0.',
+           'Die Tombola gibt es in Tapkasa ab Version 1.4.0, auf dem iPhone, unter Android und in der Webversion.'),
+    'pl': ('Loteria fantowa jest częścią wersji 1.4.0. W wersji przeglądarkowej Tapkasy już działa, do App Store '
+           'i Google Play trafi z aktualizacją 1.4.0.',
+           'Loteria fantowa jest w Tapkasie od wersji 1.4.0, na iPhonie, na Androidzie i w wersji przeglądarkowej.'),
+    'fr': ("La tombola fait partie de la version 1.4.0. Elle fonctionne déjà dans la version web de Tapkasa et arrive "
+           "sur l'App Store et Google Play avec la mise à jour 1.4.0.",
+           "La tombola est dans Tapkasa depuis la version 1.4.0, sur iPhone, sur Android et dans la version web."),
+    'it': ("La lotteria fa parte della versione 1.4.0. Nella versione web di Tapkasa funziona già, su App Store e Google "
+           "Play arriva con l'aggiornamento 1.4.0.",
+           'La lotteria è in Tapkasa dalla versione 1.4.0, su iPhone, su Android e nella versione web.'),
+    'es': ('La rifa forma parte de la versión 1.4.0. En la versión web de Tapkasa ya funciona y a App Store y Google '
+           'Play llega con la actualización 1.4.0.',
+           'La rifa está en Tapkasa desde la versión 1.4.0, en iPhone, en Android y en la versión web.'),
+    'pt': ('A rifa faz parte da versão 1.4.0. Na versão web da Tapkasa já funciona, na App Store e no Google Play chega '
+           'com a atualização 1.4.0.',
+           'A rifa está na Tapkasa desde a versão 1.4.0, no iPhone, no Android e na versão web.'),
+}
 
 # Tapkasa Pro prices per page language (currency, month, year) and the sentence under "What it costs".
 # Store prices of 23 November 2026 (App Store and Google Play aligned that day; Polish 24,99 / 199,99 zł checked in
@@ -81,6 +117,23 @@ def fr_spaces(obj):
         return type(obj)(fr_spaces(v) for v in obj)
     return obj
 
+
+
+
+def fill(obj, token, value):
+    if isinstance(obj, str):
+        return obj.replace(token, value)
+    if isinstance(obj, dict):
+        return {k: fill(v, token, value) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(fill(v, token, value) for v in obj)
+    return obj
+
+
+for _c in CODES:
+    if 'raffle' in LANGS[_c]['pages']:
+        LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%AVAIL%',
+                                            RAFFLE_AVAIL[_c][1 if RAFFLE_IN_STORES else 0])
 
 LANGS['fr'] = fr_spaces(LANGS['fr'])
 PRICE_LINE['fr'] = fr_spaces(PRICE_LINE['fr'])
@@ -200,6 +253,9 @@ def page(code, topic):
         f'<a href="{href(LANGS[c]["pages"]["stall"]["path"])}" lang="{LANGS[c]["html_lang"]}" '
         f'hreflang="{LANGS[c]["hreflang"]}">{e(LANGS[c]["name"])}</a>' for c in CODES if c != code)
     og_type = 'website' if topic == 'stall' else 'article'
+    # a topic page may bring its own portrait screenshot (369x800, same role as shot-prodej.png) and a version note
+    hero_img, hero_alt = P.get('shot', ('shot-prodej.png', L['shot_alts'][0]))
+    avail = f'\n      <p class="note">{e(P["avail"])}</p>' if P.get('avail') else ''
     return f'''<!DOCTYPE html>
 <html lang="{L["html_lang"]}">
 <head>
@@ -239,11 +295,11 @@ def page(code, topic):
     <div>
       <p class="eyebrow">{e(P["eyebrow"])}</p>
       <h1>{e(P["h1"])}</h1>
-      <p class="lede">{e(P["lede"])}</p>
+      <p class="lede">{e(P["lede"])}</p>{avail}
       {get_block(L, campaign)}
       <p class="note">{e(L["note"])}</p>
     </div>
-    <div class="heroimg"><img src="/tapkasa/shot-prodej.png" alt="{e(L["shot_alts"][0])}" width="369" height="800" fetchpriority="high"></div>
+    <div class="heroimg"><img src="/tapkasa/{hero_img}" alt="{e(hero_alt)}" width="369" height="800" fetchpriority="high"></div>
   </section>
 
   <article class="prose">
@@ -341,7 +397,7 @@ def write(rel, text):
     if '—' in text or '–' in text:
         i = max(text.find('—'), text.find('–'))
         raise SystemExit(f'long dash in {rel}: ...{text[max(0, i - 60):i + 20]}...')
-    for bad in ('mojekafe', 'href="tel:'):
+    for bad in ('mojekafe', 'href="tel:', '%AVAIL%'):
         if bad in text:
             raise SystemExit(f'{bad} in {rel}')
     if rel in ('index.html', 'support.html', 'privacy.html', 'terms.html', 'get.html'):

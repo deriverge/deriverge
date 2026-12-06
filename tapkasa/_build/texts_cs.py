@@ -395,5 +395,102 @@ T = dict(
                  'finanční správě.'),
             ],
         ),
+        # Raffle (tombola) from app version 1.4.0: facts from tapkasa/README.md "Tombola (od 1.4.0)" and RF_I18N in
+        # tapkasa/index.html, button names as the app shows them. %AVAIL% is filled in by build.py (RAFFLE_IN_STORES).
+        # No laws, no thresholds, no cash prizes: the organiser handles permits.
+        raffle=dict(
+            path='tombola-na-ples.html', card='Tombola na ples a spolkovou akci',
+            title='Tombola na ples: losy s čísly, slosování a výherní listina | Tapkasa',
+            desc='Tombola na ples, hasičskou zábavu nebo školní akci v mobilu: losy prodáte jako běžnou položku, '
+                 'Tapkasa jim přidělí čísla, vylosuje výherce a pohlídá výdej cen. Výherní listina v PDF.',
+            h1='Tombola na ples v mobilu: losy, slosování i výherní listina',
+            eyebrow='Plesy, hasičské a myslivecké zábavy, školní akce, benefice',
+            lede='Losy prodáváte u stejné kasy jako občerstvení. Tapkasa každému prodanému losu přidělí číslo, '
+                 'vylosuje výherce cenu po ceně, ukáže číslo velkým písmem pro celý sál a pohlídá, které ceny si už '
+                 'někdo odnesl.',
+            avail='%AVAIL%',
+            shot=('shot-tombola.png', 'Obrazovka tomboly v Tapkase: prodané losy, ceny a losování'),
+            sections=[
+                ('K čemu tombola v Tapkase je',
+                 '<p>Na plese, hasičské nebo myslivecké zábavě, školní akci či benefici probíhá tombola pořád '
+                 'stejně: dárci přinesou ceny, u vchodu nebo u baru se prodávají papírové losy a večer se losuje. '
+                 'Tapkasa do toho vnese pořádek. Ví, kolik losů se prodalo a s jakými čísly, které ceny ještě čekají '
+                 'na losování a kdo si výhru už vyzvedl.</p>'
+                 '<p>Los je v Tapkase obyčejná položka menu. Prodává se stejně jako pivo nebo chlebíček, takže je '
+                 'v tržbě, v přehledu i v souhrnu tržeb. Se zapnutou EET se eviduje jako každá jiná tržba. Papírové '
+                 'lístky s čísly si chystáte sami, Tapkasa je netiskne.</p>'),
+                ('Jak probíhá tombola s Tapkasou',
+                 '<ol><li>V Menu ťukněte na Tombola a Zapnout tombolu. Do menu přibude položka Los do tomboly. '
+                 'Název a cenu losu i první číslo změníte v Nastavení tomboly.</li>'
+                 '<li>Zadejte ceny: název, počet kusů a nepovinně dárce. Celý seznam vložíte najednou tlačítkem '
+                 'Vložit seznam cen. Každý řádek je jedna cena, počet kusů napíšete na začátek a dárce za středník, '
+                 'třeba „3x Poukaz na kávu; Kavárna U Lípy“. Hvězdičkou označíte hlavní cenu, ta se losuje '
+                 'naposled.</li>'
+                 '<li>Prodávejte losy. Po zaplacení Tapkasa ukáže čísla prodaných losů, třeba č. 1 až 3, a vy podáte '
+                 'papírové lístky se stejnými čísly. Čísla jdou po sobě od prvního čísla, které si nastavíte podle '
+                 'svého bloku lístků.</li>'
+                 '<li>Losujte. Ťuknete na Losovat a Tapkasa vylosuje číslo pro další cenu. Ceny jdou v pořadí '
+                 'seznamu a hlavní cena nakonec, tlačítkem Losovat o jinou cenu můžete pořadí změnit. Každý los '
+                 'vyhraje nejvýš jednou.</li>'
+                 '<li>Když se výherce nehlásí, ťukněte na Výherce tu není, losovat znovu. Jeho číslo zůstane ve '
+                 'výsledcích jako nepřítomný a znovu se nelosuje.</li>'
+                 '<li>Ukázat velké číslo zobrazí vylosované číslo přes celou obrazovku, aby ho viděl celý sál.</li>'
+                 '<li>Zkontrolovat los: napíšete číslo a Tapkasa řekne, jestli vyhrál, co vyhrál a jestli už cena '
+                 'byla předána.</li>'
+                 '<li>Při výdeji cen ťuknete u výherce na Předat. U výherní listiny vidíte, kolik cen už je '
+                 'předáno.</li>'
+                 '<li>Výherní listinu nakonec sdílíte jako text nebo uložíte jako PDF k tisku, třeba na nástěnku '
+                 'nebo pro výbor.</li></ol>'),
+                ('Okamžitá výhra: los zkontrolujete hned',
+                 '<p>Místo slosování na konci večera můžete v Nastavení tomboly zvolit Okamžitou výhru. Zadáte první '
+                 'a poslední číslo losu a ťuknete na Určit výherní čísla. Tapkasa předem náhodně určí výherní číslo '
+                 'pro každou cenu, a to z celého rozsahu, tedy i z losů, které se teprve prodají. Když čísla losů '
+                 'přiděluje Tapkasa, ukáže hned po zaplacení, jestli některý z prodaných losů vyhrává. Kupující si '
+                 'pak výhru rovnou vyzvedne. Ostatní losy zkontrolujete podle čísla.</p>'
+                 '<p>Výherní čísla jde určit znovu jen s potvrzením a hodí se to jen před zveřejněním výherní '
+                 'listiny. Jakmile jsou výherci určení, způsob tomboly už změnit nejde.</p>'),
+                ('Předtištěné bloky nebo víc pokladen',
+                 '<p>Čísla losů přiděluje jen jedno zařízení, to, na kterém tombolu vedete. Pokud prodáváte '
+                 'předtištěné bloky lístků nebo losy prodává i druhá kasa, přidělování čísel v Nastavení tomboly '
+                 'vypněte. Před losováním pak zadáte prodané rozsahy čísel, třeba 1 až 150 a 301 až 342. Bez '
+                 'zadaných rozsahů Tapkasa losuje od prvního čísla podle počtu losů na účtenkách.</p>'),
+                ('Co je zdarma',
+                 '<p>Tombola s nejvýš 10 kusy cen je zdarma. Počítají se kusy, takže „3x Poukaz“ jsou tři. '
+                 'S Tapkasa Pro nebo s běžícím pasem na akci můžete přidat cen, kolik chcete. Losování, kontrolu '
+                 'losů ani výdej cen Tapkasa neblokuje nikdy, hlídá jen přidávání cen.</p>'
+                 '<p>Prodej losů je běžné placení, takže se ve verzi zdarma počítá do 10 zaplacených účtů denně. '
+                 'Jeden účet může obsahovat libovolný počet losů. Na ples, kde se losy prodávají celý večer, se '
+                 'proto obvykle hodí Tapkasa Pro, nebo pas na akci: jednorázový nákup v aplikaci, který na tomto '
+                 'zařízení odemkne Pro na 72 hodin.</p>'),
+                ('Co tombola v Tapkase neumí',
+                 '<ul><li>Čísla losů přiděluje jen jedno zařízení. Druhé zařízení losy prodá, ale čísla jim '
+                 'nepřidělí. Obrazovka tomboly to připomene.</li>'
+                 '<li>Tombola je uložená jen v tomto zařízení. Nesynchronizuje se a do spárovaného telefonu se '
+                 'nepřenáší. Je ale součástí zálohy dat.</li>'
+                 '<li>Je to pomůcka pro papírové losy na místě. Tapkasa losy neprodává online, lístky netiskne, '
+                 'není pořadatelem tomboly ani provozovatelem loterie a nic nevyplácí. Losuje se o ceny, které '
+                 'pořadatel na místě předá.</li>'
+                 '<li>Pravidla pro tomboly se liší podle země i obce. Za případné ohlášení nebo povolení odpovídá '
+                 'pořadatel.</li></ul>'),
+            ],
+            faq=[
+                ('Od které verze Tapkasa tombolu umí?',
+                 '%AVAIL% Ve výchozím stavu je vypnutá a zapíná se v Menu.'),
+                ('Je losování spravedlivé?',
+                 'Tapkasa losuje kryptografickým generátorem náhodných čísel v zařízení, bez zvýhodnění některých '
+                 'čísel. Losuje se ze všech prodaných losů, které ještě nevyhrály ani nevypadly. Každý los vyhraje '
+                 'nejvýš jednou a los nepřítomného výherce se znovu nelosuje.'),
+                ('Co když se prodej losů musí vrátit?',
+                 'Když účtenku s losy vrátíte k úpravě nebo smažete, čísla z posledního prodeje se vrátí a použijí '
+                 'se znovu. Čísla ze staršího prodeje se zneplatní a z losování vypadnou.'),
+                ('Skončí tombola s uzavřením akce?',
+                 'Ne. Uzávěrka tombolu neukončí, čísla losů, ceny i výherci zůstanou. Až je hotovo, ťuknete na '
+                 'Ukončit tombolu. Tapkasa vypíše nevylosované nebo nepředané ceny a po potvrzení smaže tombolu '
+                 'i položku losu z menu. Účtenky a tržba zůstávají.'),
+                ('Potřebujeme na tombolu povolení?',
+                 'To Tapkasa neposuzuje. Pravidla pro tomboly se liší podle země i obce a za případné ohlášení nebo '
+                 'povolení odpovídá pořadatel. Ověřte si to včas u obce, kde akci pořádáte.'),
+            ],
+        ),
     ),
 )
