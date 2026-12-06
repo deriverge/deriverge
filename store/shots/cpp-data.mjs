@@ -166,3 +166,47 @@ export const PAGES = {
     ],
   },
 };
+
+// Jen pro web (deriverge.com/tapkasa, stránky o tombole): tombola v jazycích, které vlastní tombolovou stránku v App
+// Store nemají. Nejsou to vlastní produktové stránky: store/meta/cpp.mjs ani store/tool/asc-cpp.mjs je nečtou (berou
+// jen PAGES). Fotí se přes `node store/shots/cpp-shots.mjs --web`; na web jde jen první snímek (rf-draw) zmenšený na
+// 738x1600 jako tapkasa/shots/<jazyk>-tombola.webp (cs, de a en berou snímek ze stránek obchodu výše:
+// cs-tombola-ples, de-tombola, us-raffle). Měna jako u ostatních snímků jazyka na webu (store/shots/data.mjs).
+export const WEB_PAGES = {
+  'sk-tombola-web': {
+    lang: 'sk', cur: 'EUR', as: 'sk', event: 'Hasičský ples',
+    goods: [['Víno', 3], ['Pivo', 2.5], ['Kofola', 1.5], ['Chlebíček', 2], ['Zákusok', 2.5], ['Káva', 2]],
+    flow: raffle('Televízor; Elektro Horváth\nVíkend v Tatrách; Penzión Pod Lesom\n3x Poukážka na kávu; Kaviareň Pri Lipe\nKôš dobrôt; Pekáreň Kováč\nTorta; Cukráreň Janka\nDetský bicykel; Šport Baláž'),
+    shots: [{ layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Tombola na ples', 'žrebuje za vás', 'Cenu po cene, hlavnú cenu nakoniec'] }],
+  },
+  'pl-loteria-web': {
+    lang: 'pl', cur: 'PLN', as: 'pl', event: 'Festyn szkolny',
+    goods: [['Kiełbasa', 15], ['Piwo', 12], ['Lemoniada', 8], ['Ciasto', 10], ['Zapiekanka', 14], ['Kawa', 8]],
+    flow: raffle('Telewizor; Elektro Nowak\nWeekend w górach; Pensjonat Pod Lasem\n3x Bon na kawę; Kawiarnia Pod Lipą\nKosz smakołyków; Piekarnia Wiśniewski\nTort; Cukiernia Basia\nRower dziecięcy; Rowery Kowal'),
+    shots: [{ layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Loteria fantowa', 'na festyn i bal', 'Nagroda po nagrodzie, główna na koniec'] }],
+  },
+  'fr-tombola-web': {
+    lang: 'fr', cur: 'EUR', as: 'fr-FR', event: "Kermesse de l'école",
+    goods: [['Crêpe', 3], ['Gâteau', 2], ['Jus de pomme', 1.5], ['Hot-dog', 3.5], ['Bière', 3], ['Café', 1]],
+    flow: raffle("Téléviseur; Électroménager Martin\nWeek-end à la mer; Hôtel des Dunes\n3x Bon pour un café; Café de la Place\nPanier garni; Boulangerie Petit\nGâteau; Pâtisserie Lucie\nVélo enfant; Cycles Bernard"),
+    shots: [{ layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Tombola', 'pour la kermesse', 'Lot après lot, le gros lot à la fin'] }],
+  },
+  'it-lotteria-web': {
+    lang: 'it', cur: 'EUR', as: 'it', event: 'Sagra di paese',
+    goods: [['Porchetta', 5], ['Vino', 3], ['Birra', 4], ['Frittelle', 3], ['Bibita', 2], ['Caffè', 1]],
+    flow: raffle('Televisore; Elettronica Rossi\nWeekend al lago; Albergo Bellavista\n3x Buono caffè; Bar Centrale\nCesto gastronomico; Panificio Bianchi\nTorta; Pasticceria Giulia\nBici da bambino; Cicli Colombo'),
+    shots: [{ layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Lotteria', 'per feste e sagre', 'Premio dopo premio, il primo alla fine'] }],
+  },
+  'es-rifa-web': {
+    lang: 'es', cur: 'EUR', as: 'es-ES', event: 'Fiesta del colegio',
+    goods: [['Bocadillo', 4], ['Refresco', 1.5], ['Caña', 2], ['Tortilla', 2.5], ['Churros', 3], ['Café', 1.2]],
+    flow: raffle('Televisor; Electrodomésticos García\nFin de semana rural; Casa Rural El Roble\n3x Vale para café; Cafetería La Plaza\nCesta gourmet; Panadería Martín\nTarta; Pastelería Lucía\nBicicleta infantil; Bicis Romero'),
+    shots: [{ layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Rifa solidaria', 'para el colegio', 'Premio a premio, el principal al final'] }],
+  },
+  'pt-rifa-web': {
+    lang: 'pt', cur: 'EUR', as: 'pt-PT', event: 'Festa da escola',
+    goods: [['Bifana', 3.5], ['Sardinhas', 6], ['Caldo verde', 2.5], ['Imperial', 1.5], ['Sumo', 1.5], ['Café', 1]],
+    flow: raffle('Televisor; Eletrodomésticos Silva\nFim de semana no Douro; Quinta do Vale\n3x Vale de café; Café Central\nCabaz de produtos; Padaria Costa\nBolo; Pastelaria Rosa\nBicicleta de criança; Bicicletas Pereira'),
+    shots: [{ layout: 'single', a: 'rf-draw', tone: 'red', lines: ['Rifa para festas', 'e associações', 'Prémio a prémio, o principal no fim'] }],
+  },
+};

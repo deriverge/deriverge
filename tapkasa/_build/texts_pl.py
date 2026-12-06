@@ -209,7 +209,7 @@ T = dict(
                  'losuje zwycięzców nagroda po nagrodzie, pokazuje numer dużymi cyframi dla całej sali i pilnuje, '
                  'które nagrody ktoś już odebrał.',
             avail='%AVAIL%',
-            shot=('shot-tombola.png', 'Loteria fantowa w Tapkasie: sprzedane losy, nagrody i losowanie'),
+            shot=('%RAFFLE_SHOT%', 'Loteria fantowa w Tapkasie: sprzedane losy, nagrody i losowanie'),
             sections=[
                 ('Do czego służy loteria fantowa w Tapkasie',
                  '<p>Na festynie szkolnym, balu, imprezie OSP czy wieczorze charytatywnym loteria fantowa wygląda '

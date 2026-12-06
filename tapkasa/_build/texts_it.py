@@ -210,7 +210,7 @@ T = dict(
                  'estrae i vincitori premio per premio, mostra il numero in grande per tutta la sala e tiene traccia '
                  'dei premi già consegnati.',
             avail='%AVAIL%',
-            shot=('shot-tombola.png', 'La lotteria in Tapkasa: biglietti venduti, premi ed estrazione'),
+            shot=('%RAFFLE_SHOT%', 'La lotteria in Tapkasa: biglietti venduti, premi ed estrazione'),
             sections=[
                 ('A cosa serve la lotteria in Tapkasa',
                  "<p>Alla festa della scuola, alla sagra, in oratorio o a una serata di beneficenza la lotteria va "

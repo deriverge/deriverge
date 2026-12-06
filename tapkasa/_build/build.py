@@ -34,6 +34,10 @@ CODES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'it', 'es', 'pt']
 # made from the App Store set. Czech keeps its own three (the third shows the VAT breakdown of the Czech summary).
 SHOTS = {c: tuple(f'shots/{c}-{i}.webp' for i in (1, 2, 3)) for c in CODES if c != 'cs'}
 SHOTS['cs'] = ('shot-prodej.png', 'shot-fronta.png', 'shot-dph.png')
+# The raffle pages show the raffle draw in the page language and currency (738x1600 WebP like SHOTS, the first raffle
+# screenshot of that language: cs, de and en from the raffle custom product pages cs-tombola-ples, de-tombola and
+# us-raffle, the others from the web-only runs WEB_PAGES in store/shots/cpp-data.mjs). The texts write %RAFFLE_SHOT%.
+RAFFLE_SHOT = {c: f'shots/{c}-tombola.webp' for c in CODES}
 TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'raffle', 'eet', 'buvette', 'garage']  # every language has
 # stall, xmas, club and raffle; eet is Czech only, buvette French only, garage English only (single-language topics get
 # no hreflang and no language menu, see page() and update_sitemap())
@@ -139,6 +143,9 @@ for _c in CODES:
     if 'raffle' in LANGS[_c]['pages']:
         LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%AVAIL%',
                                             RAFFLE_AVAIL[_c][1 if RAFFLE_IN_STORES else 0])
+        LANGS[_c]['pages']['raffle'] = fill(LANGS[_c]['pages']['raffle'], '%RAFFLE_SHOT%', RAFFLE_SHOT[_c])
+        if not os.path.exists(os.path.join(TAP, RAFFLE_SHOT[_c])):
+            raise SystemExit(f'missing tapkasa/{RAFFLE_SHOT[_c]}')
 
 LANGS['fr'] = fr_spaces(LANGS['fr'])
 PRICE_LINE['fr'] = fr_spaces(PRICE_LINE['fr'])
@@ -402,7 +409,7 @@ def write(rel, text):
     if '—' in text or '–' in text:
         i = max(text.find('—'), text.find('–'))
         raise SystemExit(f'long dash in {rel}: ...{text[max(0, i - 60):i + 20]}...')
-    for bad in ('mojekafe', 'href="tel:', '%AVAIL%'):
+    for bad in ('mojekafe', 'href="tel:', '%AVAIL%', '%RAFFLE_SHOT%'):
         if bad in text:
             raise SystemExit(f'{bad} in {rel}')
     if rel in ('index.html', 'support.html', 'privacy.html', 'terms.html', 'get.html'):

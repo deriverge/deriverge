@@ -238,7 +238,7 @@ T = dict(
                  'Nummer, zieht die Gewinner Gewinn für Gewinn, zeigt die Nummer groß für den ganzen Saal und behält '
                  'im Blick, welche Gewinne schon abgeholt sind.',
             avail='%AVAIL%',
-            shot=('shot-tombola.png', 'Die Tombola in Tapkasa: verkaufte Lose, Gewinne und Ziehung'),
+            shot=('%RAFFLE_SHOT%', 'Die Tombola in Tapkasa: verkaufte Lose, Gewinne und Ziehung'),
             sections=[
                 ('Wofür die Tombola in Tapkasa da ist',
                  '<p>Beim Vereinsfest, Feuerwehrball, Schulfest oder Benefizabend läuft die Tombola immer gleich: '

@@ -217,7 +217,7 @@ T = dict(
                  "vendu, tire les gagnants lot après lot, affiche le numéro en grand pour toute la salle et suit les "
                  "lots déjà remis.",
             avail='%AVAIL%',
-            shot=('shot-tombola.png', "La tombola dans Tapkasa : billets vendus, lots et tirage"),
+            shot=('%RAFFLE_SHOT%', "La tombola dans Tapkasa : billets vendus, lots et tirage"),
             sections=[
                 ("À quoi sert la tombola dans Tapkasa",
                  "<p>À la kermesse de l'école, au bal des pompiers, à la fête de l'association ou lors d'une soirée "

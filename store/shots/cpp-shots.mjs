@@ -1,25 +1,30 @@
 // Snímky vlastních produktových stránek: nafotí skutečnou aplikaci (tapkasa/index.html) podle průběhu v cpp-data.mjs
 // a zasadí obrazovky do stejné grafiky jako výchozí snímky (frame.html).
 //   node store/shots/cpp-shots.mjs [--pages de-weihnachtsmarkt,us-bake-sale] [--step capture|compose] [--out <složka>]
+//        [--web] [--devices phone] [--sets iphone69]
+// --web: místo stránek App Store (PAGES) vezme WEB_PAGES z cpp-data.mjs, snímky jen pro web (tombola na stránkách
+// deriverge.com/tapkasa v jazycích bez vlastní stránky v obchodě). --devices / --sets: jen některá zařízení a plátna.
 // Výstup: <out>/cpp/<stránka>/raw/{phone,tablet}-<obrazovka>.png
 //         <out>/cpp/<stránka>/<locale>/{iphone69,ipad13}/NN-….png   a přehled <out>/cpp/index.html
 // Potřebuje playwright-core (PLAYWRIGHT_CORE=/cesta/k/playwright-core/index.mjs) a Google Chrome. Aplikaci nemění.
 import fs from 'node:fs';
 import path from 'node:path';
 import { APP_FILE, appText } from './data.mjs';
-import { PAGES } from './cpp-data.mjs';
+import { PAGES as STORE_PAGES, WEB_PAGES } from './cpp-data.mjs';
 import { SHOTS_DIR, AS_SETS, pngSize } from '../tool/shots-common.mjs';
 const { chromium } = await import(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
 const ROOT = path.join(opt('--out') || SHOTS_DIR, 'cpp');
 const only = (opt('--pages') || '').split(',').filter(Boolean), step = opt('--step') || 'all';
-const DEV = { phone: { width: 440, height: 956, dsf: 3 }, tablet: { width: 1032, height: 1376, dsf: 2 } };
+const PAGES = args.includes('--web') ? WEB_PAGES : STORE_PAGES;
+const pick = (all, list) => { const k = (list || '').split(',').filter(Boolean); return k.length ? Object.fromEntries(k.map((x) => [x, all[x]])) : all; };
+const DEV = pick({ phone: { width: 440, height: 956, dsf: 3 }, tablet: { width: 1032, height: 1376, dsf: 2 } }, opt('--devices'));
 // Vlastní stránka: iPhone 6,9" a iPad 13" (aplikace iPad podporuje, výchozí stránka má obě sady).
-const CANVAS = {
+const CANVAS = pick({
   iphone69: { ...AS_SETS.iphone69, dsf: 3, kind: 'phone' },
   ipad13: { ...AS_SETS.ipad13, dsf: 2, kind: 'tablet' },
-};
+}, opt('--sets'));
 const COLORS = ['cervena', 'oranzova', 'zluta', 'hneda', 'ruzova', 'zelena'];
 const APP = 'file://' + APP_FILE;
 // Angličtina s dolarem bere v aplikaci přednostně slova z EN_US (Register místo Till); jinak slovník jazyka.

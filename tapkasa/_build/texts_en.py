@@ -235,7 +235,7 @@ T = dict(
                  'the winners prize by prize, shows the number big enough for the whole hall and keeps track of '
                  'which prizes have been collected.',
             avail='%AVAIL%',
-            shot=('shot-tombola.png', 'The raffle screen in Tapkasa: tickets sold, prizes and the draw'),
+            shot=('%RAFFLE_SHOT%', 'The raffle screen in Tapkasa: tickets sold, prizes and the draw'),
             sections=[
                 ('What the raffle in Tapkasa is for',
                  '<p>At a school fair, a club dance, a gala or a fundraising night the raffle always goes the same '

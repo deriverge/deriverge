@@ -205,7 +205,7 @@ T = dict(
                  'sorteia os vencedores prémio a prémio, mostra o número em grande para toda a sala e acompanha os '
                  'prémios já entregues.',
             avail='%AVAIL%',
-            shot=('shot-tombola.png', 'A rifa na Tapkasa: bilhetes vendidos, prémios e sorteio'),
+            shot=('%RAFFLE_SHOT%', 'A rifa na Tapkasa: bilhetes vendidos, prémios e sorteio'),
             sections=[
                 ('Para que serve a rifa da Tapkasa',
                  '<p>Na festa da escola, no arraial, no jantar da coletividade ou numa gala solidária, a rifa '

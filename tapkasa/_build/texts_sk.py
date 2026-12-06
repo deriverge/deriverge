@@ -196,7 +196,7 @@ T = dict(
                  'číslo, vyžrebuje výhercov cenu po cene, ukáže číslo veľkým písmom pre celú sálu a postráži, ktoré '
                  'ceny si už niekto odniesol.',
             avail='%AVAIL%',
-            shot=('shot-tombola.png', 'Obrazovka tomboly v Tapkase: predané žreby, ceny a žrebovanie'),
+            shot=('%RAFFLE_SHOT%', 'Obrazovka tomboly v Tapkase: predané žreby, ceny a žrebovanie'),
             sections=[
                 ('Na čo je tombola v Tapkase',
                  '<p>Na plese, stužkovej, hasičskej zábave či benefícii prebieha tombola stále rovnako: darcovia '

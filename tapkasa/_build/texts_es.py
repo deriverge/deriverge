@@ -209,7 +209,7 @@ T = dict(
                  'vendida, sortea los ganadores premio a premio, muestra el número en grande para toda la sala '
                  'y controla qué premios ya se han entregado.',
             avail='%AVAIL%',
-            shot=('shot-tombola.png', 'La rifa en Tapkasa: papeletas vendidas, premios y sorteo'),
+            shot=('%RAFFLE_SHOT%', 'La rifa en Tapkasa: papeletas vendidas, premios y sorteo'),
             sections=[
                 ('Para qué sirve la rifa de Tapkasa',
                  '<p>En la fiesta del colegio, la verbena de la peña, la cena de la asociación o una gala benéfica, '
