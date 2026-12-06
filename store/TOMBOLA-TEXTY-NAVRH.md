@@ -104,7 +104,15 @@ Pět obrazovek na stránku ze skutečné aplikace: losování s výherním čís
 59 prodaných losů, 8 kusů cen, jednou „výherce tu není“, pět cen předaných. Výherní čísla jsou náhodná (losuje
 skutečná aplikace), při každém nafocení jiná.
 
-Kde snímky jsou a jak vznikly: viz zpráva k této větvi. Výchozí složka snímků je na disku T7, který při práci
+Nafoceno 6. 12. 2026 (snímky jsou jen v dočasné složce mimo repozitář, ne na T7). Sady pro iPhone 6,9" jsou
+v pořádku ve všech čtyřech jazycích. **Sada pro iPad 13" se nedá použít**: aplikace má na širokém displeji chybu
+rozložení, v seznamu cen se dárce zúží na pár písmen („Hig…“, „The…“) a prvky řádku se přeskládají, a velké
+číslo pro sál není přes celou obrazovku, jen úzký sloupec uprostřed. Je to chyba v `tapkasa/index.html` (CSS
+tomboly pro tablet), ne ve snímcích; před vydáním 1.4.0 ji opravit, jinak ji uvidí i uživatelé iPadů a tabletů.
+
+Snímky vznikly bez playwright-core (na tomto Macu není a nic se nestahovalo): přes náhradní ovladač nainstalovaného
+Google Chrome (DevTools protokol přes rouru, všechny síťové požadavky stránky blokované). Ovladač není součástí
+repozitáře. Výchozí složka snímků je na disku T7, který při práci
 nebyl připojený; snímky jsou proto mimo repozitář a pro nahrání je potřeba je nafotit znovu s připojeným T7
 (`node store/shots/cpp-shots.mjs --pages cs-tombola-ples,de-tombola,us-raffle,gb-tombola`).
 
