@@ -7,7 +7,7 @@ export default {
     locale: 'es-ES',
     name: 'Tapkasa: TPV para puestos',
     subtitle: 'Caja para mercadillos y ferias',
-    keywords: 'registradora,mercadillo,navideño,feria,fiestas,barra,caseta,cobrar,cambio,pedidos,vasos,depósito',
+    keywords: 'registradora,mercadillo,navideño,feria,fiestas,barra,caseta,cobrar,cambio,rifa,sorteo,papeleta',
   },
   play: {
     locale: 'es-ES',
@@ -17,6 +17,8 @@ export default {
   },
   promoXmas: '¿Mercadillo navideño, feria o barra del AMPA? Escriba el menú y cobre sin registro y sin internet. Depósito de vasos con un toque, pedidos numerados en un segundo móvil.',
   promoYear: '¿Mercadillo, feria o barra de fiestas? Escriba el menú y cobre sin registro y sin internet. Depósito de vasos con un toque, pedidos numerados en un segundo móvil.',
+  // Temporada de bailes (enero a marzo), solo con la versión 1.4.0 o posterior (rifa).
+  promoBall: '¿Baile o fiesta del AMPA con rifa? Venda las papeletas como un artículo: la app las numera y sortea los ganadores, el premio principal al final. Sin internet.',
   wn108: `• Depósitos: el depósito de un vaso o una taza es un artículo más y se devuelve con un toque. El resumen muestra por separado los depósitos cobrados y los devueltos.
 • Límite sin sorpresas: la versión gratuita avisa con tiempo antes del límite diario.
 • ¿Sin cobertura en el puesto? Puede terminar la cuenta abierta y recibe una sola vez una reserva de 10 pagos.`,
@@ -58,6 +60,15 @@ RESUMEN Y CIERRE
 • Resumen de ventas en PDF de cualquier periodo, con sus datos y, si procede, el desglose del IVA.
 • Varios eventos a la vez; el cierre guarda el evento en el archivo.
 • 9 idiomas y 33 monedas.
+
+RIFA
+• Las papeletas se venden como un artículo normal. La app las numera y, tras el pago, indica qué papeletas entregar.
+• Al final del evento sortea los ganadores premio a premio, el premio principal al final. ¿El ganador no está? Sortee de nuevo.
+• El número ganador se muestra en grande para toda la sala.
+• También premio al instante y comprobación de papeletas por número.
+• Marque la entrega de cada premio; comparta la lista de ganadores como texto o imprímala en PDF.
+• Gratis hasta 10 premios, sin límite con Tapkasa Pro o un pase de evento.
+• Tapkasa es una ayuda para rifas con papeletas de papel en persona: no vende papeletas por internet ni paga nada.
 
 SUS DATOS SON SUYOS
 • Todo se queda en el dispositivo. Sin cuentas, sin analítica, sin publicidad.
