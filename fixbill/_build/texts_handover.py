@@ -41,13 +41,22 @@
 #   ES  art. 6 Ley 38/1999 de Ordenación de la Edificación (boe.es).
 #   IT  art. 1665, 1667 Codice civile (brocardi.it, aggiornato al 31/10/2026).
 #   BR  art. 615, 616 Código Civil, Lei 10.406/2002 compilada (planalto.gov.br).
-# The English pages make no legal statements: nothing was verified for them.
+# The English and Dutch pages make no legal statements: nothing was verified for them.
+# Dutch (added 6 December 2026, tool pages only, texts_lang.NL): autocomplete hl=nl, gl=nl, measured by the
+# coordinator the same day: "opleverformulier" -> voorbeeld, bouw, huurwoning, woning, schilderwerk, woningborg,
+# hovenier; "opleverrapport" -> huurwoning, voorbeeld, elektrische installatie, nieuwbouw, zonnepanelen; "proces
+# verbaal van oplevering" -> voorbeeld, roz, huurwoning, bedrijfsruimte, pdf, nieuwbouw. The page is for a
+# tradesperson handing finished work to a client and says plainly that it is not a rental handover form. It names
+# no guarantee institution and says nothing about legal consequences of oplevering (hidden defects,
+# onderhoudstermijn, depot): no official source was read. The app has no oplevering vocabulary; words are the
+# usual trade terms (opleverpunten, opdrachtgever, opdrachtnemer).
 #
 # The Fixbill app does NOT make handover protocols. Each page has exactly one sentence about the app (`app_p`,
 # what it does today: quotes and invoices; quotes only in pt-BR, as on PT_ORCAMENTO), in the app box reused from
 # `base`. No FAQ answer mentions the app. `body` is trusted HTML; everything else is escaped. No long dashes.
 from texts_intent import CS, DE, EN, ES, FR, GB, IT, PL
 from texts_intent2 import CS_NABIDKA, PT_ORCAMENTO, SK_PONUKA
+from texts_lang import NL_APP
 
 
 def handover(*, base, t, ex, app_p, app_h2, faq, **page):
@@ -1217,5 +1226,123 @@ PT_ENTREGA = handover(
     ],
 )
 
+# ------------------------------------------------------------------------------------------------ Dutch
+
+NL_OPLEVER = handover(
+    id='nl-opleverformulier', lang='nl', html_lang='nl', path='nl/opleverformulier/',
+    phrase='opleverformulier, opleverformulier voorbeeld, opleverformulier bouw, opleverformulier schilderwerk',
+    title='Opleverformulier voor bouw en klussen: gratis invullen en tekenen',
+    desc='Gratis opleverformulier voor vakmensen: wat er is opgeleverd, opleverpunten met plaats en hersteltermijn, '
+         'overgedragen documenten en de handtekening van beide partijen op het scherm. Opslaan als PDF.',
+    h1='Opleverformulier: de oplevering van uw werk vastleggen',
+    lede='Leg vast wat u oplevert, of de opdrachtgever het werk accepteert, met of zonder opleverpunten, en wanneer '
+         'elk punt is hersteld. Beide partijen tekenen op uw telefoon of tablet, u slaat het formulier op als PDF. '
+         'Voor vakmensen die werk opleveren aan een klant, niet voor de oplevering van een huurwoning.',
+    jump='Opleverformulier invullen',
+    card='Opleverformulier', card_text='Oplevering van werk met opleverpunten, termijnen en twee handtekeningen. '
+                                       'Als PDF.',
+    base=NL_APP,
+    t=dict(
+        locale='nl-NL', currency='EUR', decComma=True,
+        g_s='Opdrachtnemer', g_b='Opdrachtgever', g_job='Oplevering', g_what='Wat wordt opgeleverd',
+        g_result='Resultaat van de oplevering', g_end='Opmerkingen en handtekeningen',
+        g_sig='Handtekeningen op het scherm',
+        s_name=('Bedrijfsnaam of naam', 'Schildersbedrijf Jansen'),
+        s_addr=('Adres', 'Straat en huisnummer\nPostcode en plaats'),
+        s_contact=('Telefoon of e-mail', 'naam@example.com'),
+        b_name=('Naam of bedrijf', 'Naam van de opdrachtgever'),
+        b_addr=('Adres', 'Straat en huisnummer\nPostcode en plaats'),
+        number=('Nummer', 'OP-2026-001'), date='Datum van oplevering',
+        job=('Opdracht of offerte', 'Bijvoorbeeld offerte 2026-118 van 3 november'),
+        site=('Adres van het werk', 'Straat en huisnummer\nPostcode en plaats'),
+        subject=('Opgeleverd werk', 'Welke werkzaamheden worden opgeleverd?'),
+        res_opts=[('ok', 'Opgeleverd, geen gebreken geconstateerd'),
+                  ('defects', 'Opgeleverd met de opleverpunten hieronder'),
+                  ('refused', 'Niet geaccepteerd')],
+        reason=('Reden', 'Bijvoorbeeld werk niet af, ernstig gebrek'),
+        defl=('Opleverpunten', 'Opleverpunten', 'Punt toevoegen', 'Opleverpunt', 'Plaats', 'Hersteld binnen'),
+        iteml=('Overgedragen documenten en zaken', 'Overgedragen documenten en zaken', 'Document of zaak toevoegen',
+               'Document of zaak', 'Aantal'),
+        notes=('Opmerkingen', 'Bijvoorbeeld meerwerk dat ter plaatse is afgesproken, punten waarover u het niet eens '
+                              'bent'),
+        signer=('Naam opdrachtgever', 'Voor- en achternaam'),
+        signer_c=('Naam opdrachtnemer', 'Voor- en achternaam'),
+        doc_title='Opleverformulier', no='Nr.', seller='Opdrachtnemer', buyer='Opdrachtgever',
+        result_h='Resultaat van de oplevering', nr='Nr.',
+        res_ok='De opdrachtgever heeft het werk gecontroleerd en accepteert het. Er zijn geen gebreken geconstateerd.',
+        res_defects='De opdrachtgever accepteert het werk met de opleverpunten hieronder.',
+        reserve='De opdrachtnemer herstelt elk punt binnen de genoemde termijn.',
+        res_refused='De opdrachtgever accepteert het werk niet.', reason_l='Reden:',
+        sign_contr='Datum, handtekening opdrachtnemer', sign_cust='Datum, handtekening opdrachtgever',
+        made='Gemaakt met Fixbill · deriverge.com/fixbill',
+        print='Printen of opslaan als PDF', reset='Opnieuw beginnen',
+        resetAsk='Alle ingevulde gegevens en handtekeningen wissen en het voorbeeld terugzetten?',
+        preview='Voorbeeld van het opleverformulier',
+        privacy='Uw gegevens blijven in de browser (bewaard voor uw volgende bezoek op dit apparaat). Handtekeningen '
+                'worden niet bewaard en verdwijnen als u de pagina opnieuw laadt. Een PDF slaat u op in het '
+                'printvenster met ‘Opslaan als PDF’.',
+        noscript='Voor dit formulier is JavaScript nodig. Wat er op een opleverformulier hoort, leest u hieronder.',
+        remove='Regel verwijderen', sig_clear='Wissen',
+        sig_hint='Teken met uw vinger of de muis in het vak. Zonder handtekening blijft er op de afdruk een lege lijn '
+                 'staan.',
+        pad_cust='Handtekening opdrachtgever', pad_contr='Handtekening opdrachtnemer'),
+    ex=dict(subject='Schilderwerk binnen volgens offerte: wanden en plafonds van woonkamer en hal gesausd, kozijnen '
+                    'en binnendeuren gelakt.',
+            defects=[['Verfdruppel op de plint', 'Woonkamer, bij de schuifpui', 'binnen 1 week'],
+                     ['Kale plek op het kozijn bijwerken', 'Hal, voordeur', 'binnen 1 week']],
+            items=[['Kleurcodes en restant verf', '1'], ['Reservesleutel teruggegeven', '1']]),
+    app_p='Dit opleverformulier vult u hier in de browser in. Met de app Fixbill maakt u offertes en facturen:',
+    app_h2='Offertes en facturen vanaf uw telefoon',
+    body='''
+<h2>Voor wie dit opleverformulier is</h2>
+<p>Dit formulier is voor vakmensen die klaar werk opleveren aan hun klant: een schilder, tegelzetter, installateur, hovenier of aannemer bij een verbouwing. Het is niet bedoeld voor de oplevering van een huurwoning of bedrijfsruimte aan het einde van de huur, en het is geen ROZ-model. Zoekt u een checklist voor een huurwoning, dan is dit niet het juiste formulier.</p>
+
+<h2>Wat er op een opleverformulier staat</h2>
+<ul>
+<li>opdrachtnemer en opdrachtgever, met adres,</li>
+<li>de opdracht of offerte waar het werk bij hoort, en het adres van het werk,</li>
+<li>de datum van oplevering,</li>
+<li>wat er precies wordt opgeleverd,</li>
+<li>het resultaat: opgeleverd zonder punten, opgeleverd met opleverpunten, of niet geaccepteerd en waarom,</li>
+<li>elk opleverpunt apart: wat, waar en binnen welke termijn het wordt hersteld,</li>
+<li>overgedragen documenten en zaken: handleidingen, garantiebewijzen, kleurcodes, sleutels,</li>
+<li>namen en handtekeningen van beide partijen.</li>
+</ul>
+<p>Het formulier legt vast wat u en de opdrachtgever bij de oplevering hebben vastgesteld en afgesproken. Het vervangt uw afspraken of contract niet en is geen juridisch advies.</p>
+
+<h2>Samen het werk doorlopen</h2>
+<p>Loop het werk samen met de opdrachtgever na, bij daglicht en ruimte voor ruimte, voordat u het laatste gereedschap meeneemt. Schrijf elk punt op terwijl u ervoor staat, zo precies dat wie terugkomt het kan vinden: niet ‘verf’, maar ‘verfdruppel op de plint, woonkamer, bij de schuifpui’. Zet bij elk punt een termijn.</p>
+<p>Zijn de punten hersteld, leg dat dan opnieuw vast: een nieuw formulier dat naar het nummer van dit formulier verwijst en door de opdrachtgever is getekend, sluit de klus af.</p>
+
+<h2>Van oplevering naar eindfactuur</h2>
+<p>Stuur de eindfactuur als het werk is opgeleverd en vermeld het nummer van het opleverformulier. Uren en materiaal op de dag zelf legt u vast met de <a href="/fixbill/nl/werkbon-maken/">werkbon</a>, een betaling met een <a href="/fixbill/nl/kwitantie-maken/">kwitantie</a>.</p>
+
+<h2>Veelgemaakte fouten</h2>
+<ul>
+<li>Opleverpunten mondeling bespreken en niets opschrijven.</li>
+<li>Opleverpunten zonder termijn.</li>
+<li>Vage punten zoals ‘bijwerken’ die later niemand kan controleren.</li>
+<li>Sleutels en garantiebewijzen overdragen zonder het te noteren.</li>
+</ul>
+''',
+    fine='Dit formulier legt vast wat de partijen bij de oplevering hebben afgesproken. Het is een algemeen '
+         'hulpmiddel, geen juridisch advies, en zegt niets over de juridische gevolgen van de oplevering. Stand van '
+         'zaken: december 2026.',
+    faq=[
+        ('Wat zijn opleverpunten?',
+         'Opleverpunten zijn kleine gebreken of onafgemaakte details die bij de oplevering worden gevonden: een '
+         'verfdruppel, een losse deurkruk, een ontbrekende kitnaad. Op het formulier staat elk punt met de plaats en '
+         'een termijn voor herstel.'),
+        ('Is dit een opleverformulier voor een huurwoning?',
+         'Nee. Dit formulier is voor de oplevering van werk door een vakman aan een opdrachtgever. Voor de oplevering '
+         'van een huurwoning of bedrijfsruimte aan het einde van de huur is een ander formulier nodig.'),
+        ('Kan de opdrachtgever op mijn telefoon tekenen?',
+         'Ja. De opdrachtgever tekent met een vinger in het vak en de handtekening staat in de PDF. Ze wordt nergens '
+         'bewaard: laadt u de pagina opnieuw, dan is ze weg. Sla de PDF dus eerst op.'),
+        ('Is het echt gratis?',
+         'Ja. Zonder account en zonder limiet, en wat u invult en tekent, verlaat uw browser niet.'),
+    ],
+)
+
 HANDOVER_PAGES = [EN_COMPLETION, GB_SNAG, CS_PREDANI, SK_PREBERACI, DE_ABNAHME, FR_RECEPTION, ES_RECEPCION,
-                  IT_FINE_LAVORI, PL_ODBIOR, PT_ENTREGA]
+                  IT_FINE_LAVORI, PL_ODBIOR, PT_ENTREGA, NL_OPLEVER]

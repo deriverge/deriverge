@@ -207,11 +207,38 @@ test('language index pages link the new pages of their language', () => {
   }
 });
 
+const NL_PAGES = ['nl/pakbon-maken/', 'nl/kwitantie-maken/', 'nl/ubl-factuur-viewer/', 'nl/werkbon-maken/',
+  'nl/opleverformulier/'];
+
+test('Dutch work report and handover pages: wording', () => {
+  const TEXTS_R = fs.readFileSync(path.join(here, 'texts_report.py'), 'utf8');
+  const REPORT_IN_APP = /^REPORT_IN_APP = True/m.test(TEXTS_R);
+  for (const p of ['nl/werkbon-maken/', 'nl/opleverformulier/']) {
+    const h = read(p);
+    const text = visible(h);
+    assert.ok(!/[–—]/.test(h), 'long dash ' + p);
+    assert.doesNotMatch(text, /woningborg|onderhoudstermijn|verborgen gebrek|depot|5 ?%/i, 'legal or guarantee topic on ' + p);
+    assert.ok(!/\+\d{2,3}[\s\d]{6,}/.test(text), 'phone number');
+    for (const m of h.matchAll(/mailto:([^"]+)/g)) assert.equal(m[1], 'info@deriverge.com');
+    const appP = unesc(/<section class="app-box" id="app">[\s\S]*?<p>([\s\S]*?)<\/p>/.exec(h)[1]);
+    const afterApp = appP.slice(appP.indexOf('Fixbill'));
+    if (p === 'nl/werkbon-maken/') assert.equal(/werkbon/i.test(afterApp), REPORT_IN_APP, 'app sentence vs REPORT_IN_APP: ' + appP);
+    else assert.doesNotMatch(afterApp, /oplever/i, 'the app does not make handover forms');
+    const prose = /<article class="prose">[\s\S]*?<\/article>/.exec(h)[0] + /<section class="faq">[\s\S]*?<\/section>/.exec(h)[0];
+    assert.ok(!/Fixbill/.test(visible(prose)), 'the explanation or FAQ mentions the app');
+    assert.match(h, /"@type": "FAQPage"/);
+  }
+  // the handover page says plainly that it is not a rental handover form
+  const op = visible(read('nl/opleverformulier/'));
+  assert.match(op, /niet voor de oplevering van een huurwoning/);
+  assert.match(op, /niet bedoeld voor de oplevering van een huurwoning of bedrijfsruimte/);
+});
+
 test('Dutch: tool pages only, no language page, no menu entry, footer of every page links them', () => {
   assert.ok(!fs.existsSync(path.join(FIX, 'nl', 'index.html')), 'no Dutch language page');
   const en = fs.readFileSync(path.join(FIX, 'index.html'), 'utf8');
   assert.doesNotMatch(/<details class="lang">[\s\S]*?<\/details>/.exec(en)[0], /Nederlands|\/fixbill\/nl\//);
-  for (const p of ['nl/pakbon-maken/', 'nl/kwitantie-maken/', 'nl/ubl-factuur-viewer/']) {
+  for (const p of NL_PAGES) {
     const h = read(p);
     assert.match(h, /<html lang="nl">/);
     assert.match(h, /<meta property="og:locale" content="nl_NL">/);
@@ -222,8 +249,18 @@ test('Dutch: tool pages only, no language page, no menu entry, footer of every p
   }
   // the Dutch pages are alternates of their siblings, both ways
   for (const [q, nl] of [['de/lieferschein-vorlage/', 'nl/pakbon-maken/'], ['payment-receipt-template/', 'nl/kwitantie-maken/'],
-    ['de/e-rechnung-viewer/', 'nl/ubl-factuur-viewer/'], ['fr/lecteur-factur-x/', 'nl/ubl-factuur-viewer/']]) {
+    ['de/e-rechnung-viewer/', 'nl/ubl-factuur-viewer/'], ['fr/lecteur-factur-x/', 'nl/ubl-factuur-viewer/'],
+    ['de/regiebericht-vorlage/', 'nl/werkbon-maken/'], ['work-order-template/', 'nl/werkbon-maken/'],
+    ['de/abnahmeprotokoll-vorlage/', 'nl/opleverformulier/'], ['en-gb/snag-list-template/', 'nl/opleverformulier/']]) {
     assert.ok(read(q).includes(`<link rel="alternate" hreflang="nl" href="https://deriverge.com/fixbill/${nl}">`), q);
+    assert.ok(read(nl).includes(`<link rel="alternate" hreflang="${q.startsWith('de/') ? 'de' : q.startsWith('en-gb/') ? 'en-GB' : q.startsWith('fr/') ? 'fr' : 'en'}" href="https://deriverge.com/fixbill/${q}">`), nl + ' -> ' + q);
+  }
+  // the Arbeitsbericht is outside the report set and stays without a Dutch alternate
+  assert.doesNotMatch(read('de/arbeitsbericht-vorlage/'), /hreflang="nl"/);
+  // every Dutch page links all other Dutch pages under related tools
+  for (const p of NL_PAGES) {
+    const rel = /<nav class="related"[\s\S]*?<\/nav>/.exec(read(p))[0];
+    for (const q of NL_PAGES) if (q !== p) assert.ok(rel.includes(`href="/fixbill/${q}"`), `${p} related misses ${q}`);
   }
 });
 
@@ -348,6 +385,7 @@ function run(page, code = GEN, edit) {
       const fs_ = fields.filter((f) => f.name === n);
       assert.ok(fs_.length, 'no field ' + n);
       if (fs_[0].type === 'radio') fs_.forEach((f) => { f.checked = f.value === v; });
+      else if (fs_[0].type === 'checkbox') fs_[0].checked = !!v;
       else fs_[0].value = v;
     } });
     fire();
@@ -454,6 +492,31 @@ test('Dutch receipt: amount, balance, words, method', () => {
   assert.ok(r.text.includes('Zegge: twaalfhonderdvierendertig euro en zesenvijftig cent'));
   assert.ok(r.text.includes('Pin of kaart') && r.text.includes('Ontvangen van') && r.text.includes('Ontvangen bedrag'));
   assert.ok(r.text.includes('4-12-2026'));
+});
+
+test('Dutch work report renders: title, hours, prices off, btw when on', () => {
+  const r = run('nl/werkbon-maken/', GEN, (f) => { f.set('date', '2026-12-04'); f.set('signer', 'Anna de Vries'); });
+  assert.equal(find(r.paper, (e) => e.className === 'd-title')[0].textContent, 'Werkbon');
+  assert.ok(r.text.includes('Ontstekingselektrode') && r.text.includes('1,5') && r.text.includes('Voorrijkosten'));
+  assert.ok(r.text.includes('4-12-2026') && r.text.includes('Anna de Vries'));
+  assert.ok(r.text.includes('Met zijn handtekening bevestigt de klant dat de bovenstaande werkzaamheden zijn uitgevoerd'));
+  assert.ok(!/€/.test(r.text), 'no prices while the switch is off');
+  const p = run('nl/werkbon-maken/', GEN, (f) => { f.set('prices', '1'); f.set('tax', '21'); });
+  const t = nb(p.text);
+  // 1,5 h × 62 + 24,90 + 12,40 + 35 = 165,30 net, 21 % btw 34,71, total 200,01
+  assert.ok(t.includes('€ 165,30') && t.includes('€ 34,71') && t.includes('€ 200,01'), t.slice(-400));
+});
+
+test('Dutch handover form renders: result, opleverpunten, items, both signatures', () => {
+  const r = run('nl/opleverformulier/');
+  assert.equal(find(r.paper, (e) => e.className === 'd-title')[0].textContent, 'Opleverformulier');
+  assert.ok(r.text.includes('De opdrachtgever accepteert het werk met de opleverpunten hieronder.'));
+  assert.ok(r.text.includes('Verfdruppel op de plint') && r.text.includes('Reservesleutel teruggegeven'));
+  assert.equal(find(r.paper, (e) => /d-sign/.test(e.className))[0].children.length, 2);
+  const ok = run('nl/opleverformulier/', GEN, (f) => f.set('result', 'ok'));
+  assert.ok(ok.text.includes('Er zijn geen gebreken geconstateerd.') && !ok.text.includes('Verfdruppel'));
+  const no = run('nl/opleverformulier/', GEN, (f) => { f.set('result', 'refused'); f.set('reason', 'Werk niet af'); });
+  assert.ok(no.text.includes('De opdrachtgever accepteert het werk niet.') && no.text.includes('Reden: Werk niet af'));
 });
 
 test('German receipt: tax contained in the amount', () => {

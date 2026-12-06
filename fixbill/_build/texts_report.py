@@ -8,7 +8,13 @@
 # § 35a Abs. 5 EStG (gesetze-im-internet.de), § 2604 and § 2605 občanského zákoníku (zakonyprolidi.cz),
 # art. 643 and 647 Kodeksu cywilnego (tekst jednolity Dz.U. 2026 poz. 795, api.sejm.gov.pl),
 # art. 34.9 Estatuto de los Trabajadores (boe.es), art. 39 VI and 40 Código de Defesa do Consumidor (planalto.gov.br).
-# The Slovak, French, Italian and English pages make no legal statements: nothing was verified for them.
+# The Slovak, French, Italian, English and Dutch pages make no legal statements: nothing was verified for them.
+# Dutch (added 6 December 2026, tool pages only, texts_lang.NL): autocomplete hl=nl, gl=nl, measured by the
+# coordinator the same day: "werkbon maken" -> in excel, gratis, in word, digitale werkbon maken, zelf werkbon
+# maken; "werkbon voorbeeld" -> excel, word, pdf, gratis, bouw, installatietechniek, garage; "werkbon template" ->
+# excel, word; "werkbon app" -> gratis, zzp, bouw, digitale werkbon app. Vocabulary from the app (l10n/doc/nl.json
+# report, workDate, workDone, reportConfirm, contractor, reportCustomer; l10n/app/nl.json line_labour,
+# line_material, line_travel, work_done_hint, sp_callout).
 #
 # The Fixbill app does not make job reports yet. Each page has exactly one sentence that names the app next to
 # the report (`in_app`: today's wording, wording once the app has it); REPORT_IN_APP switches all of them.
@@ -16,6 +22,7 @@
 # escaped. No long dashes anywhere.
 from texts_intent import CS, DE, EN, ES, FR, GB, IT, PL
 from texts_intent2 import CS_NABIDKA, PT_ORCAMENTO, SK_PONUKA
+from texts_lang import NL_APP
 
 REPORT_IN_APP = False  # True once the app can create job reports: switches the one app sentence on every page
 
@@ -1204,5 +1211,115 @@ PT_OS = report(
     ],
 )
 
+# ------------------------------------------------------------------------------------------------ Dutch
+
+NL_WERKBON = report(
+    id='nl-werkbon', lang='nl', html_lang='nl', path='nl/werkbon-maken/',
+    phrase='werkbon maken, werkbon maken gratis, werkbon voorbeeld, digitale werkbon maken',
+    title='Werkbon maken gratis: online invullen, laten tekenen, als PDF',
+    desc='Maak gratis een werkbon in uw browser: uren, materiaal en reiskosten invullen, de klant laten tekenen op '
+         'het scherm en opslaan als PDF. Prijzen alleen als u dat wilt. Zonder account, zonder Excel of Word.',
+    h1='Werkbon maken: invullen, laten tekenen en als PDF opslaan',
+    lede='Noteer wat u hebt gedaan, hoeveel uur het kostte en welk materiaal u hebt gebruikt. De klant tekent direct '
+         'op uw telefoon of tablet en u slaat de werkbon op als PDF. Prijzen tonen is een keuze. Uw gegevens blijven '
+         'op uw apparaat.',
+    jump='Werkbon invullen',
+    card='Werkbon maken', card_text='Uren, materiaal en reiskosten met handtekening van de klant. Als PDF.',
+    base=NL_APP, tax=[('none', 'Zonder btw', '', ''), ('21', '21% btw', '', ''), ('9', '9% btw', '', '')],
+    t=dict(
+        locale='nl-NL', currency='EUR', decComma=True,
+        g_s='Uw bedrijf', g_b='Klant', g_job='Werkbon', g_work='Uitgevoerde werkzaamheden', g_prices='Prijzen',
+        g_tax='Btw', g_end='Akkoord klant', g_sig='Handtekeningen op het scherm',
+        s_name=('Bedrijfsnaam of naam', 'Installatiebedrijf Jansen'),
+        s_addr=('Adres', 'Straat en huisnummer\nPostcode en plaats'),
+        s_contact=('Telefoon of e-mail', 'naam@example.com'),
+        b_name=('Naam of bedrijf', 'Naam van de klant'), b_addr=('Adres', 'Straat en huisnummer\nPostcode en plaats'),
+        number=('Werkbonnummer', 'WB-2026-001'), date='Datum uitvoering',
+        job=('Opdracht of referentie', 'Bijvoorbeeld offerte 2026-118, storing cv-ketel'),
+        site=('Werkadres (als het afwijkt)', 'Straat en huisnummer\nPostcode en plaats'),
+        work=('Omschrijving van de werkzaamheden', 'Wat is gedaan, bevindingen, adviezen'),
+        lab=('Arbeid', 'Arbeid', 'Medewerker toevoegen', 'Naam', 'Uren', 'Uurtarief'),
+        mat=('Materiaal', 'Materiaal', 'Materiaal toevoegen', 'Materiaal', 'Aantal', 'Eenheid', 'Prijs per eenheid'),
+        trav=('Reiskosten', 'Reiskosten', 'Rit toevoegen', 'Rit', 'Aantal', 'Eenheid', 'Prijs'),
+        prices='Prijzen tonen (anders zonder prijzen en totalen)', tax='Btw',
+        notes=('Opmerkingen', 'Bijvoorbeeld vervolgafspraak, onderdelen besteld, advies aan de klant'),
+        confirm=('Tekst boven de handtekeningen',
+                 'Met zijn handtekening bevestigt de klant dat de bovenstaande werkzaamheden zijn uitgevoerd en de '
+                 'materialen zijn geleverd.'),
+        signer=('Naam van de klant', 'Voor- en achternaam'),
+        doc_title='Werkbon', no='Nr.', seller='Uitvoerder', buyer='Klant', amount='Bedrag',
+        hours_total='Totaal uren', net='Totaal excl. btw', taxname='Btw', total='Totaal',
+        sign_contr='Datum, handtekening uitvoerder', sign_cust='Datum, akkoord klant',
+        made='Gemaakt met Fixbill · deriverge.com/fixbill',
+        print='Printen of opslaan als PDF', reset='Opnieuw beginnen',
+        resetAsk='Alle ingevulde gegevens en handtekeningen wissen en het voorbeeld terugzetten?',
+        preview='Voorbeeld van de werkbon',
+        privacy='Uw gegevens blijven in de browser (bewaard voor uw volgende bezoek op dit apparaat). Handtekeningen '
+                'worden niet bewaard en verdwijnen als u de pagina opnieuw laadt. Een PDF slaat u op in het '
+                'printvenster met ‘Opslaan als PDF’.',
+        noscript='Voor dit formulier is JavaScript nodig. Wat er op een werkbon hoort, leest u hieronder.',
+        remove='Regel verwijderen', sig_clear='Wissen',
+        sig_hint='Teken met uw vinger of de muis in het vak. Zonder handtekening blijft er op de afdruk een lege lijn '
+                 'staan.',
+        pad_cust='Handtekening klant', pad_contr='Handtekening uitvoerder'),
+    ex=dict(work='Jaarlijks onderhoud cv-ketel: brander en warmtewisselaar gereinigd, ontstekingselektrode '
+                 'vervangen, rookgasmeting uitgevoerd, installatie gecontroleerd op lekkage.\nKetel werkt zonder '
+                 'storing.',
+            labour=[['Monteur', '1,5', '62']],
+            material=[['Ontstekingselektrode', '1', 'st.', '24,90'], ['Pakkingset', '1', 'set', '12,40']],
+            travel=[['Voorrijkosten', '1', 'vast', '35']]),
+    in_app=('Deze werkbon vult u hier in de browser in. Met de app Fixbill maakt u offertes en facturen:',
+            'Werkbonnen maakt u nu ook in de app Fixbill, naast offertes en facturen:'),
+    app_h2='Offertes en facturen vanaf uw telefoon',
+    body='''
+<h2>Wat er op een werkbon staat</h2>
+<ul>
+<li>uw bedrijf en de klant, met adres, en het werkadres als dat ergens anders is,</li>
+<li>de datum en een werkbonnummer waar u op de factuur naar kunt verwijzen,</li>
+<li>de opdracht of aanleiding, bijvoorbeeld ‘storing cv-ketel’ of ‘jaarlijks onderhoud’,</li>
+<li>de uitgevoerde werkzaamheden in gewone zinnen, met meetwaarden of bevindingen als die er zijn,</li>
+<li>de gewerkte uren per persoon,</li>
+<li>materiaal en onderdelen met aantal en eenheid,</li>
+<li>reiskosten of voorrijkosten, als u die rekent,</li>
+<li>opmerkingen voor de klant, zoals een advies of een vervolgafspraak,</li>
+<li>de naam en handtekening van de klant, en uw eigen handtekening.</li>
+</ul>
+<p>Prijzen hoeven niet op de werkbon. Veel vakmensen laten alleen uren en materiaal aftekenen en zetten de prijzen op de factuur. In dit formulier staan prijzen daarom uit, tot u ze aanzet.</p>
+
+<h2>Werkbon, offerte en factuur</h2>
+<p>De offerte zegt vooraf wat de klus kost. De werkbon legt vast wat er op de dag echt is gedaan. De factuur vraagt om betaling. Zet het werkbonnummer op de factuur, dan ziet de klant waar elke regel vandaan komt. Klopt de werkbon met de offerte, dan is de factuur eenvoudig. Komt er werk bij, dan laat de getekende werkbon zien dat de klant de extra uren of onderdelen heeft gezien.</p>
+
+<h2>Laat tekenen voordat u weggaat</h2>
+<p>Het beste moment voor een handtekening is direct na het werk, met de klant naast het resultaat. In dit formulier tekent de klant op het scherm met een vinger of de muis, en de handtekening staat in de PDF. Tekent er niemand, dan blijft op de afdruk een lege lijn voor een handtekening op papier. Stuur de klant dezelfde dag een kopie.</p>
+
+<h2>Werkbon in Excel of Word?</h2>
+<p>Een werkbon in Excel of Word moet u op de klus nog invullen, printen of mailen. Hier vult u hem in op uw telefoon, de klant tekent op het scherm en u hebt meteen een PDF. Wilt u toch een papieren werkbon, verwijder dan de voorbeeldregels en print het lege formulier.</p>
+
+<h2>Veelgemaakte fouten</h2>
+<ul>
+<li>‘Reparatie uitgevoerd, 3 uur’: te vaag om te controleren. Schrijf op wat u hebt gerepareerd en waar.</li>
+<li>De werkbon pas op kantoor invullen, als de klant er niet meer bij is.</li>
+<li>Onderdelen uit de bus vergeten.</li>
+<li>Een handtekening zonder leesbare naam.</li>
+</ul>
+<p>Levert u goederen zonder werk, gebruik dan de <a href="/fixbill/nl/pakbon-maken/">pakbon</a>. Is de klus helemaal klaar, leg de oplevering dan vast met het <a href="/fixbill/nl/opleverformulier/">opleverformulier</a>.</p>
+''',
+    fine='Dit formulier is een algemeen hulpmiddel en geen juridisch of fiscaal advies. Stand van zaken: december '
+         '2026.',
+    faq=[
+        ('Moeten er prijzen op een werkbon?',
+         'Nee, dat hoeft niet. Vaak tekent de klant alleen voor uren en materiaal en komen de prijzen op de factuur. '
+         'Wilt u dat de klant meteen ziet wat het ongeveer kost, zet de prijzen dan aan in het formulier.'),
+        ('Is een getekende werkbon hetzelfde als een factuur?',
+         'Nee. De werkbon legt het werk en het akkoord van de klant vast, de factuur is de rekening. Zet het '
+         'werkbonnummer op de factuur, dan horen ze bij elkaar.'),
+        ('Kan ik een lege werkbon printen?',
+         'Ja. Verwijder de voorbeeldregels met het × en laat de velden leeg. Op de afdruk staan dan lege regels en '
+         'een lege lijn voor de handtekening.'),
+        ('Is het echt gratis?',
+         'Ja. Zonder account en zonder limiet, en wat u invult en tekent, verlaat uw browser niet.'),
+    ],
+)
+
 REPORT_PAGES = [EN_WO, GB_JOB, CS_VYKAZ, SK_VYKAZ, DE_REGIE, DE_ARBEIT, FR_BON, ES_PARTE, IT_RAPPORTINO, PL_PROTOKOL,
-                PT_OS]
+                PT_OS, NL_WERKBON]
