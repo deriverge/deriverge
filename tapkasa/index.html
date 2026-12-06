@@ -15394,7 +15394,9 @@
              bizBlock() + eetVydejBlock() + appBlock() + acctBlock() + renderBackupBlock();
     }
 
-    var h = proSection() +
+    // Rozběhnutá tombola je v Menu hned nahoře (při losování a kontrole losů
+    // se otevírá pořád dokola); vypnutá se nabízí až pod položkami.
+    var h = proSection() + (state.raffle ? rfMenuBlock() : "") +
          '<div class="sec"><h2>' + esc(T("eventHead")) + "</h2></div>" +
          '<div class="field"><input class="inp" id="evName" maxlength="60" value="' + esc(state.event) + '" placeholder="' + esc(T("eventPlaceholder")) + '" aria-label="' + esc(T("eventHead")) + '" enterkeyhint="done"></div>' +
          '<div class="acts" style="padding-top:0"><button class="act" data-evsheet="1">' +
@@ -15432,7 +15434,7 @@
            '<button class="act" data-adddep="1">' + esc(T("addDeposit")) + "</button>" +
            '<button class="act" data-xmas="1">' + esc(T("xmasMenu")) + "</button>" +
            '<button class="act danger" data-reset="1">' + esc(T("resetMenu")) + "</button></div>" +
-           '<p class="hint">' + esc(T("pricesHint")) + " " + esc(T("negHint")) + "</p>" + rfMenuBlock() +
+           '<p class="hint">' + esc(T("pricesHint")) + " " + esc(T("negHint")) + "</p>" + (state.raffle ? "" : rfMenuBlock()) +
            (state.pair ? "" : queueBlock()) + bizBlock() + eetBlock() + qrBlock() + tipsBlock() + rndBlock() + roleBlock(true) + appBlock() + acctBlock() + renderBackupBlock();
   }
 
