@@ -97,7 +97,8 @@ def app_pages():
     tapkasa = {}
     for c, T in tk.LANGS.items():
         pages = T['pages']
-        more = [('/tapkasa/' + pages[k]['path'], pages[k]['card']) for k in ('xmas', 'club', 'fair') if k in pages]
+        more = [('/tapkasa/' + pages[k]['path'], pages[k]['card']) for k in ('xmas', 'club', 'fair', 'eet')
+                if k in pages]
         tapkasa[c] = ('/tapkasa/' + pages['stall']['path'], more)
     return {'fixbill': fixbill, 'tapkasa': tapkasa}
 
