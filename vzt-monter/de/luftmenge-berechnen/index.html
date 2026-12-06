@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luftmenge berechnen: Rohr, Kanal, Formel | VZT Montér</title>
+<meta name="description" content="Luftmenge, Luftgeschwindigkeit und Durchmesser im Lüftungsrohr online berechnen. Formel Q = v · A · 3600, Tabelle der Querschnitte für Ø80 bis Ø1250 und Beispiele.">
+<link rel="canonical" href="https://deriverge.com/vzt-monter/de/luftmenge-berechnen/">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VZT Montér">
+<meta property="og:title" content="Luftmenge berechnen: Rohr, Kanal, Formel | VZT Montér">
+<meta property="og:description" content="Luftmenge, Luftgeschwindigkeit und Durchmesser im Lüftungsrohr online berechnen. Formel Q = v · A · 3600, Tabelle der Querschnitte für Ø80 bis Ø1250 und Beispiele.">
+<meta property="og:url" content="https://deriverge.com/vzt-monter/de/luftmenge-berechnen/">
+<meta property="og:image" content="https://deriverge.com/vzt-monter/img/og-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../vzt.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "VZT Montér",
+        "item": "https://deriverge.com/vzt-monter/de/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Luftmenge berechnen",
+        "item": "https://deriverge.com/vzt-monter/de/luftmenge-berechnen/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "de",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie berechne ich die Luftmenge im Rohr?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Luftmenge = Geschwindigkeit × Querschnitt × 3600. Für Ø315 bei 5 m/s: 0,0779 m² × 5 m/s × 3600 = 1403 m³/h."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie lautet die Formel für die Luftgeschwindigkeit im Kanal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v = Q / (3600 · A). Q in m³/h, A in m², v in m/s. Beim Rechteckkanal ist A = a · b, beim Rundrohr A = π · d² / 4."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie rechne ich m³/h in l/s oder m³/s um?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 l/s = 3,6 m³/h, also m³/h durch 3,6 teilen für l/s. 1 m³/s = 3600 m³/h."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welcher Durchmesser für 500 m³/h?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Das hängt von der Geschwindigkeit ab, die Sie zulassen. Bei 3 m/s ergibt sich rechnerisch 243 mm, bei 4 m/s 210 mm. Der Rechner oben zeigt dazu die nächsten Spiro-Maße mit ihrer tatsächlichen Geschwindigkeit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welche Luftgeschwindigkeit ist richtig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Das legt die Planung fest, unter anderem nach Geräusch und Druckverlust. Dieser Rechner gibt keine Grenzwerte vor, er rechnet nur die Geometrie."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Rechnet die App das auch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, kostenlos: Volumenstrom, Geschwindigkeit und Durchmesser in jede Richtung, mit dem nächsten Spiro-Maß. Dazu rund auf eckig und die Raumluftmenge. Trassen mit Druckverlust und Ventilator gibt es mit PRO."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="true"><path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg></span><span><b>VZT Montér</b><small>Lüftungsrechner für Monteure</small></span></a>
+    
+  </header>
+
+  <main>
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">VZT Montér</a> <span aria-hidden="true">›</span> <span aria-current="page">Luftmenge berechnen</span></nav>
+  <h1 class="calc-h1">Luftmenge und Luftgeschwindigkeit im Rohr berechnen</h1>
+  <p class="lede">Luftmenge aus Geschwindigkeit und Durchmesser, Geschwindigkeit aus der Luftmenge oder der nötige Durchmesser. Darunter Formel, Querschnittstabelle und Beispiele.</p>
+  <form class="calc" id="luftmengenrechner" data-calc="flow" novalidate>
+      <h3>Luftmenge, Geschwindigkeit oder Durchmesser im Rundrohr</h3>
+      <p class="intro">Zwei Werte eingeben, der dritte wird berechnet. Für Wickelfalzrohr und jedes andere Rundrohr.</p>
+      <div class="calc-body">
+        <div class="fields">
+          <div class="field wide"><span class="lbl" id="luftmengenrechner-mode">Was berechnen</span>
+            <div class="seg" role="radiogroup" aria-labelledby="luftmengenrechner-mode"><label><input type="radio" name="mode" value="Q" checked><span>Luftmenge</span></label><label><input type="radio" name="mode" value="v"><span>Geschwindigkeit</span></label><label><input type="radio" name="mode" value="D"><span>Durchmesser</span></label></div>
+          </div>
+          <div class="field" data-hide="Q" hidden><label for="luftmengenrechner-Q">Luftmenge Q (m³/h)</label><input id="luftmengenrechner-Q" name="Q" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+          <div class="field" data-hide="v"><label for="luftmengenrechner-v">Luftgeschwindigkeit v (m/s)</label><input id="luftmengenrechner-v" name="v" type="text" inputmode="decimal" autocomplete="off" value="5"></div>
+          <div class="field" data-hide="D"><label for="luftmengenrechner-D">Durchmesser D (mm)</label><input id="luftmengenrechner-D" name="D" type="text" inputmode="decimal" autocomplete="off" value="315"></div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Luftmenge Q</span><output data-out="Q">1403 m³/h</output></li>
+            <li><span>Geschwindigkeit v</span><output data-out="v">5,00 m/s</output></li>
+            <li><span>Durchmesser D</span><output data-out="D">315,0 mm</output></li>
+            <li><span>Querschnitt A</span><output data-out="S">0,0779 m²</output></li>
+            <li data-mode="D" hidden><span>Nächstes Spiro-Maß kleiner, mit v</span><output data-out="lo"></output></li>
+            <li data-mode="D" hidden><span>Nächstes Spiro-Maß größer, mit v</span><output data-out="hi"></output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>So wird gerechnet</summary><p><code>Q = v · A · 3600</code> mit <code>A = π · d² / 4</code> (d in m). Umgekehrt <code>v = Q / (3600 · A)</code> und <code>d = √(4 · Q / (π · v · 3600))</code>. Beim Durchmesser zeigt der Rechner die nächsten Maße der Spiro-Reihe 63 bis 1250 mm mit der Geschwindigkeit, die sich dort einstellt.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Ganze Trasse mit Abzweigen</b>Die App dimensioniert jede Teilstrecke, summiert den Druckverlust mit Formteilen und legt den Ventilator aus.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+  <form class="calc" id="kanalrechner" data-calc="velocity" novalidate>
+      <h3>Rechteckkanal: Luftgeschwindigkeit aus der Luftmenge</h3>
+      <p class="intro">Für den Rechteckkanal a × b oder zum Vergleich ein Rundrohr. Zusätzlich der Reibungsdruckverlust pro Meter.</p>
+      <div class="calc-body">
+        <div class="fields">
+          <div class="field"><label for="vel-Q">Volumenstrom Q (m³/h)</label><input id="vel-Q" name="Q" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+          <div class="field wide"><span class="lbl" id="vel-shape">Querschnitt</span>
+            <div class="seg" role="radiogroup" aria-labelledby="vel-shape">
+              <label><input type="radio" name="shape" value="round" checked><span>Rund</span></label>
+              <label><input type="radio" name="shape" value="rect"><span>Eckig a × b</span></label>
+            </div>
+          </div>
+          <div class="field" data-shape="round"><label for="vel-D">Durchmesser D (mm)</label><input id="vel-D" name="D" type="text" inputmode="numeric" autocomplete="off" value="315"></div>
+          <div class="field" data-shape="rect" hidden><label for="vel-a">Breite a (mm)</label><input id="vel-a" name="a" type="text" inputmode="numeric" autocomplete="off" value="400"></div>
+          <div class="field" data-shape="rect" hidden><label for="vel-b">Höhe b (mm)</label><input id="vel-b" name="b" type="text" inputmode="numeric" autocomplete="off" value="200"></div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Geschwindigkeit v</span><output data-out="v">3,56 m/s</output></li>
+            <li><span>Querschnitt S</span><output data-out="S">0,0779 m²</output></li>
+            <li><span>Reibungsdruckverlust</span><output data-out="dp">0,49 Pa/m</output></li>
+            <li data-shape="rect" hidden><span>Gleichwertiger Durchmesser</span><output data-out="De"></output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>So wird gerechnet</summary><p><code>v = Q / (3600 · S)</code>. Reibungsverlust nach Darcy-Weisbach mit der Rohrreibungszahl nach Swamee-Jain, Luftdichte 1,2 kg/m³, Viskosität 15,11 · 10⁻⁶ m²/s, Rauheit 0,09 mm für Wickelfalzrohr und 0,15 mm für verzinkten Rechteckkanal. Beim Rechteckkanal mit dem hydraulischen Durchmesser <code>2ab / (a + b)</code> und der tatsächlichen Geschwindigkeit.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Die ganze Trasse mit Formteilen</b>Die App dimensioniert die Teilstrecken mit Abzweigen, summiert den Druckverlust mit Formteilen, findet den ungünstigsten Strang und legt den Ventilator aus.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+
+  <section class="prose" aria-labelledby="formel">
+    <h2 id="formel">Formel: Luftmenge, Geschwindigkeit, Querschnitt</h2>
+    <ul class="formulas">
+      <li><code>Q = v · A · 3600</code> <span>Luftmenge in m³/h aus Geschwindigkeit v in m/s und Querschnitt A in m²</span></li>
+      <li><code>A = π · d² / 4</code> <span>Querschnitt des Rundrohrs, d in Metern (Ø200 = 0,2 m)</span></li>
+      <li><code>A = a · b</code> <span>Querschnitt des Rechteckkanals, a und b in Metern</span></li>
+      <li><code>v = Q / (3600 · A)</code> <span>Luftgeschwindigkeit aus der Luftmenge</span></li>
+      <li><code>d = √(4 · Q / (π · v · 3600))</code> <span>Durchmesser für eine gewünschte Geschwindigkeit</span></li>
+    </ul>
+    <p>Der Faktor 3600 rechnet Sekunden in Stunden um. Wer in Litern pro Sekunde rechnet: 1 l/s = 3,6 m³/h, und 1 m³/s = 3600 m³/h.</p>
+  </section>
+  <section class="prose" aria-labelledby="beispiel">
+    <h2 id="beispiel">Rechenbeispiele</h2>
+    <ol class="steps">
+      <li><b>Luftmenge aus der Geschwindigkeit:</b> Ø315, gemessen 5 m/s. Querschnitt <code>A = π · 0,315² / 4</code> = <span data-check="flow|Q,0,5,315|S|6|">0,077931</span> m², Luftmenge <code>Q = 5 · A · 3600</code> = <span data-check="flow|Q,0,5,315|Q|1|">1402,8</span> m³/h.</li>
+      <li><b>Geschwindigkeit aus der Luftmenge:</b> 1000 m³/h durch Ø250 ergeben <span data-check="flow|v,1000,0,250|v|2|">5,66</span> m/s.</li>
+      <li><b>Durchmesser aus der Luftmenge:</b> 500 m³/h, angesetzt 3 m/s: <code>d = √(4 · 500 / (π · 3 · 3600))</code> = <span data-check="flow|D,500,3,0|D|1|">242,8</span> mm. Das liegt zwischen Ø<span data-check="flow|D,500,3,0|lo|0|">224</span> mit <span data-check="flow|D,500,3,0|vLo|2|">3,52</span> m/s und Ø<span data-check="flow|D,500,3,0|hi|0|">250</span> mit <span data-check="flow|D,500,3,0|vHi|2|">2,83</span> m/s.</li>
+      <li><b>Rechteckkanal:</b> 400 × 200 mm hat 0,08 m². Bei 1000 m³/h ergibt das <span data-check="velocity|1000,rect,0,400,200|v|2|">3,47</span> m/s.</li>
+    </ol>
+  </section>
+  <section class="prose" aria-labelledby="tabelle">
+    <h2 id="tabelle">Tabelle: Querschnitt und Luftmenge für Ø80 bis Ø1250</h2>
+    <p>Querschnitt und Luftmenge für Maße aus der Spiro-Reihe, mit der die App rechnet (63 bis 1250 mm). Die Geschwindigkeiten in den Spalten sind Rechenschritte, keine Empfehlung: Welche Geschwindigkeit zulässig ist, legt die Planung fest.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Querschnitt und Luftmenge im Rundrohr (m³/h)</caption>
+      <thead><tr><th scope="col">Durchmesser (mm)</th><th scope="col">Querschnitt (m²)</th><th scope="col">bei 2 m/s</th><th scope="col">bei 3 m/s</th><th scope="col">bei 4 m/s</th><th scope="col">bei 5 m/s</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Ø80</th><td data-check="flow|Q,0,1,80|S|4|">0,0050</td><td data-check="flow|Q,0,2,80|Q|0|g">36</td><td data-check="flow|Q,0,3,80|Q|0|g">54</td><td data-check="flow|Q,0,4,80|Q|0|g">72</td><td data-check="flow|Q,0,5,80|Q|0|g">90</td></tr>
+      <tr><th scope="row">Ø100</th><td data-check="flow|Q,0,1,100|S|4|">0,0079</td><td data-check="flow|Q,0,2,100|Q|0|g">57</td><td data-check="flow|Q,0,3,100|Q|0|g">85</td><td data-check="flow|Q,0,4,100|Q|0|g">113</td><td data-check="flow|Q,0,5,100|Q|0|g">141</td></tr>
+      <tr><th scope="row">Ø125</th><td data-check="flow|Q,0,1,125|S|4|">0,0123</td><td data-check="flow|Q,0,2,125|Q|0|g">88</td><td data-check="flow|Q,0,3,125|Q|0|g">133</td><td data-check="flow|Q,0,4,125|Q|0|g">177</td><td data-check="flow|Q,0,5,125|Q|0|g">221</td></tr>
+      <tr><th scope="row">Ø160</th><td data-check="flow|Q,0,1,160|S|4|">0,0201</td><td data-check="flow|Q,0,2,160|Q|0|g">145</td><td data-check="flow|Q,0,3,160|Q|0|g">217</td><td data-check="flow|Q,0,4,160|Q|0|g">290</td><td data-check="flow|Q,0,5,160|Q|0|g">362</td></tr>
+      <tr><th scope="row">Ø200</th><td data-check="flow|Q,0,1,200|S|4|">0,0314</td><td data-check="flow|Q,0,2,200|Q|0|g">226</td><td data-check="flow|Q,0,3,200|Q|0|g">339</td><td data-check="flow|Q,0,4,200|Q|0|g">452</td><td data-check="flow|Q,0,5,200|Q|0|g">565</td></tr>
+      <tr><th scope="row">Ø250</th><td data-check="flow|Q,0,1,250|S|4|">0,0491</td><td data-check="flow|Q,0,2,250|Q|0|g">353</td><td data-check="flow|Q,0,3,250|Q|0|g">530</td><td data-check="flow|Q,0,4,250|Q|0|g">707</td><td data-check="flow|Q,0,5,250|Q|0|g">884</td></tr>
+      <tr><th scope="row">Ø315</th><td data-check="flow|Q,0,1,315|S|4|">0,0779</td><td data-check="flow|Q,0,2,315|Q|0|g">561</td><td data-check="flow|Q,0,3,315|Q|0|g">842</td><td data-check="flow|Q,0,4,315|Q|0|g">1.122</td><td data-check="flow|Q,0,5,315|Q|0|g">1.403</td></tr>
+      <tr><th scope="row">Ø400</th><td data-check="flow|Q,0,1,400|S|4|">0,1257</td><td data-check="flow|Q,0,2,400|Q|0|g">905</td><td data-check="flow|Q,0,3,400|Q|0|g">1.357</td><td data-check="flow|Q,0,4,400|Q|0|g">1.810</td><td data-check="flow|Q,0,5,400|Q|0|g">2.262</td></tr>
+      <tr><th scope="row">Ø500</th><td data-check="flow|Q,0,1,500|S|4|">0,1963</td><td data-check="flow|Q,0,2,500|Q|0|g">1.414</td><td data-check="flow|Q,0,3,500|Q|0|g">2.121</td><td data-check="flow|Q,0,4,500|Q|0|g">2.827</td><td data-check="flow|Q,0,5,500|Q|0|g">3.534</td></tr>
+      <tr><th scope="row">Ø630</th><td data-check="flow|Q,0,1,630|S|4|">0,3117</td><td data-check="flow|Q,0,2,630|Q|0|g">2.244</td><td data-check="flow|Q,0,3,630|Q|0|g">3.367</td><td data-check="flow|Q,0,4,630|Q|0|g">4.489</td><td data-check="flow|Q,0,5,630|Q|0|g">5.611</td></tr>
+      <tr><th scope="row">Ø800</th><td data-check="flow|Q,0,1,800|S|4|">0,5027</td><td data-check="flow|Q,0,2,800|Q|0|g">3.619</td><td data-check="flow|Q,0,3,800|Q|0|g">5.429</td><td data-check="flow|Q,0,4,800|Q|0|g">7.238</td><td data-check="flow|Q,0,5,800|Q|0|g">9.048</td></tr>
+      <tr><th scope="row">Ø1000</th><td data-check="flow|Q,0,1,1000|S|4|">0,7854</td><td data-check="flow|Q,0,2,1000|Q|0|g">5.655</td><td data-check="flow|Q,0,3,1000|Q|0|g">8.482</td><td data-check="flow|Q,0,4,1000|Q|0|g">11.310</td><td data-check="flow|Q,0,5,1000|Q|0|g">14.137</td></tr>
+      <tr><th scope="row">Ø1250</th><td data-check="flow|Q,0,1,1250|S|4|">1,2272</td><td data-check="flow|Q,0,2,1250|Q|0|g">8.836</td><td data-check="flow|Q,0,3,1250|Q|0|g">13.254</td><td data-check="flow|Q,0,4,1250|Q|0|g">17.671</td><td data-check="flow|Q,0,5,1250|Q|0|g">22.089</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="prose" aria-labelledby="faq-h">
+    <h2 id="faq-h">Häufige Fragen zur Luftmenge</h2>
+    <div class="faq">
+    <h3>Wie berechne ich die Luftmenge im Rohr?</h3>
+    <p>Luftmenge = Geschwindigkeit × Querschnitt × 3600. Für Ø315 bei 5 m/s: <span data-check="flow|Q,0,5,315|S|4|">0,0779</span> m² × 5 m/s × 3600 = <span data-check="flow|Q,0,5,315|Q|0|">1403</span> m³/h.</p>
+    <h3>Wie lautet die Formel für die Luftgeschwindigkeit im Kanal?</h3>
+    <p>v = Q / (3600 · A). Q in m³/h, A in m², v in m/s. Beim Rechteckkanal ist A = a · b, beim Rundrohr A = π · d² / 4.</p>
+    <h3>Wie rechne ich m³/h in l/s oder m³/s um?</h3>
+    <p>1 l/s = 3,6 m³/h, also m³/h durch 3,6 teilen für l/s. 1 m³/s = 3600 m³/h.</p>
+    <h3>Welcher Durchmesser für 500 m³/h?</h3>
+    <p>Das hängt von der Geschwindigkeit ab, die Sie zulassen. Bei 3 m/s ergibt sich rechnerisch <span data-check="flow|D,500,3,0|D|0|">243</span> mm, bei 4 m/s <span data-check="flow|D,500,4,0|D|0|">210</span> mm. Der Rechner oben zeigt dazu die nächsten Spiro-Maße mit ihrer tatsächlichen Geschwindigkeit.</p>
+    <h3>Welche Luftgeschwindigkeit ist richtig?</h3>
+    <p>Das legt die Planung fest, unter anderem nach Geräusch und Druckverlust. Dieser Rechner gibt keine Grenzwerte vor, er rechnet nur die Geometrie.</p>
+    <h3>Rechnet die App das auch?</h3>
+    <p>Ja, kostenlos: Volumenstrom, Geschwindigkeit und Durchmesser in jede Richtung, mit dem nächsten Spiro-Maß. Dazu rund auf eckig und die Raumluftmenge. Trassen mit Druckverlust und Ventilator gibt es mit PRO.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rel-h">
+    <h2 id="rel-h">Weitere Lüftungsrechner</h2>
+    <ul class="rel"><li><a href="../etage-berechnen/">Etage berechnen</a> <span>Passstück, Formel und Faktoren für 15° bis 60°</span></li><li><a href="../druckverlust-lueftungskanal/">Druckverlust Lüftungskanal</a> <span>Reibung in Pa pro Meter, Methode und Tabelle</span></li><li><a href="../gleichwertiger-durchmesser/">Gleichwertiger Durchmesser</a> <span>Rechteckkanal in Rundrohr, Formel und Tabelle</span></li><li><a href="../#etage-berechnen">Alle vier Rechner auf einer Seite</a> <span>mit Etage und Segmentbogen</span></li></ul>
+  </section>
+
+  <div class="cta">
+    <img class="appicon" src="../../icon-512.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Luftmenge und Trasse in der App</h2>
+    <p class="sub">VZT Montér rechnet Volumenstrom, Geschwindigkeit und Durchmesser kostenlos, offline und ohne Konto. Trasse, Druckverlust und Ventilator mit PRO als Einmalkauf.</p>
+    <div class="badges">
+        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../../badge-appstore.svg" alt="Laden im App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../../badge-googleplay-en.png" alt="Jetzt bei Google Play" width="184" height="71"></a>
+      </div>
+  </div>
+  </main>
+
+  <footer><a href="../../podpora.html#de">Hilfe</a> &middot; <a href="../../soukromi.html#de">Datenschutz</a> &middot; <a href="../">VZT Montér</a><br>Betreiber: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></footer>
+</div>
+<script>window.VZT_L10N = {"invalid": "Bitte positive Zahlen im Rechenbereich eingeben.", "offsetSuggest": "Bei {a}° würden sich die Bögen überlappen, das Passstück wird negativ. Mit demselben Versatz passt {s}°.", "offsetNone": "Bei {a}° würden sich die Bögen überlappen, und mit diesem Versatz passt kein Winkel der Reihe 15 bis 90°. Wählen Sie einen kürzeren Bogen oder einen größeren Versatz.", "elbowMake": "{full} ganze + 2 halbe", "elbowRadius": "Der Achsradius muss größer als der halbe Durchmesser sein, also mehr als {min} mm."};</script>
+<script src="../../vzt.js" defer></script>
+</body>
+</html>

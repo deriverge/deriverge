@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equivalent Duct Diameter Calculator | VZT Montér</title>
+<meta name="description" content="Free equivalent duct diameter calculator for rectangular duct: Huebscher formula, table for 200 to 1000 mm widths, nearest spiral size and a friction check. Metric.">
+<link rel="canonical" href="https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VZT Montér">
+<meta property="og:title" content="Equivalent Duct Diameter Calculator | VZT Montér">
+<meta property="og:description" content="Free equivalent duct diameter calculator for rectangular duct: Huebscher formula, table for 200 to 1000 mm widths, nearest spiral size and a friction check. Metric.">
+<meta property="og:url" content="https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/">
+<meta property="og:image" content="https://deriverge.com/vzt-monter/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../vzt.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "VZT Montér",
+        "item": "https://deriverge.com/vzt-monter/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Equivalent duct diameter",
+        "item": "https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the equivalent duct diameter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The diameter of a round duct that has the same friction loss per metre as an a × b rectangular duct carrying the same airflow."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the formula?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Huebscher: De = 1.30 · (a · b)^0.625 / (a + b)^0.25, with a and b in mm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why not use the same-area diameter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is too large for pressure loss. For 400 × 200 mm the same area gives 319 mm, the equivalent diameter only 305 mm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which round duct replaces 400 × 200?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mathematically 304.7 mm, so Ø300 (slightly more loss) or Ø315 (slightly less)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I go from round to rectangular?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the app, yes, for free: choose the aspect ratio and get the duct sizes with the same equivalent diameter. This web calculator only converts rectangular to round."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="true"><path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg></span><span><b>VZT Montér</b><small>HVAC ductwork calculator</small></span></a>
+    <nav class="langs" aria-label="Language"><a href="../../de/gleichwertiger-durchmesser/" lang="de" hreflang="de">Deutsch</a> <strong aria-current="page">English</strong></nav>
+  </header>
+
+  <main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">VZT Montér</a> <span aria-hidden="true">›</span> <span aria-current="page">Equivalent duct diameter</span></nav>
+  <h1 class="calc-h1">Equivalent duct diameter calculator: rectangular to round</h1>
+  <p class="lede">Which round duct has the same pressure loss as your rectangular duct at the same airflow? Calculator, the Huebscher formula and a table of common sizes, in millimetres.</p>
+  <form class="calc" id="equivalent-calculator" data-calc="rect" novalidate>
+      <h3>Equivalent duct diameter: rectangular to round</h3>
+      <p class="intro">Enter the duct width and height in mm. Result: the round duct with the same friction loss at the same airflow, and the nearest spiral sizes.</p>
+      <div class="calc-body">
+        <div class="fields">
+          <div class="field"><label for="rect-a">Width a (mm)</label><input id="rect-a" name="a" type="text" inputmode="numeric" autocomplete="off" value="400"></div>
+          <div class="field"><label for="rect-b">Height b (mm)</label><input id="rect-b" name="b" type="text" inputmode="numeric" autocomplete="off" value="200"></div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Equivalent diameter</span><output data-out="De">304.7 mm</output></li>
+            <li><span>Nearest spiral size</span><output data-out="spiro">Ø300 / Ø315 mm</output></li>
+            <li><span>Same-area diameter</span><output data-out="Darea">319.2 mm</output></li>
+            <li><span>Duct area</span><output data-out="S">0.0800 m²</output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>How it is calculated</summary><p>Huebscher equation: <code>D = 1.30 · (a · b)^0.625 / (a + b)^0.25</code>. The same-area diameter is only for comparison, pressure loss follows the equivalent diameter. Spiral sizes: 63 to 1250 mm, including 180, 224 and 280 mm.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Both ways, with the standard series</b>In the app you can also convert a diameter to duct sizes for a chosen aspect ratio, find the nearest EN 1505 size and compare a replacement cross-section.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+
+  <section class="prose" aria-labelledby="formula">
+    <h2 id="formula">Equivalent diameter formula (Huebscher)</h2>
+    <ul class="formulas">
+      <li><code>De = 1.30 · (a · b)^0.625 / (a + b)^0.25</code> <span>equivalent diameter by Huebscher, a and b in mm, result in mm</span></li>
+      <li><code>dA = 2 · √(a · b / π)</code> <span>same-area diameter, for comparison only</span></li>
+      <li><code>dh = 2 · a · b / (a + b)</code> <span>hydraulic diameter, used with the actual velocity in the duct</span></li>
+    </ul>
+    <p>The equivalent diameter answers one question: which round duct has the same pressure loss per metre as the rectangular duct when both carry the same airflow? It is smaller than the same-area diameter, because a rectangular duct has more wall per cross-section. The air in the round duct therefore moves a little faster.</p>
+    <p><b>Example 400 × 200 mm:</b> De = <span data-check="rect|400,200|De|1|">304.7</span> mm, between the spiral sizes Ø300 and Ø315. The same-area diameter would be <span data-check="rect|400,200|Darea|1|">319.2</span> mm.</p>
+    <p><b>Check with friction:</b> at 1440 m³/h the 400 × 200 mm duct runs at <span data-check="velocity|1440,rect,0,400,200|v|2|">5.00</span> m/s with <span data-check="velocity|1440,rect,0,400,200|dp|2|">1.18</span> Pa/m. A 304.7 mm round duct with the same airflow and the same 0.15 mm roughness runs at <span data-check="flow|v,1440,0,304.7|v|2|">5.49</span> m/s with <span data-check="friction|5.485613452843049,0.3047,0.15|dp|2|">1.19</span> Pa/m.</p>
+    <p>All sizes are metric (millimetres).</p>
+  </section>
+  <section class="prose" aria-labelledby="table">
+    <h2 id="table">Table: equivalent diameter of rectangular ducts</h2>
+    <p>Equivalent diameter in mm, rounded to whole millimetres. Rows: height b, columns: width a.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Equivalent duct diameter by Huebscher (mm)</caption>
+      <thead><tr><th scope="col">Height b (mm)</th><th scope="col">a = 200</th><th scope="col">a = 300</th><th scope="col">a = 400</th><th scope="col">a = 500</th><th scope="col">a = 600</th><th scope="col">a = 800</th><th scope="col">a = 1000</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">100</th><td data-check="rect|200,100|De|0|">152</td><td data-check="rect|300,100|De|0|">183</td><td data-check="rect|400,100|De|0|">207</td><td data-check="rect|500,100|De|0|">227</td><td data-check="rect|600,100|De|0|">245</td><td data-check="rect|800,100|De|0|">275</td><td data-check="rect|1000,100|De|0|">301</td></tr>
+      <tr><th scope="row">150</th><td data-check="rect|200,150|De|0|">189</td><td data-check="rect|300,150|De|0|">229</td><td data-check="rect|400,150|De|0|">260</td><td data-check="rect|500,150|De|0|">287</td><td data-check="rect|600,150|De|0|">310</td><td data-check="rect|800,150|De|0|">350</td><td data-check="rect|1000,150|De|0|">384</td></tr>
+      <tr><th scope="row">200</th><td data-check="rect|200,200|De|0|">219</td><td data-check="rect|300,200|De|0|">266</td><td data-check="rect|400,200|De|0|">305</td><td data-check="rect|500,200|De|0|">337</td><td data-check="rect|600,200|De|0|">365</td><td data-check="rect|800,200|De|0|">414</td><td data-check="rect|1000,200|De|0|">454</td></tr>
+      <tr><th scope="row">250</th><td></td><td data-check="rect|300,250|De|0|">299</td><td data-check="rect|400,250|De|0|">343</td><td data-check="rect|500,250|De|0|">381</td><td data-check="rect|600,250|De|0|">414</td><td data-check="rect|800,250|De|0|">470</td><td data-check="rect|1000,250|De|0|">517</td></tr>
+      <tr><th scope="row">300</th><td></td><td data-check="rect|300,300|De|0|">328</td><td data-check="rect|400,300|De|0|">378</td><td data-check="rect|500,300|De|0|">420</td><td data-check="rect|600,300|De|0|">457</td><td data-check="rect|800,300|De|0|">520</td><td data-check="rect|1000,300|De|0|">574</td></tr>
+      <tr><th scope="row">400</th><td></td><td></td><td data-check="rect|400,400|De|0|">437</td><td data-check="rect|500,400|De|0|">488</td><td data-check="rect|600,400|De|0|">533</td><td data-check="rect|800,400|De|0|">609</td><td data-check="rect|1000,400|De|0|">674</td></tr>
+      <tr><th scope="row">500</th><td></td><td></td><td></td><td data-check="rect|500,500|De|0|">547</td><td data-check="rect|600,500|De|0|">598</td><td data-check="rect|800,500|De|0|">687</td><td data-check="rect|1000,500|De|0|">762</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="prose" aria-labelledby="faq-h">
+    <h2 id="faq-h">Equivalent diameter FAQ</h2>
+    <div class="faq">
+    <h3>What is the equivalent duct diameter?</h3>
+    <p>The diameter of a round duct that has the same friction loss per metre as an a × b rectangular duct carrying the same airflow.</p>
+    <h3>What is the formula?</h3>
+    <p>Huebscher: De = 1.30 · (a · b)^0.625 / (a + b)^0.25, with a and b in mm.</p>
+    <h3>Why not use the same-area diameter?</h3>
+    <p>It is too large for pressure loss. For 400 × 200 mm the same area gives <span data-check="rect|400,200|Darea|0|">319</span> mm, the equivalent diameter only <span data-check="rect|400,200|De|0|">305</span> mm.</p>
+    <h3>Which round duct replaces 400 × 200?</h3>
+    <p>Mathematically <span data-check="rect|400,200|De|1|">304.7</span> mm, so Ø300 (slightly more loss) or Ø315 (slightly less).</p>
+    <h3>Can I go from round to rectangular?</h3>
+    <p>In the app, yes, for free: choose the aspect ratio and get the duct sizes with the same equivalent diameter. This web calculator only converts rectangular to round.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rel-h">
+    <h2 id="rel-h">More ductwork calculators</h2>
+    <ul class="rel"><li><a href="../duct-offset-calculator/">Duct offset calculator</a> <span>fit piece, formula and factors for 15° to 60°</span></li><li><a href="../#duct-offset-calculator">All four calculators on one page</a> <span>with velocity and segmented elbow</span></li></ul>
+  </section>
+
+  <div class="cta">
+    <img class="appicon" src="../../icon-512.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Round to rectangular in the app</h2>
+    <p class="sub">VZT Montér converts rectangular to round and back for free, offline and without an account, with the nearest spiral size.</p>
+    <div class="badges">
+        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../../badge-appstore.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../../badge-googleplay-en.png" alt="Get it on Google Play" width="184" height="71"></a>
+      </div>
+  </div>
+  </main>
+
+  <footer><a href="../../podpora.html#en">Support</a> &middot; <a href="../../soukromi.html#en">Privacy</a> &middot; <a href="../">VZT Montér</a><br>Operator: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></footer>
+</div>
+<script>window.VZT_L10N = {"invalid": "Enter positive numbers within the calculation range.", "offsetSuggest": "At {a}° the elbows would overlap and the fit piece comes out negative. With the same offset, {s}° works.", "offsetNone": "At {a}° the elbows would overlap, and no angle from 15 to 90° works with this offset. Choose a shorter elbow or a larger offset.", "elbowMake": "{full} full + 2 halves", "elbowRadius": "The centreline radius must be more than half the diameter, so above {min} mm."};</script>
+<script src="../../vzt.js" defer></script>
+</body>
+</html>

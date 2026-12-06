@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duct Offset Calculator: Formula and Factors | VZT Montér</title>
+<meta name="description" content="Free metric duct offset calculator for round duct: fit piece, diagonal and axial run for 15° to 60° elbows. Formula, factor table and a worked example.">
+<link rel="canonical" href="https://deriverge.com/vzt-monter/en/duct-offset-calculator/">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/etage-berechnen/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/duct-offset-calculator/">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VZT Montér">
+<meta property="og:title" content="Duct Offset Calculator: Formula and Factors | VZT Montér">
+<meta property="og:description" content="Free metric duct offset calculator for round duct: fit piece, diagonal and axial run for 15° to 60° elbows. Formula, factor table and a worked example.">
+<meta property="og:url" content="https://deriverge.com/vzt-monter/en/duct-offset-calculator/">
+<meta property="og:image" content="https://deriverge.com/vzt-monter/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../vzt.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "VZT Montér",
+        "item": "https://deriverge.com/vzt-monter/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Duct offset calculator",
+        "item": "https://deriverge.com/vzt-monter/en/duct-offset-calculator/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the duct offset formula?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Diagonal C = O / sin α, axial run A = O / tan α, elbow leg Z = R · tan(α/2), fit piece L = C - 2 · Z. O is the offset centreline to centreline, α the elbow angle and R the centreline radius of the elbows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I work out a 45° duct offset?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply the offset by 1.414 for the diagonal and subtract two elbow legs. The leg of a 45° elbow is R times 0.414. For Ø200, a 500 mm offset and R = 200 mm: 707 mm minus 2 × 83 mm gives a 541 mm fit piece."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator work for round duct only?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the web calculator is for round (spiral) duct in one plane. The same formula applies to rectangular duct, and the VZT Montér app computes rectangular duct offsets for radiused and mitred elbows for free."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it metric?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Lengths are in millimetres. The calculator does not convert inches."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the fit piece negative?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The offset is too small for that angle and radius, so the elbows would overlap. Use a smaller elbow angle or an elbow with a tighter radius. The calculator names an angle that works."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a duct offset calculator app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, VZT Montér is free for iPhone and Android and works offline. Round duct offsets with 15, 30, 45, 60 and 90° elbows and rectangular duct offsets are free. Rolling offsets, offsets around an obstacle and a custom angle such as 22.5° come with PRO, a one-time purchase with no subscription."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="true"><path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg></span><span><b>VZT Montér</b><small>HVAC ductwork calculator</small></span></a>
+    <nav class="langs" aria-label="Language"><a href="../../de/etage-berechnen/" lang="de" hreflang="de">Deutsch</a> <strong aria-current="page">English</strong></nav>
+  </header>
+
+  <main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">VZT Montér</a> <span aria-hidden="true">›</span> <span aria-current="page">Duct offset calculator</span></nav>
+  <h1 class="calc-h1">Duct offset calculator for round duct</h1>
+  <p class="lede">For spiral duct in one plane, metric: enter the offset, the elbow angle and the elbow radius and read the fit piece length. Below are the formula, factors for 15° to 60° and a worked example.</p>
+  <form class="calc" id="offset-calculator" data-calc="offset" novalidate>
+      <h3>Duct offset calculator: fit piece for round duct</h3>
+      <p class="intro">Enter the offset centreline to centreline, the elbow angle and the elbow radius. Millimetres.</p>
+      <div class="calc-body">
+        <div>
+          <svg class="diagram" viewBox="0 0 420 166" role="img" aria-label="Offset sketch: two parallel duct centrelines O apart, the angled fit piece L between the elbows at angle α and the axial run A">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 120H150L270 30H410" stroke-width="18" opacity=".13"/>
+            <path d="M10 120H150L270 30H410" stroke-width="2"/>
+            <path d="M171.6 93.8l9.6 12.8M238.8 43.4l9.6 12.8" stroke-width="2"/>
+            <path d="M192 120A42 42 0 0 0 183.6 94.8" stroke-width="1.5"/>
+            <path d="M394 30V120M388 30h12M388 120h12" stroke-width="1.2"/>
+            <path d="M150 148H270M150 142v12M270 142v12" stroke-width="1.2"/>
+          </g>
+          <g fill="currentColor" font-size="16" font-weight="700" font-family="inherit">
+            <text x="402" y="81">O</text>
+            <text x="196" y="66">L</text>
+            <text x="196" y="113">α</text>
+            <text x="205" y="164">A</text>
+          </g>
+        </svg>
+          <div class="fields">
+            <div class="field"><label for="off-D">Diameter D (mm)</label><input id="off-D" name="D" type="text" inputmode="numeric" autocomplete="off" value="200"></div>
+            <div class="field"><label for="off-O">Offset O (mm)</label><input id="off-O" name="O" type="text" inputmode="numeric" autocomplete="off" value="500"></div>
+            <div class="field"><label for="off-a">Elbow angle α</label><select id="off-a" name="alpha"><option value="15">15°</option><option value="22.5">22.5°</option><option value="30">30°</option><option value="45" selected>45°</option><option value="60">60°</option><option value="90">90°</option></select></div>
+            <div class="field"><label for="off-rk">Elbow radius</label><select id="off-rk" name="rk"><option value="0.6">Short 0.6×D</option><option value="1" selected>Standard 1.0×D</option><option value="1.5">Long 1.5×D</option><option value="2">Long 2.0×D</option></select></div>
+          </div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Fit piece length L</span><output data-out="L">541 mm</output></li>
+            <li><span>Diagonal length C</span><output data-out="C">707 mm</output></li>
+            <li><span>Axial run A</span><output data-out="A">500 mm</output></li>
+            <li><span>Overall length E</span><output data-out="total">666 mm</output></li>
+            <li><span>Elbow leg</span><output data-out="arm">83 mm</output></li>
+            <li><span>Elbow radius R</span><output data-out="R">200 mm</output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>How it is calculated</summary><p><code>C = O / sin α</code>, <code>A = O / tan α</code>, elbow leg <code>R · tan(α/2)</code> and fit piece <code>L = C - 2 · R · tan(α/2)</code>. The elbow radius R is a multiple of the diameter, depending on the elbow type. Catalogue elbows often have a straight spigot after the bend, so check the leg on the elbow you actually have. If L comes out negative the elbows would overlap: a smaller angle helps.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Rolling offsets and offsets around obstacles</b>The app also works out rolling offsets, offsets around an obstacle and rectangular duct offsets, and saves the result to a job.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+
+  <section class="prose" aria-labelledby="formula">
+    <h2 id="formula">Duct offset formula</h2>
+    <p>For an offset in one plane you know the <b>offset O</b> (measured centreline to centreline), the <b>elbow angle α</b> and the <b>centreline radius R</b> of the elbows. Everything else follows:</p>
+    <ul class="formulas">
+      <li><code>C = O / sin α</code> <span>diagonal from one centreline intersection to the other</span></li>
+      <li><code>A = O / tan α</code> <span>axial run: distance between the intersections along the duct</span></li>
+      <li><code>Z = R · tan(α/2)</code> <span>elbow leg: from the centreline intersection to the end of the bend</span></li>
+      <li><code>L = C - 2 · Z</code> <span>fit piece: the length you cut the duct to</span></li>
+      <li><code>E = A + 2 · Z</code> <span>overall length of the offset along the duct, from the start of the first bend to the end of the second</span></li>
+    </ul>
+    <p>The factors below are just <code>1 / sin α</code> and <code>1 / tan α</code>. A factor alone gives the centreline length C. The fit piece is two elbow legs shorter, because each elbow covers part of the diagonal itself. Catalogue elbows often have a straight spigot after the bend, so if in doubt measure the leg on the elbow you are fitting.</p>
+    <p>All sizes on this page are metric: millimetres for lengths, degrees for angles.</p>
+  </section>
+  <section class="prose" aria-labelledby="factors">
+    <h2 id="factors">Offset factors for 15°, 22.5°, 30°, 45° and 60°</h2>
+    <p>Without a calculator: offset times factor gives the diagonal and the axial run, centreline radius times factor gives the leg of one elbow.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Duct offset factors for 15° to 60° elbows</caption>
+      <thead><tr><th scope="col">Elbow angle α</th><th scope="col">Diagonal C = O ×</th><th scope="col">Axial run A = O ×</th><th scope="col">Elbow leg Z = R ×</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">15°</th><td data-check="offset|0,1,15,0|C|3|">3.864</td><td data-check="offset|0,1,15,0|A|3|">3.732</td><td data-check="offset|0,0,15,1|arm|3|">0.132</td></tr>
+      <tr><th scope="row">22.5°</th><td data-check="offset|0,1,22.5,0|C|3|">2.613</td><td data-check="offset|0,1,22.5,0|A|3|">2.414</td><td data-check="offset|0,0,22.5,1|arm|3|">0.199</td></tr>
+      <tr><th scope="row">30°</th><td data-check="offset|0,1,30,0|C|3|">2.000</td><td data-check="offset|0,1,30,0|A|3|">1.732</td><td data-check="offset|0,0,30,1|arm|3|">0.268</td></tr>
+      <tr><th scope="row">45°</th><td data-check="offset|0,1,45,0|C|3|">1.414</td><td data-check="offset|0,1,45,0|A|3|">1.000</td><td data-check="offset|0,0,45,1|arm|3|">0.414</td></tr>
+      <tr><th scope="row">60°</th><td data-check="offset|0,1,60,0|C|3|">1.155</td><td data-check="offset|0,1,60,0|A|3|">0.577</td><td data-check="offset|0,0,60,1|arm|3|">0.577</td></tr>
+      </tbody>
+    </table></div>
+    <p>Example at 30°: the diagonal factor is exactly <span data-check="offset|0,1,30,0|C|3|">2.000</span>, so a 400 mm offset gives <span data-check="offset|0,400,30,0|C|0|">800</span> mm between the centreline intersections. At 15° the diagonal is <span data-check="offset|0,1,15,0|C|3|">3.864</span> times the offset, at 60° only <span data-check="offset|0,1,60,0|C|3|">1.155</span> times.</p>
+  </section>
+  <section class="prose" aria-labelledby="example">
+    <h2 id="example">Worked example</h2>
+    <p><b>Spiral duct Ø200, 500 mm offset, 45° elbows with radius 1.0 × D = 200 mm:</b></p>
+    <ol class="steps">
+      <li>Diagonal: <code>C = 500 / sin 45°</code> = <span data-check="offset|200,500,45,200|C|1|">707.1</span> mm</li>
+      <li>Leg of each elbow: <code>Z = 200 · tan 22.5°</code> = <span data-check="offset|200,500,45,200|arm|1|">82.8</span> mm</li>
+      <li>Fit piece: <code>L = C - 2 · Z</code> = <span data-check="offset|200,500,45,200|L|1|">541.4</span> mm, so cut <b><span data-check="offset|200,500,45,200|L|0|">541</span> mm</b></li>
+      <li>Axial run A = <span data-check="offset|200,500,45,200|A|0|">500</span> mm, overall length <code>E = A + 2 · Z</code> = <span data-check="offset|200,500,45,200|total|0|">666</span> mm</li>
+    </ol>
+    <p><b>Ø315, 300 mm offset, 30° elbows, radius 315 mm:</b> diagonal <span data-check="offset|315,300,30,315|C|0|">600</span> mm, elbow leg <span data-check="offset|315,300,30,315|arm|1|">84.4</span> mm, fit piece <span data-check="offset|315,300,30,315|L|0|">431</span> mm.</p>
+  </section>
+  <section class="prose" aria-labelledby="radius">
+    <h2 id="radius">What the elbow radius changes</h2>
+    <p>The diagonal depends only on the offset and the angle. The radius decides how much of it the elbows take up: the larger R, the longer the leg and the shorter the fit piece.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Ø200, 500 mm offset, 45° elbows: effect of the elbow radius</caption>
+      <thead><tr><th scope="col">Centreline radius R</th><th scope="col">Elbow leg (mm)</th><th scope="col">Fit piece L (mm)</th><th scope="col">Overall length E (mm)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">0.6 × D = 120 mm</th><td data-check="offset|200,500,45,120.0|arm|0|">50</td><td data-check="offset|200,500,45,120.0|L|0|">608</td><td data-check="offset|200,500,45,120.0|total|0|">599</td></tr>
+      <tr><th scope="row">1.0 × D = 200 mm</th><td data-check="offset|200,500,45,200.0|arm|0|">83</td><td data-check="offset|200,500,45,200.0|L|0|">541</td><td data-check="offset|200,500,45,200.0|total|0|">666</td></tr>
+      <tr><th scope="row">1.5 × D = 300 mm</th><td data-check="offset|200,500,45,300.0|arm|0|">124</td><td data-check="offset|200,500,45,300.0|L|0|">459</td><td data-check="offset|200,500,45,300.0|total|0|">749</td></tr>
+      <tr><th scope="row">2.0 × D = 400 mm</th><td data-check="offset|200,500,45,400.0|arm|0|">166</td><td data-check="offset|200,500,45,400.0|L|0|">376</td><td data-check="offset|200,500,45,400.0|total|0|">831</td></tr>
+      </tbody>
+    </table></div>
+    <p>With a steep angle and a small offset the fit piece can come out negative, which means the elbows would overlap. Example Ø250, 150 mm offset, 60°, R = 250 mm: diagonal <span data-check="offset|250,150,60,250|C|0|">173</span> mm, both legs together <span data-check="offset|250,150,60,250|arm|0|x2">289</span> mm, fit piece <span data-check="offset|250,150,60,250|L|0|">-115</span> mm. The calculator then suggests the largest smaller angle from 15, 22.5, 30, 45, 60 and 90° that works, here 45° with a fit piece of <span data-check="offset|250,150,45,250|L|0|">5</span> mm.</p>
+  </section>
+  <section class="prose" aria-labelledby="rolling">
+    <h2 id="rolling">Rolling offsets and rectangular duct</h2>
+    <p><b>Rolling offset.</b> When the duct moves sideways and up at the same time, use the true offset <code>O = √(Os² + Ov²)</code> (Os sideways, Ov vertical) and turn both elbows by <code>θ = arctan(Os / Ov)</code> compared with a purely vertical offset. Then carry on as above. Example: 300 mm sideways and 400 mm up give a <span data-check="rolling|300,400|O|0|">500</span> mm offset and a turn of <span data-check="rolling|300,400|theta|1|">36.9</span>°. This web calculator does not do rolling offsets, the app does with PRO.</p>
+    <p><b>Rectangular duct.</b> The same geometry applies. For radiused elbows the app takes the duct size in the plane of the offset (width or height) times the chosen factor as the radius. For mitred elbows, with or without turning vanes, you enter the overhang from the centreline intersection instead of a radius, and the app subtracts it directly as the leg. Rectangular duct offsets are free in the app; this web calculator only does round duct.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faq-h">
+    <h2 id="faq-h">Duct offset FAQ</h2>
+    <div class="faq">
+    <h3>What is the duct offset formula?</h3>
+    <p>Diagonal C = O / sin α, axial run A = O / tan α, elbow leg Z = R · tan(α/2), fit piece L = C - 2 · Z. O is the offset centreline to centreline, α the elbow angle and R the centreline radius of the elbows.</p>
+    <h3>How do I work out a 45° duct offset?</h3>
+    <p>Multiply the offset by <span data-check="offset|0,1,45,0|C|3|">1.414</span> for the diagonal and subtract two elbow legs. The leg of a 45° elbow is R times <span data-check="offset|0,0,45,1|arm|3|">0.414</span>. For Ø200, a 500 mm offset and R = 200 mm: <span data-check="offset|200,500,45,200|C|0|">707</span> mm minus 2 × <span data-check="offset|200,500,45,200|arm|0|">83</span> mm gives a <span data-check="offset|200,500,45,200|L|0|">541</span> mm fit piece.</p>
+    <h3>Does this calculator work for round duct only?</h3>
+    <p>Yes, the web calculator is for round (spiral) duct in one plane. The same formula applies to rectangular duct, and the VZT Montér app computes rectangular duct offsets for radiused and mitred elbows for free.</p>
+    <h3>Is it metric?</h3>
+    <p>Yes. Lengths are in millimetres. The calculator does not convert inches.</p>
+    <h3>Why is the fit piece negative?</h3>
+    <p>The offset is too small for that angle and radius, so the elbows would overlap. Use a smaller elbow angle or an elbow with a tighter radius. The calculator names an angle that works.</p>
+    <h3>Is there a duct offset calculator app?</h3>
+    <p>Yes, VZT Montér is free for iPhone and Android and works offline. Round duct offsets with 15, 30, 45, 60 and 90° elbows and rectangular duct offsets are free. Rolling offsets, offsets around an obstacle and a custom angle such as 22.5° come with PRO, a one-time purchase with no subscription.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rel-h">
+    <h2 id="rel-h">More ductwork calculators</h2>
+    <ul class="rel"><li><a href="../equivalent-duct-diameter/">Equivalent duct diameter</a> <span>rectangular to round, formula and table</span></li><li><a href="../#duct-offset-calculator">All four calculators on one page</a> <span>with velocity and segmented elbow</span></li></ul>
+  </section>
+
+  <div class="cta">
+    <img class="appicon" src="../../icon-512.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Duct offsets in the app</h2>
+    <p class="sub">VZT Montér works out round and rectangular duct offsets for free, offline and without an account. Rolling offsets and offsets around obstacles with PRO, a one-time purchase.</p>
+    <div class="badges">
+        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../../badge-appstore.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../../badge-googleplay-en.png" alt="Get it on Google Play" width="184" height="71"></a>
+      </div>
+  </div>
+  </main>
+
+  <footer><a href="../../podpora.html#en">Support</a> &middot; <a href="../../soukromi.html#en">Privacy</a> &middot; <a href="../">VZT Montér</a><br>Operator: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></footer>
+</div>
+<script>window.VZT_L10N = {"invalid": "Enter positive numbers within the calculation range.", "offsetSuggest": "At {a}° the elbows would overlap and the fit piece comes out negative. With the same offset, {s}° works.", "offsetNone": "At {a}° the elbows would overlap, and no angle from 15 to 90° works with this offset. Choose a shorter elbow or a larger offset.", "elbowMake": "{full} full + 2 halves", "elbowRadius": "The centreline radius must be more than half the diameter, so above {min} mm."};</script>
+<script src="../../vzt.js" defer></script>
+</body>
+</html>

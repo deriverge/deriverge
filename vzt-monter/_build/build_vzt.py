@@ -27,17 +27,22 @@ def offset(D, O, a, R):
     r = math.radians(a)
     arm = R * math.tan(r / 2)
     C = O / math.sin(r)
-    return dict(C=C, A=O / math.tan(r), arm=arm, L=C - 2 * arm)
+    A = O / math.tan(r)
+    return dict(C=C, A=A, arm=arm, L=C - 2 * arm, total=A + 2 * arm)
 
 
 def huebscher(a, b):
     return 1.3 * (a * b) ** 0.625 / (a + b) ** 0.25
 
 
-def friction(v, Dm, k):
+def friction_full(v, Dm, k):
     Re = v * Dm / 15.11e-6
     f = 64 / Re if Re < 2300 else 0.25 / math.log10(k / 1000 / (3.7 * Dm) + 5.74 / Re ** 0.9) ** 2
-    return f / Dm * 1.2 / 2 * v * v
+    return dict(Re=Re, f=f, dp=f / Dm * 1.2 / 2 * v * v)
+
+
+def friction(v, Dm, k):
+    return friction_full(v, Dm, k)['dp']
 
 
 def elbow(D, R, T, n):
@@ -101,8 +106,8 @@ def diagram(L):
         </svg>'''
 
 
-def calc_offset(L, ids):
-    c = L['off']
+def calc_offset(L, ids, c=None, total=None):
+    c = c or L['off']
     D, O, a, k = 200, 500, 45, 1.0
     r = offset(D, O, a, k * D)
     mm = lambda x: fmt(L, x, 0) + ' mm'
@@ -126,7 +131,7 @@ def calc_offset(L, ids):
           <ul class="results" aria-live="polite">
             {res("L", c["L"], mm(r["L"]), main=True)}
             {res("C", c["C"], mm(r["C"]))}
-            {res("A", c["A"], mm(r["A"]))}
+            {res("A", c["A"], mm(r["A"]))}{("" if total is None else chr(10) + "            " + res("total", total, mm(r["total"])))}
             {res("arm", c["arm"], mm(r["arm"]))}
             {res("R", c["R"], mm(k * D))}
           </ul>
@@ -138,13 +143,26 @@ def calc_offset(L, ids):
     </form>'''
 
 
-def calc_velocity(L, ids):
-    c = L['vel']
+def calc_velocity(L, ids, c=None, dp_main=False, extra=None):
+    """extra: labels for the rows Re, f, Dh and k (pressure loss page); dp_main puts the loss first."""
+    c = c or L['vel']
     Q, D = 1000, 315
     S = math.pi * (D / 2000) ** 2
     v = Q / 3600 / S
-    dp = friction(v, D / 1000, 0.09)
+    fr = friction_full(v, D / 1000, 0.09)
+    dp = fr['dp']
     p = 'vel-'
+    if dp_main:
+        rows = [res("dp", c["dp"], fmt(L, dp, 2) + " Pa/m", main=True), res("v", c["v"], fmt(L, v, 2) + " m/s"),
+                res("S", c["S"], fmt(L, S, 4) + " m²")]
+    else:
+        rows = [res("v", c["v"], fmt(L, v, 2) + " m/s", main=True), res("S", c["S"], fmt(L, S, 4) + " m²"),
+                res("dp", c["dp"], fmt(L, dp, 2) + " Pa/m")]
+    if extra:
+        rows += [res("Re", extra["Re"], fmt(L, fr["Re"], 0)), res("f", extra["f"], fmt(L, fr["f"], 4)),
+                 res("Dh", extra["Dh"], fmt(L, D, 1) + " mm"), res("k", extra["k"], fmt(L, 0.09, 2) + " mm")]
+    rows.append(res("De", c["De"], "", hidden=True, shape="rect"))
+    rows_html = "\n            ".join(rows)
     return f'''<form class="calc" id="{ids[1]}" data-calc="velocity" novalidate>
       <h3>{e(c["h3"])}</h3>
       <p class="intro">{e(c["intro"])}</p>
@@ -163,10 +181,7 @@ def calc_velocity(L, ids):
         </div>
         <div>
           <ul class="results" aria-live="polite">
-            {res("v", c["v"], fmt(L, v, 2) + " m/s", main=True)}
-            {res("S", c["S"], fmt(L, S, 4) + " m²")}
-            {res("dp", c["dp"], fmt(L, dp, 2) + " Pa/m")}
-            {res("De", c["De"], "", hidden=True, shape="rect")}
+            {rows_html}
           </ul>
           <p class="calc-msg" hidden></p>
           {how(L, c)}
@@ -176,8 +191,8 @@ def calc_velocity(L, ids):
     </form>'''
 
 
-def calc_rect(L, ids):
-    c = L['rect']
+def calc_rect(L, ids, c=None):
+    c = c or L['rect']
     a, b = 400, 200
     De = huebscher(a, b)
     lo = max(s for s in SPIRO if s <= De)
@@ -246,7 +261,7 @@ LOGO = ('<svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="tr
         '<path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg>')
 
 
-def page(L):
+def page(L, more=''):
     code = L['code']
     pre = '' if code == 'cs' else '../'
     url = BASE + L['path']
@@ -358,7 +373,7 @@ def page(L):
     {calc_offset(L, L["ids"])}
     {calc_velocity(L, L["ids"])}
     {calc_rect(L, L["ids"])}
-    {calc_elbow(L, L["ids"])}
+    {calc_elbow(L, L["ids"])}{more}
   </section>
 
   <h2>{e(L["feat_h2"])}</h2>
@@ -400,9 +415,16 @@ def page(L):
 '''
 
 
-for L in LANGS:
-    d = os.path.join(OUT, L['path'])
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
-        fh.write(page(L))
-    print('wrote', os.path.join(d, 'index.html'))
+def main():
+    import vzt_pages
+    for L in LANGS:
+        d = os.path.join(OUT, L['path'])
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
+            fh.write(page(L, vzt_pages.landing_links(L)))
+        print('wrote', os.path.join(d, 'index.html'))
+    vzt_pages.build()
+
+
+if __name__ == '__main__':
+    main()

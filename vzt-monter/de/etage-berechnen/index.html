@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etage berechnen: Rechner, Formel, Faktoren | VZT Montér</title>
+<meta name="description" content="Rohr-Etage online berechnen: Passstück, Diagonale und Baulänge für 15°, 22,5°, 30°, 45° und 60°, mit Bogenradius. Formel, Faktortabelle und Rechenbeispiel.">
+<link rel="canonical" href="https://deriverge.com/vzt-monter/de/etage-berechnen/">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/etage-berechnen/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/duct-offset-calculator/">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VZT Montér">
+<meta property="og:title" content="Etage berechnen: Rechner, Formel, Faktoren | VZT Montér">
+<meta property="og:description" content="Rohr-Etage online berechnen: Passstück, Diagonale und Baulänge für 15°, 22,5°, 30°, 45° und 60°, mit Bogenradius. Formel, Faktortabelle und Rechenbeispiel.">
+<meta property="og:url" content="https://deriverge.com/vzt-monter/de/etage-berechnen/">
+<meta property="og:image" content="https://deriverge.com/vzt-monter/img/og-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../vzt.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "VZT Montér",
+        "item": "https://deriverge.com/vzt-monter/de/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Etage berechnen",
+        "item": "https://deriverge.com/vzt-monter/de/etage-berechnen/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "de",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie berechne ich eine Etage mit 45 Grad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Versatz mal 1,414 ergibt die Diagonale, davon ziehen Sie zwei Z-Maße ab. Das Z-Maß eines 45°-Bogens ist R mal 0,414. Bei Ø200, 500 mm Versatz und R = 200 mm: 707 mm minus 2 × 83 mm ergibt ein Passstück von 541 mm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welcher Faktor gilt für 15°, 30° und 60°?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Für die Diagonale 15°: 3,864, 30°: 2,000, 60°: 1,155. Für die Baulänge 15°: 3,732, 30°: 1,732, 60°: 0,577. Die vollständige Tabelle mit 22,5° und 45° steht oben."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie lautet die Formel für Rohretagen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Diagonale C = O / sin α, Baulänge A = O / tan α, Z-Maß Z = R · tan(α/2), Passstück L = C - 2 · Z. O ist der Versatz von Achse zu Achse, α der Bogenwinkel, R der Bogenradius in der Achse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Muss ich die Bögen abziehen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Der Faktor allein liefert das Achsmaß von Achsschnittpunkt zu Achsschnittpunkt. Das Rohr dazwischen ist um zwei Z-Maße kürzer, sonst wird die Etage zu lang."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum kommt ein negatives Passstück heraus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dann ist der Versatz für diesen Winkel und diesen Radius zu klein, die Bögen würden sich überlappen. Ein kleinerer Bogenwinkel oder ein Bogen mit kleinerem Radius hilft. Der Rechner nennt den passenden Winkel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gibt es den Etagenrechner als App?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, VZT Montér ist kostenlos für iPhone und Android und funktioniert offline. Etagen am Rundrohr mit 15, 30, 45, 60 und 90° und am Rechteckkanal sind kostenlos. Räumliche Etage, Etage über Hindernis und ein eigener Winkel wie 22,5° gibt es mit PRO, einem Einmalkauf ohne Abo."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="true"><path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg></span><span><b>VZT Montér</b><small>Lüftungsrechner für Monteure</small></span></a>
+    <nav class="langs" aria-label="Sprache"><strong aria-current="page">Deutsch</strong> <a href="../../en/duct-offset-calculator/" lang="en" hreflang="en">English</a></nav>
+  </header>
+
+  <main>
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">VZT Montér</a> <span aria-hidden="true">›</span> <span aria-current="page">Etage berechnen</span></nav>
+  <h1 class="calc-h1">Etage berechnen: Passstück zwischen zwei Bögen</h1>
+  <p class="lede">Für Wickelfalzrohr und Lüftungsrohr in einer Ebene: Versatz, Bogenwinkel und Bogenradius eingeben, das Passstück ablesen. Darunter stehen die Formel, die Faktoren für 15° bis 60° und ein Rechenbeispiel.</p>
+  <form class="calc" id="etagenrechner" data-calc="offset" novalidate>
+      <h3>Etagenrechner: Passstück am Wickelfalzrohr</h3>
+      <p class="intro">Versatz von Achse zu Achse, Bogenwinkel und Bogenradius eingeben. Dezimalzahlen dürfen Sie mit Komma schreiben.</p>
+      <div class="calc-body">
+        <div>
+          <svg class="diagram" viewBox="0 0 420 166" role="img" aria-label="Skizze der Etage: zwei parallele Rohrachsen im Abstand O, schräges Passstück L zwischen den Bögen unter dem Winkel α und Baulänge A">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 120H150L270 30H410" stroke-width="18" opacity=".13"/>
+            <path d="M10 120H150L270 30H410" stroke-width="2"/>
+            <path d="M171.6 93.8l9.6 12.8M238.8 43.4l9.6 12.8" stroke-width="2"/>
+            <path d="M192 120A42 42 0 0 0 183.6 94.8" stroke-width="1.5"/>
+            <path d="M394 30V120M388 30h12M388 120h12" stroke-width="1.2"/>
+            <path d="M150 148H270M150 142v12M270 142v12" stroke-width="1.2"/>
+          </g>
+          <g fill="currentColor" font-size="16" font-weight="700" font-family="inherit">
+            <text x="402" y="81">O</text>
+            <text x="196" y="66">L</text>
+            <text x="196" y="113">α</text>
+            <text x="205" y="164">A</text>
+          </g>
+        </svg>
+          <div class="fields">
+            <div class="field"><label for="off-D">Durchmesser D (mm)</label><input id="off-D" name="D" type="text" inputmode="numeric" autocomplete="off" value="200"></div>
+            <div class="field"><label for="off-O">Versatz O (mm)</label><input id="off-O" name="O" type="text" inputmode="numeric" autocomplete="off" value="500"></div>
+            <div class="field"><label for="off-a">Bogenwinkel α</label><select id="off-a" name="alpha"><option value="15">15°</option><option value="22.5">22,5°</option><option value="30">30°</option><option value="45" selected>45°</option><option value="60">60°</option><option value="90">90°</option></select></div>
+            <div class="field"><label for="off-rk">Radiusausführung</label><select id="off-rk" name="rk"><option value="0.6">Kurz 0,6×D</option><option value="1" selected>Standard 1,0×D</option><option value="1.5">Lang 1,5×D</option><option value="2">Lang 2,0×D</option></select></div>
+          </div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Passstück L</span><output data-out="L">541 mm</output></li>
+            <li><span>Diagonale C</span><output data-out="C">707 mm</output></li>
+            <li><span>Baulänge A</span><output data-out="A">500 mm</output></li>
+            <li><span>Gesamtlänge der Etage E</span><output data-out="total">666 mm</output></li>
+            <li><span>Z-Maß</span><output data-out="arm">83 mm</output></li>
+            <li><span>Bogenradius R</span><output data-out="R">200 mm</output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>So wird gerechnet</summary><p><code>C = O / sin α</code>, <code>A = O / tan α</code>, Z-Maß des Bogens <code>R · tan(α/2)</code> und Passstück <code>L = C - 2 · R · tan(α/2)</code>. Der Bogenradius R ist ein Vielfaches des Durchmessers je nach Ausführung. Katalogbögen haben hinter dem Bogen oft einen geraden Stutzen, prüfen Sie das Z-Maß deshalb am Bogen, den Sie in der Hand haben. Wird L negativ, würden sich die Bögen überlappen: Ein kleinerer Winkel hilft.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Räumliche Etage und Etage über Hindernis</b>Die App berechnet auch Etagen außerhalb der Ebene, Etagen über ein Hindernis und Etagen am Rechteckkanal und speichert das Ergebnis im Auftrag.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+
+  <section class="prose" aria-labelledby="formel">
+    <h2 id="formel">Formel für die Etage</h2>
+    <p>Bei einer Etage in einer Ebene kennen Sie den <b>Versatz O</b> (von Rohrachse zu Rohrachse gemessen), den <b>Bogenwinkel α</b> und den <b>Bogenradius R</b> in der Achse. Daraus ergibt sich alles andere:</p>
+    <ul class="formulas">
+      <li><code>C = O / sin α</code> <span>Diagonale von Achsschnittpunkt zu Achsschnittpunkt</span></li>
+      <li><code>A = O / tan α</code> <span>Baulänge: Abstand der Achsschnittpunkte in Rohrrichtung</span></li>
+      <li><code>Z = R · tan(α/2)</code> <span>Z-Maß eines Bogens: vom Achsschnittpunkt bis zum Bogenende</span></li>
+      <li><code>L = C - 2 · Z</code> <span>Passstück: auf diese Länge schneiden Sie das Rohr</span></li>
+      <li><code>E = A + 2 · Z</code> <span>Gesamtlänge der Etage in Rohrrichtung, vom Anfang des ersten bis zum Ende des zweiten Bogens</span></li>
+    </ul>
+    <p>Die Faktoren unten sind nichts anderes als <code>1 / sin α</code> und <code>1 / tan α</code>. Wer nur mit dem Faktor rechnet, bekommt das Achsmaß C. Das Passstück ist um zwei Z-Maße kürzer, weil jeder Bogen ein Stück der Diagonale selbst überbrückt. Katalogbögen haben hinter dem Bogen oft noch einen geraden Stutzen: Messen Sie das Z-Maß im Zweifel am Bogen, den Sie verbauen.</p>
+  </section>
+  <section class="prose" aria-labelledby="faktoren">
+    <h2 id="faktoren">Etagenfaktoren für 15°, 22,5°, 30°, 45° und 60°</h2>
+    <p>So rechnen Sie ohne Rechner: Versatz mal Faktor ergibt Diagonale und Baulänge, Bogenradius mal Faktor ergibt das Z-Maß eines Bogens.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Etagenfaktoren für Bogenwinkel 15° bis 60°</caption>
+      <thead><tr><th scope="col">Bogenwinkel α</th><th scope="col">Diagonale C = O ×</th><th scope="col">Baulänge A = O ×</th><th scope="col">Z-Maß Z = R ×</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">15°</th><td data-check="offset|0,1,15,0|C|3|">3,864</td><td data-check="offset|0,1,15,0|A|3|">3,732</td><td data-check="offset|0,0,15,1|arm|3|">0,132</td></tr>
+      <tr><th scope="row">22,5°</th><td data-check="offset|0,1,22.5,0|C|3|">2,613</td><td data-check="offset|0,1,22.5,0|A|3|">2,414</td><td data-check="offset|0,0,22.5,1|arm|3|">0,199</td></tr>
+      <tr><th scope="row">30°</th><td data-check="offset|0,1,30,0|C|3|">2,000</td><td data-check="offset|0,1,30,0|A|3|">1,732</td><td data-check="offset|0,0,30,1|arm|3|">0,268</td></tr>
+      <tr><th scope="row">45°</th><td data-check="offset|0,1,45,0|C|3|">1,414</td><td data-check="offset|0,1,45,0|A|3|">1,000</td><td data-check="offset|0,0,45,1|arm|3|">0,414</td></tr>
+      <tr><th scope="row">60°</th><td data-check="offset|0,1,60,0|C|3|">1,155</td><td data-check="offset|0,1,60,0|A|3|">0,577</td><td data-check="offset|0,0,60,1|arm|3|">0,577</td></tr>
+      </tbody>
+    </table></div>
+    <p>Beispiel 30°: Der Faktor für die Diagonale ist genau <span data-check="offset|0,1,30,0|C|3|">2,000</span>, ein Versatz von 400 mm ergibt also <span data-check="offset|0,400,30,0|C|0|">800</span> mm von Achsschnittpunkt zu Achsschnittpunkt. Bei 15° ist die Diagonale <span data-check="offset|0,1,15,0|C|3|">3,864</span>-mal so lang wie der Versatz, bei 60° nur <span data-check="offset|0,1,60,0|C|3|">1,155</span>-mal.</p>
+  </section>
+  <section class="prose" aria-labelledby="beispiel">
+    <h2 id="beispiel">Rechenbeispiel</h2>
+    <p><b>Wickelfalzrohr Ø200, Versatz 500 mm, Bögen 45° mit Radius 1,0 × D = 200 mm:</b></p>
+    <ol class="steps">
+      <li>Diagonale: <code>C = 500 / sin 45°</code> = <span data-check="offset|200,500,45,200|C|1|">707,1</span> mm</li>
+      <li>Z-Maß je Bogen: <code>Z = 200 · tan 22,5°</code> = <span data-check="offset|200,500,45,200|arm|1|">82,8</span> mm</li>
+      <li>Passstück: <code>L = C - 2 · Z</code> = <span data-check="offset|200,500,45,200|L|1|">541,4</span> mm, also <b><span data-check="offset|200,500,45,200|L|0|">541</span> mm</b> schneiden</li>
+      <li>Baulänge A = <span data-check="offset|200,500,45,200|A|0|">500</span> mm, Gesamtlänge der Etage <code>E = A + 2 · Z</code> = <span data-check="offset|200,500,45,200|total|0|">666</span> mm</li>
+    </ol>
+    <p><b>Ø315, Versatz 300 mm, Bögen 30°, Radius 315 mm:</b> Diagonale <span data-check="offset|315,300,30,315|C|0|">600</span> mm, Z-Maß <span data-check="offset|315,300,30,315|arm|1|">84,4</span> mm, Passstück <span data-check="offset|315,300,30,315|L|0|">431</span> mm.</p>
+  </section>
+  <section class="prose" aria-labelledby="radius">
+    <h2 id="radius">Was der Bogenradius ändert</h2>
+    <p>Die Diagonale hängt nur von Versatz und Winkel ab. Der Radius bestimmt, wie viel davon die Bögen selbst wegnehmen: Je größer R, desto länger das Z-Maß und desto kürzer das Passstück.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Ø200, Versatz 500 mm, Bögen 45°: Einfluss des Bogenradius</caption>
+      <thead><tr><th scope="col">Bogenradius R</th><th scope="col">Z-Maß (mm)</th><th scope="col">Passstück L (mm)</th><th scope="col">Gesamtlänge E (mm)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">0,6 × D = 120 mm</th><td data-check="offset|200,500,45,120.0|arm|0|">50</td><td data-check="offset|200,500,45,120.0|L|0|">608</td><td data-check="offset|200,500,45,120.0|total|0|">599</td></tr>
+      <tr><th scope="row">1,0 × D = 200 mm</th><td data-check="offset|200,500,45,200.0|arm|0|">83</td><td data-check="offset|200,500,45,200.0|L|0|">541</td><td data-check="offset|200,500,45,200.0|total|0|">666</td></tr>
+      <tr><th scope="row">1,5 × D = 300 mm</th><td data-check="offset|200,500,45,300.0|arm|0|">124</td><td data-check="offset|200,500,45,300.0|L|0|">459</td><td data-check="offset|200,500,45,300.0|total|0|">749</td></tr>
+      <tr><th scope="row">2,0 × D = 400 mm</th><td data-check="offset|200,500,45,400.0|arm|0|">166</td><td data-check="offset|200,500,45,400.0|L|0|">376</td><td data-check="offset|200,500,45,400.0|total|0|">831</td></tr>
+      </tbody>
+    </table></div>
+    <p>Bei großem Winkel und kleinem Versatz kann das Passstück negativ werden, dann würden sich die Bögen überlappen. Beispiel Ø250, Versatz 150 mm, 60°, R = 250 mm: Diagonale <span data-check="offset|250,150,60,250|C|0|">173</span> mm, zwei Z-Maße zusammen <span data-check="offset|250,150,60,250|arm|0|x2">289</span> mm, Passstück <span data-check="offset|250,150,60,250|L|0|">-115</span> mm. Der Rechner schlägt dann den größten kleineren Winkel der Reihe 15, 22,5, 30, 45, 60 und 90° vor, mit dem es passt, hier 45° mit einem Passstück von <span data-check="offset|250,150,45,250|L|0|">5</span> mm.</p>
+  </section>
+  <section class="prose" aria-labelledby="raeumlich">
+    <h2 id="raeumlich">Räumliche Etage und Rechteckkanal</h2>
+    <p><b>Räumliche Etage.</b> Liegt der Versatz zugleich seitlich und in der Höhe, rechnen Sie mit dem tatsächlichen Versatz <code>O = √(Os² + Oh²)</code> (Os seitlich, Oh in der Höhe) und drehen beide Bögen um <code>θ = arctan(Os / Oh)</code> gegenüber einer Etage nur in der Höhe. Danach geht es weiter wie oben. Beispiel: 300 mm seitlich und 400 mm in der Höhe ergeben einen Versatz von <span data-check="rolling|300,400|O|0|">500</span> mm und eine Verdrehung von <span data-check="rolling|300,400|theta|1|">36,9</span>°. Dieser Web-Rechner macht das nicht, die App rechnet die räumliche Etage mit PRO.</p>
+    <p><b>Rechteckkanal.</b> Am Rechteckkanal gilt dieselbe Geometrie. Beim Radiusbogen nimmt die App als Radius das Kanalmaß in der Versatzebene (Breite oder Höhe) mal dem gewählten Faktor. Bei Kniestück und Kniestück mit Leitblechen geben Sie in der App statt des Radius den Überstand ab Achsschnittpunkt ein, er wird direkt als Z-Maß abgezogen. Die Etage am Rechteckkanal ist in der App kostenlos, dieser Web-Rechner rechnet nur Rundrohr.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faq-h">
+    <h2 id="faq-h">Häufige Fragen zur Etage</h2>
+    <div class="faq">
+    <h3>Wie berechne ich eine Etage mit 45 Grad?</h3>
+    <p>Versatz mal <span data-check="offset|0,1,45,0|C|3|">1,414</span> ergibt die Diagonale, davon ziehen Sie zwei Z-Maße ab. Das Z-Maß eines 45°-Bogens ist R mal <span data-check="offset|0,0,45,1|arm|3|">0,414</span>. Bei Ø200, 500 mm Versatz und R = 200 mm: <span data-check="offset|200,500,45,200|C|0|">707</span> mm minus 2 × <span data-check="offset|200,500,45,200|arm|0|">83</span> mm ergibt ein Passstück von <span data-check="offset|200,500,45,200|L|0|">541</span> mm.</p>
+    <h3>Welcher Faktor gilt für 15°, 30° und 60°?</h3>
+    <p>Für die Diagonale 15°: <span data-check="offset|0,1,15,0|C|3|">3,864</span>, 30°: <span data-check="offset|0,1,30,0|C|3|">2,000</span>, 60°: <span data-check="offset|0,1,60,0|C|3|">1,155</span>. Für die Baulänge 15°: <span data-check="offset|0,1,15,0|A|3|">3,732</span>, 30°: <span data-check="offset|0,1,30,0|A|3|">1,732</span>, 60°: <span data-check="offset|0,1,60,0|A|3|">0,577</span>. Die vollständige Tabelle mit 22,5° und 45° steht oben.</p>
+    <h3>Wie lautet die Formel für Rohretagen?</h3>
+    <p>Diagonale C = O / sin α, Baulänge A = O / tan α, Z-Maß Z = R · tan(α/2), Passstück L = C - 2 · Z. O ist der Versatz von Achse zu Achse, α der Bogenwinkel, R der Bogenradius in der Achse.</p>
+    <h3>Muss ich die Bögen abziehen?</h3>
+    <p>Ja. Der Faktor allein liefert das Achsmaß von Achsschnittpunkt zu Achsschnittpunkt. Das Rohr dazwischen ist um zwei Z-Maße kürzer, sonst wird die Etage zu lang.</p>
+    <h3>Warum kommt ein negatives Passstück heraus?</h3>
+    <p>Dann ist der Versatz für diesen Winkel und diesen Radius zu klein, die Bögen würden sich überlappen. Ein kleinerer Bogenwinkel oder ein Bogen mit kleinerem Radius hilft. Der Rechner nennt den passenden Winkel.</p>
+    <h3>Gibt es den Etagenrechner als App?</h3>
+    <p>Ja, VZT Montér ist kostenlos für iPhone und Android und funktioniert offline. Etagen am Rundrohr mit 15, 30, 45, 60 und 90° und am Rechteckkanal sind kostenlos. Räumliche Etage, Etage über Hindernis und ein eigener Winkel wie 22,5° gibt es mit PRO, einem Einmalkauf ohne Abo.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rel-h">
+    <h2 id="rel-h">Weitere Lüftungsrechner</h2>
+    <ul class="rel"><li><a href="../luftmenge-berechnen/">Luftmenge berechnen</a> <span>Luftmenge, Geschwindigkeit und Durchmesser im Rohr</span></li><li><a href="../druckverlust-lueftungskanal/">Druckverlust Lüftungskanal</a> <span>Reibung in Pa pro Meter, Methode und Tabelle</span></li><li><a href="../gleichwertiger-durchmesser/">Gleichwertiger Durchmesser</a> <span>Rechteckkanal in Rundrohr, Formel und Tabelle</span></li><li><a href="../#etage-berechnen">Alle vier Rechner auf einer Seite</a> <span>mit Segmentbogen und App</span></li></ul>
+  </section>
+
+  <div class="cta">
+    <img class="appicon" src="../../icon-512.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Etagen in der App rechnen</h2>
+    <p class="sub">VZT Montér rechnet Etagen am Rundrohr und am Rechteckkanal kostenlos, offline und ohne Konto. Räumliche Etage und Etage über Hindernis mit PRO als Einmalkauf.</p>
+    <div class="badges">
+        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../../badge-appstore.svg" alt="Laden im App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../../badge-googleplay-en.png" alt="Jetzt bei Google Play" width="184" height="71"></a>
+      </div>
+  </div>
+  </main>
+
+  <footer><a href="../../podpora.html#de">Hilfe</a> &middot; <a href="../../soukromi.html#de">Datenschutz</a> &middot; <a href="../">VZT Montér</a><br>Betreiber: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></footer>
+</div>
+<script>window.VZT_L10N = {"invalid": "Bitte positive Zahlen im Rechenbereich eingeben.", "offsetSuggest": "Bei {a}° würden sich die Bögen überlappen, das Passstück wird negativ. Mit demselben Versatz passt {s}°.", "offsetNone": "Bei {a}° würden sich die Bögen überlappen, und mit diesem Versatz passt kein Winkel der Reihe 15 bis 90°. Wählen Sie einen kürzeren Bogen oder einen größeren Versatz.", "elbowMake": "{full} ganze + 2 halbe", "elbowRadius": "Der Achsradius muss größer als der halbe Durchmesser sein, also mehr als {min} mm."};</script>
+<script src="../../vzt.js" defer></script>
+</body>
+</html>

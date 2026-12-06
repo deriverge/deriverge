@@ -1192,6 +1192,37 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deriverge.com/vzt-monter/en/"/>
   </url>
+  <url>
+    <loc>https://deriverge.com/vzt-monter/de/etage-berechnen/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/etage-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/duct-offset-calculator/"/>
+  </url>
+  <url>
+    <loc>https://deriverge.com/vzt-monter/en/duct-offset-calculator/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/etage-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/duct-offset-calculator/"/>
+  </url>
+  <url>
+    <loc>https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/"/>
+  </url>
+  <url>
+    <loc>https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/"/>
+  </url>
+  <url><loc>https://deriverge.com/vzt-monter/de/luftmenge-berechnen/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://deriverge.com/vzt-monter/de/druckverlust-lueftungskanal/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://deriverge.com/vzt-monter/rychlost-vzduchu-v-potrubi/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://deriverge.com/vzt-monter/podpora.html</loc><lastmod>2026-09-07</lastmod><priority>0.4</priority></url>
   <url><loc>https://deriverge.com/vzt-monter/soukromi.html</loc><lastmod>2026-09-07</lastmod><priority>0.3</priority></url>
   <url><loc>https://deriverge.com/sealslim/</loc><lastmod>2026-10-05</lastmod><priority>0.8</priority></url>

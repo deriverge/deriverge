@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rychlost vzduchu v potrubí: výpočet a vzorec | VZT Montér</title>
+<meta name="description" content="Výpočet rychlosti vzduchu, průtoku a průměru potrubí vzduchotechniky online. Vzorec v = Q / (3600 · S), tabulka průřezů Ø80 až Ø1250 a příklady.">
+<link rel="canonical" href="https://deriverge.com/vzt-monter/rychlost-vzduchu-v-potrubi/">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VZT Montér">
+<meta property="og:title" content="Rychlost vzduchu v potrubí: výpočet a vzorec | VZT Montér">
+<meta property="og:description" content="Výpočet rychlosti vzduchu, průtoku a průměru potrubí vzduchotechniky online. Vzorec v = Q / (3600 · S), tabulka průřezů Ø80 až Ø1250 a příklady.">
+<meta property="og:url" content="https://deriverge.com/vzt-monter/rychlost-vzduchu-v-potrubi/">
+<meta property="og:image" content="https://deriverge.com/vzt-monter/img/og-cs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../vzt.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "VZT Montér",
+        "item": "https://deriverge.com/vzt-monter/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Rychlost vzduchu v potrubí",
+        "item": "https://deriverge.com/vzt-monter/rychlost-vzduchu-v-potrubi/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "cs",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Jak se počítá rychlost vzduchu v potrubí?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Průtok v m³/h vydělíte 3600 a plochou průřezu v m². Například 1000 m³/h potrubím Ø250 (plocha 0,0491 m²) dá 5,66 m/s."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jaký je vzorec pro průtok vzduchu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Q = v · S · 3600. Q v m³/h, v v m/s, S v m². U kruhového potrubí S = π · d² / 4, u hranatého S = a · b."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jak převést m³/h na l/s?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 l/s = 3,6 m³/h. Průtok v m³/h tedy vydělíte 3,6. 1 m³/s = 3600 m³/h."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jaký průměr potrubí pro 500 m³/h?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Záleží na rychlosti, kterou připustíte. Při 3 m/s vyjde 243 mm, při 4 m/s 210 mm. Kalkulačka nahoře k tomu ukáže nejbližší rozměry Spiro se skutečnou rychlostí."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jaká rychlost vzduchu je správná?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To určuje projekt podle hluku a tlakové ztráty. Tahle kalkulačka žádné limity nepředepisuje, počítá jen geometrii."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Spočítá to i aplikace?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ano, zdarma: průtok, rychlost i průměr v každém směru s nejbližším rozměrem Spiro, k tomu přepočet kruh na čtyřhran. Návrh trasy s tlakovou ztrátou a ventilátorem je v PRO."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="true"><path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg></span><span><b>VZT Montér</b><small>Kalkulačka pro vzduchotechniku</small></span></a>
+    
+  </header>
+
+  <main>
+  <nav class="crumbs" aria-label="Drobečková navigace"><a href="../">VZT Montér</a> <span aria-hidden="true">›</span> <span aria-current="page">Rychlost vzduchu v potrubí</span></nav>
+  <h1 class="calc-h1">Rychlost vzduchu v potrubí: výpočet</h1>
+  <p class="lede">Rychlost z průtoku, průtok z naměřené rychlosti nebo potřebný průměr potrubí. Pod kalkulačkou je vzorec, tabulka průřezů a příklady.</p>
+  <form class="calc" id="kalkulacka-rychlosti" data-calc="flow" novalidate>
+      <h3>Průtok, rychlost nebo průměr kruhového potrubí</h3>
+      <p class="intro">Zadejte dvě hodnoty, třetí se dopočítá. Pro Spiro i jiné kruhové potrubí. Desetinná čísla můžete psát s čárkou.</p>
+      <div class="calc-body">
+        <div class="fields">
+          <div class="field wide"><span class="lbl" id="kalkulacka-rychlosti-mode">Co počítat</span>
+            <div class="seg" role="radiogroup" aria-labelledby="kalkulacka-rychlosti-mode"><label><input type="radio" name="mode" value="Q" checked><span>Průtok</span></label><label><input type="radio" name="mode" value="v"><span>Rychlost</span></label><label><input type="radio" name="mode" value="D"><span>Průměr</span></label></div>
+          </div>
+          <div class="field" data-hide="Q" hidden><label for="kalkulacka-rychlosti-Q">Průtok Q (m³/h)</label><input id="kalkulacka-rychlosti-Q" name="Q" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+          <div class="field" data-hide="v"><label for="kalkulacka-rychlosti-v">Rychlost vzduchu v (m/s)</label><input id="kalkulacka-rychlosti-v" name="v" type="text" inputmode="decimal" autocomplete="off" value="5"></div>
+          <div class="field" data-hide="D"><label for="kalkulacka-rychlosti-D">Průměr D (mm)</label><input id="kalkulacka-rychlosti-D" name="D" type="text" inputmode="decimal" autocomplete="off" value="315"></div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Průtok Q</span><output data-out="Q">1403 m³/h</output></li>
+            <li><span>Rychlost v</span><output data-out="v">5,00 m/s</output></li>
+            <li><span>Průměr D</span><output data-out="D">315,0 mm</output></li>
+            <li><span>Plocha průřezu S</span><output data-out="S">0,0779 m²</output></li>
+            <li data-mode="D" hidden><span>Nejbližší menší Spiro, s rychlostí</span><output data-out="lo"></output></li>
+            <li data-mode="D" hidden><span>Nejbližší větší Spiro, s rychlostí</span><output data-out="hi"></output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>Jak se to počítá</summary><p><code>Q = v · S · 3600</code>, <code>S = π · d² / 4</code> (d v metrech). Obráceně <code>v = Q / (3600 · S)</code> a <code>d = √(4 · Q / (π · v · 3600))</code>. U průměru ukáže kalkulačka nejbližší rozměry řady Spiro 63 až 1250 mm a rychlost, která v nich skutečně bude.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Celá trasa s odbočkami</b>Aplikace nadimenzuje každý úsek trasy, sečte tlakovou ztrátu s tvarovkami a navrhne ventilátor.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+  <form class="calc" id="hranate-potrubi" data-calc="velocity" novalidate>
+      <h3>Hranaté potrubí: rychlost vzduchu z průtoku</h3>
+      <p class="intro">Pro hranatý kanál a × b nebo pro srovnání kruhové potrubí. Navíc tlaková ztráta třením na metr.</p>
+      <div class="calc-body">
+        <div class="fields">
+          <div class="field"><label for="vel-Q">Průtok Q (m³/h)</label><input id="vel-Q" name="Q" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+          <div class="field wide"><span class="lbl" id="vel-shape">Tvar potrubí</span>
+            <div class="seg" role="radiogroup" aria-labelledby="vel-shape">
+              <label><input type="radio" name="shape" value="round" checked><span>Kruhové</span></label>
+              <label><input type="radio" name="shape" value="rect"><span>Hranaté a × b</span></label>
+            </div>
+          </div>
+          <div class="field" data-shape="round"><label for="vel-D">Průměr D (mm)</label><input id="vel-D" name="D" type="text" inputmode="numeric" autocomplete="off" value="315"></div>
+          <div class="field" data-shape="rect" hidden><label for="vel-a">Šířka a (mm)</label><input id="vel-a" name="a" type="text" inputmode="numeric" autocomplete="off" value="400"></div>
+          <div class="field" data-shape="rect" hidden><label for="vel-b">Výška b (mm)</label><input id="vel-b" name="b" type="text" inputmode="numeric" autocomplete="off" value="200"></div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Rychlost v</span><output data-out="v">3,56 m/s</output></li>
+            <li><span>Plocha průřezu S</span><output data-out="S">0,0779 m²</output></li>
+            <li><span>Tlaková ztráta třením</span><output data-out="dp">0,49 Pa/m</output></li>
+            <li data-shape="rect" hidden><span>Ekvivalentní průměr</span><output data-out="De"></output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>Jak se to počítá</summary><p><code>v = Q / (3600 · S)</code>. Ztráta třením podle Darcyho a Weisbacha se součinitelem tření podle Swameeho a Jaina, hustota vzduchu 1,2 kg/m³, viskozita 15,11 · 10⁻⁶ m²/s, drsnost 0,09 mm pro Spiro a 0,15 mm pro hranatý pozinkovaný kanál. U hranatého kanálu se počítá s hydraulickým průměrem <code>2ab / (a + b)</code> a skutečnou rychlostí.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Celá trasa i s tvarovkami</b>Aplikace nadimenzuje úseky trasy s odbočkami, sečte tlakovou ztrátu s tvarovkami, najde kritickou cestu a navrhne ventilátor.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+
+  <section class="prose" aria-labelledby="vzorec">
+    <h2 id="vzorec">Vzorec: rychlost, průtok, průřez</h2>
+    <ul class="formulas">
+      <li><code>v = Q / (3600 · S)</code> <span>rychlost v m/s z průtoku Q v m³/h a plochy průřezu S v m²</span></li>
+      <li><code>S = π · d² / 4</code> <span>plocha kruhového potrubí, d v metrech (Ø200 = 0,2 m)</span></li>
+      <li><code>S = a · b</code> <span>plocha hranatého potrubí, a a b v metrech</span></li>
+      <li><code>Q = v · S · 3600</code> <span>průtok z rychlosti</span></li>
+      <li><code>d = √(4 · Q / (π · v · 3600))</code> <span>průměr pro zvolenou rychlost</span></li>
+    </ul>
+    <p>Číslo 3600 převádí sekundy na hodiny. Kdo počítá v litrech za sekundu: 1 l/s = 3,6 m³/h a 1 m³/s = 3600 m³/h.</p>
+  </section>
+  <section class="prose" aria-labelledby="priklady">
+    <h2 id="priklady">Příklady výpočtu</h2>
+    <ol class="steps">
+      <li><b>Rychlost z průtoku:</b> 1000 m³/h potrubím Ø250 dá <span data-check="flow|v,1000,0,250|v|2|">5,66</span> m/s.</li>
+      <li><b>Průtok z rychlosti:</b> Ø315, naměřeno 5 m/s. Plocha <code>S = π · 0,315² / 4</code> = <span data-check="flow|Q,0,5,315|S|6|">0,077931</span> m², průtok <code>Q = 5 · S · 3600</code> = <span data-check="flow|Q,0,5,315|Q|1|">1402,8</span> m³/h.</li>
+      <li><b>Průměr z průtoku:</b> 500 m³/h při zvolených 3 m/s: <code>d = √(4 · 500 / (π · 3 · 3600))</code> = <span data-check="flow|D,500,3,0|D|1|">242,8</span> mm. To je mezi Ø<span data-check="flow|D,500,3,0|lo|0|">224</span> s rychlostí <span data-check="flow|D,500,3,0|vLo|2|">3,52</span> m/s a Ø<span data-check="flow|D,500,3,0|hi|0|">250</span> s rychlostí <span data-check="flow|D,500,3,0|vHi|2|">2,83</span> m/s.</li>
+      <li><b>Hranaté potrubí:</b> 400 × 200 mm má plochu 0,08 m², při 1000 m³/h je rychlost <span data-check="velocity|1000,rect,0,400,200|v|2|">3,47</span> m/s.</li>
+    </ol>
+  </section>
+  <section class="prose" aria-labelledby="tabulka">
+    <h2 id="tabulka">Tabulka: průřez a průtok pro Ø80 až Ø1250</h2>
+    <p>Plocha a průtok pro rozměry z řady Spiro, se kterou počítá aplikace (63 až 1250 mm). Rychlosti ve sloupcích jsou jen krok výpočtu, ne doporučení: jakou rychlost připustit, určuje projekt.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Plocha průřezu a průtok kruhového potrubí (m³/h)</caption>
+      <thead><tr><th scope="col">Průměr (mm)</th><th scope="col">Plocha (m²)</th><th scope="col">při 2 m/s</th><th scope="col">při 3 m/s</th><th scope="col">při 4 m/s</th><th scope="col">při 5 m/s</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Ø80</th><td data-check="flow|Q,0,1,80|S|4|">0,0050</td><td data-check="flow|Q,0,2,80|Q|0|g">36</td><td data-check="flow|Q,0,3,80|Q|0|g">54</td><td data-check="flow|Q,0,4,80|Q|0|g">72</td><td data-check="flow|Q,0,5,80|Q|0|g">90</td></tr>
+      <tr><th scope="row">Ø100</th><td data-check="flow|Q,0,1,100|S|4|">0,0079</td><td data-check="flow|Q,0,2,100|Q|0|g">57</td><td data-check="flow|Q,0,3,100|Q|0|g">85</td><td data-check="flow|Q,0,4,100|Q|0|g">113</td><td data-check="flow|Q,0,5,100|Q|0|g">141</td></tr>
+      <tr><th scope="row">Ø125</th><td data-check="flow|Q,0,1,125|S|4|">0,0123</td><td data-check="flow|Q,0,2,125|Q|0|g">88</td><td data-check="flow|Q,0,3,125|Q|0|g">133</td><td data-check="flow|Q,0,4,125|Q|0|g">177</td><td data-check="flow|Q,0,5,125|Q|0|g">221</td></tr>
+      <tr><th scope="row">Ø160</th><td data-check="flow|Q,0,1,160|S|4|">0,0201</td><td data-check="flow|Q,0,2,160|Q|0|g">145</td><td data-check="flow|Q,0,3,160|Q|0|g">217</td><td data-check="flow|Q,0,4,160|Q|0|g">290</td><td data-check="flow|Q,0,5,160|Q|0|g">362</td></tr>
+      <tr><th scope="row">Ø200</th><td data-check="flow|Q,0,1,200|S|4|">0,0314</td><td data-check="flow|Q,0,2,200|Q|0|g">226</td><td data-check="flow|Q,0,3,200|Q|0|g">339</td><td data-check="flow|Q,0,4,200|Q|0|g">452</td><td data-check="flow|Q,0,5,200|Q|0|g">565</td></tr>
+      <tr><th scope="row">Ø250</th><td data-check="flow|Q,0,1,250|S|4|">0,0491</td><td data-check="flow|Q,0,2,250|Q|0|g">353</td><td data-check="flow|Q,0,3,250|Q|0|g">530</td><td data-check="flow|Q,0,4,250|Q|0|g">707</td><td data-check="flow|Q,0,5,250|Q|0|g">884</td></tr>
+      <tr><th scope="row">Ø315</th><td data-check="flow|Q,0,1,315|S|4|">0,0779</td><td data-check="flow|Q,0,2,315|Q|0|g">561</td><td data-check="flow|Q,0,3,315|Q|0|g">842</td><td data-check="flow|Q,0,4,315|Q|0|g">1 122</td><td data-check="flow|Q,0,5,315|Q|0|g">1 403</td></tr>
+      <tr><th scope="row">Ø400</th><td data-check="flow|Q,0,1,400|S|4|">0,1257</td><td data-check="flow|Q,0,2,400|Q|0|g">905</td><td data-check="flow|Q,0,3,400|Q|0|g">1 357</td><td data-check="flow|Q,0,4,400|Q|0|g">1 810</td><td data-check="flow|Q,0,5,400|Q|0|g">2 262</td></tr>
+      <tr><th scope="row">Ø500</th><td data-check="flow|Q,0,1,500|S|4|">0,1963</td><td data-check="flow|Q,0,2,500|Q|0|g">1 414</td><td data-check="flow|Q,0,3,500|Q|0|g">2 121</td><td data-check="flow|Q,0,4,500|Q|0|g">2 827</td><td data-check="flow|Q,0,5,500|Q|0|g">3 534</td></tr>
+      <tr><th scope="row">Ø630</th><td data-check="flow|Q,0,1,630|S|4|">0,3117</td><td data-check="flow|Q,0,2,630|Q|0|g">2 244</td><td data-check="flow|Q,0,3,630|Q|0|g">3 367</td><td data-check="flow|Q,0,4,630|Q|0|g">4 489</td><td data-check="flow|Q,0,5,630|Q|0|g">5 611</td></tr>
+      <tr><th scope="row">Ø800</th><td data-check="flow|Q,0,1,800|S|4|">0,5027</td><td data-check="flow|Q,0,2,800|Q|0|g">3 619</td><td data-check="flow|Q,0,3,800|Q|0|g">5 429</td><td data-check="flow|Q,0,4,800|Q|0|g">7 238</td><td data-check="flow|Q,0,5,800|Q|0|g">9 048</td></tr>
+      <tr><th scope="row">Ø1000</th><td data-check="flow|Q,0,1,1000|S|4|">0,7854</td><td data-check="flow|Q,0,2,1000|Q|0|g">5 655</td><td data-check="flow|Q,0,3,1000|Q|0|g">8 482</td><td data-check="flow|Q,0,4,1000|Q|0|g">11 310</td><td data-check="flow|Q,0,5,1000|Q|0|g">14 137</td></tr>
+      <tr><th scope="row">Ø1250</th><td data-check="flow|Q,0,1,1250|S|4|">1,2272</td><td data-check="flow|Q,0,2,1250|Q|0|g">8 836</td><td data-check="flow|Q,0,3,1250|Q|0|g">13 254</td><td data-check="flow|Q,0,4,1250|Q|0|g">17 671</td><td data-check="flow|Q,0,5,1250|Q|0|g">22 089</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="prose" aria-labelledby="ztrata">
+    <h2 id="ztrata">Tlaková ztráta třením</h2>
+    <p>Kalkulačka hranatého potrubí výše ukazuje i tlakovou ztrátu třením na metr rovného potrubí. Počítá stejně jako aplikace: Darcy-Weisbach <code>R = λ / d · ρ / 2 · v²</code>, součinitel tření λ podle Swameeho a Jaina, hustota vzduchu 1,2 kg/m³, kinematická viskozita 15,11 · 10⁻⁶ m²/s, drsnost 0,09 mm pro Spiro a 0,15 mm pro pozinkovaný hranatý kanál. U hranatého kanálu se dosazuje hydraulický průměr <code>2ab / (a + b)</code> se skutečnou rychlostí.</p>
+    <p>Příklad: Spiro Ø315 při 5 m/s má ztrátu třením <span data-check="friction|5,0.315,0.09|dp|2|">0,92</span> Pa/m, na 10 m rovného potrubí tedy asi <span data-check="friction|5,0.315,0.09|dp|1|x10">9,2</span> Pa. Tvarovky, mřížky ani filtry v tom nejsou.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faq-h">
+    <h2 id="faq-h">Časté dotazy k rychlosti vzduchu</h2>
+    <div class="faq">
+    <h3>Jak se počítá rychlost vzduchu v potrubí?</h3>
+    <p>Průtok v m³/h vydělíte 3600 a plochou průřezu v m². Například 1000 m³/h potrubím Ø250 (plocha <span data-check="flow|v,1000,0,250|S|4|">0,0491</span> m²) dá <span data-check="flow|v,1000,0,250|v|2|">5,66</span> m/s.</p>
+    <h3>Jaký je vzorec pro průtok vzduchu?</h3>
+    <p>Q = v · S · 3600. Q v m³/h, v v m/s, S v m². U kruhového potrubí S = π · d² / 4, u hranatého S = a · b.</p>
+    <h3>Jak převést m³/h na l/s?</h3>
+    <p>1 l/s = 3,6 m³/h. Průtok v m³/h tedy vydělíte 3,6. 1 m³/s = 3600 m³/h.</p>
+    <h3>Jaký průměr potrubí pro 500 m³/h?</h3>
+    <p>Záleží na rychlosti, kterou připustíte. Při 3 m/s vyjde <span data-check="flow|D,500,3,0|D|0|">243</span> mm, při 4 m/s <span data-check="flow|D,500,4,0|D|0|">210</span> mm. Kalkulačka nahoře k tomu ukáže nejbližší rozměry Spiro se skutečnou rychlostí.</p>
+    <h3>Jaká rychlost vzduchu je správná?</h3>
+    <p>To určuje projekt podle hluku a tlakové ztráty. Tahle kalkulačka žádné limity nepředepisuje, počítá jen geometrii.</p>
+    <h3>Spočítá to i aplikace?</h3>
+    <p>Ano, zdarma: průtok, rychlost i průměr v každém směru s nejbližším rozměrem Spiro, k tomu přepočet kruh na čtyřhran. Návrh trasy s tlakovou ztrátou a ventilátorem je v PRO.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rel-h">
+    <h2 id="rel-h">Další kalkulačky</h2>
+    <ul class="rel"><li><a href="../#odskok-potrubi">Všechny čtyři kalkulačky na jedné stránce</a> <span>odskok, kruh na čtyřhran, segmentové koleno</span></li></ul>
+  </section>
+
+  <div class="cta">
+    <img class="appicon" src="../icon-512.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Průtok a trasa v aplikaci</h2>
+    <p class="sub">VZT Montér počítá průtok, rychlost a průměr zdarma, offline a bez účtu. Trasa, tlakové ztráty a ventilátor v PRO jako jednorázový nákup.</p>
+    <div class="badges">
+        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../badge-appstore.svg" alt="Stáhnout v App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../badge-googleplay-cs.png" alt="Nyní na Google Play" width="184" height="71"></a>
+      </div>
+  </div>
+  </main>
+
+  <footer><a href="../podpora.html#cs">Podpora</a> &middot; <a href="../soukromi.html#cs">Ochrana soukromí</a> &middot; <a href="../">VZT Montér</a><br>Provozovatel: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></footer>
+</div>
+<script>window.VZT_L10N = {"invalid": "Zadejte kladná čísla v rozsahu výpočtu.", "offsetSuggest": "Při {a}° by se kolena překrývala a mezikus vychází záporně. Se stejným odskokem vyjde úhel {s}°.", "offsetNone": "Při {a}° by se kolena překrývala a s tímto odskokem nevyjde žádný úhel z řady 15 až 90°. Zvolte kratší koleno nebo větší odskok.", "elbowMake": "{full} celé + 2 půlplátky", "elbowRadius": "Poloměr osy musí být větší než polovina průměru, tedy víc než {min} mm."};</script>
+<script src="../vzt.js" defer></script>
+</body>
+</html>

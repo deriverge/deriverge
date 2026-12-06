@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Druckverlust Lüftungskanal berechnen | VZT Montér</title>
+<meta name="description" content="Druckverlust durch Reibung im Lüftungsrohr und Rechteckkanal online berechnen, in Pa pro Meter. Darcy-Weisbach mit Swamee-Jain, Rauheit, Tabelle und Grenzen der Rechnung.">
+<link rel="canonical" href="https://deriverge.com/vzt-monter/de/druckverlust-lueftungskanal/">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VZT Montér">
+<meta property="og:title" content="Druckverlust Lüftungskanal berechnen | VZT Montér">
+<meta property="og:description" content="Druckverlust durch Reibung im Lüftungsrohr und Rechteckkanal online berechnen, in Pa pro Meter. Darcy-Weisbach mit Swamee-Jain, Rauheit, Tabelle und Grenzen der Rechnung.">
+<meta property="og:url" content="https://deriverge.com/vzt-monter/de/druckverlust-lueftungskanal/">
+<meta property="og:image" content="https://deriverge.com/vzt-monter/img/og-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../vzt.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "VZT Montér",
+        "item": "https://deriverge.com/vzt-monter/de/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Druckverlust Lüftungskanal",
+        "item": "https://deriverge.com/vzt-monter/de/druckverlust-lueftungskanal/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "de",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie berechne ich den Druckverlust im Lüftungskanal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reibung pro Meter mal Länge, plus die Verluste der Formteile. Die Reibung pro Meter liefert der Rechner oben nach Darcy-Weisbach. Beispiel Ø315 bei 5 m/s: 0,92 Pa/m."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welche Formel verwendet der Rechner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Darcy-Weisbach R = λ / d · ρ / 2 · v² mit der Rohrreibungszahl λ nach Swamee-Jain, einer Näherung von Colebrook-White. Unter Re = 2300 λ = 64 / Re."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mit welcher Rauheit wird gerechnet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "0,09 mm für Wickelfalzrohr und 0,15 mm für verzinkten Rechteckkanal, dieselben Werte wie in der App. Sie lassen sich im Web-Rechner nicht ändern."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum der hydraulische Durchmesser beim Rechteckkanal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weil der Rechner mit der tatsächlichen Geschwindigkeit im Kanal rechnet. Dazu gehört der hydraulische Durchmesser 2ab / (a + b). Der gleichwertige Durchmesser nach Huebscher gilt für die gleiche Luftmenge in einem runden Rohr."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Sind Bögen und Formteile enthalten?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein, nur die Reibung im geraden Stück. Die App summiert in der Trassenberechnung (PRO) Reibung und Formteile, findet den ungünstigsten Strang und legt den Ventilator aus."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="true"><path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg></span><span><b>VZT Montér</b><small>Lüftungsrechner für Monteure</small></span></a>
+    
+  </header>
+
+  <main>
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">VZT Montér</a> <span aria-hidden="true">›</span> <span aria-current="page">Druckverlust Lüftungskanal</span></nav>
+  <h1 class="calc-h1">Druckverlust im Lüftungskanal berechnen: Reibung pro Meter</h1>
+  <p class="lede">Reibungsdruckverlust im Wickelfalzrohr und im Rechteckkanal aus Luftmenge und Maß. Darunter die genaue Rechenmethode, eine Tabelle für Ø100 bis Ø1000 und was die Rechnung nicht enthält.</p>
+  <form class="calc" id="druckverlustrechner" data-calc="velocity" novalidate>
+      <h3>Druckverlust durch Reibung pro Meter</h3>
+      <p class="intro">Luftmenge und Maß eingeben. Gerechnet wird der Reibungsverlust im geraden Rohr oder Kanal ohne Formteile.</p>
+      <div class="calc-body">
+        <div class="fields">
+          <div class="field"><label for="vel-Q">Volumenstrom Q (m³/h)</label><input id="vel-Q" name="Q" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+          <div class="field wide"><span class="lbl" id="vel-shape">Querschnitt</span>
+            <div class="seg" role="radiogroup" aria-labelledby="vel-shape">
+              <label><input type="radio" name="shape" value="round" checked><span>Rund</span></label>
+              <label><input type="radio" name="shape" value="rect"><span>Eckig a × b</span></label>
+            </div>
+          </div>
+          <div class="field" data-shape="round"><label for="vel-D">Durchmesser D (mm)</label><input id="vel-D" name="D" type="text" inputmode="numeric" autocomplete="off" value="315"></div>
+          <div class="field" data-shape="rect" hidden><label for="vel-a">Breite a (mm)</label><input id="vel-a" name="a" type="text" inputmode="numeric" autocomplete="off" value="400"></div>
+          <div class="field" data-shape="rect" hidden><label for="vel-b">Höhe b (mm)</label><input id="vel-b" name="b" type="text" inputmode="numeric" autocomplete="off" value="200"></div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Reibungsdruckverlust</span><output data-out="dp">0,49 Pa/m</output></li>
+            <li><span>Geschwindigkeit v</span><output data-out="v">3,56 m/s</output></li>
+            <li><span>Querschnitt S</span><output data-out="S">0,0779 m²</output></li>
+            <li><span>Reynolds-Zahl Re</span><output data-out="Re">74307</output></li>
+            <li><span>Rohrreibungszahl λ</span><output data-out="f">0,0204</output></li>
+            <li><span>Rechendurchmesser d</span><output data-out="Dh">315,0 mm</output></li>
+            <li><span>Rauheit k</span><output data-out="k">0,09 mm</output></li>
+            <li data-shape="rect" hidden><span>Gleichwertiger Durchmesser</span><output data-out="De"></output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>So wird gerechnet</summary><p><code>R = λ / d · ρ / 2 · v²</code> nach Darcy-Weisbach, λ nach Swamee-Jain, <code>Re = v · d / ν</code>. ρ = 1,2 kg/m³, ν = 15,11 · 10⁻⁶ m²/s, Rauheit k = 0,09 mm für Wickelfalzrohr und 0,15 mm für verzinkten Rechteckkanal. Beim Rechteckkanal mit dem hydraulischen Durchmesser <code>2ab / (a + b)</code> und der tatsächlichen Geschwindigkeit.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Die ganze Trasse mit Formteilen</b>Die App dimensioniert die Teilstrecken mit Abzweigen, summiert den Druckverlust mit Formteilen, findet den ungünstigsten Strang und legt den Ventilator aus.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+
+  <section class="prose" aria-labelledby="methode">
+    <h2 id="methode">So wird gerechnet</h2>
+    <p>Der Rechner rechnet genau so wie die App VZT Montér:</p>
+    <ul class="formulas">
+      <li><code>R = λ / d · ρ / 2 · v²</code> <span>Druckverlust durch Reibung in Pa pro Meter, Gleichung von Darcy-Weisbach</span></li>
+      <li><code>Re = v · d / ν</code> <span>Reynolds-Zahl</span></li>
+      <li><code>λ = 0,25 / [log₁₀(k / (3,7 · d) + 5,74 / Re^0,9)]²</code> <span>Rohrreibungszahl nach Swamee-Jain, eine direkte Näherung der Colebrook-White-Gleichung</span></li>
+      <li><code>λ = 64 / Re</code> <span>unter Re = 2300 (laminar, in Lüftungsleitungen praktisch nie)</span></li>
+    </ul>
+    <p>Fest eingestellt sind die Luftdichte ρ = 1,2 kg/m³ (trockene Luft hat bei 20 °C und Normaldruck 1,204 kg/m³), die kinematische Viskosität ν = 15,11 · 10⁻⁶ m²/s und die Rauheit k: 0,09 mm für Wickelfalzrohr, 0,15 mm für den verzinkten Rechteckkanal. Mit diesen Werten rechnet auch die App.</p>
+    <p><b>Rechteckkanal:</b> Eingesetzt wird der hydraulische Durchmesser <code>d = 2ab / (a + b)</code> zusammen mit der tatsächlichen Geschwindigkeit im Kanal. Der gleichwertige Durchmesser nach Huebscher gehört dagegen zur gleichen Luftmenge, nicht zur gleichen Geschwindigkeit, und wird hier nur zur Information angezeigt.</p>
+    <p>Zur Genauigkeit der Näherung: Für Durchmesser von 100 bis 1250 mm, Geschwindigkeiten von 1 bis 10 m/s und beide Rauheiten weicht λ nach Swamee-Jain um höchstens 1,5 % vom iterativ gelösten Colebrook-White ab (nachgerechnet im Test dieser Seite).</p>
+  </section>
+  <section class="prose" aria-labelledby="beispiel">
+    <h2 id="beispiel">Rechenbeispiel</h2>
+    <p><b>Wickelfalzrohr Ø315, 5 m/s, 10 m gerade Strecke:</b></p>
+    <ol class="steps">
+      <li><code>Re = 5 · 0,315 / 15,11 · 10⁻⁶</code> = <span data-check="friction|5,0.315,0.09|Re|0|g">104.236</span></li>
+      <li>λ nach Swamee-Jain mit k = 0,09 mm: <span data-check="friction|5,0.315,0.09|f|4|">0,0193</span></li>
+      <li><code>R = λ / 0,315 · 1,2 / 2 · 5²</code> = <span data-check="friction|5,0.315,0.09|dp|2|">0,92</span> Pa/m</li>
+      <li>auf 10 m also rund <span data-check="friction|5,0.315,0.09|dp|1|x10">9,2</span> Pa (gerades Rohr, ohne Formteile)</li>
+    </ol>
+    <p><b>Rechteckkanal 400 × 200 mm, 1440 m³/h:</b> Geschwindigkeit <span data-check="velocity|1440,rect,0,400,200|v|2|">5,00</span> m/s, hydraulischer Durchmesser <span data-check="velocity|1440,rect,0,400,200|Dh|1|">266,7</span> mm, Reibungsverlust <span data-check="velocity|1440,rect,0,400,200|dp|2|">1,18</span> Pa/m.</p>
+  </section>
+  <section class="prose" aria-labelledby="tabelle">
+    <h2 id="tabelle">Tabelle: Druckverlust pro Meter im Wickelfalzrohr</h2>
+    <p>Pa pro Meter gerades Wickelfalzrohr, gerechnet wie oben. Die Spalten sind Rechenschritte, keine empfohlenen Geschwindigkeiten.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Reibungsdruckverlust im Wickelfalzrohr (Pa/m), k = 0,09 mm</caption>
+      <thead><tr><th scope="col">Durchmesser (mm)</th><th scope="col">bei 2 m/s</th><th scope="col">bei 3 m/s</th><th scope="col">bei 4 m/s</th><th scope="col">bei 5 m/s</th><th scope="col">bei 6 m/s</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Ø100</th><td data-check="friction|2,0.1,0.09|dp|2|">0,73</td><td data-check="friction|3,0.1,0.09|dp|2|">1,51</td><td data-check="friction|4,0.1,0.09|dp|2|">2,54</td><td data-check="friction|5,0.1,0.09|dp|2|">3,82</td><td data-check="friction|6,0.1,0.09|dp|2|">5,34</td></tr>
+      <tr><th scope="row">Ø125</th><td data-check="friction|2,0.125,0.09|dp|2|">0,55</td><td data-check="friction|3,0.125,0.09|dp|2|">1,14</td><td data-check="friction|4,0.125,0.09|dp|2|">1,92</td><td data-check="friction|5,0.125,0.09|dp|2|">2,89</td><td data-check="friction|6,0.125,0.09|dp|2|">4,04</td></tr>
+      <tr><th scope="row">Ø160</th><td data-check="friction|2,0.16,0.09|dp|2|">0,40</td><td data-check="friction|3,0.16,0.09|dp|2|">0,83</td><td data-check="friction|4,0.16,0.09|dp|2|">1,41</td><td data-check="friction|5,0.16,0.09|dp|2|">2,12</td><td data-check="friction|6,0.16,0.09|dp|2|">2,97</td></tr>
+      <tr><th scope="row">Ø200</th><td data-check="friction|2,0.2,0.09|dp|2|">0,30</td><td data-check="friction|3,0.2,0.09|dp|2|">0,63</td><td data-check="friction|4,0.2,0.09|dp|2|">1,07</td><td data-check="friction|5,0.2,0.09|dp|2|">1,61</td><td data-check="friction|6,0.2,0.09|dp|2|">2,25</td></tr>
+      <tr><th scope="row">Ø250</th><td data-check="friction|2,0.25,0.09|dp|2|">0,23</td><td data-check="friction|3,0.25,0.09|dp|2|">0,48</td><td data-check="friction|4,0.25,0.09|dp|2|">0,81</td><td data-check="friction|5,0.25,0.09|dp|2|">1,22</td><td data-check="friction|6,0.25,0.09|dp|2|">1,71</td></tr>
+      <tr><th scope="row">Ø315</th><td data-check="friction|2,0.315,0.09|dp|2|">0,17</td><td data-check="friction|3,0.315,0.09|dp|2|">0,36</td><td data-check="friction|4,0.315,0.09|dp|2|">0,61</td><td data-check="friction|5,0.315,0.09|dp|2|">0,92</td><td data-check="friction|6,0.315,0.09|dp|2|">1,29</td></tr>
+      <tr><th scope="row">Ø400</th><td data-check="friction|2,0.4,0.09|dp|2|">0,13</td><td data-check="friction|3,0.4,0.09|dp|2|">0,27</td><td data-check="friction|4,0.4,0.09|dp|2|">0,45</td><td data-check="friction|5,0.4,0.09|dp|2|">0,69</td><td data-check="friction|6,0.4,0.09|dp|2|">0,96</td></tr>
+      <tr><th scope="row">Ø500</th><td data-check="friction|2,0.5,0.09|dp|2|">0,10</td><td data-check="friction|3,0.5,0.09|dp|2|">0,20</td><td data-check="friction|4,0.5,0.09|dp|2|">0,35</td><td data-check="friction|5,0.5,0.09|dp|2|">0,52</td><td data-check="friction|6,0.5,0.09|dp|2|">0,73</td></tr>
+      <tr><th scope="row">Ø630</th><td data-check="friction|2,0.63,0.09|dp|2|">0,07</td><td data-check="friction|3,0.63,0.09|dp|2|">0,15</td><td data-check="friction|4,0.63,0.09|dp|2|">0,26</td><td data-check="friction|5,0.63,0.09|dp|2|">0,40</td><td data-check="friction|6,0.63,0.09|dp|2|">0,56</td></tr>
+      <tr><th scope="row">Ø800</th><td data-check="friction|2,0.8,0.09|dp|2|">0,05</td><td data-check="friction|3,0.8,0.09|dp|2|">0,12</td><td data-check="friction|4,0.8,0.09|dp|2|">0,20</td><td data-check="friction|5,0.8,0.09|dp|2|">0,30</td><td data-check="friction|6,0.8,0.09|dp|2|">0,42</td></tr>
+      <tr><th scope="row">Ø1000</th><td data-check="friction|2,1.0,0.09|dp|2|">0,04</td><td data-check="friction|3,1.0,0.09|dp|2|">0,09</td><td data-check="friction|4,1.0,0.09|dp|2|">0,15</td><td data-check="friction|5,1.0,0.09|dp|2|">0,23</td><td data-check="friction|6,1.0,0.09|dp|2|">0,32</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="prose" aria-labelledby="grenzen">
+    <h2 id="grenzen">Was die Rechnung nicht enthält</h2>
+    <ul>
+      <li>Nur Reibung im geraden Rohr oder Kanal. Bögen, Abzweige, Reduzierungen, Gitter, Filter und Geräte kommen dazu. Für Formteile gilt <code>Δp = ζ · ρ / 2 · v²</code> mit dem Verlustbeiwert ζ des Formteils aus den Unterlagen des Herstellers.</li>
+      <li>Luftdichte, Viskosität und Rauheit sind fest. Bei deutlich wärmerer oder kälterer Luft, in großer Höhe oder bei anderer Oberfläche (Flexschlauch, Kunststoff, gedämmter Kanal innen) weicht das Ergebnis ab.</li>
+      <li>Flexschläuche rechnet dieser Web-Rechner nicht.</li>
+      <li>Herstellerdiagramme können etwas andere Werte zeigen, wenn sie mit anderer Rauheit, Temperatur oder einer anderen Reibungsformel erstellt sind.</li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="faq-h">
+    <h2 id="faq-h">Häufige Fragen zum Druckverlust</h2>
+    <div class="faq">
+    <h3>Wie berechne ich den Druckverlust im Lüftungskanal?</h3>
+    <p>Reibung pro Meter mal Länge, plus die Verluste der Formteile. Die Reibung pro Meter liefert der Rechner oben nach Darcy-Weisbach. Beispiel Ø315 bei 5 m/s: <span data-check="friction|5,0.315,0.09|dp|2|">0,92</span> Pa/m.</p>
+    <h3>Welche Formel verwendet der Rechner?</h3>
+    <p>Darcy-Weisbach R = λ / d · ρ / 2 · v² mit der Rohrreibungszahl λ nach Swamee-Jain, einer Näherung von Colebrook-White. Unter Re = 2300 λ = 64 / Re.</p>
+    <h3>Mit welcher Rauheit wird gerechnet?</h3>
+    <p>0,09 mm für Wickelfalzrohr und 0,15 mm für verzinkten Rechteckkanal, dieselben Werte wie in der App. Sie lassen sich im Web-Rechner nicht ändern.</p>
+    <h3>Warum der hydraulische Durchmesser beim Rechteckkanal?</h3>
+    <p>Weil der Rechner mit der tatsächlichen Geschwindigkeit im Kanal rechnet. Dazu gehört der hydraulische Durchmesser 2ab / (a + b). Der gleichwertige Durchmesser nach Huebscher gilt für die gleiche Luftmenge in einem runden Rohr.</p>
+    <h3>Sind Bögen und Formteile enthalten?</h3>
+    <p>Nein, nur die Reibung im geraden Stück. Die App summiert in der Trassenberechnung (PRO) Reibung und Formteile, findet den ungünstigsten Strang und legt den Ventilator aus.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rel-h">
+    <h2 id="rel-h">Weitere Lüftungsrechner</h2>
+    <ul class="rel"><li><a href="../etage-berechnen/">Etage berechnen</a> <span>Passstück, Formel und Faktoren für 15° bis 60°</span></li><li><a href="../luftmenge-berechnen/">Luftmenge berechnen</a> <span>Luftmenge, Geschwindigkeit und Durchmesser im Rohr</span></li><li><a href="../gleichwertiger-durchmesser/">Gleichwertiger Durchmesser</a> <span>Rechteckkanal in Rundrohr, Formel und Tabelle</span></li><li><a href="../#etage-berechnen">Alle vier Rechner auf einer Seite</a> <span>mit Etage und Segmentbogen</span></li></ul>
+  </section>
+
+  <div class="cta">
+    <img class="appicon" src="../../icon-512.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Druckverlust der ganzen Trasse in der App</h2>
+    <p class="sub">VZT Montér summiert Reibung und Formteile, findet den ungünstigsten Strang und legt den Ventilator aus (PRO, Einmalkauf). Offline und ohne Konto.</p>
+    <div class="badges">
+        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../../badge-appstore.svg" alt="Laden im App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../../badge-googleplay-en.png" alt="Jetzt bei Google Play" width="184" height="71"></a>
+      </div>
+  </div>
+  </main>
+
+  <footer><a href="../../podpora.html#de">Hilfe</a> &middot; <a href="../../soukromi.html#de">Datenschutz</a> &middot; <a href="../">VZT Montér</a><br>Betreiber: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></footer>
+</div>
+<script>window.VZT_L10N = {"invalid": "Bitte positive Zahlen im Rechenbereich eingeben.", "offsetSuggest": "Bei {a}° würden sich die Bögen überlappen, das Passstück wird negativ. Mit demselben Versatz passt {s}°.", "offsetNone": "Bei {a}° würden sich die Bögen überlappen, und mit diesem Versatz passt kein Winkel der Reihe 15 bis 90°. Wählen Sie einen kürzeren Bogen oder einen größeren Versatz.", "elbowMake": "{full} ganze + 2 halbe", "elbowRadius": "Der Achsradius muss größer als der halbe Durchmesser sein, also mehr als {min} mm."};</script>
+<script src="../../vzt.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleichwertiger Durchmesser Lüftung: Rechner, Tabelle</title>
+<meta name="description" content="Gleichwertigen Durchmesser für Rechteckkanäle berechnen: Formel nach Huebscher, Tabelle für 200 bis 1000 mm Breite und nächstes Spiro-Maß.">
+<link rel="canonical" href="https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/vzt-monter/en/equivalent-duct-diameter/">
+<link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VZT Montér">
+<meta property="og:title" content="Gleichwertiger Durchmesser Lüftung: Rechner, Tabelle">
+<meta property="og:description" content="Gleichwertigen Durchmesser für Rechteckkanäle berechnen: Formel nach Huebscher, Tabelle für 200 bis 1000 mm Breite und nächstes Spiro-Maß.">
+<meta property="og:url" content="https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/">
+<meta property="og:image" content="https://deriverge.com/vzt-monter/img/og-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../vzt.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "VZT Montér",
+        "item": "https://deriverge.com/vzt-monter/de/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Gleichwertiger Durchmesser",
+        "item": "https://deriverge.com/vzt-monter/de/gleichwertiger-durchmesser/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "de",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Was ist der gleichwertige Durchmesser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Durchmesser eines Rundrohrs, das bei gleicher Luftmenge denselben Reibungsverlust pro Meter hat wie ein Rechteckkanal a × b."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie lautet die Formel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nach Huebscher: d_gl = 1,30 · (a · b)^0,625 / (a + b)^0,25, mit a und b in mm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum nicht einfach den Durchmesser gleicher Fläche nehmen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weil er für den Druckverlust zu groß ist. Für 400 × 200 mm ergibt die gleiche Fläche 319 mm, der gleichwertige Durchmesser nur 305 mm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welches Rundrohr ersetzt einen Kanal 400 × 200?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rechnerisch 304,7 mm, also Ø300 (etwas mehr Druckverlust) oder Ø315 (etwas weniger)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Geht es auch umgekehrt, von rund auf eckig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In der App ja, kostenlos: Sie wählen das Seitenverhältnis und bekommen die Kanalmaße mit demselben gleichwertigen Durchmesser. Dieser Web-Rechner rechnet nur von eckig auf rund."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../"><span class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#15120E" aria-hidden="true"><path d="M17 32H40L64 60H83" stroke-width="13"/><path d="M17 22v20M83 50v20" stroke-width="6"/></svg></span><span><b>VZT Montér</b><small>Lüftungsrechner für Monteure</small></span></a>
+    <nav class="langs" aria-label="Sprache"><strong aria-current="page">Deutsch</strong> <a href="../../en/equivalent-duct-diameter/" lang="en" hreflang="en">English</a></nav>
+  </header>
+
+  <main>
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../">VZT Montér</a> <span aria-hidden="true">›</span> <span aria-current="page">Gleichwertiger Durchmesser</span></nav>
+  <h1 class="calc-h1">Gleichwertiger Durchmesser: Rechteckkanal in Rundrohr umrechnen</h1>
+  <p class="lede">Welches Rundrohr hat bei gleicher Luftmenge denselben Druckverlust wie Ihr Rechteckkanal? Rechner, Formel nach Huebscher und Tabelle für gängige Kanalmaße.</p>
+  <form class="calc" id="gleichwertig-rechner" data-calc="rect" novalidate>
+      <h3>Gleichwertiger Durchmesser: Rechteckkanal in Rundrohr</h3>
+      <p class="intro">Breite und Höhe des Kanals eingeben. Ergebnis: das runde Rohr mit gleichem Reibungsverlust bei gleicher Luftmenge und die nächsten Spiro-Maße.</p>
+      <div class="calc-body">
+        <div class="fields">
+          <div class="field"><label for="rect-a">Breite a (mm)</label><input id="rect-a" name="a" type="text" inputmode="numeric" autocomplete="off" value="400"></div>
+          <div class="field"><label for="rect-b">Höhe b (mm)</label><input id="rect-b" name="b" type="text" inputmode="numeric" autocomplete="off" value="200"></div>
+        </div>
+        <div>
+          <ul class="results" aria-live="polite">
+            <li class="main"><span>Gleichwertiger Durchmesser</span><output data-out="De">304,7 mm</output></li>
+            <li><span>Nächstes Spiro-Maß</span><output data-out="spiro">Ø300 / Ø315 mm</output></li>
+            <li><span>Durchmesser gleicher Fläche</span><output data-out="Darea">319,2 mm</output></li>
+            <li><span>Kanalquerschnitt</span><output data-out="S">0,0800 m²</output></li>
+          </ul>
+          <p class="calc-msg" hidden></p>
+          <details class="how"><summary>So wird gerechnet</summary><p>Huebscher-Formel: <code>D = 1,30 · (a · b)^0,625 / (a + b)^0,25</code>. Der Durchmesser gleicher Fläche dient nur zum Vergleich, für den Druckverlust zählt der gleichwertige Durchmesser. Spiro-Reihe: 63 bis 1250 mm einschließlich 180, 224 und 280 mm.</p></details>
+        </div>
+      </div>
+      <div class="app-cta"><p><b>Auch umgekehrt und mit Normreihe</b>In der App rechnen Sie auch vom Durchmesser auf Kanalmaße für ein gewähltes Seitenverhältnis, finden das nächste Maß nach EN 1505 und vergleichen einen Ersatzquerschnitt.</p><span class="links"><a href="https://apps.apple.com/app/id6806400438">App Store</a><a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app">Google Play</a></span></div>
+    </form>
+
+  <section class="prose" aria-labelledby="formel">
+    <h2 id="formel">Formel nach Huebscher</h2>
+    <ul class="formulas">
+      <li><code>d_gl = 1,30 · (a · b)^0,625 / (a + b)^0,25</code> <span>gleichwertiger Durchmesser nach Huebscher, a und b in mm, Ergebnis in mm</span></li>
+      <li><code>d_A = 2 · √(a · b / π)</code> <span>Durchmesser gleicher Fläche, nur zum Vergleich</span></li>
+      <li><code>d_h = 2 · a · b / (a + b)</code> <span>hydraulischer Durchmesser, gehört zur Rechnung mit der tatsächlichen Geschwindigkeit</span></li>
+    </ul>
+    <p>Der gleichwertige Durchmesser beantwortet die Frage: Welches Rundrohr hat bei derselben Luftmenge denselben Druckverlust pro Meter wie der Rechteckkanal? Er ist kleiner als der Durchmesser gleicher Fläche, weil der Rechteckkanal mehr Wandfläche je Querschnitt hat. Im Rundrohr strömt die Luft deshalb etwas schneller.</p>
+    <p><b>Beispiel 400 × 200 mm:</b> d_gl = <span data-check="rect|400,200|De|1|">304,7</span> mm, das liegt zwischen den Spiro-Maßen Ø300 und Ø315. Der Durchmesser gleicher Fläche wäre <span data-check="rect|400,200|Darea|1|">319,2</span> mm.</p>
+    <p><b>Gegenprobe mit Reibung:</b> Bei 1440 m³/h hat der Kanal 400 × 200 mm <span data-check="velocity|1440,rect,0,400,200|v|2|">5,00</span> m/s und <span data-check="velocity|1440,rect,0,400,200|dp|2|">1,18</span> Pa/m, ein Rundrohr mit 304,7 mm bei derselben Luftmenge und derselben Rauheit 0,15 mm hat <span data-check="flow|v,1440,0,304.7|v|2|">5,49</span> m/s und <span data-check="friction|5.485613452843049,0.3047,0.15|dp|2|">1,19</span> Pa/m.</p>
+  </section>
+  <section class="prose" aria-labelledby="tabelle">
+    <h2 id="tabelle">Tabelle: gleichwertiger Durchmesser für Rechteckkanäle</h2>
+    <p>Gleichwertiger Durchmesser in mm, gerundet auf ganze Millimeter. Zeilen: Höhe b, Spalten: Breite a.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Gleichwertiger Durchmesser nach Huebscher (mm)</caption>
+      <thead><tr><th scope="col">Höhe b (mm)</th><th scope="col">a = 200</th><th scope="col">a = 300</th><th scope="col">a = 400</th><th scope="col">a = 500</th><th scope="col">a = 600</th><th scope="col">a = 800</th><th scope="col">a = 1000</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">100</th><td data-check="rect|200,100|De|0|">152</td><td data-check="rect|300,100|De|0|">183</td><td data-check="rect|400,100|De|0|">207</td><td data-check="rect|500,100|De|0|">227</td><td data-check="rect|600,100|De|0|">245</td><td data-check="rect|800,100|De|0|">275</td><td data-check="rect|1000,100|De|0|">301</td></tr>
+      <tr><th scope="row">150</th><td data-check="rect|200,150|De|0|">189</td><td data-check="rect|300,150|De|0|">229</td><td data-check="rect|400,150|De|0|">260</td><td data-check="rect|500,150|De|0|">287</td><td data-check="rect|600,150|De|0|">310</td><td data-check="rect|800,150|De|0|">350</td><td data-check="rect|1000,150|De|0|">384</td></tr>
+      <tr><th scope="row">200</th><td data-check="rect|200,200|De|0|">219</td><td data-check="rect|300,200|De|0|">266</td><td data-check="rect|400,200|De|0|">305</td><td data-check="rect|500,200|De|0|">337</td><td data-check="rect|600,200|De|0|">365</td><td data-check="rect|800,200|De|0|">414</td><td data-check="rect|1000,200|De|0|">454</td></tr>
+      <tr><th scope="row">250</th><td></td><td data-check="rect|300,250|De|0|">299</td><td data-check="rect|400,250|De|0|">343</td><td data-check="rect|500,250|De|0|">381</td><td data-check="rect|600,250|De|0|">414</td><td data-check="rect|800,250|De|0|">470</td><td data-check="rect|1000,250|De|0|">517</td></tr>
+      <tr><th scope="row">300</th><td></td><td data-check="rect|300,300|De|0|">328</td><td data-check="rect|400,300|De|0|">378</td><td data-check="rect|500,300|De|0|">420</td><td data-check="rect|600,300|De|0|">457</td><td data-check="rect|800,300|De|0|">520</td><td data-check="rect|1000,300|De|0|">574</td></tr>
+      <tr><th scope="row">400</th><td></td><td></td><td data-check="rect|400,400|De|0|">437</td><td data-check="rect|500,400|De|0|">488</td><td data-check="rect|600,400|De|0|">533</td><td data-check="rect|800,400|De|0|">609</td><td data-check="rect|1000,400|De|0|">674</td></tr>
+      <tr><th scope="row">500</th><td></td><td></td><td></td><td data-check="rect|500,500|De|0|">547</td><td data-check="rect|600,500|De|0|">598</td><td data-check="rect|800,500|De|0|">687</td><td data-check="rect|1000,500|De|0|">762</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="prose" aria-labelledby="faq-h">
+    <h2 id="faq-h">Häufige Fragen zum gleichwertigen Durchmesser</h2>
+    <div class="faq">
+    <h3>Was ist der gleichwertige Durchmesser?</h3>
+    <p>Der Durchmesser eines Rundrohrs, das bei gleicher Luftmenge denselben Reibungsverlust pro Meter hat wie ein Rechteckkanal a × b.</p>
+    <h3>Wie lautet die Formel?</h3>
+    <p>Nach Huebscher: d_gl = 1,30 · (a · b)^0,625 / (a + b)^0,25, mit a und b in mm.</p>
+    <h3>Warum nicht einfach den Durchmesser gleicher Fläche nehmen?</h3>
+    <p>Weil er für den Druckverlust zu groß ist. Für 400 × 200 mm ergibt die gleiche Fläche <span data-check="rect|400,200|Darea|0|">319</span> mm, der gleichwertige Durchmesser nur <span data-check="rect|400,200|De|0|">305</span> mm.</p>
+    <h3>Welches Rundrohr ersetzt einen Kanal 400 × 200?</h3>
+    <p>Rechnerisch <span data-check="rect|400,200|De|1|">304,7</span> mm, also Ø300 (etwas mehr Druckverlust) oder Ø315 (etwas weniger).</p>
+    <h3>Geht es auch umgekehrt, von rund auf eckig?</h3>
+    <p>In der App ja, kostenlos: Sie wählen das Seitenverhältnis und bekommen die Kanalmaße mit demselben gleichwertigen Durchmesser. Dieser Web-Rechner rechnet nur von eckig auf rund.</p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rel-h">
+    <h2 id="rel-h">Weitere Lüftungsrechner</h2>
+    <ul class="rel"><li><a href="../etage-berechnen/">Etage berechnen</a> <span>Passstück, Formel und Faktoren für 15° bis 60°</span></li><li><a href="../luftmenge-berechnen/">Luftmenge berechnen</a> <span>Luftmenge, Geschwindigkeit und Durchmesser im Rohr</span></li><li><a href="../druckverlust-lueftungskanal/">Druckverlust Lüftungskanal</a> <span>Reibung in Pa pro Meter, Methode und Tabelle</span></li><li><a href="../#etage-berechnen">Alle vier Rechner auf einer Seite</a> <span>mit Etage und Segmentbogen</span></li></ul>
+  </section>
+
+  <div class="cta">
+    <img class="appicon" src="../../icon-512.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Rund auf eckig in der App</h2>
+    <p class="sub">VZT Montér rechnet rund auf eckig in beide Richtungen kostenlos, offline und ohne Konto, mit dem nächsten Spiro-Maß.</p>
+    <div class="badges">
+        <a href="https://apps.apple.com/app/id6806400438"><img class="as" src="../../badge-appstore.svg" alt="Laden im App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=cz.vztmonter.app"><img class="gp" src="../../badge-googleplay-en.png" alt="Jetzt bei Google Play" width="184" height="71"></a>
+      </div>
+  </div>
+  </main>
+
+  <footer><a href="../../podpora.html#de">Hilfe</a> &middot; <a href="../../soukromi.html#de">Datenschutz</a> &middot; <a href="../">VZT Montér</a><br>Betreiber: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></footer>
+</div>
+<script>window.VZT_L10N = {"invalid": "Bitte positive Zahlen im Rechenbereich eingeben.", "offsetSuggest": "Bei {a}° würden sich die Bögen überlappen, das Passstück wird negativ. Mit demselben Versatz passt {s}°.", "offsetNone": "Bei {a}° würden sich die Bögen überlappen, und mit diesem Versatz passt kein Winkel der Reihe 15 bis 90°. Wählen Sie einen kürzeren Bogen oder einen größeren Versatz.", "elbowMake": "{full} ganze + 2 halbe", "elbowRadius": "Der Achsradius muss größer als der halbe Durchmesser sein, also mehr als {min} mm."};</script>
+<script src="../../vzt.js" defer></script>
+</body>
+</html>
