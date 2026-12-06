@@ -168,7 +168,19 @@ DISCLOSURE = (' Links to Apify carry our affiliate code: if you become a paying 
 FOOTER = '''<div class="foot-brand"><a class="brand" href="/"><span class="br">&lt;/</span>deriverge<span class="br">&gt;</span></a></div>
 <div class="foot-text">  <p>Free tools by <a href="/">deriverge s.r.o.</a>, a software studio in the Czech Republic. Our data actors are in <a data-actor="" data-campaign="{campaign}" href="{store}" target="_blank" rel="{rel}">Apify Store</a>.{disclosure}</p>
   <p>Questions or a company listed by mistake: <a href="mailto:info@deriverge.com">info@deriverge.com</a>. The tools are provided as is, without warranty.</p>
-</div>'''
+{links}</div>'''
+
+
+def foot_links():
+    """Links from every tools page to the job data pages. Search engines reach the country pages through these: the
+    pages that get visits (lists of companies by system) had no link to them before 7 December 2026."""
+    if not JOBS.get('pages'):
+        return ''
+    top = ', '.join(f'<a href="/tools/job-postings-data/{cslug(c)}/">{esc(cname(c))}</a>' for c in JOBS['pages'][:10])
+    return (f'  <p>Job postings data: {top}, <a href="/tools/job-postings-data/remote/">remote jobs</a>, '
+            f'<a href="/tools/job-postings-data/">all {len(JOBS["pages"])} countries</a>.</p>\n'
+            '  <p>For job boards: <a href="/tools/job-data-feed/">daily job data feed</a>, <a href="/tools/job-data-feed/job-board-software/">XML feed for job board software</a>, '
+            '<a href="/tools/job-board-api/">job board APIs</a>, <a href="/tools/companies-using-ats/">companies by applicant tracking system</a>.</p>\n')
 
 
 def kick(k):
@@ -233,7 +245,7 @@ def layout(*, path, title, desc, tab, kicker, h1, lede, body, ld, campaign, scri
 </main>
 <footer class="site-foot site-foot--tools">
   <div class="wrap">
-{FOOTER.format(campaign=esc(campaign), store=esc(actor_href('', campaign)), rel=REL, disclosure=DISCLOSURE)}
+{FOOTER.format(campaign=esc(campaign), store=esc(actor_href('', campaign)), rel=REL, disclosure=DISCLOSURE, links=foot_links())}
   </div>
 </footer>
 <script src="/tools/config.js"></script>
@@ -1101,6 +1113,13 @@ def page_ats(a, rows, st, date, cn):
                          '      <ul class="linklist">' + ''.join(
                              f'<li><a href="{path}{ac_slug(c, cn)}/">{esc(ac_name(c, cn))}</a><span>{len(l):,} companies</span></li>' for c, l in ac) + '</ul>',
                          hid='by-country') if ac else ''
+    jc = [(c, n) for c, n in st['country_jobs'] if c in JOBS['pages']][:12]
+    jobs_by_country = section('// the jobs', f'{name} jobs by country',
+                              f'      <div class="prose"><p>The open jobs on these {esc(name)} career sites, by country of the job. Each link opens the job postings data '
+                              f'for that country across all {len(ATS)} systems: employers, cities, job categories, the newest jobs and a free CSV sample.</p></div>\n'
+                              '      <ul class="linklist">' + ''.join(
+                                  f'<li><a href="/tools/job-postings-data/{cslug(c)}/">Job postings data for {esc(in_country(c))}</a><span>{n:,} on {esc(name)}</span></li>' for c, n in jc)
+                              + f'<li><a href="/tools/job-postings-data/">All {len(JOBS["pages"])} countries</a></li></ul>', hid='jobs-by-country') if jc else ''
     body = [
         section('// at a glance', f'{name} in numbers', stats_html, hid='numbers'),
         section('// biggest employers', f'Biggest {name} employers by open jobs', top_block, hid='top'),
@@ -1113,6 +1132,7 @@ def page_ats(a, rows, st, date, cn):
         by_country,
         ats_cta(a, camp),
         section('// the full list', f'All companies using {name}', table, hid='list'),
+        jobs_by_country,
         section('// check it yourself', f'How to tell if a company uses {name}', howto, hid='howto'),
         section('// about the data', f'About {name} and this list', about, hid='about'),
         section('// questions', 'Frequently asked questions', faq_block(faq), hid='faq'),
@@ -1421,11 +1441,14 @@ def page_index(stats, total_c, total_j, date):
         meta = f'Bulk version on Apify from {price} per 1,000' if price else ''
         cards += f'<li><a class="card" href="{p}"><span class="card-idx">{i + 1:02d}</span><h3>{esc(n)}</h3><p>{esc(d)}</p><span class="card-meta">{esc(meta)}</span></a></li>'
     ats_list = ''.join(f'<li><a href="/tools/companies-using-{a}/">Companies using {esc(ATS[a]["name"])}</a><span>{stats[a]["companies"]:,}</span></li>' for a in ORDER)
+    jobs_list = ''.join(f'<li><a href="/tools/job-postings-data/{cslug(c)}/">{esc(cname(c))}</a><span>{JOBS["countries"][c]["jobs"]:,}</span></li>' for c in JOBS['pages'])
     body = '\n'.join([
         section('// tools', 'Tools', f'      <ul class="cards">{cards}</ul>', hid='tools'),
         section('// data', 'Companies by applicant tracking system', f'''      <div class="prose"><p>Lists of employers per ATS, built from {total_j:,} open jobs on public career sites. Search, sort and download each list.</p></div>
       <ul class="linklist">{ats_list}</ul>
-      <div class="prose"><p>See the jobs themselves by country in <a href="/tools/job-postings-data/">job postings data</a>, with free CSV samples. Need every job, every day? The <a href="/tools/job-data-feed/">job data feed</a> delivers the whole index as a daily file.</p></div>''', hid='data'),
+      <div class="prose"><p>Need every job, every day? The <a href="/tools/job-data-feed/">job data feed</a> delivers one country, remote jobs or the whole index as a daily file, from $29 a month with a free two-week trial.</p></div>''', hid='data'),
+        section('// jobs', 'Job postings data by country', f'''      <div class="prose"><p>Open jobs, employers, cities and job categories for each country, with a free CSV sample of 100 jobs. Updated from the index of {fmt_date(date)}.</p></div>
+      <ul class="linklist"><li><a href="/tools/job-postings-data/remote/">Remote jobs</a><span>{JOBS["countries"]["REMOTE"]["jobs"]:,}</span></li>{jobs_list}<li><a href="/tools/job-postings-data/">Compare all countries</a></li></ul>''', hid='jobs'),
         section('// why free', 'How these tools work', '''      <div class="prose">
         <p>Every tool runs in your browser and talks directly to the public source: DNS resolvers, domain registries, the Internet Archive. There is no server of ours in between, no signup and no tracking of what you look up.</p>
         <p>Each tool does one small job well. When you need thousands of rows, a schedule, an API or an export into your own systems, the same job runs as an actor in <a data-actor="" data-campaign="tools-index" href="''' + esc(actor_href('', 'tools-index')) + '''" target="_blank" rel="''' + REL + '''">our Apify Store profile</a>, where you pay only for the results you get.</p>
@@ -1477,6 +1500,25 @@ def page_job_feed():
         ('description', 'The full text of the ad, on request. It is the employer\'s text and can name a hiring manager.'),
     ]
     field_rows = ''.join(f'<tr><td class="k"><code>{esc(k)}</code></td><td>{v}</td></tr>' for k, v in fields)
+
+    def feed_row(cc):
+        st = JOBS['countries'][cc]
+        per_day, plan = feed_plan(cc)
+        pname, price = FEED_PRICES[plan]
+        key = 'remote' if cc == 'REMOTE' else f'country:{cc}'
+        label = 'Remote jobs worldwide' if cc == 'REMOTE' else cname(cc)
+        slug = 'remote' if cc == 'REMOTE' else cslug(cc)
+        # The largest feed is set up by hand (the billing Worker says so before any payment), so its row does not promise a start online.
+        by_hand = plan == 'scale' or per_day > 2000
+        start = (f'<a href="{BILLING_URL}/checkout?feed={urllib.parse.quote(key)}" rel="nofollow">{"Ask for this feed" if by_hand else "Start the free trial"}</a>'
+                 if BILLING_LIVE else f'<a href="/tools/job-postings-data/{slug}/">See the data</a>')
+        return (f'<tr><td><a href="/tools/job-postings-data/{slug}/">{esc(label)}</a></td><td class="num">{st["jobs"]:,}</td><td class="num">{max(1, per_day):,}</td>'
+                f'<td>{pname}, ${price} a month</td><td class="nowrap">{start}</td></tr>')
+    feed_rows = feed_row('REMOTE') + ''.join(feed_row(cc) for cc in JOBS['pages'])
+    n_remote_to = len(REMOTE_TO_PER_DAY)
+    start_online = section('// start today', 'Feeds you can start today', f'''      <div class="prose"><p>Pick your feed and start the free two-week trial. You get every open job on the first day, then the jobs added and closed each day, with descriptions, as JSON Lines, CSV and an XML feed for job board software. A card is needed to start; cancel before the trial ends and you pay nothing.</p></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Feed</th><th class="num">Open jobs</th><th class="num">New jobs a day</th><th>Plan</th><th></th></tr></thead><tbody>{feed_rows}</tbody></table></div>
+      <p class="note">Open jobs and new jobs a day from the index of {esc(built)}, the daily average of the last 7 days. Each country name opens its numbers and a free CSV sample. Running a remote job board for one country? <a href="/tools/job-postings-data/remote/#h-remote-to">{n_remote_to} feeds of remote jobs open to candidates in one country</a> start online too.</p>''', hid='start-online')
     mail = ('mailto:info@deriverge.com?subject=' + urllib.parse.quote('Job data feed') + '&body=' + urllib.parse.quote(
         'Company:\nWhat the data is for:\nCountries, systems or job categories you need:\nDelivery (daily file or API) and format (JSON Lines or CSV):\n'))
     body = '\n'.join([
@@ -1489,12 +1531,12 @@ def page_job_feed():
         section('// niche feeds', 'Feeds picked for your audience', '''      <div class="prose">
         <p>A job board for one audience needs the right jobs, not all of them. We build the selection with you and check every job before it reaches your feed:</p>
         <ul>
-          <li><strong>Remote jobs open to one country.</strong> A job qualifies when its location names the country, or says Worldwide, Global or the region without naming another country, and its description does not limit the role to other countries (&ldquo;must be based in the US&rdquo;, &ldquo;authorized to work in the UK&rdquo;). Measured over 7 days in November 2026: from about 5 new jobs a day for Indonesia to 121 for the United States. <a href="/tools/job-postings-data/remote/#h-remote-to">25 countries start online</a>.</li>
+          <li><strong>Remote jobs open to one country.</strong> A job qualifies when its location names the country, or says Worldwide, Global or the region without naming another country, and its description does not limit the role to other countries (&ldquo;must be based in the US&rdquo;, &ldquo;authorized to work in the UK&rdquo;). Measured over 7 days in November 2026: from about 5 new jobs a day for Indonesia to 121 for the United States. <a href="/tools/job-postings-data/remote/#h-remote-to">{n_remote_to} countries start online</a>.</li>
           <li><strong>Jobs in one country or city</strong>, by job category, level or title keywords.</li>
           <li><strong>Jobs at the companies you name</strong>, or every job on one applicant tracking system.</li>
         </ul>
         <p>In every feed we leave out talent pools and general applications, cap the new jobs from one employer per day so a large company does not fill your board, and remove email addresses and phone numbers from descriptions.</p>
-      </div>''', hid='niche'),
+      </div>'''.replace('{n_remote_to}', str(n_remote_to)), hid='niche'),
         section('// delivery', 'How the feed is delivered', '''      <div class="prose">
         <ul>
           <li>Every morning, at a time you choose, your feed is updated at a private link that stays the same.</li>
@@ -1512,20 +1554,22 @@ def page_job_feed():
         <tr><td class="k">Full index</td><td>Every open job in the index, more than 1.7 million, as a daily file with added and closed files.</td><td>$299 per month</td></tr>
         <tr><td class="k">Custom</td><td>Other fields, a feed for named companies, or files in your own storage.</td><td>on request</td></tr>
       </tbody></table></div>
-      <div class="prose"><p>Feeds of one country or of all remote jobs start online in two minutes: pick the country on <a href="/tools/job-postings-data/">job postings data by country</a> and start the free trial. Every feed starts with a free two-week trial. After that you pay monthly by card through Stripe, or by invoice from deriverge s.r.o., a Czech company with an EU VAT number, and you can cancel at the end of any month. <a href="/tools/job-data-feed/terms/">Terms, cancellation and refunds</a>. <a href="/tools/job-data-feed/alternatives/">How we compare with other providers</a>.</p></div>''', hid='plans'),
-        section('// how to start', 'From first email to daily delivery', '''      <div class="prose">
+      <div class="prose"><p>Feeds of one country or of all remote jobs start online in two minutes: <a href="#h-start-online">pick your feed in the table below</a> and start the free trial. Every feed starts with a free two-week trial. After that you pay monthly by card through Stripe, or by invoice from deriverge s.r.o., a Czech company with an EU VAT number, and you can cancel at the end of any month. <a href="/tools/job-data-feed/terms/">Terms, cancellation and refunds</a>. <a href="/tools/job-data-feed/alternatives/">How we compare with other providers</a>.</p></div>''', hid='plans'),
+        start_online,
+        section('// how to start', 'From checkout to daily delivery', '''      <div class="prose">
         <ol>
-          <li>Write to us who your audience is and which jobs they need.</li>
-          <li>Within one or two working days you get a sample of your exact feed, the number of new jobs per day we measured for it, and an offer.</li>
-          <li>Your two-week trial starts the next morning, with daily delivery at your private link.</li>
-          <li>If the feed works for you, the first monthly invoice follows. If not, nothing to pay.</li>
+          <li>Pick a feed in the table above and start the free trial. The checkout takes about two minutes.</li>
+          <li>The page after the checkout shows your private addresses: the feed page, the XML feed and the files. The first delivery is built at once; it takes 5 to 30 minutes for most feeds and up to an hour for a large country.</li>
+          <li>Paste the XML address into your job board software, or point your import script at <code>manifest.json</code>. The feed is updated every morning at the same addresses.</li>
+          <li>After 14 days the first monthly payment follows. Cancel before that and you pay nothing.</li>
         </ol>
+        <p>Need a feed that is not in the table, such as one city, one job category, a level or the companies you name? Write to us who your audience is. Within one or two working days you get a sample of your exact feed, the number of new jobs a day we measured for it, and an offer.</p>
       </div>''', hid='start'),
         f'''    <aside class="block cta" aria-label="Start a job data feed">
       <p class="cmt">// start</p>
-      <h2>Get a sample of your feed</h2>
-      <p>Download the free sample: 1,050 real jobs added to the index in the three days before {esc(built)}, 75 from each system, without descriptions, or a sample for one country from <a href="/tools/job-postings-data/">job postings data by country</a>. Then write to us with what you need, and we reply with a sample of your exact feed and an offer, usually within one or two working days.</p>
-      <div class="cta-row"><a class="btn" href="/tools/data/job-feed-sample.jsonl.gz" download>Download the sample (JSON Lines, gzip)</a> <a class="btn btn--ghost" href="{esc(mail)}">Ask for a feed</a></div>
+      <h2>Start a feed or get a sample</h2>
+      <p>Feeds of one country and of remote jobs start online with a free two-week trial. Or download the free sample first: 1,050 real jobs added to the index in the three days before {esc(built)}, 75 from each system, without descriptions. For a feed picked for your audience, write to us and we reply with a sample of your exact feed and an offer, usually within one or two working days.</p>
+      <div class="cta-row"><a class="btn" href="#h-start-online">Pick a feed and start the trial</a> <a class="btn btn--ghost" href="/tools/data/job-feed-sample.jsonl.gz" download>Download the sample (JSON Lines, gzip)</a> <a class="btn btn--ghost" href="{esc(mail)}">Ask for a feed</a></div>
       <p class="more">Prefer to pay per request? The same index is behind {actor_link('career-site-jobs-search', camp, 'ATS Jobs API on Apify', cls='')} and our <a href="https://rapidapi.com/David%C4%8Cag%C3%A1nek/api/job-search-career-sites-and-ats" target="_blank" rel="noopener">Job Search API on RapidAPI</a>.</p>
     </aside>''',
     ])
@@ -2401,6 +2445,7 @@ def main():
         del ATS[a], by[a], stats[a]
     ORDER.extend(sorted(ATS, key=lambda a: -stats[a]['companies']))
     sizes = write_ats_json(by, date)
+    load_jobs(agg)  # before the first page: the footer and the cross links need the countries
     page_dns()
     page_whois()
     page_availability()
@@ -2423,7 +2468,6 @@ def main():
     page_board_software()
     for bp in BOARD_PLATFORMS:
         page_board_platform(bp)
-    load_jobs(agg)
     write_feed_plans(date)
     page_jobs_hub(date)
     page_country('REMOTE', date)
