@@ -1388,6 +1388,7 @@
     col_grafit: "Grafit",
     obTagline: "Pokladna do kapsy",
     obIntro: "Prodávejte na stánku, trhu nebo akci. Bez terminálu, registrace není potřeba. Data zůstávají ve vašem zařízení, s účtem i v cloudu deriverge v EU.",
+    obIntroLocal: "Prodávejte na stánku, trhu nebo akci. Bez terminálu a bez registrace. Všechno zůstává ve vašem zařízení.",
     obLang: "Jazyk",
     obCurrency: "Měna",
     obNext: "Pokračovat",
@@ -2111,6 +2112,7 @@
     col_grafit: "Graphite",
     obTagline: "The pop-up point of sale",
     obIntro: "Sell at a stand, market or event. No terminal, and no registration needed. Your data stays on your device, and with an account also in the deriverge cloud in the EU.",
+    obIntroLocal: "Sell at a stand, market or event. No terminal and no sign-up. Everything stays on your device.",
     obLang: "Language",
     obCurrency: "Currency",
     obNext: "Continue",
@@ -2839,6 +2841,7 @@
     col_grafit: "grafit",
     obTagline: "Pokladňa do vrecka",
     obIntro: "Predávajte na stánku, trhu alebo akcii. Bez terminálu, registrácia nie je potrebná. Dáta zostávajú vo vašom zariadení, s účtom aj v cloude deriverge v EÚ.",
+    obIntroLocal: "Predávajte na stánku, trhu alebo akcii. Bez terminálu, bez registrácie. Všetko zostáva vo vašom zariadení.",
     obLang: "Jazyk",
     obCurrency: "Mena",
     obNext: "Pokračovať",
@@ -3564,6 +3567,7 @@
     col_grafit: "Graphit",
     obTagline: "Die Kasse für die Hosentasche",
     obIntro: "Verkaufen Sie am Stand, auf dem Markt oder beim Event. Kein Terminal, keine Registrierung nötig. Ihre Daten bleiben auf Ihrem Gerät, mit Konto zusätzlich in der deriverge Cloud in der EU.",
+    obIntroLocal: "Verkaufen Sie am Stand, auf dem Markt oder beim Event. Kein Terminal, keine Registrierung. Alles bleibt auf Ihrem Gerät.",
     obLang: "Sprache",
     obCurrency: "Währung",
     obNext: "Weiter",
@@ -4289,6 +4293,7 @@
     col_grafit: "graphite",
     obTagline: "La caisse de poche",
     obIntro: "Vendez sur un stand, un marché ou un événement. Sans terminal, sans inscription obligatoire : vos données restent sur votre appareil et, avec un compte, aussi dans le cloud deriverge dans l’UE.",
+    obIntroLocal: "Vendez sur un stand, un marché ou un événement. Sans terminal, sans inscription : tout reste sur votre appareil.",
     obLang: "Langue",
     obCurrency: "Devise",
     obNext: "Continuer",
@@ -5014,6 +5019,7 @@
     col_grafit: "grafito",
     obTagline: "Su caja registradora de bolsillo",
     obIntro: "Venda en su puesto, en el mercadillo o en un evento. Sin datáfono y sin necesidad de registrarse: los datos se quedan en su dispositivo y, con una cuenta, también en la nube de deriverge en la UE.",
+    obIntroLocal: "Venda en su puesto, en el mercadillo o en un evento. Sin datáfono, sin registrarse: todo se queda en su dispositivo.",
     obLang: "Idioma",
     obCurrency: "Moneda",
     obNext: "Continuar",
@@ -5739,6 +5745,7 @@
     col_grafit: "grafite",
     obTagline: "La cassa in tasca",
     obIntro: "Per vendere in bancarella, al mercato o a un evento. Niente POS e nessuna registrazione necessaria: i dati restano sul dispositivo e, con un account, anche nel cloud deriverge nell’UE.",
+    obIntroLocal: "Per vendere in bancarella, al mercato o a un evento. Niente POS, niente registrazione: resta tutto sul dispositivo.",
     obLang: "Lingua",
     obCurrency: "Valuta",
     obNext: "Avanti",
@@ -6464,6 +6471,7 @@
     col_grafit: "grafit",
     obTagline: "Kasa w kieszeni",
     obIntro: "Sprzedaż na stoisku, targu albo imprezie. Bez terminala, rejestracja nie jest potrzebna. Dane zostają w urządzeniu, a z kontem także w chmurze deriverge w UE.",
+    obIntroLocal: "Sprzedaż na stoisku, targu albo imprezie. Bez terminala, bez rejestracji. Wszystko zostaje w urządzeniu.",
     obLang: "Język",
     obCurrency: "Waluta",
     obNext: "Dalej",
@@ -7189,6 +7197,7 @@
     col_grafit: "grafite",
     obTagline: "Caixa registadora de bolso",
     obIntro: "Venda na banca, no mercado ou num evento. Sem terminal e sem necessidade de registo: os dados ficam no seu dispositivo e, com uma conta, também na nuvem deriverge na UE.",
+    obIntroLocal: "Venda na banca, no mercado ou num evento. Sem terminal, sem registo: fica tudo no seu dispositivo.",
     obLang: "Idioma",
     obCurrency: "Moeda",
     obNext: "Continuar",
@@ -7630,6 +7639,7 @@
   // tomu odpovídá sales tax zahrnutá v ceně.
   var EN_US = {
     obIntro: "Sell at a booth, market or event. No sign-up needed, no extra hardware. Your data stays on your device, and with an account also in the deriverge cloud in the EU.",
+    obIntroLocal: "Sell at a booth, market or event. No sign-up, no extra hardware. Everything stays on your device.",
     acStPaused: "The counter does not sync, the register carries the booth's data.",
     demoEvent: "My booth",
     cardHint: "Charge the amount on your card reader, then confirm.",
@@ -13767,15 +13777,15 @@
     return !!(cm && cm.cfgc && isObj(cm.cfgc.p) && cm.cfgc.p.email === true);
   }
 
-  // Má smysl účet nepřihlášenému nabízet? Jen když server potvrdil aspoň jednu
-  // cestu přihlášení, která na tomto zařízení projde. Bez odpovědi serveru ne:
-  // nabídka, která skončí chybovou hláškou, je horší než žádná. Jakmile server
-  // přihlášení zapne, účet se v aplikaci objeví sám, bez nové verze.
+  // Má smysl účet nepřihlášenému nabízet? Jen když server potvrdil přihlášení
+  // kódem z e-mailu: to jediné funguje všude (iPhone, Android i web). Účet
+  // založený jen přes Apple by na Androidu ani na webu nešel otevřít, a přenos
+  // mezi zařízeními je jeho smysl. Bez odpovědi serveru také ne: nabídka, která
+  // skončí chybovou hláškou, je horší než žádná. Jakmile server e-mail zapne,
+  // účet se v aplikaci objeví sám, bez nové verze.
   function ckOffered() {
     if (cloudOn() || (cm && cm.expired)) { return true; }
-    if (!cm || !cm.cfgc || !isObj(cm.cfgc.p)) { return false; }
-    var o = ckProviders();
-    return ckMailOn() || o.apple || o.google;
+    return ckMailOn();
   }
 
   function ckLoadConfig() {
@@ -16600,7 +16610,8 @@
 
     if (obStep === 1) {
       ckLoadConfig();
-      h += '<p class="intro">' + esc(T("obIntro")) + "</p>" +
+      // Zmínka o účtu jen tam, kde se účet opravdu nabízí (viz ckOffered).
+      h += '<p class="intro">' + esc(T(ckOffered() ? "obIntro" : "obIntroLocal")) + "</p>" +
         "<h3>" + esc(T("obLang")) + '</h3><div class="ob-langs">';
       LANGS.forEach(function (l) {
         h += '<button' + (state.lang === l.k ? ' class="on"' : "") + ' data-oblang="' + l.k + '">' + esc(l.n) + "</button>";
