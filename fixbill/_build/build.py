@@ -22,9 +22,10 @@ from texts_intent import CS, DE, EN, ES, FR, GB, IT, PL  # noqa: E402
 from texts_intent2 import (CS_NABIDKA, DE_RECHNUNG, EN_INVOICE, FR_FACTURE, GB_QUOTE, PT_ORCAMENTO,  # noqa: E402
                            SK_FAKTURA, SK_PONUKA)
 from texts_extra import FAQ, LANG_EXTRA, PRO_PRICES, TPL_HEAD  # noqa: E402
+from texts_report import REPORT_PAGES  # noqa: E402
 
 PAGES = [EN, EN_INVOICE, GB, GB_QUOTE, CS, CS_NABIDKA, SK_FAKTURA, SK_PONUKA, DE, DE_RECHNUNG, FR, FR_FACTURE, ES,
-         IT, PL, PT_ORCAMENTO]
+         IT, PL, PT_ORCAMENTO] + REPORT_PAGES
 
 FIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(FIX)
@@ -35,7 +36,7 @@ AS_PT = '129332661'  # App Store Connect provider id: public, it only names the 
 GP = 'https://play.google.com/store/apps/details?id=com.deriverge.fixbill'
 MAIL = 'info@deriverge.com'
 LEGAL_DATE = '2026-10-06'
-ASSET_V = '2'  # bump when fixbill.css changes
+ASSET_V = '3'  # bump when fixbill.css or gen.js changes
 
 e = html.escape
 BY_CODE = {L['code']: L for L in LANGS}
@@ -363,16 +364,20 @@ def lang_page(L):
 
 def field(f, G):
     name, label, kind, ph, default, extra = f
-    wide = kind == 'area' or name in ('s_name', 'b_name', 'start', 'terms', 's_extra', 'method', 'tax', 'notes')
+    wide = kind == 'area' or name in ('s_name', 'b_name', 'start', 'terms', 's_extra', 'method', 'tax', 'notes',
+                                      'job', 'signer', 'prices')
     cls = ' class="w"' if wide else ''
     attrs = f'name="{name}" id="f-{name}" data-f data-label="{e(label)}"'
     if ph:
         attrs += f' placeholder="{e(ph)}"'
+    if kind == 'check':
+        return (f'<label class="w chk"><input type="checkbox" {attrs} value="1"{" checked" if default else ""}>'
+                f'{e(label)}</label>')
     if kind == 'text':
         mode = ' inputmode="decimal"' if name == 'taxrate' else ''
         ctl = f'<input type="text" {attrs} value="{e(default)}"{mode}>'
     elif kind == 'area':
-        rows = 3 if '\n' in (ph or default or '') or name == 'notes' else 2
+        rows = 4 if name == 'work' else 3 if '\n' in (ph or default or '') or name == 'notes' else 2
         ctl = f'<textarea {attrs} rows="{rows}">{e(default)}</textarea>'
     elif kind == 'date':
         ctl = f'<input type="date" {attrs} data-off="{extra}">'
@@ -390,8 +395,69 @@ def field(f, G):
     return f'<label{cls}>{e(label)}{ctl}</label>'
 
 
+def report_html(P):
+    """Job report form: fields, three line lists, a price switch and signature pads (gen.js, kind 'report')."""
+    G = P['gen']
+    U = G['ui']
+    parts = []
+    for grp in G['groups']:
+        if grp[0] == 'list':
+            L = next(x for x in G['lists'] if x['key'] == grp[1])
+            parts.append(f'''      <fieldset>
+        <legend>{e(L["legend"])}</legend>
+        <div id="gen-list-{L["key"]}" class="items"></div>
+        <div class="gen-actions"><button type="button" class="btn" id="gen-add-{L["key"]}">+ {e(L["add"])}</button></div>
+      </fieldset>''')
+            continue
+        if grp[0] == 'sign':
+            pads = '\n          '.join(
+                f'<div class="pad"><p id="pad-{k}-l">{e(lbl)}</p><canvas id="pad-{k}" role="img" '
+                f'aria-labelledby="pad-{k}-l pad-hint"></canvas><button type="button" class="btn" '
+                f'data-pad-clear="{k}">{e(U["sig_clear"])}</button></div>' for k, lbl in U['pads'])
+            parts.append(f'''      <fieldset>
+        <legend>{e(grp[1])}</legend>
+        <p class="gen-hint" id="pad-hint">{e(U["sig_hint"])}</p>
+        <div class="pads">
+          {pads}
+        </div>
+      </fieldset>''')
+            continue
+        legend, fs = grp[0], grp[1]
+        cls = f' class="{grp[2]}"' if len(grp) > 2 else ''
+        inner = '\n          '.join(field(f, G) for f in fs)
+        parts.append(f'''      <fieldset{cls}>
+        <legend>{e(legend)}</legend>
+        <div class="gf">
+          {inner}
+        </div>
+      </fieldset>''')
+    lists = [dict(key=L['key'], box='gen-list-' + L['key'], add='gen-add-' + L['key'], cols=L['cols'],
+                  labels=L['labels'], head=L['head'], title=L['title'], ex=L['ex']) for L in G['lists']]
+    cfg = dict(id=P['id'], kind='report', locale=G['locale'], currency=G['currency'], decComma=G['decComma'],
+               dates=['date'], sign=G['sign'], made=G['made'], doc=G['doc'],
+               ui={k: U[k] for k in ('remove', 'resetAsk')}, lists=lists)
+    cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
+    return f'''  <section class="gen" id="gen" aria-label="{e(P["jump"])}">
+    <form class="gen-form no-prices" id="gen-form" autocomplete="off" novalidate>
+{chr(10).join(parts)}
+      <div class="gen-actions">
+        <button type="button" class="btn primary gen-print">{e(U["print"])}</button>
+        <button type="button" class="btn" id="gen-reset">{e(U["reset"])}</button>
+      </div>
+      <p class="gen-note">{e(U["privacy"])}</p>
+    </form>
+    <div class="gen-side">
+      <div class="gen-actions"><button type="button" class="btn primary gen-print">{e(U["print"])}</button></div>
+      <div id="gen-doc" role="region" aria-label="{e(U["preview"])}"><noscript><p>{e(U["noscript"])}</p></noscript></div>
+    </div>
+    <script type="application/json" id="gen-cfg">{cfg_json}</script>
+  </section>'''
+
+
 def gen_html(P):
     G = P['gen']
+    if G['kind'] == 'report':
+        return report_html(P)
     U = G['ui']
     parts = []
     for grp in G['groups']:
@@ -430,6 +496,17 @@ def gen_html(P):
     </div>
     <script type="application/json" id="gen-cfg">{cfg_json}</script>
   </section>'''
+
+
+def alternates_of(P):
+    """hreflang only inside a set of pages that are translations of each other (the job report pages)."""
+    group = P.get('hreflang_group')
+    if not group:
+        return []
+    pages = [Q for Q in PAGES if Q.get('hreflang_group') == group]
+    out = [(BY_CODE[Q['lang']]['hreflang'], BASE + Q['path']) for Q in pages]
+    out += [('x-default', BASE + Q['path']) for Q in pages if Q.get('x_default')]
+    return out
 
 
 def intent_page(P):
@@ -477,8 +554,8 @@ def intent_page(P):
   </nav>
 '''
     out = head(lang=P['html_lang'], title=P['title'], desc=P['desc'], url=url, og_title=P['h1'], og_desc=P['desc'],
-               og_locale=L['og_locale'], alternates=[], extra_ld=ld(data), scripts=['/fixbill/gen.js'],
-               campaign=camp)
+               og_locale=L['og_locale'], alternates=alternates_of(P), extra_ld=ld(data),
+               scripts=[f'/fixbill/gen.js?v={ASSET_V}'], campaign=camp)
     out += f'''
 <body class="tpl">
 {SPRITE}

@@ -1,5 +1,7 @@
-/* Fixbill template generator: fills a quote or invoice in the browser and prints it (Save as PDF).
-   Nothing is sent anywhere. The form is rendered by fixbill/_build/build.py, the page config sits in #gen-cfg. */
+/* Fixbill template generator: fills a quote, invoice or job report in the browser and prints it (Save as PDF).
+   Nothing is sent anywhere. The form is rendered by fixbill/_build/build.py, the page config sits in #gen-cfg.
+   Job reports (C.kind == 'report') have three line lists, an optional price switch and signature pads; the
+   signatures live only in this page and are never written to localStorage. */
 (function () {
   'use strict';
   var cfgEl = document.getElementById('gen-cfg');
@@ -8,8 +10,8 @@
   if (!cfgEl || !form || !out) return;
   var C = JSON.parse(cfgEl.textContent);
   var D = C.doc, U = C.ui;
+  var REPORT = C.kind === 'report';
   var KEY = 'fixbill-gen:' + C.id;
-  var itemsBox = document.getElementById('gen-items');
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function isoDay(off) {
@@ -18,7 +20,7 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
   function num(s) {
-    s = String(s == null ? '' : s).replace(/[\s  ']/g, '');
+    s = String(s == null ? '' : s).replace(/[\s  ']/g, '');
     var c = s.lastIndexOf(','), p = s.lastIndexOf('.');
     if (c >= 0 && p >= 0) s = c > p ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
     else if (c >= 0) s = (!C.decComma && /^\d{1,3}(,\d{3})+$/.test(s)) ? s.replace(/,/g, '') : s.replace(',', '.');
@@ -30,29 +32,49 @@
   var fields = Array.prototype.slice.call(form.querySelectorAll('[data-f]'));
   var byName = {};
   fields.forEach(function (el) { byName[el.name] = el; });
+  // Checkboxes are stored as '1' or ''.
+  function getV(el) { return el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value; }
+  function setV(el, v) { if (el.type === 'checkbox') el.checked = !!v; else el.value = v; }
 
-  // Defaults: values rendered into the form, dates relative to today, example items from the config.
+  // Line lists: quotes and invoices have one ('items'), job reports have labour, material and travel.
+  var LISTS = C.lists || [{ key: 'items', box: 'gen-items', add: 'gen-add', cols: ['d', 'q', 'u', 'p'],
+    labels: [U.desc, U.qty, U.unit, U.price], ex: C.items }];
+  function blank(L) {
+    var r = {};
+    L.cols.forEach(function (c) { r[c] = c === 'q' && !REPORT ? '1' : ''; });
+    return r;
+  }
+
+  // Defaults: values rendered into the form, dates relative to today, example lines from the config.
   fields.forEach(function (el) {
     if (el.dataset.off != null && !el.value) el.value = isoDay(parseInt(el.dataset.off, 10));
   });
-  var defaults = { f: {}, items: C.items.map(function (i) { return { d: i[0], q: i[1], u: i[2], p: i[3] }; }) };
-  fields.forEach(function (el) { defaults.f[el.name] = el.value; });
+  var defaults = { f: {} };
+  LISTS.forEach(function (L) {
+    defaults[L.key] = L.ex.map(function (row) {
+      var r = {};
+      L.cols.forEach(function (c, k) { r[c] = row[k]; });
+      return r;
+    });
+  });
+  fields.forEach(function (el) { defaults.f[el.name] = getV(el); });
 
   var state = JSON.parse(JSON.stringify(defaults));
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && saved.f && saved.items) state = saved;
+    if (saved && saved.f && LISTS.every(function (L) { return Array.isArray(saved[L.key]); })) state = saved;
   } catch (e) { /* storage blocked: work without it */ }
   // Keep fresh dates when the saved draft has none.
   Object.keys(defaults.f).forEach(function (k) { if (state.f[k] == null) state.f[k] = defaults.f[k]; });
-  fields.forEach(function (el) { el.value = state.f[el.name] != null ? state.f[el.name] : el.value; });
+  fields.forEach(function (el) { if (state.f[el.name] != null) setV(el, state.f[el.name]); });
   if (byName.tax && byName.tax.selectedIndex < 0) byName.tax.selectedIndex = 0;
 
   function save() {
+    // Only the form fields and lines: signatures are never stored.
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
   }
 
-  // ---- item rows ----
+  // ---- line rows ----
   function input(cls, val, label, mode) {
     var i = document.createElement('input');
     i.type = 'text';
@@ -63,34 +85,128 @@
     if (mode) i.inputMode = mode;
     return i;
   }
-  function drawItems() {
-    itemsBox.textContent = '';
-    state.items.forEach(function (it, idx) {
+  function drawList(L) {
+    var box = document.getElementById(L.box);
+    if (!box) return;
+    box.textContent = '';
+    state[L.key].forEach(function (it, idx) {
       var row = document.createElement('div');
-      row.className = 'item';
-      var d = input('d', it.d, U.desc);
-      var q = input('q', it.q, U.qty, 'decimal');
-      var u = input('u', it.u, U.unit);
-      var p = input('p', it.p, U.price, 'decimal');
+      row.className = REPORT ? 'item r' + L.cols.length : 'item';
+      L.cols.forEach(function (c, k) {
+        var el = input(c, it[c], L.labels[k], c === 'q' || c === 'p' ? 'decimal' : null);
+        el.addEventListener('input', function () {
+          state[L.key][idx][c] = el.value;
+          update();
+        });
+        row.appendChild(el);
+      });
       var x = document.createElement('button');
       x.type = 'button';
       x.textContent = '×';
       x.setAttribute('aria-label', U.remove);
       x.title = U.remove;
-      [d, q, u, p].forEach(function (el, k) {
-        el.addEventListener('input', function () {
-          state.items[idx][['d', 'q', 'u', 'p'][k]] = el.value;
-          update();
-        });
-      });
       x.addEventListener('click', function () {
-        state.items.splice(idx, 1);
-        if (!state.items.length) state.items.push({ d: '', q: '1', u: '', p: '' });
-        drawItems();
+        state[L.key].splice(idx, 1);
+        if (!state[L.key].length && !REPORT) state[L.key].push(blank(L));
+        drawList(L);
         update();
       });
-      row.appendChild(d); row.appendChild(q); row.appendChild(u); row.appendChild(p); row.appendChild(x);
-      itemsBox.appendChild(row);
+      row.appendChild(x);
+      box.appendChild(row);
+    });
+  }
+  function drawLists() { LISTS.forEach(drawList); }
+
+  // ---- signature pads (job reports) ----
+  // Strokes are kept as points relative to the pad (0..1), so the pad can be resized and the signature
+  // exported at a fixed size. Plain canvas and pointer events, no library.
+  var pads = {};
+  function Pad(key) {
+    var cv = document.getElementById('pad-' + key);
+    if (!cv || !cv.getContext) return null;
+    var ctx = cv.getContext('2d');
+    var strokes = [], cur = null, img = '';
+    function paint(c, w, h, lw) {
+      c.clearRect(0, 0, w, h);
+      c.strokeStyle = c.fillStyle = '#111827';
+      c.lineWidth = lw;
+      c.lineCap = c.lineJoin = 'round';
+      strokes.forEach(function (s) {
+        c.beginPath();
+        if (s.length === 1) {
+          c.arc(s[0][0] * w, s[0][1] * h, lw / 2, 0, 2 * Math.PI);
+          c.fill();
+          return;
+        }
+        c.moveTo(s[0][0] * w, s[0][1] * h);
+        for (var i = 1; i < s.length; i++) {
+          var a = s[i - 1], b = s[i];
+          c.quadraticCurveTo(a[0] * w, a[1] * h, (a[0] + b[0]) / 2 * w, (a[1] + b[1]) / 2 * h);
+        }
+        var l = s[s.length - 1];
+        c.lineTo(l[0] * w, l[1] * h);
+        c.stroke();
+      });
+    }
+    function draw() { paint(ctx, cv.width, cv.height, 2.4 * (window.devicePixelRatio || 1)); }
+    function size() {
+      var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      if (!r.width) return;
+      cv.width = Math.round(r.width * dpr);
+      cv.height = Math.round(r.height * dpr);
+      draw();
+    }
+    function pt(e) {
+      var r = cv.getBoundingClientRect();
+      return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)),
+        Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))];
+    }
+    function exportImg() {
+      if (!strokes.length) return '';
+      var c = document.createElement('canvas');
+      c.width = 900; c.height = 300;
+      paint(c.getContext('2d'), c.width, c.height, 6);
+      try { return c.toDataURL('image/png'); } catch (e) { return ''; }
+    }
+    cv.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+      cur = [pt(e)];
+      strokes.push(cur);
+      draw();
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!cur) return;
+      e.preventDefault();
+      var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      (evs.length ? evs : [e]).forEach(function (ev) { cur.push(pt(ev)); });
+      draw();
+    });
+    function end() {
+      if (!cur) return;
+      cur = null;
+      img = exportImg();
+      render();
+    }
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    cv.addEventListener('lostpointercapture', end);
+    if (window.ResizeObserver) new window.ResizeObserver(size).observe(cv);
+    else window.addEventListener('resize', size);
+    size();
+    return {
+      img: function () { return img; },
+      clear: function () { strokes = []; cur = null; img = ''; draw(); }
+    };
+  }
+  if (REPORT) {
+    (C.sign || []).forEach(function (s) { var p = Pad(s[0]); if (p) pads[s[0]] = p; });
+    Array.prototype.forEach.call(form.querySelectorAll('[data-pad-clear]'), function (b) {
+      b.addEventListener('click', function () {
+        var p = pads[b.getAttribute('data-pad-clear')];
+        if (p) { p.clear(); render(); }
+      });
     });
   }
 
@@ -134,7 +250,7 @@
     var s = byName.tax;
     if (!s) return { rate: 0, none: true, note: '', label: D.tax };
     var o = s.options[s.selectedIndex] || s.options[0];
-    if (/^none/.test(o.value)) return { rate: 0, none: true, note: o.dataset.note || '', label: D.tax };
+    if (!o || /^none/.test(o.value)) return { rate: 0, none: true, note: o ? o.dataset.note || '' : '', label: D.tax };
     var rate = o.value === 'custom' ? num(val('taxrate')) : num(o.value);
     return { rate: rate, none: false, note: o.dataset.note || '', label: o.dataset.tax || D.tax };
   }
@@ -150,38 +266,79 @@
     });
     return s;
   }
-  function render() {
-    var tax = taxInfo();
-    var paper = el('div', 'paper');
-    var head = el('header', 'd-head');
+  function head(paper) {
+    var hd = el('header', 'd-head');
     var left = el('div');
     left.appendChild(el('h2', 'd-title', D.title));
     var no = el('p', 'd-no', D.no + ' ');
     no.appendChild(val('number') ? document.createTextNode(val('number')) : el('span', 'ph', phText('number')));
     left.appendChild(no);
-    head.appendChild(left);
+    hd.appendChild(left);
     var dl = el('dl', 'd-dates');
     C.dates.forEach(function (k) {
       if (!byName[k] || !val(k)) return;
       dl.appendChild(el('dt', null, byName[k].dataset.label));
       dl.appendChild(el('dd', null, date(k)));
     });
-    head.appendChild(dl);
-    paper.appendChild(head);
-
+    hd.appendChild(dl);
+    paper.appendChild(hd);
     var parties = el('div', 'd-parties');
     parties.appendChild(party(D.seller, 's_'));
     parties.appendChild(party(D.buyer, 'b_'));
     paper.appendChild(parties);
-
-    ['site', 'start'].forEach(function (k) {
-      if (byName[k] && val(k)) {
-        var b = el('div', 'd-block');
-        b.appendChild(el('h3', null, byName[k].dataset.label));
-        b.appendChild(el('p', 'pre', val(k)));
-        paper.appendChild(b);
+  }
+  function block(paper, k, always) {
+    if (!byName[k] || (!val(k) && !always)) return;
+    var b = el('div', 'd-block');
+    b.appendChild(el('h3', null, byName[k].dataset.label));
+    b.appendChild(v('p', 'pre', k));
+    paper.appendChild(b);
+  }
+  function totals(paper, net, tax) {
+    var tot = el('div', 'd-tot');
+    function row(a, b, cls) {
+      var d = el('div', cls);
+      d.appendChild(el('span', null, a));
+      d.appendChild(el('span', null, b));
+      tot.appendChild(d);
+    }
+    if (tax.none) {
+      row(D.total, money(net), 'big');
+    } else {
+      var t = r2(net * tax.rate / 100);
+      row(D.net, money(net));
+      row(tax.label + ' ' + qty(tax.rate) + (/^(en|it|pl)/.test(C.locale) ? '%' : ' %'), money(t));
+      row(D.total, money(r2(net + t)), 'big');
+    }
+    paper.appendChild(tot);
+    if (tax.note) paper.appendChild(el('p', 'd-taxnote', tax.note));
+  }
+  function signBoxes(paper, cls, withPads) {
+    var sg = el('div', cls);
+    C.sign.forEach(function (s) {
+      var label = withPads ? s[1] : s;
+      var box = el('section');
+      var line = el('div');
+      var p = withPads && pads[s[0]];
+      if (p && p.img()) {
+        var im = el('img');
+        im.src = p.img();
+        im.alt = label;
+        line.appendChild(im);
       }
+      box.appendChild(line);
+      box.appendChild(el('p', null, label));
+      if (withPads && s[0] === 'cust' && val('signer')) box.appendChild(el('p', 'nm', val('signer')));
+      sg.appendChild(box);
     });
+    paper.appendChild(sg);
+  }
+
+  function renderDoc() {
+    var tax = taxInfo();
+    var paper = el('div', 'paper');
+    head(paper);
+    ['site', 'start'].forEach(function (k) { block(paper, k); });
 
     var tbl = el('table', 'd-items');
     var thead = el('thead'), tr = el('tr');
@@ -205,24 +362,7 @@
     });
     tbl.appendChild(tb);
     paper.appendChild(tbl);
-
-    var tot = el('div', 'd-tot');
-    function row(a, b, cls) {
-      var d = el('div', cls);
-      d.appendChild(el('span', null, a));
-      d.appendChild(el('span', null, b));
-      tot.appendChild(d);
-    }
-    if (tax.none) {
-      row(D.total, money(net), 'big');
-    } else {
-      var t = r2(net * tax.rate / 100);
-      row(D.net, money(net));
-      row(tax.label + ' ' + qty(tax.rate) + (/^(en|it|pl)/.test(C.locale) ? '%' : '\u00a0%'), money(t));
-      row(D.total, money(r2(net + t)), 'big');
-    }
-    paper.appendChild(tot);
-    if (tax.note) paper.appendChild(el('p', 'd-taxnote', tax.note));
+    totals(paper, net, tax);
 
     var pay = el('dl', 'd-pay'), any = false;
     C.pay.forEach(function (k) {
@@ -238,25 +378,85 @@
     if (any) paper.appendChild(pay);
 
     if (val('notes')) paper.appendChild(el('p', 'd-notes', val('notes')));
+    if (C.sign) signBoxes(paper, 'd-sign', false);
+    return paper;
+  }
 
-    if (C.sign) {
-      var sg = el('div', 'd-sign');
-      C.sign.forEach(function (label) {
-        var box = el('section');
-        box.appendChild(el('div'));
-        box.appendChild(el('p', null, label));
-        sg.appendChild(box);
+  // Job report: what was done, who worked how long, what was used; prices only when switched on.
+  function reportTotals(rows, L) {
+    var net = 0, hours = 0;
+    rows.forEach(function (it) {
+      var q = num(it.q), line = r2(q * num(it.p));
+      net = r2(net + line);
+      if (L.key === 'labour') hours = r2(hours + q);
+    });
+    return { net: net, hours: hours };
+  }
+  function filled(L) {
+    return state[L.key].filter(function (it) {
+      return L.cols.some(function (c) { return String(it[c] || '').trim(); });
+    });
+  }
+  function renderReport() {
+    var prices = !!val('prices');
+    var paper = el('div', 'paper report');
+    head(paper);
+    ['job', 'site'].forEach(function (k) { block(paper, k); });
+    block(paper, 'work', true);
+    var net = 0;
+    LISTS.forEach(function (L) {
+      var rows = filled(L);
+      if (!rows.length) return;
+      var sums = reportTotals(rows, L);
+      net = r2(net + sums.net);
+      paper.appendChild(el('h3', 'd-sub', L.title));
+      var tbl = el('table', 'd-items'), thead = el('thead'), tr = el('tr');
+      var cols = L.cols.filter(function (c) { return prices || c !== 'p'; });
+      cols.forEach(function (c) { tr.appendChild(el('th', null, L.head[L.cols.indexOf(c)])); });
+      if (prices) tr.appendChild(el('th', null, D.amount));
+      thead.appendChild(tr);
+      tbl.appendChild(thead);
+      var tb = el('tbody');
+      rows.forEach(function (it) {
+        var r = el('tr');
+        cols.forEach(function (c) {
+          var t = it[c] || '';
+          if (c === 'q') t = qty(num(t));
+          else if (c === 'p') t = money(num(t));
+          r.appendChild(el('td', null, t));
+        });
+        if (prices) r.appendChild(el('td', null, money(r2(num(it.q) * num(it.p)))));
+        tb.appendChild(r);
       });
-      paper.appendChild(sg);
-    }
+      tbl.appendChild(tb);
+      if (L.key === 'labour') {
+        var tf = el('tfoot'), fr = el('tr');
+        fr.appendChild(el('td', null, D.hoursTotal));
+        fr.appendChild(el('td', null, qty(sums.hours)));
+        if (prices) { fr.appendChild(el('td')); fr.appendChild(el('td', null, money(sums.net))); }
+        tf.appendChild(fr);
+        tbl.appendChild(tf);
+      }
+      paper.appendChild(tbl);
+    });
+    if (prices) totals(paper, net, taxInfo());
+    if (val('notes')) block(paper, 'notes');
+    if (val('confirm')) paper.appendChild(el('p', 'd-confirm', val('confirm')));
+    signBoxes(paper, 'd-sign rep', true);
+    return paper;
+  }
+
+  function render() {
+    var paper = REPORT ? renderReport() : renderDoc();
     paper.appendChild(el('p', 'd-made', C.made));
     out.textContent = '';
     out.appendChild(paper);
   }
 
   function update() {
-    fields.forEach(function (f) { state.f[f.name] = f.value; });
+    fields.forEach(function (f) { state.f[f.name] = getV(f); });
     if (byName.taxrate) byName.taxrate.closest('label').hidden = !(byName.tax && byName.tax.value === 'custom');
+    if (byName.prices) form.classList.toggle('no-prices', !byName.prices.checked);
     save();
     render();
   }
@@ -264,19 +464,24 @@
   form.addEventListener('input', function (e) { if (e.target.dataset.f != null || e.target.name) update(); });
   form.addEventListener('change', update);
   form.addEventListener('submit', function (e) { e.preventDefault(); });
-  document.getElementById('gen-add').addEventListener('click', function () {
-    state.items.push({ d: '', q: '1', u: '', p: '' });
-    drawItems();
-    update();
-    var rows = itemsBox.querySelectorAll('.item .d');
-    if (rows.length) rows[rows.length - 1].focus();
+  LISTS.forEach(function (L) {
+    var b = document.getElementById(L.add);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      state[L.key].push(blank(L));
+      drawList(L);
+      update();
+      var rows = document.querySelectorAll('#' + L.box + ' .item .' + L.cols[0]);
+      if (rows.length) rows[rows.length - 1].focus();
+    });
   });
   document.getElementById('gen-reset').addEventListener('click', function () {
     if (!window.confirm(U.resetAsk)) return;
     state = JSON.parse(JSON.stringify(defaults));
-    fields.forEach(function (f) { f.value = state.f[f.name]; });
+    fields.forEach(function (f) { setV(f, state.f[f.name]); });
     try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-    drawItems();
+    Object.keys(pads).forEach(function (k) { pads[k].clear(); });
+    drawLists();
     update();
   });
 
@@ -291,6 +496,6 @@
     b.addEventListener('click', function () { window.print(); });
   });
 
-  drawItems();
+  drawLists();
   update();
 })();
