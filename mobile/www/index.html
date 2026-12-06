@@ -866,6 +866,76 @@
   .passp.idle{border-color:var(--rule);background:var(--surface);color:var(--ink-2)}
   .pass-st{margin:10px 0 0;padding:12px 14px;border:1px solid #BFE0D0;border-radius:var(--r-tile);background:#F0F7F3;font-size:14px;line-height:1.45;color:var(--ink)}
   .pass-st strong{font-family:var(--mono)}
+  /* ---------- tombola ---------- */
+  .rf-back{padding:8px 16px 0}
+  .rf-back .act.ghostlink{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;color:var(--ink-2)}
+  .rf-hero .meta + .meta{margin-top:4px}
+  .rf-hero .btn-done{margin-top:16px}
+  .rf-warn{color:var(--accent)!important;font-weight:600}
+  .rf-empty{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--ink-3)}
+  .hint.rf-l{text-align:left;padding:6px 16px 4px}
+  .rfw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .rfw .no{flex:0 0 auto;min-width:56px;font-size:22px;text-align:right}
+  .rfw .mid{flex:1;min-width:0}
+  .rfw .n{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+  .rfw .s{font-size:12px;color:var(--ink-3);margin-top:2px}
+  .rfw.on .no,.rfw.on .n{color:var(--ink-3)}
+  .rfg{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r-btn);
+    background:var(--surface);font-size:14px;font-weight:600}
+  .rfg.on{border-color:#BFE0D0;background:#F0F7F3;color:var(--cash)}
+  .rfg svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .rfp{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:6px 6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .rfp .rfpd{grid-column:2 / 3;font-size:14px;padding:9px 11px}
+  .rfp .rfq{grid-column:2 / 4;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+  .rfp .rfpn{font-weight:600}
+  .rfp .rm,.rfp .mv{width:40px;height:44px;border:0;background:none;color:var(--ink-3);border-radius:8px}
+  .rfp .rm{color:var(--accent)}
+  .rfp .rm svg,.rfp .mv svg{width:18px;height:18px;display:block;margin:0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rfp .mv:disabled{opacity:.25}
+  .rfp .step button{width:40px;height:40px}
+  .rfp .step button:disabled{opacity:.3}
+  .rfm{width:44px;height:44px;border:1px solid var(--rule);border-radius:var(--r-btn);background:var(--surface);color:var(--ink-3)}
+  .rfm svg{width:20px;height:20px;display:block;margin:0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
+  .rfm.on{border-color:#E8B923;background:#FFF7DA;color:#8A6A00}
+  .rfm.on svg{fill:#F5CE3E}
+  @media (min-width:560px){
+    .rfp{grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr) auto 40px}
+    .rfp .rfpd{grid-column:auto;grid-row:1}
+    .rfp .rfq{grid-column:auto;grid-row:1}
+    .rfp .rm{grid-column:5;grid-row:1}
+  }
+  .rf-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+  .rf-f .sf:first-child{grid-column:1 / -1}
+  .rf-f .inp:disabled{color:var(--ink-3);background:var(--sunk)}
+  .rfr{display:grid;grid-template-columns:1fr 1fr 40px;gap:10px;align-items:end;padding:4px 0 8px}
+  .rfr span{display:block;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .rfr .rm{width:40px;height:46px;border:0;background:none;color:var(--accent)}
+  .rfr .rm svg{width:18px;height:18px;display:block;margin:0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+  .rf-note{margin:14px 16px 0;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r-tile);background:var(--surface)}
+  .rf-note p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+  .rf-note p + p{margin-top:8px}
+  .seg button:disabled{opacity:.45}
+  .rf-for{margin:8px 0 2px;font-size:24px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .rf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .rf-chips button{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:8px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-size:14px;font-weight:600}
+  .rf-chips svg{width:15px;height:15px;fill:#F5CE3E;stroke:#8A6A00;stroke-width:1.6;stroke-linejoin:round}
+  .rf-res{margin:6px 0 2px;text-align:center}
+  .rf-num{font-size:clamp(64px,26vw,128px);line-height:1;margin:6px 0 4px;white-space:nowrap;overflow:hidden}
+  .rf-pz{margin:6px 0 0;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+  .rf-res.rf-wait .rf-pz,.rf-res.rf-wait .sub{visibility:hidden}
+  .rf-res.rf-wait .rf-num{color:var(--ink-3)}
+  .rf-to{font-size:.45em;font-family:var(--sans);font-weight:600;color:var(--ink-2);letter-spacing:0}
+  .rf-chk{margin-top:12px;padding:13px 14px;border:1px solid var(--rule);border-radius:var(--r-tile);background:var(--surface);font-size:16px}
+  .rf-chk span{display:block;margin-top:3px;font-size:13px;color:var(--ink-2)}
+  .rf-chk.win{border-color:#BFE0D0;background:#F0F7F3}
+  .rf-chk.win strong{color:var(--cash)}
+  .scrim[data-step="rfbig"]{align-items:stretch}
+  .scrim[data-step="rfbig"] .sheet{max-height:none;height:100dvh;border-radius:0;padding:0;display:flex}
+  .rf-bigv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;width:100%;border:0;background:var(--paper);
+    padding:calc(var(--safe-t) + 16px) 16px calc(var(--safe-b) + 16px)}
+  .rf-bp{font-size:clamp(20px,6vw,40px);font-weight:700;text-align:center;max-width:100%;overflow-wrap:anywhere}
+  .rf-bn{font-size:min(38vw,56dvh);line-height:1;font-family:var(--mono);font-weight:700;letter-spacing:-.04em;white-space:nowrap}
+  .rf-bx{margin-top:2vh;padding:12px 22px;border:1px solid var(--rule);border-radius:var(--r-btn);font-size:15px;font-weight:600;color:var(--ink-2)}
 </style>
 
 <div class="shell">
@@ -7623,6 +7693,1062 @@
 
   };
 
+  // Tombola (1.4.0) ve všech devíti jazycích. Zvlášť, ať se dá číst
+  // pohromadě; do slovníků se přidá hned tady. Slova podle zvyku dané země:
+  // tombola, los, slosování (cs), raffle, ticket, draw (en), Tombola, Los,
+  // Ziehung (de), tombola, billet, tirage, lot (fr), rifa, papeleta, sorteo
+  // (es), lotteria, biglietto, estrazione (it), loteria fantowa, los,
+  // losowanie (pl), rifa, bilhete, sorteio, prémio (pt), tombola, žreb,
+  // žrebovanie (sk). Bez dlouhých pomlček, množná čísla jako jinde [1, 2-4, 5+].
+  var RF_I18N = {
+    cs: {
+      rfHead: "Tombola",
+      rfOffHint: "Losy prodáte jako běžnou položku. Aplikace jim přidělí čísla, vylosuje výherce a pohlídá výdej cen.",
+      rfOn: "Zapnout tombolu",
+      rfOpen: "Otevřít tombolu",
+      rfEnd: "Ukončit tombolu",
+      rfOnToast: "Tombola je zapnutá, položka {0} je v menu.",
+      rfEndedToast: "Tombola je ukončená.",
+      rfDefaultItem: "Los do tomboly",
+      rfTicketsN: ["{0} prodaný los", "{0} prodané losy", "{0} prodaných losů"],
+      rfPrizesN: ["{0} cena", "{0} ceny", "{0} cen"],
+      rfSoldLbl: ["prodaný los", "prodané losy", "prodaných losů"],
+      rfRange: "č. {0} až {1}",
+      rfNo: "č. {0}",
+      rfUntil: "až",
+      rfDrawnOf: "Vylosované ceny: {0} z {1}",
+      rfAssignedOf: "Ceny s výherním číslem: {0} z {1}",
+      rfGivenOf: "předáno {0} z {1}",
+      rfOtherEv: "Tombola patří k akci {0}. Čísla losů se přidělují jen tam.",
+      rfMoveHere: "Převést tombolu do otevřené akce",
+      rfDraw: "Losovat",
+      rfAllDrawn: "Všechny ceny jsou vylosované",
+      rfCheck: "Zkontrolovat los",
+      rfAssign: "Určit výherní čísla",
+      rfAssignMore: "Určit výherní čísla nových cen",
+      rfReassign: "Určit výherní čísla znovu",
+      confirmRfReassign: ["Určit výherní čísla znovu", "Dosavadní výherní čísla přestanou platit a vylosují se nová. Hodí se to jen před zveřejněním výherní listiny.", "Určit znovu"],
+      rfWinList: "Výherní listina",
+      rfNoWins: "Výherci se tu objeví po losování.",
+      rfNoWinsInst: "Výherní čísla se tu objeví, až je určíte.",
+      rfSkipped: "Výherce nebyl přítomen: {0}",
+      rfShareText: "Sdílet jako text",
+      rfPdf: "PDF k tisku",
+      rfFile: "vyherni-listina",
+      rfPrizes: "Ceny",
+      rfNoPrizes: "Zatím žádné ceny. Přidejte je jednu po druhé, nebo vložte celý seznam.",
+      rfMain: "Hlavní cena",
+      rfMainAria: "Hlavní cena, losuje se naposled",
+      rfMainTag: "hlavní cena",
+      rfPrizeName: "Název ceny",
+      rfPrizeNameless: "Cena bez názvu",
+      rfDelPrize: "Smazat cenu {0}",
+      rfDonor: "Věnoval (nepovinné)",
+      rfQtyAria: "Počet kusů",
+      rfAddPrize: "Přidat cenu",
+      rfPaste: "Vložit seznam cen",
+      rfPasteHint: "Každý řádek je jedna cena. Počet kusů napište na začátek, dárce za středník.",
+      rfPastePh: "Dort\n3x Poukaz na kávu; Kavárna U Lípy\nKoš dobrot; Pekárna Novák",
+      rfPasteDo: "Přidat ceny",
+      rfAddedN: ["Přidána {0} cena.", "Přidány {0} ceny.", "Přidáno {0} cen."],
+      rfFreeHint: "Zdarma až {0} cen, s Tapkasa Pro nebo pasem na akci bez omezení.",
+      rfPrizeWon: "Cena už má výherce, smazat ji nejde.",
+      confirmRfDelPrize: ["Smazat cenu", "Cena {0} zmizí ze seznamu.", "Smazat"],
+      rfSetup: "Nastavení tomboly",
+      rfMode: "Způsob tomboly",
+      rfModeDraw: "Slosování",
+      rfModeInstant: "Okamžitá výhra",
+      rfModeDrawHint: "Výherce losujete na konci akce, cenu po ceně, hlavní cenu naposled.",
+      rfModeInstHint: "Výherní čísla se určí předem pro všechny ceny. Kupující si los zkontroluje a výhru si hned vyzvedne.",
+      rfModeLocked: "Způsob už změnit nejde, výherci jsou určení.",
+      rfItemName: "Název losu v menu",
+      rfPrice: "Cena losu",
+      rfFirst: "První číslo",
+      rfLast: "Poslední číslo",
+      rfLastHint: "Okamžitá výhra losuje ze všech čísel od prvního do posledního, i z těch, která se teprve prodají.",
+      rfAutoOn: "Čísla losů přiděluje aplikace",
+      rfAutoOff: "Čísla losů aplikace nepřiděluje",
+      rfAutoHint: "Po zaplacení ukáže čísla prodaných losů, podejte lístky se stejnými čísly. Čísla přiděluje jen toto zařízení.",
+      rfManualHint: "Pro předtištěné bloky nebo prodej na více zařízeních: před losováním zadejte prodané rozsahy čísel.",
+      rfNextNo: "Další los: č. {0}.",
+      rfMulti: "Prodává-li losy i jiné zařízení (druhá kasa nebo stejný účet), čísla tam nedostanou. Pak přidělování vypněte a před losováním zadejte prodané rozsahy.",
+      rfRanges: "Prodané rozsahy",
+      rfFrom: "Od",
+      rfTo: "Do",
+      rfDelRange: "Smazat rozsah",
+      rfRangeDefault: "Bez zadaného rozsahu se losuje z {0} podle prodaných losů na účtenkách.",
+      rfRangeNone: "Zatím nejsou prodané žádné losy. Zadejte rozsahy čísel, které jste prodali.",
+      rfAddRange: "Přidat rozsah",
+      rfTool: "Tapkasa je pomůcka pro pořadatele tomboly s papírovými losy na místě. Losy neprodává online a nic nevyplácí.",
+      rfLegal: "Pravidla pro tomboly se liší podle země i obce. Za případné ohlášení nebo povolení odpovídá pořadatel.",
+      rfEet: "Los je běžná položka, takže se se zapnutou EET eviduje jako každá jiná tržba.",
+      confirmRfEnd: ["Ukončit tombolu", "Tombola se smaže i s cenami a výherní listinou a položka {0} zmizí z menu. Účtenky a tržba zůstávají.", "Ukončit"],
+      rfPendingNote: "Nevylosované nebo nepředané ceny: {0}.",
+      rfDrawFor: "Losuje se o cenu",
+      rfPickOther: "Losovat o jinou cenu",
+      rfPoolN: ["V osudí je {0} los.", "V osudí jsou {0} losy.", "V osudí je {0} losů."],
+      rfNoTickets: "Zatím není z čeho losovat, žádný los není prodaný.",
+      rfNoneLeft: "Všechny prodané losy už vyhrály nebo vypadly.",
+      rfWinsPrize: "Vyhrává: {0}",
+      rfDrawNext: "Losovat další: {0}",
+      rfSkip: "Výherce tu není, losovat znovu",
+      rfBig: "Ukázat velké číslo",
+      rfCheckHint: "Napište číslo losu.",
+      rfCheckNo: "Bez výhry",
+      rfCheckOut: "Toto číslo v tombole není.",
+      rfCheckSkip: "Los byl vylosován, ale výherce nebyl přítomen.",
+      rfCheckGiven: "Cena už byla předána.",
+      rfGiveNow: "Předat cenu",
+      rfGive: "Předat",
+      rfGiven: "Předáno",
+      rfGiveAria: "Předání ceny: los č. {0}, {1}",
+      rfGivenTag: "předáno",
+      rfUnsold: "zatím neprodaný",
+      rfHandN: ["Podejte {0} lístek s tímto číslem.", "Podejte {0} lístky s těmito čísly.", "Podejte {0} lístků s těmito čísly."],
+      rfSoldWin: "Č. {0} vyhrává: {1}",
+      rfSoldOver: "Čísla nad {0} v tombole nejsou, losy došly.",
+      rfAssignErr: "Cen je víc než čísel losů. Zvyšte poslední číslo.",
+      rfLastErr: "Zadejte poslední číslo losu.",
+      rfAssignedToast: "Výherní čísla určena: {0}.",
+      rfTicketsLine: "Losy: {0}",
+      rfLeftN: ["Zbývá vylosovat {0} cenu.", "Zbývá vylosovat {0} ceny.", "Zbývá vylosovat {0} cen."],
+      rfCloseNote: "Tombola uzávěrkou nekončí, čísla losů, ceny i výherci zůstávají.",
+      rfRestoreNote: "Obnova nahradí i tombolu na tomto zařízení.",
+      rfWall: "Tombola zdarma má až {0} cen. S Tapkasa Pro nebo pasem na akci jich může mít libovolně."
+    },
+    en: {
+      rfHead: "Raffle",
+      rfOffHint: "Sell tickets as a normal item. The app numbers them, draws the winners and keeps track of prize handover.",
+      rfOn: "Turn on raffle",
+      rfOpen: "Open raffle",
+      rfEnd: "End raffle",
+      rfOnToast: "Raffle is on, {0} is in the menu.",
+      rfEndedToast: "Raffle ended.",
+      rfDefaultItem: "Raffle ticket",
+      rfTicketsN: ["{0} ticket sold", "{0} tickets sold", "{0} tickets sold"],
+      rfPrizesN: ["{0} prize", "{0} prizes", "{0} prizes"],
+      rfSoldLbl: ["ticket sold", "tickets sold", "tickets sold"],
+      rfRange: "no. {0} to {1}",
+      rfNo: "no. {0}",
+      rfUntil: "to",
+      rfDrawnOf: "Prizes drawn: {0} of {1}",
+      rfAssignedOf: "Prizes with a winning number: {0} of {1}",
+      rfGivenOf: "{0} of {1} handed over",
+      rfOtherEv: "The raffle belongs to the event {0}. Ticket numbers are only given out there.",
+      rfMoveHere: "Move raffle to the open event",
+      rfDraw: "Draw",
+      rfAllDrawn: "All prizes have been drawn",
+      rfCheck: "Check a ticket",
+      rfAssign: "Set winning numbers",
+      rfAssignMore: "Set winning numbers for new prizes",
+      rfReassign: "Set winning numbers again",
+      confirmRfReassign: ["Set winning numbers again", "The current winning numbers stop counting and new ones are drawn. Only do this before you publish the winners list.", "Set again"],
+      rfWinList: "Winners list",
+      rfNoWins: "Winners show up here after the draw.",
+      rfNoWinsInst: "Winning numbers show up here once you set them.",
+      rfSkipped: "Winner not present: {0}",
+      rfShareText: "Share as text",
+      rfPdf: "PDF to print",
+      rfFile: "raffle-winners",
+      rfPrizes: "Prizes",
+      rfNoPrizes: "No prizes yet. Add them one by one, or paste the whole list.",
+      rfMain: "Main prize",
+      rfMainAria: "Main prize, drawn last",
+      rfMainTag: "main prize",
+      rfPrizeName: "Prize name",
+      rfPrizeNameless: "Unnamed prize",
+      rfDelPrize: "Delete prize {0}",
+      rfDonor: "Donated by (optional)",
+      rfQtyAria: "Quantity",
+      rfAddPrize: "Add prize",
+      rfPaste: "Paste prize list",
+      rfPasteHint: "One prize per line. Put the quantity first and the donor after a semicolon.",
+      rfPastePh: "Cake\n3x Coffee voucher; Corner Café\nHamper; Smith's Bakery",
+      rfPasteDo: "Add prizes",
+      rfAddedN: ["{0} prize added.", "{0} prizes added.", "{0} prizes added."],
+      rfFreeHint: "Free for up to {0} prizes, unlimited with Tapkasa Pro or an event pass.",
+      rfPrizeWon: "This prize already has a winner and can't be deleted.",
+      confirmRfDelPrize: ["Delete prize", "{0} will be removed from the list.", "Delete"],
+      rfSetup: "Raffle settings",
+      rfMode: "Raffle type",
+      rfModeDraw: "Draw",
+      rfModeInstant: "Instant win",
+      rfModeDrawHint: "You draw the winners at the end, prize by prize, with the main prize last.",
+      rfModeInstHint: "Winning numbers are set in advance for every prize. Buyers check their ticket and collect the prize straight away.",
+      rfModeLocked: "The type can no longer be changed, winners have been set.",
+      rfItemName: "Ticket name in the menu",
+      rfPrice: "Ticket price",
+      rfFirst: "First number",
+      rfLast: "Last number",
+      rfLastHint: "Instant win draws from every number from the first to the last, including tickets not sold yet.",
+      rfAutoOn: "The app numbers the tickets",
+      rfAutoOff: "The app doesn't number the tickets",
+      rfAutoHint: "After payment it shows the numbers of the tickets sold; hand over paper tickets with the same numbers. Only this device gives out numbers.",
+      rfManualHint: "For pre-printed ticket books or selling on several devices: enter the number ranges you sold before the draw.",
+      rfNextNo: "Next ticket: no. {0}.",
+      rfMulti: "If another device also sells tickets (a second till or the same account), they get no numbers there. In that case turn numbering off and enter the sold ranges before the draw.",
+      rfRanges: "Sold ranges",
+      rfFrom: "From",
+      rfTo: "To",
+      rfDelRange: "Delete range",
+      rfRangeDefault: "Without a range, the draw uses {0}, based on the tickets on your receipts.",
+      rfRangeNone: "No tickets sold yet. Enter the number ranges you sold.",
+      rfAddRange: "Add range",
+      rfTool: "Tapkasa is a helper for organisers of raffles with paper tickets on site. It doesn't sell tickets online and doesn't pay anything out.",
+      rfLegal: "Raffle rules differ by country and local authority. The organiser is responsible for any notification or permit.",
+      rfEet: "A ticket is a normal item, so with EET switched on it is recorded like any other sale.",
+      confirmRfEnd: ["End raffle", "The raffle is deleted along with its prizes and winners list, and {0} is removed from the menu. Receipts and sales stay.", "End"],
+      rfPendingNote: "Prizes not yet drawn or handed over: {0}.",
+      rfDrawFor: "Drawing for",
+      rfPickOther: "Draw for another prize",
+      rfPoolN: ["{0} ticket in the draw.", "{0} tickets in the draw.", "{0} tickets in the draw."],
+      rfNoTickets: "Nothing to draw from yet, no tickets have been sold.",
+      rfNoneLeft: "Every ticket sold has already won or dropped out.",
+      rfWinsPrize: "Wins: {0}",
+      rfDrawNext: "Draw next: {0}",
+      rfSkip: "Winner not here, draw again",
+      rfBig: "Show big number",
+      rfCheckHint: "Type the ticket number.",
+      rfCheckNo: "No prize",
+      rfCheckOut: "This number isn't in the raffle.",
+      rfCheckSkip: "This ticket was drawn, but the winner wasn't present.",
+      rfCheckGiven: "The prize has already been handed over.",
+      rfGiveNow: "Hand over prize",
+      rfGive: "Hand over",
+      rfGiven: "Handed over",
+      rfGiveAria: "Prize handover: ticket no. {0}, {1}",
+      rfGivenTag: "handed over",
+      rfUnsold: "not sold yet",
+      rfHandN: ["Hand over {0} ticket with this number.", "Hand over {0} tickets with these numbers.", "Hand over {0} tickets with these numbers."],
+      rfSoldWin: "No. {0} wins: {1}",
+      rfSoldOver: "Numbers above {0} aren't in the raffle, tickets have run out.",
+      rfAssignErr: "There are more prizes than ticket numbers. Raise the last number.",
+      rfLastErr: "Enter the last ticket number.",
+      rfAssignedToast: "Winning numbers set: {0}.",
+      rfTicketsLine: "Tickets: {0}",
+      rfLeftN: ["{0} prize left to draw.", "{0} prizes left to draw.", "{0} prizes left to draw."],
+      rfCloseNote: "Closing doesn't end the raffle; ticket numbers, prizes and winners stay.",
+      rfRestoreNote: "Restoring also replaces the raffle on this device.",
+      rfWall: "A free raffle has up to {0} prizes. With Tapkasa Pro or an event pass it can have as many as you like."
+    },
+    sk: {
+      rfHead: "Tombola",
+      rfOffHint: "Žreby predáte ako bežnú položku. Aplikácia im pridelí čísla, vyžrebuje výhercov a postará sa o výdaj cien.",
+      rfOn: "Zapnúť tombolu",
+      rfOpen: "Otvoriť tombolu",
+      rfEnd: "Ukončiť tombolu",
+      rfOnToast: "Tombola je zapnutá, položka {0} je v menu.",
+      rfEndedToast: "Tombola je ukončená.",
+      rfDefaultItem: "Žreb do tomboly",
+      rfTicketsN: ["{0} predaný žreb", "{0} predané žreby", "{0} predaných žrebov"],
+      rfPrizesN: ["{0} cena", "{0} ceny", "{0} cien"],
+      rfSoldLbl: ["predaný žreb", "predané žreby", "predaných žrebov"],
+      rfRange: "č. {0} až {1}",
+      rfNo: "č. {0}",
+      rfUntil: "až",
+      rfDrawnOf: "Vyžrebované ceny: {0} z {1}",
+      rfAssignedOf: "Ceny s výherným číslom: {0} z {1}",
+      rfGivenOf: "odovzdané {0} z {1}",
+      rfOtherEv: "Tombola patrí k akcii {0}. Čísla žrebov sa prideľujú len tam.",
+      rfMoveHere: "Presunúť tombolu do otvorenej akcie",
+      rfDraw: "Žrebovať",
+      rfAllDrawn: "Všetky ceny sú vyžrebované",
+      rfCheck: "Skontrolovať žreb",
+      rfAssign: "Určiť výherné čísla",
+      rfAssignMore: "Určiť výherné čísla nových cien",
+      rfReassign: "Určiť výherné čísla znova",
+      confirmRfReassign: ["Určiť výherné čísla znova", "Doterajšie výherné čísla prestanú platiť a vyžrebujú sa nové. Hodí sa to len pred zverejnením výhernej listiny.", "Určiť znova"],
+      rfWinList: "Výherná listina",
+      rfNoWins: "Výhercovia sa tu objavia po žrebovaní.",
+      rfNoWinsInst: "Výherné čísla sa tu objavia, keď ich určíte.",
+      rfSkipped: "Výherca nebol prítomný: {0}",
+      rfShareText: "Zdieľať ako text",
+      rfPdf: "PDF na tlač",
+      rfFile: "vyherna-listina",
+      rfPrizes: "Ceny",
+      rfNoPrizes: "Zatiaľ žiadne ceny. Pridajte ich jednu po druhej alebo vložte celý zoznam.",
+      rfMain: "Hlavná cena",
+      rfMainAria: "Hlavná cena, žrebuje sa naposledy",
+      rfMainTag: "hlavná cena",
+      rfPrizeName: "Názov ceny",
+      rfPrizeNameless: "Cena bez názvu",
+      rfDelPrize: "Zmazať cenu {0}",
+      rfDonor: "Venoval (nepovinné)",
+      rfQtyAria: "Počet kusov",
+      rfAddPrize: "Pridať cenu",
+      rfPaste: "Vložiť zoznam cien",
+      rfPasteHint: "Každý riadok je jedna cena. Počet kusov napíšte na začiatok, darcu za bodkočiarku.",
+      rfPastePh: "Torta\n3x Poukaz na kávu; Kaviareň Pod Lipou\nKôš dobrôt; Pekáreň Novák",
+      rfPasteDo: "Pridať ceny",
+      rfAddedN: ["Pridaná {0} cena.", "Pridané {0} ceny.", "Pridaných {0} cien."],
+      rfFreeHint: "Zadarmo do {0} cien, s Tapkasa Pro alebo pasom na akciu bez obmedzenia.",
+      rfPrizeWon: "Cena už má výhercu, zmazať ju nejde.",
+      confirmRfDelPrize: ["Zmazať cenu", "Cena {0} zmizne zo zoznamu.", "Zmazať"],
+      rfSetup: "Nastavenie tomboly",
+      rfMode: "Spôsob tomboly",
+      rfModeDraw: "Žrebovanie",
+      rfModeInstant: "Okamžitá výhra",
+      rfModeDrawHint: "Výhercov žrebujete na konci akcie, cenu po cene, hlavnú cenu naposledy.",
+      rfModeInstHint: "Výherné čísla sa určia vopred pre všetky ceny. Kupujúci si žreb skontroluje a výhru si hneď vyzdvihne.",
+      rfModeLocked: "Spôsob už zmeniť nejde, výhercovia sú určení.",
+      rfItemName: "Názov žrebu v menu",
+      rfPrice: "Cena žrebu",
+      rfFirst: "Prvé číslo",
+      rfLast: "Posledné číslo",
+      rfLastHint: "Okamžitá výhra žrebuje zo všetkých čísel od prvého po posledné, aj z tých, ktoré sa ešte len predajú.",
+      rfAutoOn: "Čísla žrebov prideľuje aplikácia",
+      rfAutoOff: "Čísla žrebov aplikácia neprideľuje",
+      rfAutoHint: "Po zaplatení ukáže čísla predaných žrebov, podajte lístky s rovnakými číslami. Čísla prideľuje len toto zariadenie.",
+      rfManualHint: "Pre predtlačené bloky alebo predaj na viacerých zariadeniach: pred žrebovaním zadajte predané rozsahy čísel.",
+      rfNextNo: "Ďalší žreb: č. {0}.",
+      rfMulti: "Ak predáva žreby aj iné zariadenie (druhá kasa alebo rovnaký účet), čísla tam nedostanú. Vtedy prideľovanie vypnite a pred žrebovaním zadajte predané rozsahy.",
+      rfRanges: "Predané rozsahy",
+      rfFrom: "Od",
+      rfTo: "Do",
+      rfDelRange: "Zmazať rozsah",
+      rfRangeDefault: "Bez zadaného rozsahu sa žrebuje z {0} podľa predaných žrebov na účtenkách.",
+      rfRangeNone: "Zatiaľ nie sú predané žiadne žreby. Zadajte rozsahy čísel, ktoré ste predali.",
+      rfAddRange: "Pridať rozsah",
+      rfTool: "Tapkasa je pomôcka pre organizátorov tomboly s papierovými žrebmi na mieste. Žreby nepredáva online a nič nevypláca.",
+      rfLegal: "Pravidlá pre tomboly sa líšia podľa krajiny aj obce. Za prípadné ohlásenie alebo povolenie zodpovedá organizátor.",
+      rfEet: "Žreb je bežná položka, takže sa so zapnutou EET eviduje ako každá iná tržba.",
+      confirmRfEnd: ["Ukončiť tombolu", "Tombola sa zmaže aj s cenami a výhernou listinou a položka {0} zmizne z menu. Účtenky a tržba zostávajú.", "Ukončiť"],
+      rfPendingNote: "Nevyžrebované alebo neodovzdané ceny: {0}.",
+      rfDrawFor: "Žrebuje sa o cenu",
+      rfPickOther: "Žrebovať o inú cenu",
+      rfPoolN: ["V osudí je {0} žreb.", "V osudí sú {0} žreby.", "V osudí je {0} žrebov."],
+      rfNoTickets: "Zatiaľ nie je z čoho žrebovať, nepredal sa žiadny žreb.",
+      rfNoneLeft: "Všetky predané žreby už vyhrali alebo vypadli.",
+      rfWinsPrize: "Vyhráva: {0}",
+      rfDrawNext: "Žrebovať ďalšiu: {0}",
+      rfSkip: "Výherca tu nie je, žrebovať znova",
+      rfBig: "Ukázať veľké číslo",
+      rfCheckHint: "Napíšte číslo žrebu.",
+      rfCheckNo: "Bez výhry",
+      rfCheckOut: "Toto číslo v tombole nie je.",
+      rfCheckSkip: "Žreb bol vyžrebovaný, ale výherca nebol prítomný.",
+      rfCheckGiven: "Cena už bola odovzdaná.",
+      rfGiveNow: "Odovzdať cenu",
+      rfGive: "Odovzdať",
+      rfGiven: "Odovzdané",
+      rfGiveAria: "Odovzdanie ceny: žreb č. {0}, {1}",
+      rfGivenTag: "odovzdané",
+      rfUnsold: "zatiaľ nepredaný",
+      rfHandN: ["Podajte {0} lístok s týmto číslom.", "Podajte {0} lístky s týmito číslami.", "Podajte {0} lístkov s týmito číslami."],
+      rfSoldWin: "Č. {0} vyhráva: {1}",
+      rfSoldOver: "Čísla nad {0} v tombole nie sú, žreby došli.",
+      rfAssignErr: "Cien je viac ako čísel žrebov. Zvýšte posledné číslo.",
+      rfLastErr: "Zadajte posledné číslo žrebu.",
+      rfAssignedToast: "Výherné čísla určené: {0}.",
+      rfTicketsLine: "Žreby: {0}",
+      rfLeftN: ["Zostáva vyžrebovať {0} cenu.", "Zostáva vyžrebovať {0} ceny.", "Zostáva vyžrebovať {0} cien."],
+      rfCloseNote: "Tombola uzávierkou nekončí, čísla žrebov, ceny aj výhercovia zostávajú.",
+      rfRestoreNote: "Obnova nahradí aj tombolu na tomto zariadení.",
+      rfWall: "Tombola zadarmo má najviac {0} cien. S Tapkasa Pro alebo pasom na akciu ich môže mať koľkokoľvek."
+    },
+    de: {
+      rfHead: "Tombola",
+      rfOffHint: "Lose verkaufen Sie wie einen normalen Artikel. Die App nummeriert sie, zieht die Gewinner und behält die Gewinnausgabe im Blick.",
+      rfOn: "Tombola einschalten",
+      rfOpen: "Tombola öffnen",
+      rfEnd: "Tombola beenden",
+      rfOnToast: "Die Tombola ist eingeschaltet, {0} steht im Menü.",
+      rfEndedToast: "Die Tombola ist beendet.",
+      rfDefaultItem: "Tombola-Los",
+      rfTicketsN: ["{0} Los verkauft", "{0} Lose verkauft", "{0} Lose verkauft"],
+      rfPrizesN: ["{0} Gewinn", "{0} Gewinne", "{0} Gewinne"],
+      rfSoldLbl: ["Los verkauft", "Lose verkauft", "Lose verkauft"],
+      rfRange: "Nr. {0} bis {1}",
+      rfNo: "Nr. {0}",
+      rfUntil: "bis",
+      rfDrawnOf: "Gezogene Gewinne: {0} von {1}",
+      rfAssignedOf: "Gewinne mit Gewinnnummer: {0} von {1}",
+      rfGivenOf: "{0} von {1} ausgegeben",
+      rfOtherEv: "Die Tombola gehört zum Event {0}. Losnummern werden nur dort vergeben.",
+      rfMoveHere: "Tombola in das offene Event verschieben",
+      rfDraw: "Ziehen",
+      rfAllDrawn: "Alle Gewinne sind gezogen",
+      rfCheck: "Los prüfen",
+      rfAssign: "Gewinnnummern festlegen",
+      rfAssignMore: "Gewinnnummern für neue Gewinne festlegen",
+      rfReassign: "Gewinnnummern neu festlegen",
+      confirmRfReassign: ["Gewinnnummern neu festlegen", "Die bisherigen Gewinnnummern gelten nicht mehr, es werden neue gezogen. Das passt nur, bevor die Gewinnliste ausgehängt ist.", "Neu festlegen"],
+      rfWinList: "Gewinnliste",
+      rfNoWins: "Die Gewinner erscheinen hier nach der Ziehung.",
+      rfNoWinsInst: "Die Gewinnnummern erscheinen hier, sobald Sie sie festlegen.",
+      rfSkipped: "Gewinner nicht anwesend: {0}",
+      rfShareText: "Als Text teilen",
+      rfPdf: "PDF zum Drucken",
+      rfFile: "gewinnliste",
+      rfPrizes: "Gewinne",
+      rfNoPrizes: "Noch keine Gewinne. Fügen Sie sie einzeln hinzu oder fügen Sie die ganze Liste ein.",
+      rfMain: "Hauptgewinn",
+      rfMainAria: "Hauptgewinn, wird zuletzt gezogen",
+      rfMainTag: "Hauptgewinn",
+      rfPrizeName: "Name des Gewinns",
+      rfPrizeNameless: "Gewinn ohne Namen",
+      rfDelPrize: "Gewinn {0} löschen",
+      rfDonor: "Gespendet von (optional)",
+      rfQtyAria: "Stückzahl",
+      rfAddPrize: "Gewinn hinzufügen",
+      rfPaste: "Gewinnliste einfügen",
+      rfPasteHint: "Eine Zeile pro Gewinn. Die Stückzahl an den Anfang, den Spender nach einem Semikolon.",
+      rfPastePh: "Torte\n3x Kaffeegutschein; Café am Markt\nPräsentkorb; Bäckerei Huber",
+      rfPasteDo: "Gewinne hinzufügen",
+      rfAddedN: ["{0} Gewinn hinzugefügt.", "{0} Gewinne hinzugefügt.", "{0} Gewinne hinzugefügt."],
+      rfFreeHint: "Kostenlos bis {0} Gewinne, mit Tapkasa Pro oder Event-Pass ohne Grenze.",
+      rfPrizeWon: "Dieser Gewinn hat schon einen Gewinner und lässt sich nicht löschen.",
+      confirmRfDelPrize: ["Gewinn löschen", "{0} wird aus der Liste entfernt.", "Löschen"],
+      rfSetup: "Einstellungen der Tombola",
+      rfMode: "Art der Tombola",
+      rfModeDraw: "Ziehung",
+      rfModeInstant: "Sofortgewinn",
+      rfModeDrawHint: "Die Gewinner ziehen Sie am Ende, Gewinn für Gewinn, den Hauptgewinn zuletzt.",
+      rfModeInstHint: "Die Gewinnnummern werden vorab für alle Gewinne festgelegt. Wer ein Los kauft, prüft es und holt den Gewinn sofort ab.",
+      rfModeLocked: "Die Art lässt sich nicht mehr ändern, die Gewinner stehen fest.",
+      rfItemName: "Name des Loses im Menü",
+      rfPrice: "Lospreis",
+      rfFirst: "Erste Nummer",
+      rfLast: "Letzte Nummer",
+      rfLastHint: "Beim Sofortgewinn wird aus allen Nummern von der ersten bis zur letzten gezogen, auch aus Losen, die erst noch verkauft werden.",
+      rfAutoOn: "Die App vergibt die Losnummern",
+      rfAutoOff: "Die App vergibt keine Losnummern",
+      rfAutoHint: "Nach dem Bezahlen zeigt sie die Nummern der verkauften Lose; geben Sie die Papierlose mit denselben Nummern aus. Nummern vergibt nur dieses Gerät.",
+      rfManualHint: "Für vorgedruckte Losblöcke oder Verkauf auf mehreren Geräten: Geben Sie vor der Ziehung die verkauften Nummernbereiche ein.",
+      rfNextNo: "Nächstes Los: Nr. {0}.",
+      rfMulti: "Verkauft auch ein anderes Gerät Lose (zweite Kasse oder dasselbe Konto), bekommen sie dort keine Nummern. Schalten Sie die Vergabe dann aus und geben Sie vor der Ziehung die verkauften Bereiche ein.",
+      rfRanges: "Verkaufte Bereiche",
+      rfFrom: "Von",
+      rfTo: "Bis",
+      rfDelRange: "Bereich löschen",
+      rfRangeDefault: "Ohne Bereich wird aus {0} gezogen, nach den verkauften Losen auf den Belegen.",
+      rfRangeNone: "Noch keine Lose verkauft. Geben Sie die verkauften Nummernbereiche ein.",
+      rfAddRange: "Bereich hinzufügen",
+      rfTool: "Tapkasa hilft Veranstaltern einer Tombola mit Papierlosen vor Ort. Die App verkauft keine Lose online und zahlt nichts aus.",
+      rfLegal: "Die Regeln für Tombolas unterscheiden sich je nach Land und Gemeinde. Für eine eventuelle Anzeige oder Genehmigung ist der Veranstalter verantwortlich.",
+      rfEet: "Ein Los ist ein normaler Artikel und wird bei eingeschalteter EET wie jeder andere Umsatz erfasst.",
+      confirmRfEnd: ["Tombola beenden", "Die Tombola wird mit Gewinnen und Gewinnliste gelöscht, {0} verschwindet aus dem Menü. Belege und Umsatz bleiben.", "Beenden"],
+      rfPendingNote: "Noch nicht gezogene oder ausgegebene Gewinne: {0}.",
+      rfDrawFor: "Gezogen wird für",
+      rfPickOther: "Für einen anderen Gewinn ziehen",
+      rfPoolN: ["{0} Los ist in der Lostrommel.", "{0} Lose sind in der Lostrommel.", "{0} Lose sind in der Lostrommel."],
+      rfNoTickets: "Noch nichts zu ziehen, es ist kein Los verkauft.",
+      rfNoneLeft: "Alle verkauften Lose haben schon gewonnen oder sind ausgeschieden.",
+      rfWinsPrize: "Gewinnt: {0}",
+      rfDrawNext: "Weiter ziehen: {0}",
+      rfSkip: "Gewinner nicht da, neu ziehen",
+      rfBig: "Große Nummer zeigen",
+      rfCheckHint: "Geben Sie die Losnummer ein.",
+      rfCheckNo: "Kein Gewinn",
+      rfCheckOut: "Diese Nummer gehört nicht zur Tombola.",
+      rfCheckSkip: "Das Los wurde gezogen, aber der Gewinner war nicht anwesend.",
+      rfCheckGiven: "Der Gewinn wurde schon ausgegeben.",
+      rfGiveNow: "Gewinn ausgeben",
+      rfGive: "Ausgeben",
+      rfGiven: "Ausgegeben",
+      rfGiveAria: "Gewinnausgabe: Los Nr. {0}, {1}",
+      rfGivenTag: "ausgegeben",
+      rfUnsold: "noch nicht verkauft",
+      rfHandN: ["Geben Sie {0} Los mit dieser Nummer aus.", "Geben Sie {0} Lose mit diesen Nummern aus.", "Geben Sie {0} Lose mit diesen Nummern aus."],
+      rfSoldWin: "Nr. {0} gewinnt: {1}",
+      rfSoldOver: "Nummern über {0} gehören nicht zur Tombola, die Lose sind aus.",
+      rfAssignErr: "Es gibt mehr Gewinne als Losnummern. Erhöhen Sie die letzte Nummer.",
+      rfLastErr: "Geben Sie die letzte Losnummer ein.",
+      rfAssignedToast: "Gewinnnummern festgelegt: {0}.",
+      rfTicketsLine: "Lose: {0}",
+      rfLeftN: ["Noch {0} Gewinn zu ziehen.", "Noch {0} Gewinne zu ziehen.", "Noch {0} Gewinne zu ziehen."],
+      rfCloseNote: "Der Abschluss beendet die Tombola nicht; Losnummern, Gewinne und Gewinner bleiben.",
+      rfRestoreNote: "Die Wiederherstellung ersetzt auch die Tombola auf diesem Gerät.",
+      rfWall: "Eine kostenlose Tombola hat bis zu {0} Gewinne. Mit Tapkasa Pro oder einem Event-Pass beliebig viele."
+    },
+    fr: {
+      rfHead: "Tombola",
+      rfOffHint: "Vendez les billets comme un article normal. L’application les numérote, tire les gagnants et suit la remise des lots.",
+      rfOn: "Activer la tombola",
+      rfOpen: "Ouvrir la tombola",
+      rfEnd: "Terminer la tombola",
+      rfOnToast: "La tombola est activée, {0} est dans le menu.",
+      rfEndedToast: "La tombola est terminée.",
+      rfDefaultItem: "Billet de tombola",
+      rfTicketsN: ["{0} billet vendu", "{0} billets vendus", "{0} billets vendus"],
+      rfPrizesN: ["{0} lot", "{0} lots", "{0} lots"],
+      rfSoldLbl: ["billet vendu", "billets vendus", "billets vendus"],
+      rfRange: "n° {0} à {1}",
+      rfNo: "n° {0}",
+      rfUntil: "à",
+      rfDrawnOf: "Lots tirés : {0} sur {1}",
+      rfAssignedOf: "Lots avec numéro gagnant : {0} sur {1}",
+      rfGivenOf: "{0} sur {1} remis",
+      rfOtherEv: "La tombola appartient à l’événement {0}. Les numéros de billets ne sont attribués que là.",
+      rfMoveHere: "Déplacer la tombola vers l’événement ouvert",
+      rfDraw: "Tirer",
+      rfAllDrawn: "Tous les lots sont tirés",
+      rfCheck: "Vérifier un billet",
+      rfAssign: "Fixer les numéros gagnants",
+      rfAssignMore: "Fixer les numéros des nouveaux lots",
+      rfReassign: "Refaire les numéros gagnants",
+      confirmRfReassign: ["Refaire les numéros gagnants", "Les numéros gagnants actuels ne valent plus et de nouveaux sont tirés. À faire uniquement avant d’afficher la liste des gagnants.", "Refaire"],
+      rfWinList: "Liste des gagnants",
+      rfNoWins: "Les gagnants apparaissent ici après le tirage.",
+      rfNoWinsInst: "Les numéros gagnants apparaissent ici une fois fixés.",
+      rfSkipped: "Gagnant absent : {0}",
+      rfShareText: "Partager en texte",
+      rfPdf: "PDF à imprimer",
+      rfFile: "liste-gagnants",
+      rfPrizes: "Lots",
+      rfNoPrizes: "Aucun lot pour l’instant. Ajoutez-les un par un ou collez toute la liste.",
+      rfMain: "Gros lot",
+      rfMainAria: "Gros lot, tiré en dernier",
+      rfMainTag: "gros lot",
+      rfPrizeName: "Nom du lot",
+      rfPrizeNameless: "Lot sans nom",
+      rfDelPrize: "Supprimer le lot {0}",
+      rfDonor: "Offert par (facultatif)",
+      rfQtyAria: "Quantité",
+      rfAddPrize: "Ajouter un lot",
+      rfPaste: "Coller la liste des lots",
+      rfPasteHint: "Un lot par ligne. Mettez la quantité au début et le donateur après un point-virgule.",
+      rfPastePh: "Gâteau\n3x Bon pour un café; Café de la Place\nPanier garni; Boulangerie Martin",
+      rfPasteDo: "Ajouter les lots",
+      rfAddedN: ["{0} lot ajouté.", "{0} lots ajoutés.", "{0} lots ajoutés."],
+      rfFreeHint: "Gratuit jusqu’à {0} lots, sans limite avec Tapkasa Pro ou un pass événement.",
+      rfPrizeWon: "Ce lot a déjà un gagnant, il ne peut pas être supprimé.",
+      confirmRfDelPrize: ["Supprimer le lot", "{0} sera retiré de la liste.", "Supprimer"],
+      rfSetup: "Réglages de la tombola",
+      rfMode: "Type de tombola",
+      rfModeDraw: "Tirage",
+      rfModeInstant: "Gain immédiat",
+      rfModeDrawHint: "Vous tirez les gagnants à la fin, lot après lot, le gros lot en dernier.",
+      rfModeInstHint: "Les numéros gagnants sont fixés à l’avance pour tous les lots. L’acheteur vérifie son billet et repart tout de suite avec son lot.",
+      rfModeLocked: "Le type ne peut plus être changé, les gagnants sont fixés.",
+      rfItemName: "Nom du billet dans le menu",
+      rfPrice: "Prix du billet",
+      rfFirst: "Premier numéro",
+      rfLast: "Dernier numéro",
+      rfLastHint: "Le gain immédiat tire parmi tous les numéros du premier au dernier, y compris les billets pas encore vendus.",
+      rfAutoOn: "L’application numérote les billets",
+      rfAutoOff: "L’application ne numérote pas les billets",
+      rfAutoHint: "Après le paiement, elle affiche les numéros des billets vendus ; remettez les billets papier portant les mêmes numéros. Seul cet appareil attribue les numéros.",
+      rfManualHint: "Pour des carnets préimprimés ou une vente sur plusieurs appareils : saisissez les plages de numéros vendues avant le tirage.",
+      rfNextNo: "Prochain billet : n° {0}.",
+      rfMulti: "Si un autre appareil vend aussi des billets (deuxième caisse ou même compte), ils n’y reçoivent pas de numéro. Désactivez alors la numérotation et saisissez les plages vendues avant le tirage.",
+      rfRanges: "Plages vendues",
+      rfFrom: "De",
+      rfTo: "À",
+      rfDelRange: "Supprimer la plage",
+      rfRangeDefault: "Sans plage saisie, le tirage se fait parmi {0}, d’après les billets sur les tickets de caisse.",
+      rfRangeNone: "Aucun billet vendu pour l’instant. Saisissez les plages de numéros vendues.",
+      rfAddRange: "Ajouter une plage",
+      rfTool: "Tapkasa aide les organisateurs de tombolas avec billets papier sur place. L’application ne vend pas de billets en ligne et ne verse rien.",
+      rfLegal: "Les règles des tombolas varient selon le pays et la commune. L’organisateur est responsable de toute déclaration ou autorisation.",
+      rfEet: "Le billet est un article normal ; avec l’EET activée, il est enregistré comme toute autre vente.",
+      confirmRfEnd: ["Terminer la tombola", "La tombola est supprimée avec ses lots et sa liste des gagnants, et {0} disparaît du menu. Les tickets et la recette restent.", "Terminer"],
+      rfPendingNote: "Lots pas encore tirés ou remis : {0}.",
+      rfDrawFor: "Tirage pour le lot",
+      rfPickOther: "Tirer pour un autre lot",
+      rfPoolN: ["{0} billet dans l’urne.", "{0} billets dans l’urne.", "{0} billets dans l’urne."],
+      rfNoTickets: "Rien à tirer pour l’instant, aucun billet n’est vendu.",
+      rfNoneLeft: "Tous les billets vendus ont déjà gagné ou sont sortis du tirage.",
+      rfWinsPrize: "Gagne : {0}",
+      rfDrawNext: "Tirer le suivant : {0}",
+      rfSkip: "Gagnant absent, retirer",
+      rfBig: "Afficher en grand",
+      rfCheckHint: "Saisissez le numéro du billet.",
+      rfCheckNo: "Pas de lot",
+      rfCheckOut: "Ce numéro ne fait pas partie de la tombola.",
+      rfCheckSkip: "Ce billet a été tiré, mais le gagnant était absent.",
+      rfCheckGiven: "Le lot a déjà été remis.",
+      rfGiveNow: "Remettre le lot",
+      rfGive: "Remettre",
+      rfGiven: "Remis",
+      rfGiveAria: "Remise du lot : billet n° {0}, {1}",
+      rfGivenTag: "remis",
+      rfUnsold: "pas encore vendu",
+      rfHandN: ["Remettez {0} billet portant ce numéro.", "Remettez {0} billets portant ces numéros.", "Remettez {0} billets portant ces numéros."],
+      rfSoldWin: "N° {0} gagne : {1}",
+      rfSoldOver: "Les numéros au-delà de {0} ne font pas partie de la tombola, il n’y a plus de billets.",
+      rfAssignErr: "Il y a plus de lots que de numéros. Augmentez le dernier numéro.",
+      rfLastErr: "Saisissez le dernier numéro de billet.",
+      rfAssignedToast: "Numéros gagnants fixés : {0}.",
+      rfTicketsLine: "Billets : {0}",
+      rfLeftN: ["Encore {0} lot à tirer.", "Encore {0} lots à tirer.", "Encore {0} lots à tirer."],
+      rfCloseNote: "La clôture ne termine pas la tombola ; numéros, lots et gagnants restent.",
+      rfRestoreNote: "La restauration remplace aussi la tombola de cet appareil.",
+      rfWall: "Une tombola gratuite compte jusqu’à {0} lots. Avec Tapkasa Pro ou un pass événement, autant que vous voulez."
+    },
+    es: {
+      rfHead: "Rifa",
+      rfOffHint: "Venda las papeletas como un artículo normal. La app las numera, sortea los ganadores y controla la entrega de premios.",
+      rfOn: "Activar rifa",
+      rfOpen: "Abrir la rifa",
+      rfEnd: "Terminar la rifa",
+      rfOnToast: "La rifa está activada, {0} está en el menú.",
+      rfEndedToast: "La rifa ha terminado.",
+      rfDefaultItem: "Papeleta de rifa",
+      rfTicketsN: ["{0} papeleta vendida", "{0} papeletas vendidas", "{0} papeletas vendidas"],
+      rfPrizesN: ["{0} premio", "{0} premios", "{0} premios"],
+      rfSoldLbl: ["papeleta vendida", "papeletas vendidas", "papeletas vendidas"],
+      rfRange: "n.º {0} al {1}",
+      rfNo: "n.º {0}",
+      rfUntil: "al",
+      rfDrawnOf: "Premios sorteados: {0} de {1}",
+      rfAssignedOf: "Premios con número ganador: {0} de {1}",
+      rfGivenOf: "{0} de {1} entregados",
+      rfOtherEv: "La rifa pertenece al evento {0}. Los números de papeleta solo se asignan allí.",
+      rfMoveHere: "Pasar la rifa al evento abierto",
+      rfDraw: "Sortear",
+      rfAllDrawn: "Todos los premios están sorteados",
+      rfCheck: "Comprobar papeleta",
+      rfAssign: "Fijar números ganadores",
+      rfAssignMore: "Fijar números de los premios nuevos",
+      rfReassign: "Volver a fijar los números ganadores",
+      confirmRfReassign: ["Volver a fijar los números", "Los números ganadores actuales dejan de valer y se sortean otros nuevos. Hágalo solo antes de publicar la lista de ganadores.", "Volver a fijar"],
+      rfWinList: "Lista de ganadores",
+      rfNoWins: "Los ganadores aparecen aquí después del sorteo.",
+      rfNoWinsInst: "Los números ganadores aparecen aquí cuando los fije.",
+      rfSkipped: "Ganador ausente: {0}",
+      rfShareText: "Compartir como texto",
+      rfPdf: "PDF para imprimir",
+      rfFile: "lista-ganadores",
+      rfPrizes: "Premios",
+      rfNoPrizes: "Aún no hay premios. Añádalos uno a uno o pegue la lista completa.",
+      rfMain: "Premio principal",
+      rfMainAria: "Premio principal, se sortea al final",
+      rfMainTag: "premio principal",
+      rfPrizeName: "Nombre del premio",
+      rfPrizeNameless: "Premio sin nombre",
+      rfDelPrize: "Borrar el premio {0}",
+      rfDonor: "Donado por (opcional)",
+      rfQtyAria: "Cantidad",
+      rfAddPrize: "Añadir premio",
+      rfPaste: "Pegar lista de premios",
+      rfPasteHint: "Un premio por línea. Ponga la cantidad al principio y el donante después de un punto y coma.",
+      rfPastePh: "Tarta\n3x Vale de café; Cafetería La Plaza\nCesta de productos; Panadería García",
+      rfPasteDo: "Añadir premios",
+      rfAddedN: ["{0} premio añadido.", "{0} premios añadidos.", "{0} premios añadidos."],
+      rfFreeHint: "Gratis hasta {0} premios, sin límite con Tapkasa Pro o un pase de evento.",
+      rfPrizeWon: "Este premio ya tiene ganador y no se puede borrar.",
+      confirmRfDelPrize: ["Borrar premio", "{0} se quitará de la lista.", "Borrar"],
+      rfSetup: "Ajustes de la rifa",
+      rfMode: "Tipo de rifa",
+      rfModeDraw: "Sorteo",
+      rfModeInstant: "Premio al instante",
+      rfModeDrawHint: "Los ganadores se sortean al final, premio a premio, con el principal en último lugar.",
+      rfModeInstHint: "Los números ganadores se fijan de antemano para todos los premios. Quien compra comprueba su papeleta y recoge el premio en el acto.",
+      rfModeLocked: "El tipo ya no se puede cambiar, los ganadores están fijados.",
+      rfItemName: "Nombre de la papeleta en el menú",
+      rfPrice: "Precio de la papeleta",
+      rfFirst: "Primer número",
+      rfLast: "Último número",
+      rfLastHint: "El premio al instante sortea entre todos los números del primero al último, también los de papeletas aún sin vender.",
+      rfAutoOn: "La app numera las papeletas",
+      rfAutoOff: "La app no numera las papeletas",
+      rfAutoHint: "Tras el pago muestra los números de las papeletas vendidas; entregue las papeletas de papel con esos mismos números. Solo este dispositivo asigna números.",
+      rfManualHint: "Para talonarios impresos o venta en varios dispositivos: introduzca los rangos de números vendidos antes del sorteo.",
+      rfNextNo: "Próxima papeleta: n.º {0}.",
+      rfMulti: "Si otro dispositivo también vende papeletas (segunda caja o la misma cuenta), allí no reciben número. En ese caso desactive la numeración e introduzca los rangos vendidos antes del sorteo.",
+      rfRanges: "Rangos vendidos",
+      rfFrom: "Desde",
+      rfTo: "Hasta",
+      rfDelRange: "Borrar rango",
+      rfRangeDefault: "Sin rango introducido, se sortea entre {0}, según las papeletas de los tickets.",
+      rfRangeNone: "Aún no hay papeletas vendidas. Introduzca los rangos de números vendidos.",
+      rfAddRange: "Añadir rango",
+      rfTool: "Tapkasa es una ayuda para quien organiza rifas con papeletas de papel en persona. No vende papeletas por internet ni paga nada.",
+      rfLegal: "Las normas sobre rifas varían según el país y el municipio. La organización es responsable de cualquier comunicación o permiso.",
+      rfEet: "La papeleta es un artículo normal, así que con EET activada se registra como cualquier otra venta.",
+      confirmRfEnd: ["Terminar la rifa", "La rifa se borra con sus premios y su lista de ganadores, y {0} desaparece del menú. Los tickets y la recaudación se mantienen.", "Terminar"],
+      rfPendingNote: "Premios sin sortear o sin entregar: {0}.",
+      rfDrawFor: "Se sortea el premio",
+      rfPickOther: "Sortear otro premio",
+      rfPoolN: ["Hay {0} papeleta en el bombo.", "Hay {0} papeletas en el bombo.", "Hay {0} papeletas en el bombo."],
+      rfNoTickets: "Aún no hay nada que sortear, no se ha vendido ninguna papeleta.",
+      rfNoneLeft: "Todas las papeletas vendidas ya han ganado o han quedado fuera.",
+      rfWinsPrize: "Gana: {0}",
+      rfDrawNext: "Sortear el siguiente: {0}",
+      rfSkip: "El ganador no está, sortear de nuevo",
+      rfBig: "Mostrar número grande",
+      rfCheckHint: "Escriba el número de la papeleta.",
+      rfCheckNo: "Sin premio",
+      rfCheckOut: "Este número no está en la rifa.",
+      rfCheckSkip: "La papeleta salió, pero el ganador no estaba presente.",
+      rfCheckGiven: "El premio ya se ha entregado.",
+      rfGiveNow: "Entregar premio",
+      rfGive: "Entregar",
+      rfGiven: "Entregado",
+      rfGiveAria: "Entrega del premio: papeleta n.º {0}, {1}",
+      rfGivenTag: "entregado",
+      rfUnsold: "aún sin vender",
+      rfHandN: ["Entregue {0} papeleta con este número.", "Entregue {0} papeletas con estos números.", "Entregue {0} papeletas con estos números."],
+      rfSoldWin: "El n.º {0} gana: {1}",
+      rfSoldOver: "Los números por encima del {0} no están en la rifa, se han acabado las papeletas.",
+      rfAssignErr: "Hay más premios que números. Suba el último número.",
+      rfLastErr: "Introduzca el último número de papeleta.",
+      rfAssignedToast: "Números ganadores fijados: {0}.",
+      rfTicketsLine: "Papeletas: {0}",
+      rfLeftN: ["Queda {0} premio por sortear.", "Quedan {0} premios por sortear.", "Quedan {0} premios por sortear."],
+      rfCloseNote: "El cierre no termina la rifa; números, premios y ganadores se mantienen.",
+      rfRestoreNote: "La restauración también sustituye la rifa de este dispositivo.",
+      rfWall: "Una rifa gratis tiene hasta {0} premios. Con Tapkasa Pro o un pase de evento, todos los que quiera."
+    },
+    it: {
+      rfHead: "Lotteria",
+      rfOffHint: "I biglietti si vendono come un articolo normale. L’app li numera, estrae i vincitori e tiene traccia della consegna dei premi.",
+      rfOn: "Attivare la lotteria",
+      rfOpen: "Aprire la lotteria",
+      rfEnd: "Chiudere la lotteria",
+      rfOnToast: "La lotteria è attiva, {0} è nel menu.",
+      rfEndedToast: "La lotteria è chiusa.",
+      rfDefaultItem: "Biglietto della lotteria",
+      rfTicketsN: ["{0} biglietto venduto", "{0} biglietti venduti", "{0} biglietti venduti"],
+      rfPrizesN: ["{0} premio", "{0} premi", "{0} premi"],
+      rfSoldLbl: ["biglietto venduto", "biglietti venduti", "biglietti venduti"],
+      rfRange: "n. {0} al {1}",
+      rfNo: "n. {0}",
+      rfUntil: "al",
+      rfDrawnOf: "Premi estratti: {0} su {1}",
+      rfAssignedOf: "Premi con numero vincente: {0} su {1}",
+      rfGivenOf: "{0} su {1} consegnati",
+      rfOtherEv: "La lotteria appartiene all’evento {0}. I numeri dei biglietti vengono assegnati solo lì.",
+      rfMoveHere: "Spostare la lotteria nell’evento aperto",
+      rfDraw: "Estrarre",
+      rfAllDrawn: "Tutti i premi sono stati estratti",
+      rfCheck: "Controllare un biglietto",
+      rfAssign: "Stabilire i numeri vincenti",
+      rfAssignMore: "Stabilire i numeri dei nuovi premi",
+      rfReassign: "Stabilire di nuovo i numeri vincenti",
+      confirmRfReassign: ["Stabilire di nuovo i numeri", "I numeri vincenti attuali non valgono più e ne vengono estratti di nuovi. Da fare solo prima di esporre l’elenco dei vincitori.", "Rifare"],
+      rfWinList: "Elenco dei vincitori",
+      rfNoWins: "I vincitori compaiono qui dopo l’estrazione.",
+      rfNoWinsInst: "I numeri vincenti compaiono qui una volta stabiliti.",
+      rfSkipped: "Vincitore assente: {0}",
+      rfShareText: "Condividere come testo",
+      rfPdf: "PDF da stampare",
+      rfFile: "elenco-vincitori",
+      rfPrizes: "Premi",
+      rfNoPrizes: "Ancora nessun premio. È possibile aggiungerli uno alla volta o incollare l’elenco intero.",
+      rfMain: "Primo premio",
+      rfMainAria: "Primo premio, estratto per ultimo",
+      rfMainTag: "primo premio",
+      rfPrizeName: "Nome del premio",
+      rfPrizeNameless: "Premio senza nome",
+      rfDelPrize: "Eliminare il premio {0}",
+      rfDonor: "Offerto da (facoltativo)",
+      rfQtyAria: "Quantità",
+      rfAddPrize: "Aggiungere premio",
+      rfPaste: "Incollare elenco premi",
+      rfPasteHint: "Un premio per riga. La quantità va all’inizio, il donatore dopo un punto e virgola.",
+      rfPastePh: "Torta\n3x Buono caffè; Bar Centrale\nCesto gastronomico; Panificio Rossi",
+      rfPasteDo: "Aggiungere i premi",
+      rfAddedN: ["{0} premio aggiunto.", "{0} premi aggiunti.", "{0} premi aggiunti."],
+      rfFreeHint: "Gratis fino a {0} premi, senza limiti con Tapkasa Pro o un pass evento.",
+      rfPrizeWon: "Questo premio ha già un vincitore e non si può eliminare.",
+      confirmRfDelPrize: ["Eliminare il premio", "{0} verrà tolto dall’elenco.", "Eliminare"],
+      rfSetup: "Impostazioni della lotteria",
+      rfMode: "Tipo di lotteria",
+      rfModeDraw: "Estrazione",
+      rfModeInstant: "Vincita immediata",
+      rfModeDrawHint: "I vincitori si estraggono alla fine, premio dopo premio, il primo premio per ultimo.",
+      rfModeInstHint: "I numeri vincenti vengono stabiliti in anticipo per tutti i premi. Chi compra controlla il biglietto e ritira subito il premio.",
+      rfModeLocked: "Il tipo non si può più cambiare, i vincitori sono stabiliti.",
+      rfItemName: "Nome del biglietto nel menu",
+      rfPrice: "Prezzo del biglietto",
+      rfFirst: "Primo numero",
+      rfLast: "Ultimo numero",
+      rfLastHint: "La vincita immediata estrae tra tutti i numeri dal primo all’ultimo, anche quelli dei biglietti non ancora venduti.",
+      rfAutoOn: "L’app numera i biglietti",
+      rfAutoOff: "L’app non numera i biglietti",
+      rfAutoHint: "Dopo il pagamento mostra i numeri dei biglietti venduti; vanno consegnati i biglietti cartacei con gli stessi numeri. Solo questo dispositivo assegna i numeri.",
+      rfManualHint: "Per blocchetti prestampati o vendita su più dispositivi: prima dell’estrazione inserire gli intervalli di numeri venduti.",
+      rfNextNo: "Prossimo biglietto: n. {0}.",
+      rfMulti: "Se anche un altro dispositivo vende biglietti (seconda cassa o stesso account), lì non ricevono numeri. In quel caso disattivare la numerazione e inserire gli intervalli venduti prima dell’estrazione.",
+      rfRanges: "Intervalli venduti",
+      rfFrom: "Da",
+      rfTo: "A",
+      rfDelRange: "Eliminare intervallo",
+      rfRangeDefault: "Senza intervallo si estrae tra {0}, in base ai biglietti sugli scontrini.",
+      rfRangeNone: "Ancora nessun biglietto venduto. Inserire gli intervalli di numeri venduti.",
+      rfAddRange: "Aggiungere intervallo",
+      rfTool: "Tapkasa aiuta chi organizza una lotteria con biglietti cartacei sul posto. Non vende biglietti online e non paga nulla.",
+      rfLegal: "Le regole per le lotterie cambiano a seconda del paese e del comune. Eventuali comunicazioni o autorizzazioni spettano all’organizzatore.",
+      rfEet: "Il biglietto è un articolo normale, quindi con l’EET attiva viene registrato come qualsiasi altra vendita.",
+      confirmRfEnd: ["Chiudere la lotteria", "La lotteria viene eliminata insieme ai premi e all’elenco dei vincitori, e {0} sparisce dal menu. Scontrini e incasso restano.", "Chiudere"],
+      rfPendingNote: "Premi non ancora estratti o consegnati: {0}.",
+      rfDrawFor: "Si estrae il premio",
+      rfPickOther: "Estrarre un altro premio",
+      rfPoolN: ["Nell’urna c’è {0} biglietto.", "Nell’urna ci sono {0} biglietti.", "Nell’urna ci sono {0} biglietti."],
+      rfNoTickets: "Ancora niente da estrarre, nessun biglietto è stato venduto.",
+      rfNoneLeft: "Tutti i biglietti venduti hanno già vinto o sono stati esclusi.",
+      rfWinsPrize: "Vince: {0}",
+      rfDrawNext: "Estrarre il prossimo: {0}",
+      rfSkip: "Vincitore assente, estrarre di nuovo",
+      rfBig: "Mostrare il numero in grande",
+      rfCheckHint: "Scrivere il numero del biglietto.",
+      rfCheckNo: "Nessun premio",
+      rfCheckOut: "Questo numero non fa parte della lotteria.",
+      rfCheckSkip: "Il biglietto è stato estratto, ma il vincitore era assente.",
+      rfCheckGiven: "Il premio è già stato consegnato.",
+      rfGiveNow: "Consegnare il premio",
+      rfGive: "Consegnare",
+      rfGiven: "Consegnato",
+      rfGiveAria: "Consegna del premio: biglietto n. {0}, {1}",
+      rfGivenTag: "consegnato",
+      rfUnsold: "non ancora venduto",
+      rfHandN: ["Consegnare {0} biglietto con questo numero.", "Consegnare {0} biglietti con questi numeri.", "Consegnare {0} biglietti con questi numeri."],
+      rfSoldWin: "Il n. {0} vince: {1}",
+      rfSoldOver: "I numeri oltre il {0} non fanno parte della lotteria, i biglietti sono finiti.",
+      rfAssignErr: "Ci sono più premi che numeri. Aumentare l’ultimo numero.",
+      rfLastErr: "Inserire l’ultimo numero dei biglietti.",
+      rfAssignedToast: "Numeri vincenti stabiliti: {0}.",
+      rfTicketsLine: "Biglietti: {0}",
+      rfLeftN: ["Resta {0} premio da estrarre.", "Restano {0} premi da estrarre.", "Restano {0} premi da estrarre."],
+      rfCloseNote: "La chiusura non termina la lotteria; numeri, premi e vincitori restano.",
+      rfRestoreNote: "Il ripristino sostituisce anche la lotteria su questo dispositivo.",
+      rfWall: "Una lotteria gratuita ha fino a {0} premi. Con Tapkasa Pro o un pass evento, quanti se ne vuole."
+    },
+    pl: {
+      rfHead: "Loteria fantowa",
+      rfOffHint: "Losy sprzedaje się jak zwykłą pozycję. Aplikacja nada im numery, wylosuje zwycięzców i przypilnuje wydawania nagród.",
+      rfOn: "Włączyć loterię",
+      rfOpen: "Otworzyć loterię",
+      rfEnd: "Zakończyć loterię",
+      rfOnToast: "Loteria jest włączona, pozycja {0} jest w menu.",
+      rfEndedToast: "Loteria została zakończona.",
+      rfDefaultItem: "Los na loterię",
+      rfTicketsN: ["{0} sprzedany los", "{0} sprzedane losy", "{0} sprzedanych losów"],
+      rfPrizesN: ["{0} nagroda", "{0} nagrody", "{0} nagród"],
+      rfSoldLbl: ["sprzedany los", "sprzedane losy", "sprzedanych losów"],
+      rfRange: "nr {0} do {1}",
+      rfNo: "nr {0}",
+      rfUntil: "do",
+      rfDrawnOf: "Wylosowane nagrody: {0} z {1}",
+      rfAssignedOf: "Nagrody z numerem wygrywającym: {0} z {1}",
+      rfGivenOf: "wydano {0} z {1}",
+      rfOtherEv: "Loteria należy do imprezy {0}. Numery losów są nadawane tylko tam.",
+      rfMoveHere: "Przenieść loterię do otwartej imprezy",
+      rfDraw: "Losuj",
+      rfAllDrawn: "Wszystkie nagrody są wylosowane",
+      rfCheck: "Sprawdzić los",
+      rfAssign: "Ustalić numery wygrywające",
+      rfAssignMore: "Ustalić numery dla nowych nagród",
+      rfReassign: "Ustalić numery wygrywające od nowa",
+      confirmRfReassign: ["Ustalić numery od nowa", "Dotychczasowe numery wygrywające przestaną obowiązywać i zostaną wylosowane nowe. Warto to robić tylko przed wywieszeniem listy zwycięzców.", "Ustalić od nowa"],
+      rfWinList: "Lista zwycięzców",
+      rfNoWins: "Zwycięzcy pojawią się tu po losowaniu.",
+      rfNoWinsInst: "Numery wygrywające pojawią się tu po ich ustaleniu.",
+      rfSkipped: "Zwycięzca nieobecny: {0}",
+      rfShareText: "Udostępnić jako tekst",
+      rfPdf: "PDF do druku",
+      rfFile: "lista-zwyciezcow",
+      rfPrizes: "Nagrody",
+      rfNoPrizes: "Nie ma jeszcze nagród. Można je dodawać po jednej albo wkleić całą listę.",
+      rfMain: "Nagroda główna",
+      rfMainAria: "Nagroda główna, losowana na końcu",
+      rfMainTag: "nagroda główna",
+      rfPrizeName: "Nazwa nagrody",
+      rfPrizeNameless: "Nagroda bez nazwy",
+      rfDelPrize: "Usunąć nagrodę {0}",
+      rfDonor: "Fundator (opcjonalnie)",
+      rfQtyAria: "Liczba sztuk",
+      rfAddPrize: "Dodać nagrodę",
+      rfPaste: "Wkleić listę nagród",
+      rfPasteHint: "Każdy wiersz to jedna nagroda. Liczbę sztuk wpisuje się na początku, fundatora po średniku.",
+      rfPastePh: "Tort\n3x Bon na kawę; Kawiarnia Pod Lipą\nKosz upominkowy; Piekarnia Nowak",
+      rfPasteDo: "Dodać nagrody",
+      rfAddedN: ["Dodano {0} nagrodę.", "Dodano {0} nagrody.", "Dodano {0} nagród."],
+      rfFreeHint: "Za darmo do {0} nagród, bez limitu z Tapkasa Pro lub karnetem na imprezę.",
+      rfPrizeWon: "Ta nagroda ma już zwycięzcę, nie można jej usunąć.",
+      confirmRfDelPrize: ["Usunąć nagrodę", "Nagroda {0} zniknie z listy.", "Usunąć"],
+      rfSetup: "Ustawienia loterii",
+      rfMode: "Rodzaj loterii",
+      rfModeDraw: "Losowanie",
+      rfModeInstant: "Wygrana od razu",
+      rfModeDrawHint: "Zwycięzców losuje się na końcu, nagroda po nagrodzie, nagrodę główną na samym końcu.",
+      rfModeInstHint: "Numery wygrywające ustala się z góry dla wszystkich nagród. Kupujący sprawdza los i od razu odbiera nagrodę.",
+      rfModeLocked: "Rodzaju nie można już zmienić, zwycięzcy są ustaleni.",
+      rfItemName: "Nazwa losu w menu",
+      rfPrice: "Cena losu",
+      rfFirst: "Pierwszy numer",
+      rfLast: "Ostatni numer",
+      rfLastHint: "Wygrana od razu losuje spośród wszystkich numerów od pierwszego do ostatniego, także losów jeszcze niesprzedanych.",
+      rfAutoOn: "Numery losów nadaje aplikacja",
+      rfAutoOff: "Aplikacja nie nadaje numerów losów",
+      rfAutoHint: "Po zapłacie pokazuje numery sprzedanych losów; należy wydać papierowe losy z tymi samymi numerami. Numery nadaje tylko to urządzenie.",
+      rfManualHint: "Dla drukowanych bloczków albo sprzedaży na kilku urządzeniach: przed losowaniem wpisać sprzedane zakresy numerów.",
+      rfNextNo: "Następny los: nr {0}.",
+      rfMulti: "Jeśli losy sprzedaje też inne urządzenie (druga kasa albo to samo konto), nie dostają tam numerów. Wtedy należy wyłączyć nadawanie numerów i przed losowaniem wpisać sprzedane zakresy.",
+      rfRanges: "Sprzedane zakresy",
+      rfFrom: "Od",
+      rfTo: "Do",
+      rfDelRange: "Usunąć zakres",
+      rfRangeDefault: "Bez wpisanego zakresu losuje się spośród {0}, według losów na paragonach.",
+      rfRangeNone: "Nie sprzedano jeszcze żadnych losów. Proszę wpisać sprzedane zakresy numerów.",
+      rfAddRange: "Dodać zakres",
+      rfTool: "Tapkasa pomaga organizatorom loterii fantowych z papierowymi losami na miejscu. Nie sprzedaje losów przez internet i niczego nie wypłaca.",
+      rfLegal: "Zasady loterii różnią się w zależności od kraju i gminy. Za ewentualne zgłoszenie lub zezwolenie odpowiada organizator.",
+      rfEet: "Los jest zwykłą pozycją, więc przy włączonym EET jest ewidencjonowany jak każda inna sprzedaż.",
+      confirmRfEnd: ["Zakończyć loterię", "Loteria zostanie usunięta razem z nagrodami i listą zwycięzców, a pozycja {0} zniknie z menu. Paragony i utarg zostają.", "Zakończyć"],
+      rfPendingNote: "Nagrody jeszcze niewylosowane lub niewydane: {0}.",
+      rfDrawFor: "Losowanie nagrody",
+      rfPickOther: "Losować inną nagrodę",
+      rfPoolN: ["W urnie jest {0} los.", "W urnie są {0} losy.", "W urnie jest {0} losów."],
+      rfNoTickets: "Na razie nie ma z czego losować, nie sprzedano żadnego losu.",
+      rfNoneLeft: "Wszystkie sprzedane losy już wygrały albo odpadły.",
+      rfWinsPrize: "Wygrywa: {0}",
+      rfDrawNext: "Losuj dalej: {0}",
+      rfSkip: "Zwycięzcy nie ma, losuj ponownie",
+      rfBig: "Pokazać duży numer",
+      rfCheckHint: "Proszę wpisać numer losu.",
+      rfCheckNo: "Bez wygranej",
+      rfCheckOut: "Tego numeru nie ma w loterii.",
+      rfCheckSkip: "Los został wylosowany, ale zwycięzca był nieobecny.",
+      rfCheckGiven: "Nagroda została już wydana.",
+      rfGiveNow: "Wydać nagrodę",
+      rfGive: "Wydać",
+      rfGiven: "Wydano",
+      rfGiveAria: "Wydanie nagrody: los nr {0}, {1}",
+      rfGivenTag: "wydano",
+      rfUnsold: "jeszcze niesprzedany",
+      rfHandN: ["Proszę wydać {0} los z tym numerem.", "Proszę wydać {0} losy z tymi numerami.", "Proszę wydać {0} losów z tymi numerami."],
+      rfSoldWin: "Nr {0} wygrywa: {1}",
+      rfSoldOver: "Numerów powyżej {0} nie ma w loterii, losy się skończyły.",
+      rfAssignErr: "Nagród jest więcej niż numerów. Proszę podnieść ostatni numer.",
+      rfLastErr: "Proszę wpisać ostatni numer losu.",
+      rfAssignedToast: "Ustalono numery wygrywające: {0}.",
+      rfTicketsLine: "Losy: {0}",
+      rfLeftN: ["Do wylosowania została {0} nagroda.", "Do wylosowania zostały {0} nagrody.", "Do wylosowania zostało {0} nagród."],
+      rfCloseNote: "Zamknięcie imprezy nie kończy loterii; numery losów, nagrody i zwycięzcy zostają.",
+      rfRestoreNote: "Przywrócenie zastąpi też loterię na tym urządzeniu.",
+      rfWall: "Darmowa loteria ma do {0} nagród. Z Tapkasa Pro albo karnetem na imprezę może mieć dowolnie wiele."
+    },
+    pt: {
+      rfHead: "Rifa",
+      rfOffHint: "Venda os bilhetes como um artigo normal. A app numera-os, sorteia os vencedores e acompanha a entrega dos prémios.",
+      rfOn: "Ativar rifa",
+      rfOpen: "Abrir a rifa",
+      rfEnd: "Terminar a rifa",
+      rfOnToast: "A rifa está ativa, {0} está no menu.",
+      rfEndedToast: "A rifa terminou.",
+      rfDefaultItem: "Bilhete de rifa",
+      rfTicketsN: ["{0} bilhete vendido", "{0} bilhetes vendidos", "{0} bilhetes vendidos"],
+      rfPrizesN: ["{0} prémio", "{0} prémios", "{0} prémios"],
+      rfSoldLbl: ["bilhete vendido", "bilhetes vendidos", "bilhetes vendidos"],
+      rfRange: "n.º {0} a {1}",
+      rfNo: "n.º {0}",
+      rfUntil: "a",
+      rfDrawnOf: "Prémios sorteados: {0} de {1}",
+      rfAssignedOf: "Prémios com número vencedor: {0} de {1}",
+      rfGivenOf: "{0} de {1} entregues",
+      rfOtherEv: "A rifa pertence ao evento {0}. Os números dos bilhetes só são atribuídos aí.",
+      rfMoveHere: "Passar a rifa para o evento aberto",
+      rfDraw: "Sortear",
+      rfAllDrawn: "Todos os prémios foram sorteados",
+      rfCheck: "Verificar bilhete",
+      rfAssign: "Definir números vencedores",
+      rfAssignMore: "Definir números dos novos prémios",
+      rfReassign: "Definir números vencedores de novo",
+      confirmRfReassign: ["Definir números de novo", "Os números vencedores atuais deixam de valer e são sorteados outros. Faça-o só antes de afixar a lista de vencedores.", "Definir de novo"],
+      rfWinList: "Lista de vencedores",
+      rfNoWins: "Os vencedores aparecem aqui depois do sorteio.",
+      rfNoWinsInst: "Os números vencedores aparecem aqui quando os definir.",
+      rfSkipped: "Vencedor ausente: {0}",
+      rfShareText: "Partilhar como texto",
+      rfPdf: "PDF para imprimir",
+      rfFile: "lista-vencedores",
+      rfPrizes: "Prémios",
+      rfNoPrizes: "Ainda não há prémios. Adicione-os um a um ou cole a lista completa.",
+      rfMain: "Prémio principal",
+      rfMainAria: "Prémio principal, sorteado no fim",
+      rfMainTag: "prémio principal",
+      rfPrizeName: "Nome do prémio",
+      rfPrizeNameless: "Prémio sem nome",
+      rfDelPrize: "Apagar o prémio {0}",
+      rfDonor: "Oferecido por (opcional)",
+      rfQtyAria: "Quantidade",
+      rfAddPrize: "Adicionar prémio",
+      rfPaste: "Colar lista de prémios",
+      rfPasteHint: "Um prémio por linha. Ponha a quantidade no início e quem ofereceu depois de um ponto e vírgula.",
+      rfPastePh: "Bolo\n3x Vale de café; Café Central\nCabaz; Padaria Silva",
+      rfPasteDo: "Adicionar prémios",
+      rfAddedN: ["{0} prémio adicionado.", "{0} prémios adicionados.", "{0} prémios adicionados."],
+      rfFreeHint: "Grátis até {0} prémios, sem limite com Tapkasa Pro ou um passe de evento.",
+      rfPrizeWon: "Este prémio já tem vencedor e não pode ser apagado.",
+      confirmRfDelPrize: ["Apagar prémio", "{0} será retirado da lista.", "Apagar"],
+      rfSetup: "Definições da rifa",
+      rfMode: "Tipo de rifa",
+      rfModeDraw: "Sorteio",
+      rfModeInstant: "Prémio imediato",
+      rfModeDrawHint: "Os vencedores são sorteados no fim, prémio a prémio, com o principal em último.",
+      rfModeInstHint: "Os números vencedores são definidos de antemão para todos os prémios. Quem compra verifica o bilhete e leva o prémio logo.",
+      rfModeLocked: "O tipo já não pode ser alterado, os vencedores estão definidos.",
+      rfItemName: "Nome do bilhete no menu",
+      rfPrice: "Preço do bilhete",
+      rfFirst: "Primeiro número",
+      rfLast: "Último número",
+      rfLastHint: "O prémio imediato sorteia entre todos os números do primeiro ao último, incluindo bilhetes ainda por vender.",
+      rfAutoOn: "A app numera os bilhetes",
+      rfAutoOff: "A app não numera os bilhetes",
+      rfAutoHint: "Depois do pagamento mostra os números dos bilhetes vendidos; entregue os bilhetes de papel com os mesmos números. Só este dispositivo atribui números.",
+      rfManualHint: "Para cadernetas pré-impressas ou venda em vários dispositivos: antes do sorteio, introduza os intervalos de números vendidos.",
+      rfNextNo: "Próximo bilhete: n.º {0}.",
+      rfMulti: "Se outro dispositivo também vender bilhetes (segunda caixa ou a mesma conta), aí não recebem número. Nesse caso desative a numeração e introduza os intervalos vendidos antes do sorteio.",
+      rfRanges: "Intervalos vendidos",
+      rfFrom: "De",
+      rfTo: "Até",
+      rfDelRange: "Apagar intervalo",
+      rfRangeDefault: "Sem intervalo introduzido, o sorteio é entre {0}, segundo os bilhetes nos talões.",
+      rfRangeNone: "Ainda não foram vendidos bilhetes. Introduza os intervalos de números vendidos.",
+      rfAddRange: "Adicionar intervalo",
+      rfTool: "A Tapkasa é uma ajuda para quem organiza rifas com bilhetes de papel no local. Não vende bilhetes online nem paga nada.",
+      rfLegal: "As regras das rifas variam conforme o país e o município. A organização é responsável por qualquer comunicação ou licença.",
+      rfEet: "O bilhete é um artigo normal, por isso com a EET ativa é registado como qualquer outra venda.",
+      confirmRfEnd: ["Terminar a rifa", "A rifa é apagada com os prémios e a lista de vencedores, e {0} desaparece do menu. Os talões e a receita ficam.", "Terminar"],
+      rfPendingNote: "Prémios por sortear ou por entregar: {0}.",
+      rfDrawFor: "Sorteia-se o prémio",
+      rfPickOther: "Sortear outro prémio",
+      rfPoolN: ["Há {0} bilhete no sorteio.", "Há {0} bilhetes no sorteio.", "Há {0} bilhetes no sorteio."],
+      rfNoTickets: "Ainda não há nada para sortear, não foi vendido nenhum bilhete.",
+      rfNoneLeft: "Todos os bilhetes vendidos já ganharam ou ficaram de fora.",
+      rfWinsPrize: "Ganha: {0}",
+      rfDrawNext: "Sortear o seguinte: {0}",
+      rfSkip: "O vencedor não está, sortear de novo",
+      rfBig: "Mostrar número grande",
+      rfCheckHint: "Escreva o número do bilhete.",
+      rfCheckNo: "Sem prémio",
+      rfCheckOut: "Este número não faz parte da rifa.",
+      rfCheckSkip: "O bilhete saiu, mas o vencedor não estava presente.",
+      rfCheckGiven: "O prémio já foi entregue.",
+      rfGiveNow: "Entregar prémio",
+      rfGive: "Entregar",
+      rfGiven: "Entregue",
+      rfGiveAria: "Entrega do prémio: bilhete n.º {0}, {1}",
+      rfGivenTag: "entregue",
+      rfUnsold: "ainda por vender",
+      rfHandN: ["Entregue {0} bilhete com este número.", "Entregue {0} bilhetes com estes números.", "Entregue {0} bilhetes com estes números."],
+      rfSoldWin: "O n.º {0} ganha: {1}",
+      rfSoldOver: "Os números acima de {0} não fazem parte da rifa, os bilhetes acabaram.",
+      rfAssignErr: "Há mais prémios do que números. Aumente o último número.",
+      rfLastErr: "Introduza o último número de bilhete.",
+      rfAssignedToast: "Números vencedores definidos: {0}.",
+      rfTicketsLine: "Bilhetes: {0}",
+      rfLeftN: ["Falta sortear {0} prémio.", "Faltam sortear {0} prémios.", "Faltam sortear {0} prémios."],
+      rfCloseNote: "O fecho não termina a rifa; números, prémios e vencedores mantêm-se.",
+      rfRestoreNote: "O restauro também substitui a rifa deste dispositivo.",
+      rfWall: "Uma rifa grátis tem até {0} prémios. Com Tapkasa Pro ou um passe de evento, os que quiser."
+    }
+  };
+  // americká angličtina: organizer, register
+  var RF_EN_US = {
+    rfTool: "Tapkasa is a helper for organizers of raffles with paper tickets on site. It doesn't sell tickets online and doesn't pay anything out.",
+    rfLegal: "Raffle rules differ by country, state and local authority. The organizer is responsible for any notification or permit.",
+    rfMulti: "If another device also sells tickets (a second register or the same account), they get no numbers there. In that case turn numbering off and enter the sold ranges before the draw."
+  };
+  Object.keys(RF_I18N).forEach(function (l) {
+    if (!I18N[l]) { I18N[l] = {}; }
+    Object.keys(RF_I18N[l]).forEach(function (k) { I18N[l][k] = RF_I18N[l][k]; });
+  });
+  Object.keys(RF_EN_US).forEach(function (k) { EN_US[k] = RF_EN_US[k]; });
+
   function T(key, a, b) {
     var lang = state && state.lang ? state.lang : "cs";
     var v = (lang === "en" && state.currency === "USD" && EN_US[key] !== undefined) ? EN_US[key]
@@ -8870,7 +9996,9 @@
       eet: eetFresh(),
       // QR platba převodem a pas na akci (1.3.0)
       qr: { acc: "", name: "", bic: "", fmt: "" },
-      pass: normPass(null)
+      pass: normPass(null),
+      // tombola (1.4.0), jen na tomto zařízení; null = vypnutá
+      raffle: null
     };
   }
 
@@ -9060,6 +10188,8 @@
              bic: typeof dq.bic === "string" ? dq.bic.slice(0, 20) : "", fmt: dq.fmt === "pbs" || dq.fmt === "epc" ? dq.fmt : "" };
     // pas na akci (1.3.0) patří zařízení: z vložené zálohy se nepřebírá
     d.pass = normPass(d.pass);
+    // tombola (1.4.0): stav z 1.3.1 a starších ji nemá (null = vypnutá)
+    d.raffle = rfNorm(d.raffle);
     // počítadlo uzavřených akcí pro žádost o hodnocení; starší instalace
     // dostanou započtené akce, které už v archivu mají
     d.rateN = typeof d.rateN === "number" ? d.rateN : d.archives.length;
@@ -9615,6 +10745,8 @@
     if (tourActive()) { tourPaid = true; }
     var now = Date.now();
     var calc = sheet.calc || null;
+    // losy tomboly na účtu (řádky účtenky id položky nenesou, proto teď)
+    var rfQty = rfOrderTickets(), rfLines = state.order.slice();
     var sale = {
       id: uid(),
       no: state.nextNo++,
@@ -9645,12 +10777,14 @@
       sale.servedAt = now;
       sale.lines.forEach(function (l) { l.ready = l.qty; });
     }
+    // tombola: lístky se podávají u kasy, čísla přidělí tombola
+    var rfOut = rfQty > 0 ? rfAfterSale(sale, rfLines, rfQty) : null;
     state.sales.push(sale);
     // EET: záznam do fronty ještě před uložením, ať se neztratí ani při pádu
     eetSale(sale);
     state.order = [];
     linesOpen = false;
-    sheet = null;
+    sheet = rfOut;
     noteBusyDay();
     saveNow();
     pushOrder(sale, true);
@@ -9677,6 +10811,7 @@
     while (i >= 0 && state.sales[i].id !== id) { i--; }
     if (i < 0) { return; }
     var sale = state.sales.splice(i, 1)[0];
+    rfVoidSale(sale.id);
     // účet už je v EET: vrácení k úpravě je storno, opravený účet půjde znovu
     var storno = eetStorno(sale);
     state.order = sale.lines.map(function (l) {
@@ -11089,7 +12224,9 @@
   // začínají od nuly.
   function createEvent(name, copyMenu) {
     if (state.order.length) { showToast(T("basketBusy")); return; }
-    var items = copyMenu ? state.items.map(function (it) {
+    // los tomboly patří akci tomboly, do kopie menu nejde
+    var rfSkipId = state.raffle && state.raffle.ev === state.evId ? state.raffle.item : "";
+    var items = copyMenu ? state.items.filter(function (it) { return !rfSkipId || it.id !== rfSkipId; }).map(function (it) {
       var o = { id: uid(), name: it.name, price: it.price, color: it.color || "" };
       if (it.vat !== undefined) { o.vat = it.vat; }
       if (it.dep) { o.dep = true; }
@@ -14283,7 +15420,7 @@
            '<button class="act" data-adddep="1">' + esc(T("addDeposit")) + "</button>" +
            '<button class="act" data-xmas="1">' + esc(T("xmasMenu")) + "</button>" +
            '<button class="act danger" data-reset="1">' + esc(T("resetMenu")) + "</button></div>" +
-           '<p class="hint">' + esc(T("pricesHint")) + " " + esc(T("negHint")) + "</p>" +
+           '<p class="hint">' + esc(T("pricesHint")) + " " + esc(T("negHint")) + "</p>" + rfMenuBlock() +
            (state.pair ? "" : queueBlock()) + bizBlock() + eetBlock() + qrBlock() + tipsBlock() + rndBlock() + roleBlock(true) + appBlock() + acctBlock() + renderBackupBlock();
   }
 
@@ -15195,7 +16332,7 @@
 
     if (sheet.step === "restore") {
       h += "<h2>" + esc(T("restoreHead")) + "</h2>" +
-           '<p class="sub">' + esc(T("restoreHint")) + "</p>" +
+           '<p class="sub">' + esc(T("restoreHint")) + (state.raffle ? " " + esc(T("rfRestoreNote")) : "") + "</p>" +
            (sheet.error ? '<p class="sub" style="color:var(--accent);font-weight:600">' + esc(sheet.error) + "</p>" : "") +
            '<textarea class="txt" id="paste" placeholder="' + esc(T("restorePlaceholder")) + '">' + esc(sheet.draft || "") + "</textarea>" +
            '<label class="btn-ghost" style="display:block;text-align:center;cursor:pointer">' + esc(T("restoreFile")) +
@@ -15228,6 +16365,7 @@
            '<p class="sub" style="text-align:center;font-size:15px">' +
              esc(sheet.reason === "limit" ? T("proWall", FREE_LIMIT)
                : sheet.reason === "pair" ? T("proPairWall")
+               : sheet.reason === "raffle" ? T("rfWall", RF_FREE)
                : T("proPitch")) + "</p>" +
            // zkušební doba je nejsilnější důvod, proč Pro vyzkoušet hned;
            // dřív byla jen drobným písmem pod cenou
@@ -15318,6 +16456,7 @@
     }
 
     if (sheet.step.indexOf("eet") === 0) { h += eetSheet(); }
+    if (sheet.step.indexOf("rf") === 0) { h += rfSheet(); }
 
     return h;
   }
@@ -15349,7 +16488,7 @@
     var h = "";
     tabsFor().forEach(function (t) {
       h += '<button class="tab" role="tab" data-tab="' + t[0] + '" aria-selected="' +
-           (view === t[0] ? "true" : "false") + '">' + ICON[t[0]] +
+           (view === t[0] || (view === "raffle" && t[0] === "menu") ? "true" : "false") + '">' + ICON[t[0]] +
            (t[0] === "orders" && waiting ? '<span class="dot">' + waiting + "</span>" : "") +
            t[1] + "</button>";
     });
@@ -15785,7 +16924,7 @@
   // s delšími popisky tlačítek a velkými částkami (Ft, Rp, ₫) přetékala
   // za okraj. Písmo se zmenší jen tolik, kolik je potřeba.
   function fitNumbers() {
-    var list = document.querySelectorAll(".bar-sum .t, .sheet .big, .hero .sum");
+    var list = document.querySelectorAll(".bar-sum .t, .sheet .big, .hero .sum, .rf-num");
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
       el.style.fontSize = "";
@@ -15832,6 +16971,7 @@
     }
     // role bez prodeje nesmí zůstat viset na obrazovce, kterou nemá
     var allowed = tabsFor().map(function (t) { return t[0]; });
+    if (state.mode === "kasa" && state.raffle) { allowed.push("raffle"); }
     if (allowed.indexOf(view) < 0) { view = allowed[0]; }
 
     var waiting = openOrders().length;
@@ -15848,6 +16988,7 @@
     var redrawn = paint("view", view === "sell" ? renderSell()
                               : view === "orders" ? renderOrders()
                               : view === "history" ? renderHistory()
+                              : view === "raffle" ? renderRaffle()
                               : renderMenu());
     if (redrawn || toTop) { v.scrollTop = toTop ? 0 : keep; }
 
@@ -17229,9 +18370,1011 @@
       '<p class="hint" style="text-align:left;padding:0 16px 8px">' + esc(T("eetVydejNote")) + "</p>" + eetPendingNote();
   }
 
+  // ==================== tombola (1.4.0) ====================
+  // Pomůcka pro pořadatele tomboly s papírovými losy na místě (ples,
+  // spolková zábava, školní akce). Aplikace nic neprodává online, nelosuje
+  // o peníze a nic nevyplácí: los je obyčejná položka menu a prodává se
+  // běžným placením, takže tržba, QR platba, účtenky, přehled, denní limit,
+  // EET, párování i synchronizace s účtem se chovají jako u každé jiné
+  // položky. Do EET jde los jako každá jiná tržba, nic se nemění.
+  //
+  // state.raffle (null = vypnuto) patří zařízení, na kterém tombola vznikla:
+  // jde do zálohy dat a přežije restart, ale do synchronizace s účtem ani
+  // do párování nejde (ckLocal ho nezná, párovací zprávy taky ne). Položka
+  // losu je běžná položka bez nových polí, takže ji starší verze i ostatní
+  // zařízení vezmou jako každou jinou. Čísla losů přiděluje jen toto
+  // zařízení; kdo prodává losy na víc zařízeních nebo má předtištěné bloky,
+  // přidělování vypne a před losováním zadá prodané rozsahy.
+  //
+  //   ev, item   akce a položka losu (id), name/price poslední známý název a cena
+  //   names      názvy, pod kterými se los prodával (počítání z účtenek)
+  //   first, last  první a poslední číslo (poslední jen pro okamžitou výhru)
+  //   auto       čísla přiděluje aplikace po zaplacení, next = další číslo
+  //   asg        přidělená čísla [{s: id účtenky, a: od, n: kusů, t, x: 1 = zrušeno}]
+  //   ranges     ručně zadané prodané rozsahy [[od, do]]
+  //   mode       "draw" slosování na konci, "instant" výherní čísla předem
+  //   prizes     [{id, name, donor, qty, main}], hlavní cena se losuje naposled
+  //   wins       [{id, no, p: id ceny, pn: název ceny, t, h: čas předání nebo 0}]
+  //   skips      vylosovaní, kteří nebyli přítomni [{no, p, t}]; znovu se nelosují
+  // RAFFLE:CORE:START
+  var RF_FREE = 10;            // kusů cen zdarma; Pro nebo pas na akci bez omezení
+  var RF_MAX_NO = 9999999;     // nejvyšší číslo losu
+  var RF_MAX_SPAN = 1000000;   // nejvíc čísel v jednom rozsahu
+
+  function rfInt(x, d) { return typeof x === "number" && isFinite(x) ? Math.floor(x) : d; }
+  function rfStr(x, n) { return typeof x === "string" ? x.slice(0, n) : ""; }
+  function rfNoOk(n) { return typeof n === "number" && isFinite(n) && n === Math.floor(n) && n >= 0 && n <= RF_MAX_NO; }
+  function rfKey(s) { return String(s || "").trim().toLowerCase(); }
+
+  // Tombola z uloženého stavu nebo ze zálohy: jen známá pole, čísla jako
+  // čísla. Cokoli poškozeného se zahodí, nikdy nespadne start aplikace.
+  function rfNorm(r) {
+    if (!isObj(r)) { return null; }
+    var first = rfInt(r.first, 1);
+    if (!rfNoOk(first)) { first = 1; }
+    var last = rfInt(r.last, 0);
+    var o = {
+      v: 1, id: okId(r.id) ? r.id : uid(), ev: okId(r.ev) ? r.ev : "", item: okId(r.item) ? r.item : "",
+      name: rfStr(r.name, 60), names: [], price: typeof r.price === "number" && isFinite(r.price) ? r.price : 0,
+      first: first, last: rfNoOk(last) && last >= first ? last : 0,
+      auto: r.auto !== false, mode: r.mode === "instant" ? "instant" : "draw",
+      next: first, at: rfInt(r.at, 0), asg: [], ranges: [], prizes: [], wins: [], skips: []
+    };
+    (Array.isArray(r.names) ? r.names : []).forEach(function (n) {
+      var v = rfStr(n, 60);
+      if (v.trim() && o.names.length < 20 && o.names.indexOf(v) < 0) { o.names.push(v); }
+    });
+    var seenS = {};
+    (Array.isArray(r.asg) ? r.asg : []).forEach(function (a) {
+      if (!isObj(a) || !okId(a.s) || seenS[a.s] || !rfNoOk(a.a)) { return; }
+      var n = rfInt(a.n, 0);
+      if (n < 1 || n > RF_MAX_SPAN || !rfNoOk(a.a + n - 1)) { return; }
+      seenS[a.s] = true;
+      var e = { s: a.s, a: a.a, n: n, t: rfInt(a.t, 0) };
+      if (a.x) { e.x = 1; }
+      o.asg.push(e);
+      if (a.a + n > o.next) { o.next = a.a + n; }
+    });
+    var nx = rfInt(r.next, first);
+    if (rfNoOk(nx) && nx > o.next) { o.next = nx; }
+    (Array.isArray(r.ranges) ? r.ranges : []).forEach(function (g) {
+      if (Array.isArray(g) && rfNoOk(g[0]) && rfNoOk(g[1]) && g[0] <= g[1] && g[1] - g[0] < RF_MAX_SPAN && o.ranges.length < 200) {
+        o.ranges.push([g[0], g[1]]);
+      }
+    });
+    var pids = {};
+    (Array.isArray(r.prizes) ? r.prizes : []).forEach(function (p) {
+      if (!isObj(p) || o.prizes.length >= 2000) { return; }
+      var id = okId(p.id) && !pids[p.id] ? p.id : uid();
+      pids[id] = true;
+      var q = rfInt(p.qty, 1);
+      o.prizes.push({ id: id, name: rfStr(p.name, 80), donor: rfStr(p.donor, 80), qty: Math.min(999, Math.max(1, q)), main: p.main === true });
+    });
+    var wonNo = {};
+    (Array.isArray(r.wins) ? r.wins : []).forEach(function (w) {
+      if (!isObj(w) || !rfNoOk(w.no) || wonNo[w.no] || typeof w.p !== "string") { return; }
+      wonNo[w.no] = true;
+      o.wins.push({ id: okId(w.id) ? w.id : uid(), no: w.no, p: w.p.slice(0, 64), pn: rfStr(w.pn, 80), t: rfInt(w.t, 0), h: rfInt(w.h, 0) });
+    });
+    (Array.isArray(r.skips) ? r.skips : []).forEach(function (k) {
+      if (isObj(k) && rfNoOk(k.no) && !wonNo[k.no]) { o.skips.push({ no: k.no, p: typeof k.p === "string" ? k.p.slice(0, 64) : "", t: rfInt(k.t, 0) }); }
+    });
+    return o;
+  }
+
+  // Nestranné náhodné číslo 0..n-1: rng vrací 32bitové celé číslo bez
+  // znaménka (v aplikaci crypto.getRandomValues). Hodnoty nad posledním
+  // celým násobkem n se zahodí, takže zbytek po dělení nemá žádné číslo
+  // zvýhodněné (bez „modulo bias“).
+  function rfRandInt(n, rng) {
+    if (!(n >= 1) || n > 4294967296) { throw new Error("rfRandInt"); }
+    var lim = 4294967296 - (4294967296 % n);
+    for (var i = 0; i < 1000; i++) {
+      var x = rng();
+      if (typeof x === "number" && x >= 0 && x < lim && x === Math.floor(x)) { return x % n; }
+    }
+    throw new Error("rfRandInt: rng");
+  }
+
+  // Rozsahy [od, do] seřazené a sloučené (překryvy i navazující).
+  function rfMerge(list) {
+    var g = (list || []).filter(function (x) { return Array.isArray(x) && rfNoOk(x[0]) && rfNoOk(x[1]) && x[0] <= x[1]; })
+      .map(function (x) { return [x[0], x[1]]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var out = [];
+    g.forEach(function (x) {
+      var l = out[out.length - 1];
+      if (l && x[0] <= l[1] + 1) { if (x[1] > l[1]) { l[1] = x[1]; } } else { out.push(x); }
+    });
+    return out;
+  }
+
+  function rfCount(ranges) { return ranges.reduce(function (s, x) { return s + x[1] - x[0] + 1; }, 0); }
+  function rfIn(ranges, no) { return ranges.some(function (x) { return no >= x[0] && no <= x[1]; }); }
+
+  // Prodané losy jako rozsahy čísel. sold = počet losů na účtenkách (jen
+  // pro ruční režim bez zadaných rozsahů: od prvního čísla tolik kusů).
+  function rfSoldRanges(r, sold) {
+    if (r.auto) {
+      return rfMerge(r.asg.filter(function (a) { return !a.x; }).map(function (a) { return [a.a, a.a + a.n - 1]; }));
+    }
+    if (r.ranges.length) { return rfMerge(r.ranges); }
+    return sold > 0 ? [[r.first, Math.min(RF_MAX_NO, r.first + sold - 1)]] : [];
+  }
+
+  // k-té číslo (od nuly) z rozsahů, které není v excl (seřazené, bez opakování).
+  function rfNth(ranges, excl, k) {
+    for (var i = 0; i < ranges.length; i++) {
+      var a = ranges[i][0], b = ranges[i][1];
+      var ex = excl.filter(function (e) { return e >= a && e <= b; });
+      var free = b - a + 1 - ex.length;
+      if (k < free) {
+        var c = a + k;
+        for (var j = 0; j < ex.length; j++) { if (ex[j] <= c) { c++; } else { break; } }
+        return c;
+      }
+      k -= free;
+    }
+    return -1;
+  }
+
+  function rfSortedUniq(list) {
+    var seen = {}, out = [];
+    list.forEach(function (n) { if (!seen[n]) { seen[n] = true; out.push(n); } });
+    return out.sort(function (a, b) { return a - b; });
+  }
+
+  // Osudí: prodané losy bez těch, které už vyhrály nebo jejichž majitel
+  // nebyl přítomen.
+  function rfPool(r, sold) {
+    var ranges = rfSoldRanges(r, sold);
+    var excl = rfSortedUniq(r.wins.map(function (w) { return w.no; }).concat(r.skips.map(function (k) { return k.no; })))
+      .filter(function (n) { return rfIn(ranges, n); });
+    return { ranges: ranges, excl: excl, n: rfCount(ranges) - excl.length, total: rfCount(ranges) };
+  }
+
+  function rfWonOf(r, pid) { return r.wins.filter(function (w) { return w.p === pid; }).length; }
+  function rfUnits(r) { return r.prizes.reduce(function (s, p) { return s + p.qty; }, 0); }
+  function rfLeft(r) { return r.prizes.reduce(function (s, p) { return s + Math.max(0, p.qty - rfWonOf(r, p.id)); }, 0); }
+  function rfGivenN(r) { return r.wins.filter(function (w) { return w.h > 0; }).length; }
+  function rfPrize(r, pid) { for (var i = 0; i < r.prizes.length; i++) { if (r.prizes[i].id === pid) { return r.prizes[i]; } } return null; }
+  // free: kusy cen navíc projdou bez Pro jen do RF_FREE celkem
+  function rfCanAdd(r, add, pro) { return !!pro || rfUnits(r) + add <= RF_FREE; }
+
+  // Další cena k losování: v pořadí seznamu, hlavní ceny až nakonec;
+  // pick = cena, kterou pořadatel vybral sám (když ještě má volný kus).
+  function rfNextPrize(r, pick) {
+    var left = function (p) { return p.qty - rfWonOf(r, p.id) > 0; };
+    if (pick) { var pp = rfPrize(r, pick); if (pp && left(pp)) { return pp; } }
+    var order = r.prizes.filter(function (p) { return !p.main; }).concat(r.prizes.filter(function (p) { return p.main; }));
+    for (var i = 0; i < order.length; i++) { if (left(order[i])) { return order[i]; } }
+    return null;
+  }
+
+  // Slosování jednoho výherce. Vrací {win} nebo {err}: "mode", "done"
+  // (všechny ceny mají výherce), "empty" (žádný prodaný los), "none"
+  // (všechny prodané losy už vyhrály nebo vypadly).
+  function rfDraw(r, sold, rng, now, pick, newId) {
+    if (r.mode !== "draw") { return { err: "mode" }; }
+    var p = rfNextPrize(r, pick);
+    if (!p) { return { err: "done" }; }
+    var pool = rfPool(r, sold);
+    if (pool.n < 1) { return { err: pool.total ? "none" : "empty" }; }
+    var no = rfNth(pool.ranges, pool.excl, rfRandInt(pool.n, rng));
+    if (no < 0) { return { err: "none" }; }
+    var win = { id: newId || uid(), no: no, p: p.id, pn: p.name, t: now, h: 0 };
+    r.wins.push(win);
+    return { win: win };
+  }
+
+  // Výherce nebyl přítomen: číslo jde do záznamu vynechaných (zůstává
+  // vidět ve výsledcích a znovu se nelosuje), cena je zase volná.
+  // Vrací id ceny, o kterou se losuje znovu, nebo "".
+  function rfSkip(r, winId, now) {
+    for (var i = 0; i < r.wins.length; i++) {
+      var w = r.wins[i];
+      if (w.id !== winId) { continue; }
+      if (w.h > 0 || r.mode !== "draw") { return ""; }
+      r.wins.splice(i, 1);
+      r.skips.push({ no: w.no, p: w.p, t: now });
+      return w.p;
+    }
+    return "";
+  }
+
+  // Okamžitá výhra: každý kus ceny bez výherního čísla ho dostane náhodně
+  // z čísel first..last, každé číslo nejvýš jednou. Vrací počet nově
+  // určených, nebo {err}: "last" (chybí poslední číslo), "few" (cen víc než
+  // volných čísel).
+  function rfInstant(r, rng, now) {
+    if (r.mode !== "instant") { return { err: "mode" }; }
+    if (!r.last || r.last < r.first) { return { err: "last" }; }
+    var units = [];
+    r.prizes.filter(function (p) { return !p.main; }).concat(r.prizes.filter(function (p) { return p.main; })).forEach(function (p) {
+      for (var k = rfWonOf(r, p.id); k < p.qty; k++) { units.push(p); }
+    });
+    var range = [[r.first, r.last]];
+    var excl = rfSortedUniq(r.wins.map(function (w) { return w.no; })).filter(function (n) { return rfIn(range, n); });
+    var free = rfCount(range) - excl.length;
+    if (units.length > free) { return { err: "few" }; }
+    units.forEach(function (p) {
+      var no = rfNth(range, excl, rfRandInt(free, rng));
+      free--;
+      var at = 0;
+      while (at < excl.length && excl[at] < no) { at++; }
+      excl.splice(at, 0, no);
+      r.wins.push({ id: uid(), no: no, p: p.id, pn: p.name, t: now, h: 0 });
+    });
+    return { n: units.length };
+  }
+
+  // Kontrola čísla losu: {st: "win", win} | "skip" | "no" (prodaný nebo
+  // v tombole, bez výhry) | "out" (číslo do tomboly nepatří).
+  function rfCheck(r, no, sold) {
+    for (var i = 0; i < r.wins.length; i++) { if (r.wins[i].no === no) { return { st: "win", win: r.wins[i] }; } }
+    if (r.skips.some(function (k) { return k.no === no; })) { return { st: "skip" }; }
+    var inside = r.mode === "instant" && r.last ? no >= r.first && no <= r.last : rfIn(rfSoldRanges(r, sold), no);
+    return { st: inside ? "no" : "out" };
+  }
+
+  // Po zaplacení: přidělit čísla losů z účtenky sid. Vrací {a, b} nebo null.
+  function rfAssign(r, sid, n, now) {
+    if (!r.auto || !(n >= 1) || !okId(sid)) { return null; }
+    var a = r.next;
+    if (!rfNoOk(a + n - 1)) { return null; }
+    r.asg.push({ s: sid, a: a, n: n, t: now });
+    r.next = a + n;
+    return { a: a, b: a + n - 1 };
+  }
+
+  // Účtenka vrácená k úpravě nebo smazaná: poslední přidělení se vrátí
+  // (čísla se použijí znovu), starší se zneplatní (z losování vypadnou).
+  function rfVoid(r, sid) {
+    for (var i = r.asg.length - 1; i >= 0; i--) {
+      var a = r.asg[i];
+      if (a.s !== sid || a.x) { continue; }
+      if (a.a + a.n === r.next) {
+        r.asg.splice(i, 1);
+        r.next = a.a;
+      } else { a.x = 1; }
+      return true;
+    }
+    return false;
+  }
+
+  // Seznam cen vložený jako text: řádek = cena, „3x Dort; Pekárna“
+  // (počet kusů na začátku a dárce za středníkem nebo tabulátorem jsou
+  // nepovinné).
+  function rfParsePaste(text) {
+    var out = [];
+    String(text || "").split(/\r?\n/).forEach(function (ln) {
+      var s = ln.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, "").trim();
+      if (!s || out.length >= 500) { return; }
+      var qty = 1, m = /^(\d{1,3})\s*(?:x|×|\*|ks|pcs|Stk\.?|szt\.?|pz\.?|uds\.?)\s+(.+)$/i.exec(s);
+      if (m) { qty = Math.min(999, Math.max(1, parseInt(m[1], 10))); s = m[2]; }
+      var cut = s.search(/[;\t]/), donor = "";
+      if (cut >= 0) { donor = s.slice(cut + 1).trim(); s = s.slice(0, cut).trim(); }
+      if (!s) { return; }
+      out.push({ name: s.slice(0, 80), donor: donor.slice(0, 80), qty: qty });
+    });
+    return out;
+  }
+
+  // Kolik losů je na účtenkách tomboly (akce ev od založení tomboly), i těch
+  // už uzavřených do archivu. Los se pozná podle názvu řádku (řádek účtenky
+  // id položky nenese); pro ruční režim bez zadaných rozsahů.
+  function rfTicketLine(r, l) {
+    if (!isObj(l) || !(l.price > 0) || !(l.qty > 0)) { return false; }
+    var k = rfKey(l.name);
+    return !!k && (k === rfKey(r.name) || r.names.some(function (n) { return rfKey(n) === k; }));
+  }
+  function rfSoldInSales(r, events, archives) {
+    var n = 0;
+    var add = function (s) {
+      if (!isObj(s) || (s.ts || 0) < r.at || !Array.isArray(s.lines)) { return; }
+      s.lines.forEach(function (l) { if (rfTicketLine(r, l)) { n += l.qty; } });
+    };
+    (events || []).forEach(function (ev) { if (ev.id === r.ev) { ev.sales.forEach(add); } });
+    (archives || []).forEach(function (a) {
+      if (isObj(a) && a.evId === r.ev && (a.closedAt || 0) >= r.at && Array.isArray(a.sales)) { a.sales.forEach(add); }
+    });
+    return n;
+  }
+
+  // Prodaných losů celkem (to, co tombola teď považuje za prodané).
+  function rfSoldN(r, sold) { return rfCount(rfSoldRanges(r, sold)); }
+
+  // Tombola má rozdělané ceny: ukončit ji jde až po výslovném potvrzení.
+  function rfPendingN(r) {
+    return r.mode === "draw" ? rfLeft(r) : rfLeft(r) + r.wins.filter(function (w) { return !w.h; }).length;
+  }
+  // RAFFLE:CORE:END
+
+  // ---------- tombola: napojení na aplikaci ----------
+  var rfAnimTimer = null;
+
+  function rfRng() {
+    var a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return a[0];
+  }
+
+  function rfEvent() {
+    var r = state.raffle;
+    if (!r) { return null; }
+    var hit = null;
+    eachOpenEvent(function (ev) { if (!hit && ev.id === r.ev) { hit = ev; } });
+    return hit;
+  }
+
+  // Položka losu v akci tomboly: podle id, jinak podle názvu.
+  function rfItem() {
+    var r = state.raffle, ev = rfEvent();
+    if (!r || !ev) { return null; }
+    var it = null;
+    ev.items.forEach(function (x) { if (!it && x.id === r.item) { it = x; } });
+    if (!it) { ev.items.forEach(function (x) { if (!it && r.name && rfKey(x.name) === rfKey(r.name)) { it = x; } }); }
+    if (it && (r.item !== it.id || r.name !== it.name || r.price !== it.price)) {
+      r.item = it.id; r.name = it.name; r.price = it.price;
+    }
+    return it;
+  }
+
+  // Tombola běží v právě otevřené akci (tady se losy prodávají s čísly).
+  function rfHere() {
+    var r = state.raffle;
+    return !!r && state.mode === "kasa" && r.ev === state.evId;
+  }
+
+  function rfSalesSold() { var r = state.raffle; return r ? rfSoldInSales(r, openEventList(), state.archives) : 0; }
+
+  function rfAddItemHere(r) {
+    var it = null;
+    state.items.forEach(function (x) { if (!it && (x.id === r.item || (r.name && rfKey(x.name) === rfKey(r.name)))) { it = x; } });
+    if (!it) {
+      it = { id: uid(), name: r.name || T("rfDefaultItem"), price: r.price > 0 ? r.price : demoPrice(20), color: freeColor("zluta") };
+      state.items.push(it);
+    }
+    r.item = it.id; r.name = it.name; r.price = it.price;
+    return it;
+  }
+
+  function rfOrderTickets() {
+    if (!rfHere()) { return 0; }
+    var it = rfItem(), n = 0;
+    if (!it) { return 0; }
+    state.order.forEach(function (l) { if (l.ref === it.id && l.price > 0) { n += l.qty; } });
+    return n;
+  }
+
+  // Zaplacený účet s losy: lístky se podávají u kasy, ve frontě výdeje jsou
+  // rovnou odškrtnuté (účet jen s losy je rovnou vydaný). Čísla přidělí
+  // tombola, když je přidělování zapnuté. Vrací obsah panelu po zaplacení.
+  function rfAfterSale(sale, orderLines, qty) {
+    var r = state.raffle, it = rfItem();
+    if (!r || !it || !qty) { return null; }
+    orderLines.forEach(function (l, i) {
+      if (l.ref === it.id && l.price > 0 && sale.lines[i]) { sale.lines[i].ready = sale.lines[i].qty; }
+    });
+    if (sale.status === "open" && sale.lines.every(function (l) { return !needsPrep(l) || (l.ready || 0) >= l.qty; })) {
+      sale.status = "served"; sale.servedAt = sale.ts;
+    }
+    if (it.name && r.names.indexOf(it.name) < 0) { r.names.push(it.name); if (r.names.length > 20) { r.names.shift(); } }
+    var got = rfAssign(r, sale.id, qty, sale.ts);
+    if (!got) { return null; }
+    var wins = r.mode === "instant" ? r.wins.filter(function (w) { return w.no >= got.a && w.no <= got.b; }) : [];
+    return { step: "rfsold", a: got.a, b: got.b, n: qty, wins: wins.map(function (w) { return w.id; }),
+             over: r.mode === "instant" && r.last && got.b > r.last ? r.last : 0 };
+  }
+
+  function rfVoidSale(id) {
+    if (state.raffle && rfVoid(state.raffle, id)) { save(); }
+  }
+
+  function rfRangeTxt(a, b) { return a === b ? T("rfNo", a) : T("rfRange", a, b); }
+  function rfRangesTxt(ranges) {
+    return ranges.length ? ranges.map(function (x) { return rfRangeTxt(x[0], x[1]); }).join(", ") : "";
+  }
+  function rfPrizeLabel(r, w) {
+    var p = rfPrize(r, w.p);
+    var name = (p ? p.name : w.pn) || T("rfPrizeNameless");
+    return { name: name, donor: p ? p.donor : "", main: !!(p && p.main) };
+  }
+  function rfWinsSorted(r) {
+    return r.wins.slice().sort(r.mode === "instant"
+      ? function (a, b) { return a.no - b.no; }
+      : function (a, b) { return (a.t || 0) - (b.t || 0); });
+  }
+  function rfNoTxt(n) { return T("rfNo", n); }
+  function rfReduced() {
+    try { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+
+  // Výherní listina jako text (sdílení, schránka).
+  function rfText() {
+    var r = state.raffle;
+    if (!r) { return ""; }
+    var ev = rfEvent(), sold = rfSalesSold(), ranges = rfSoldRanges(r, sold);
+    var out = [T("rfWinList") + " · " + (ev ? evLabel(ev) : T("rfHead"))];
+    out.push(new Date().toLocaleDateString(langInfo().loc) + " " + clock(Date.now()));
+    if (r.mode === "instant" && r.last) { out.push(T("rfTicketsLine", rfRangeTxt(r.first, r.last))); }
+    else if (ranges.length) { out.push(T("rfTicketsLine", rfRangesTxt(ranges)) + " (" + rfCount(ranges) + ")"); }
+    out.push("");
+    var list = rfWinsSorted(r);
+    if (!list.length) { out.push(T("rfNoWins")); }
+    list.forEach(function (w) {
+      var lb = rfPrizeLabel(r, w);
+      out.push(rfNoTxt(w.no) + ": " + lb.name + (lb.donor ? " (" + lb.donor + ")" : "") + (lb.main ? ", " + T("rfMainTag") : "") +
+               (w.h ? " [" + T("rfGivenTag") + "]" : ""));
+    });
+    if (r.skips.length) {
+      out.push("");
+      out.push(T("rfSkipped", r.skips.map(function (k) { return k.no; }).join(", ")));
+    }
+    var left = rfLeft(r);
+    if (left && r.mode === "draw") { out.push(""); out.push(tp("rfLeftN", left).split("{0}").join(String(left))); }
+    return out.join("\n");
+  }
+
+  // Výherní listina jako PDF (tisk, nástěnka): stejné stránky A4 jako
+  // souhrn tržeb, kreslené na plátno a složené přes buildPdf.
+  function rfPdfBlob() {
+    var r = state.raffle, ev = rfEvent();
+    var rows = rfWinsSorted(r).map(function (w) {
+      var lb = rfPrizeLabel(r, w);
+      return { no: String(w.no), name: lb.name + (lb.main ? " · " + T("rfMainTag") : ""), donor: lb.donor, h: !!w.h };
+    });
+    var M = 42, rowH = 22, S = PDF_SCALE, per1 = Math.floor((PDF_H - M - 40 - (M + 120)) / rowH), per = Math.floor((PDF_H - 2 * M - 60) / rowH);
+    var pages = [], rest = rows.slice();
+    pages.push(rest.splice(0, per1));
+    while (rest.length) { pages.push(rest.splice(0, per)); }
+    var skipTxt = r.skips.length ? T("rfSkipped", r.skips.map(function (k) { return k.no; }).join(", ")) : "";
+    var sold = rfSalesSold(), ranges = rfSoldRanges(r, sold);
+    var tick = r.mode === "instant" && r.last ? rfRangeTxt(r.first, r.last) : rfRangesTxt(ranges);
+    var jpegs = pages.map(function (list, pi) {
+      var cv = document.createElement("canvas");
+      cv.width = PDF_W * S; cv.height = PDF_H * S;
+      var g = cv.getContext("2d");
+      g.scale(S, S);
+      g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, PDF_W, PDF_H);
+      var font = function (sz, w) { g.font = (w || 400) + " " + sz + "px " + PDF_SANS; };
+      var y = M + 26;
+      if (pi === 0) {
+        drawMark(g, M, M, 26);
+        font(20, 700); g.fillStyle = "#15120E"; g.fillText(pdfClip(g, T("rfWinList"), PDF_W - 2 * M - 40), M + 38, M + 20);
+        font(11, 400); g.fillStyle = "#5F5749";
+        g.fillText(pdfClip(g, (ev ? evLabel(ev) : T("rfHead")) + " · " + new Date().toLocaleDateString(langInfo().loc), PDF_W - 2 * M), M, M + 52);
+        if (tick) { g.fillText(pdfClip(g, T("rfTicketsLine", tick), PDF_W - 2 * M), M, M + 68); }
+        if (skipTxt && pages.length === 1) { g.fillText(pdfClip(g, skipTxt, PDF_W - 2 * M), M, M + 84); }
+        y = M + 120;
+      }
+      g.strokeStyle = "#E4DFD6"; g.lineWidth = 0.7;
+      list.forEach(function (row) {
+        font(15, 700); g.fillStyle = "#15120E";
+        g.textAlign = "right"; g.fillText(row.no, M + 64, y); g.textAlign = "left";
+        font(12, 600);
+        g.fillText(pdfClip(g, row.name, PDF_W - 2 * M - 160), M + 80, y);
+        if (row.donor) { font(10, 400); g.fillStyle = "#5F5749"; g.fillText(pdfClip(g, row.donor, 150), PDF_W - M - 150, y); }
+        g.beginPath(); g.moveTo(M, y + 7.5); g.lineTo(PDF_W - M, y + 7.5); g.stroke();
+        y += rowH;
+      });
+      if (!rows.length && pi === 0) { font(12, 400); g.fillStyle = "#5F5749"; g.fillText(T("rfNoWins"), M, y); }
+      if (skipTxt && pages.length > 1 && pi === pages.length - 1) { font(10, 400); g.fillStyle = "#5F5749"; g.fillText(pdfClip(g, skipTxt, PDF_W - 2 * M), M, y + 10); }
+      font(8, 400); g.fillStyle = "#9A9184";
+      g.fillText("Tapkasa · " + (pi + 1) + "/" + pages.length, M, PDF_H - M + 14);
+      var url = cv.toDataURL("image/jpeg", 0.92), bin = atob(url.slice(url.indexOf(",") + 1));
+      var bytes = new Uint8Array(bin.length);
+      for (var b = 0; b < bin.length; b++) { bytes[b] = bin.charCodeAt(b); }
+      return { w: cv.width, h: cv.height, bytes: bytes };
+    });
+    return buildPdf(jpegs);
+  }
+
+  // Soubor ven: v aplikaci nativní sdílení (DocShare), v prohlížeči Web
+  // Share se souborem, jinak stažení. Stejná cesta jako u souhrnu tržeb.
+  function rfShareFile(blob, name, mime, title) {
+    if (typeof window.__kasaShareFile === "function") {
+      blobToBase64(blob, function (b64) {
+        if (!b64) { showToast(T("pdfFail")); return; }
+        window.__kasaShareFile({ data: b64, name: name, mime: mime, mode: "share", subject: title, text: "", title: title })
+          .then(function () {}, function () { showToast(T("pdfFail")); });
+      });
+      return;
+    }
+    var file = null;
+    try { file = new File([blob], name, { type: mime }); } catch (e) { file = null; }
+    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: title }).catch(function () {});
+      return;
+    }
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
+    showToast(T("pdfSaved"));
+  }
+
+  function rfFileName(ext) { return (T("rfFile") + "-" + docDate(new Date()) + "." + ext).replace(/[^A-Za-z0-9._-]/g, "-"); }
+
+  // Odhalení čísla: chvíli běží náhodná čísla z osudí (jen na oko), pak
+  // výsledek, který už je vylosovaný a uložený. Bez animace pro ty, kdo
+  // mají v systému omezený pohyb.
+  function rfAnimate(ranges) {
+    if (rfAnimTimer) { clearInterval(rfAnimTimer); rfAnimTimer = null; }
+    var el = document.getElementById("rfNum"), box = document.getElementById("rfRes");
+    if (!el || !box || rfReduced() || !ranges.length) { if (box) { box.classList.remove("rf-wait"); } return; }
+    var final = el.textContent, total = rfCount(ranges), t0 = Date.now();
+    box.classList.add("rf-wait");
+    rfAnimTimer = setInterval(function () {
+      var e2 = document.getElementById("rfNum"), b2 = document.getElementById("rfRes");
+      if (!e2 || !b2 || Date.now() - t0 > 1200) {
+        clearInterval(rfAnimTimer); rfAnimTimer = null;
+        if (e2) { e2.textContent = final; }
+        if (b2) { b2.classList.remove("rf-wait"); }
+        return;
+      }
+      e2.textContent = String(rfNth(ranges, [], Math.floor(Math.random() * total)));
+    }, 70);
+  }
+
+  function rfDoDraw(pick) {
+    var r = state.raffle;
+    if (!r || !sheet || sheet.step !== "rfdraw") { return; }
+    var sold = rfSalesSold();
+    var res;
+    try { res = rfDraw(r, sold, rfRng, Date.now(), pick || sheet.pick || ""); } catch (e) { res = { err: "rng" }; }
+    if (res.err) { sheet.err = res.err; sheet.win = ""; render(); return; }
+    sheet.err = ""; sheet.win = res.win.id; sheet.pick = "";
+    saveNow();
+    render();
+    rfAnimate(rfPool(r, sold).ranges.concat([[res.win.no, res.win.no]]));
+    say(T("rfNo", res.win.no) + ". " + T("rfWinsPrize", rfPrizeLabel(r, res.win).name));
+  }
+
+  function rfMenuBlock() {
+    var r = state.raffle;
+    var h = '<div class="sec"><h2>' + esc(T("rfHead")) + "</h2></div>";
+    if (!r) {
+      return h + '<p class="hint" style="text-align:left;padding-top:0;padding-bottom:4px">' + esc(T("rfOffHint")) + "</p>" +
+        '<div class="acts" style="padding-top:6px"><button class="act" data-rfon="1">' + esc(T("rfOn")) + "</button></div>";
+    }
+    var sold = rfSoldN(r, rfSalesSold()), u = rfUnits(r), ev = rfEvent();
+    return h + '<div class="link on"><i></i>' + esc(tp("rfTicketsN", sold).split("{0}").join(String(sold)) + " · " +
+             tp("rfPrizesN", u).split("{0}").join(String(u)) + (r.ev !== state.evId ? " · " + (ev ? evLabel(ev) : T("noName")) : "")) + "</div>" +
+      '<div class="acts" style="padding-top:0"><button class="act on" data-rfopen="1">' + esc(T("rfOpen")) + "</button>" +
+      '<button class="act danger" data-rfend="1">' + esc(T("rfEnd")) + "</button></div>";
+  }
+
+  function rfWinRow(r, w, sold) {
+    var lb = rfPrizeLabel(r, w);
+    var meta = [];
+    if (lb.donor) { meta.push(lb.donor); }
+    if (lb.main) { meta.push(T("rfMainTag")); }
+    if (r.mode === "instant" && r.auto && !rfIn(rfSoldRanges(r, sold), w.no)) { meta.push(T("rfUnsold")); }
+    return '<div class="rfw' + (w.h ? " on" : "") + '"><span class="no num">' + w.no + "</span>" +
+      '<div class="mid"><div class="n">' + esc(lb.name) + "</div>" + (meta.length ? '<div class="s">' + esc(meta.join(" · ")) + "</div>" : "") + "</div>" +
+      '<button class="rfg' + (w.h ? " on" : "") + '" data-rfgive="' + esc(w.id) + '" aria-pressed="' + (w.h ? "true" : "false") + '" aria-label="' +
+        esc(T("rfGiveAria", w.no, lb.name)) + '">' + (w.h ? SVG.check + esc(T("rfGiven")) : esc(T("rfGive"))) + "</button></div>";
+  }
+
+  function renderRaffle() {
+    var r = state.raffle;
+    if (!r) { return ""; }
+    var ev = rfEvent(), it = rfItem(), salesSold = rfSalesSold(), ranges = rfSoldRanges(r, salesSold);
+    var sold = rfCount(ranges), u = rfUnits(r), left = rfLeft(r), locked = r.wins.length > 0 || r.skips.length > 0;
+    var h = '<div class="rf-back"><button class="act ghostlink" data-tab="menu">' + SVG.back + esc(T("tabMenu")) + "</button></div>";
+    h += '<section class="hero rf-hero"><span class="eyebrow">' + esc(T("rfHead") + (ev ? " · " + evLabel(ev) : "")) + "</span>" +
+         '<div class="sum num">' + sold + "</div>" +
+         '<p class="meta">' + esc(tp("rfSoldLbl", sold)) + (ranges.length ? " · " + esc(rfRangesTxt(ranges)) : "") + "</p>" +
+         '<p class="meta">' + esc(T(r.mode === "instant" ? "rfAssignedOf" : "rfDrawnOf", r.wins.length, u)) +
+           (r.wins.length ? " · " + esc(T("rfGivenOf", rfGivenN(r), r.wins.length)) : "") + "</p>";
+    if (r.ev !== state.evId) {
+      h += '<p class="meta rf-warn">' + esc(T("rfOtherEv", ev ? evLabel(ev) : T("noName"))) + "</p>" +
+           '<button class="btn-ghost" data-rfmove="1">' + esc(T("rfMoveHere")) + "</button>";
+    }
+    if (r.mode === "draw") {
+      h += '<button class="btn-done go" data-rfdraw="1"' + (left && u ? "" : " disabled") + ">" + esc(T(left || !u ? "rfDraw" : "rfAllDrawn")) + "</button>" +
+           '<button class="btn-ghost" data-rfcheck="1">' + esc(T("rfCheck")) + "</button>";
+    } else {
+      h += (left ? '<button class="btn-done" data-rfassign="1"' + (u ? "" : " disabled") + ">" + esc(T(r.wins.length ? "rfAssignMore" : "rfAssign")) + "</button>" : "") +
+           '<button class="' + (left ? "btn-ghost" : "btn-done go") + '" data-rfcheck="1">' + esc(T("rfCheck")) + "</button>";
+    }
+    h += "</section>";
+
+    // výherní listina a výdej cen
+    var wl = rfWinsSorted(r);
+    h += '<section class="sec"><h2>' + esc(T("rfWinList")) + (wl.length ? " · " + esc(T("rfGivenOf", rfGivenN(r), wl.length)) : "") + "</h2>";
+    if (!wl.length) { h += '<p class="rf-empty">' + esc(T(r.mode === "instant" ? "rfNoWinsInst" : "rfNoWins")) + "</p>"; }
+    wl.forEach(function (w) { h += rfWinRow(r, w, salesSold); });
+    if (r.skips.length) { h += '<p class="rf-empty">' + esc(T("rfSkipped", r.skips.map(function (k) { return k.no; }).join(", "))) + "</p>"; }
+    h += "</section>";
+    if (wl.length) {
+      h += '<div class="acts" style="padding-bottom:6px"><button class="act" data-rftext="1">' + esc(T("rfShareText")) + "</button>" +
+           '<button class="act" data-rfpdf="1">' + esc(T("rfPdf")) + "</button></div>";
+    }
+    if (r.mode === "instant" && wl.length && !rfGivenN(r)) {
+      h += '<div class="acts" style="padding-top:0;padding-bottom:6px"><button class="act" data-rfreassign="1">' + esc(T("rfReassign")) + "</button></div>";
+    }
+
+    // ceny
+    h += '<section class="sec"><h2>' + esc(T("rfPrizes")) + (u ? " · " + u : "") + "</h2>";
+    if (!r.prizes.length) { h += '<p class="rf-empty">' + esc(T("rfNoPrizes")) + "</p>"; }
+    r.prizes.forEach(function (p, i) {
+      var won = rfWonOf(r, p.id);
+      h += '<div class="rfp">' +
+        '<button class="rfm' + (p.main ? " on" : "") + '" data-rfpmain="' + esc(p.id) + '" aria-pressed="' + (p.main ? "true" : "false") + '" aria-label="' +
+          esc(T("rfMainAria")) + '" title="' + esc(T("rfMain")) + '">' + RF_STAR + "</button>" +
+        '<input class="inp rfpn" data-rfpn="' + esc(p.id) + '" maxlength="80" value="' + esc(p.name) + '" placeholder="' + esc(T("rfPrizeName")) +
+          '" aria-label="' + esc(T("rfPrizeName")) + '" autocapitalize="sentences" enterkeyhint="done">' +
+        '<button class="rm" data-rfpdel="' + esc(p.id) + '" aria-label="' + esc(T("rfDelPrize", p.name || T("rfPrizeNameless"))) + '">' + SVG.close + "</button>" +
+        '<input class="inp rfpd" data-rfpd="' + esc(p.id) + '" maxlength="80" value="' + esc(p.donor) + '" placeholder="' + esc(T("rfDonor")) +
+          '" aria-label="' + esc(T("rfDonor")) + '" enterkeyhint="done">' +
+        '<span class="rfq"><span class="step">' +
+          '<button data-rfpq="' + esc(p.id) + '" data-d="-1" aria-label="' + esc(T("minus")) + '"' + (p.qty <= Math.max(1, won) ? " disabled" : "") + ">" + SVG.minus + "</button>" +
+          '<span class="q" aria-label="' + esc(T("rfQtyAria")) + '">' + p.qty + "</span>" +
+          '<button data-rfpq="' + esc(p.id) + '" data-d="1" aria-label="' + esc(T("plusOne")) + '">' + SVG.plus + "</button></span>" +
+          '<button class="mv" data-rfpup="' + i + '" aria-label="' + esc(T("upAria")) + '"' + (i === 0 ? " disabled" : "") + ">" + SVG.up + "</button></span>" +
+        "</div>";
+    });
+    h += "</section>" +
+      '<div class="acts" style="padding-bottom:4px"><button class="act" data-rfpadd="1">' + esc(T("rfAddPrize")) + "</button>" +
+      '<button class="act" data-rfpaste="1">' + esc(T("rfPaste")) + "</button></div>" +
+      (isPro() ? "" : '<p class="hint" style="padding-top:2px">' + esc(T("rfFreeHint", RF_FREE)) + "</p>");
+
+    // nastavení
+    var lockHint = locked ? '<p class="hint rf-l">' + esc(T("rfModeLocked")) + "</p>" : "";
+    h += '<section class="sec"><h2>' + esc(T("rfSetup")) + "</h2></section>" +
+      '<div class="seg tight" role="group" aria-label="' + esc(T("rfMode")) + '">' +
+        '<button class="' + (r.mode === "draw" ? "on" : "") + '" data-rfmode="draw" aria-pressed="' + (r.mode === "draw") + '"' + (locked ? " disabled" : "") + ">" + esc(T("rfModeDraw")) + "</button>" +
+        '<button class="' + (r.mode === "instant" ? "on" : "") + '" data-rfmode="instant" aria-pressed="' + (r.mode === "instant") + '"' + (locked ? " disabled" : "") + ">" + esc(T("rfModeInstant")) + "</button></div>" +
+      '<p class="hint rf-l">' + esc(T(r.mode === "instant" ? "rfModeInstHint" : "rfModeDrawHint")) + "</p>" + lockHint +
+      '<div class="rf-f">' +
+        '<label class="sf"><span>' + esc(T("rfItemName")) + '</span><input class="inp" data-rff="name" maxlength="60" value="' + esc(it ? it.name : r.name) + '"' + (it ? "" : " disabled") + "></label>" +
+        '<label class="sf"><span>' + esc(T("rfPrice")) + '</span><input class="inp num" data-rff="price" inputmode="decimal" value="' + priceStr(it ? it.price : r.price) + '"' + (it ? "" : " disabled") + "></label>" +
+        '<label class="sf"><span>' + esc(T("rfFirst")) + '</span><input class="inp num" data-rff="first" inputmode="numeric" value="' + r.first + '"' +
+          (r.asg.length || r.wins.length ? " disabled" : "") + "></label>" +
+        (r.mode === "instant" ? '<label class="sf"><span>' + esc(T("rfLast")) + '</span><input class="inp num" data-rff="last" inputmode="numeric" value="' + (r.last || "") + '"' +
+          (r.wins.length ? " disabled" : "") + "></label>" : "") +
+      "</div>" +
+      (r.mode === "instant" ? '<p class="hint rf-l">' + esc(T("rfLastHint")) + "</p>" : "") +
+      '<div class="acts" style="padding-bottom:6px"><button class="act' + (r.auto ? " on" : "") + '" data-rfauto="1" aria-pressed="' + r.auto + '">' +
+        (r.auto ? SVG.check : "") + esc(T(r.auto ? "rfAutoOn" : "rfAutoOff")) + "</button></div>" +
+      '<p class="hint rf-l">' + esc(T(r.auto ? "rfAutoHint" : "rfManualHint")) + (r.auto && r.ev === state.evId ? " " + esc(T("rfNextNo", r.next)) : "") + "</p>";
+    if (r.auto && (state.pair || cloudOn() || state.parked.length)) { h += '<p class="hint rf-l rf-warn">' + esc(T("rfMulti")) + "</p>"; }
+    if (!r.auto) {
+      h += '<section class="sec"><h2>' + esc(T("rfRanges")) + "</h2>";
+      r.ranges.forEach(function (g, i) {
+        h += '<div class="rfr"><label><span>' + esc(T("rfFrom")) + '</span><input class="inp num" data-rfr="' + i + ':0" inputmode="numeric" value="' + (rfNoOk(g[0]) ? g[0] : "") + '"></label>' +
+             '<label><span>' + esc(T("rfTo")) + '</span><input class="inp num" data-rfr="' + i + ':1" inputmode="numeric" value="' + (rfNoOk(g[1]) ? g[1] : "") + '"></label>' +
+             '<button class="rm" data-rfrdel="' + i + '" aria-label="' + esc(T("rfDelRange")) + '">' + SVG.close + "</button></div>";
+      });
+      if (!r.ranges.length) {
+        h += '<p class="rf-empty">' + esc(salesSold ? T("rfRangeDefault", rfRangeTxt(r.first, r.first + salesSold - 1)) : T("rfRangeNone")) + "</p>";
+      }
+      h += "</section>" + '<div class="acts" style="padding-bottom:6px"><button class="act" data-rfradd="1">' + esc(T("rfAddRange")) + "</button></div>";
+    }
+    h += '<div class="rf-note">' +
+      "<p>" + esc(T("rfTool")) + "</p>" +
+      "<p>" + esc(T("rfLegal")) + "</p>" +
+      (state.currency === "CZK" && state.eet && state.eet.on === 1 ? "<p>" + esc(T("rfEet")) + "</p>" : "") +
+      "</div>" +
+      '<div class="acts"><button class="act danger" data-rfend="1">' + esc(T("rfEnd")) + "</button></div>";
+    return h;
+  }
+
+  function rfSheet() {
+    var r = state.raffle, h = "";
+    if (!r) { return "<h2>" + esc(T("rfHead")) + '</h2><button class="btn-done" data-cancel="1">' + esc(T("close")) + "</button>"; }
+    var w = null;
+    if (sheet.win) { r.wins.forEach(function (x) { if (x.id === sheet.win) { w = x; } }); }
+
+    if (sheet.step === "rfdraw") {
+      var sold = rfSalesSold(), pool = rfPool(r, sold), next = rfNextPrize(r, sheet.pick);
+      h += "<h2>" + esc(T("rfHead") + " · " + T("rfDraw")) + "</h2>";
+      if (w) {
+        var lb = rfPrizeLabel(r, w);
+        var after = rfNextPrize(r, "");
+        h += '<div class="rf-res" id="rfRes" role="status"><div class="rf-num num" id="rfNum">' + w.no + "</div>" +
+             '<p class="rf-pz">' + esc(T("rfWinsPrize", lb.name)) + "</p>" +
+             (lb.donor ? '<p class="sub" style="text-align:center">' + esc(lb.donor) + "</p>" : "") + "</div>" +
+             (after ? '<button class="btn-done go" data-rfdo="1">' + esc(T("rfDrawNext", after.name || T("rfPrizeNameless"))) + "</button>"
+                    : '<p class="sub" style="text-align:center;font-weight:600">' + esc(T("rfAllDrawn")) + "</p>") +
+             (w.h ? "" : '<button class="btn-ghost" data-rfskip="' + esc(w.id) + '">' + esc(T("rfSkip")) + "</button>") +
+             '<button class="btn-ghost" data-rfbig="' + esc(w.id) + '">' + esc(T("rfBig")) + "</button>" +
+             (after ? '<button class="btn-ghost" data-rfrepick="1">' + esc(T("rfPickOther")) + "</button>" : "") +
+             '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
+        return h;
+      }
+      if (!next) {
+        return h + '<p class="sub">' + esc(T("rfAllDrawn")) + '</p><button class="btn-done" data-cancel="1">' + esc(T("close")) + "</button>";
+      }
+      h += '<p class="sub">' + esc(T("rfDrawFor")) + "</p>" +
+           '<div class="rf-for">' + esc(next.name || T("rfPrizeNameless")) + (next.main ? " · " + esc(T("rfMainTag")) : "") + "</div>";
+      var others = r.prizes.filter(function (p) { return p.id !== next.id && p.qty > rfWonOf(r, p.id); });
+      if (others.length) {
+        h += '<p class="sub">' + esc(T("rfPickOther")) + '</p><div class="rf-chips">';
+        others.forEach(function (p) { h += '<button data-rfpick="' + esc(p.id) + '">' + (p.main ? RF_STAR : "") + esc(p.name || T("rfPrizeNameless")) + "</button>"; });
+        h += "</div>";
+      }
+      h += '<p class="sub">' + esc(tp("rfPoolN", pool.n).split("{0}").join(String(pool.n))) + "</p>" +
+           (sheet.err ? '<p class="sub rf-warn" role="alert">' + esc(T(sheet.err === "empty" ? "rfNoTickets" : sheet.err === "none" ? "rfNoneLeft" : "rfNoTickets")) + "</p>" : "") +
+           '<button class="btn-done go" data-rfdo="1"' + (pool.n ? "" : " disabled") + ">" + esc(T("rfDraw")) + "</button>" +
+           '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
+      return h;
+    }
+
+    if (sheet.step === "rfbig") {
+      var bl = w ? rfPrizeLabel(r, w) : null;
+      return '<button class="rf-bigv" data-cancel="1" aria-label="' + esc(T("close")) + '">' +
+             (bl ? '<span class="rf-bp">' + esc(bl.name) + "</span>" : "") +
+             '<span class="rf-bn num">' + (w ? w.no : "") + "</span>" +
+             '<span class="rf-bx">' + esc(T("close")) + "</span></button>";
+    }
+
+    if (sheet.step === "rfcheck") {
+      var res = sheet.res;
+      h += "<h2>" + esc(T("rfCheck")) + "</h2>" +
+           '<div class="big num">' + (sheet.amount ? sheet.amount : "·") + "</div>" +
+           '<p class="sub">' + esc(T("rfCheckHint")) + "</p>";
+      if (res) {
+        var cw = null;
+        if (res.st === "win") { r.wins.forEach(function (x) { if (x.id === res.id) { cw = x; } }); }
+        if (cw) {
+          var cl = rfPrizeLabel(r, cw);
+          h += '<div class="rf-chk win" role="status"><strong>' + esc(T("rfWinsPrize", cl.name)) + "</strong>" + (cl.donor ? "<span>" + esc(cl.donor) + "</span>" : "") +
+               (cw.h ? "<span>" + esc(T("rfCheckGiven")) + "</span>" : "") + "</div>" +
+               (cw.h ? "" : '<button class="btn-done go" data-rfgive="' + esc(cw.id) + '">' + esc(T("rfGiveNow")) + "</button>");
+        } else {
+          h += '<div class="rf-chk" role="status"><strong>' + esc(T(res.st === "out" ? "rfCheckOut" : res.st === "skip" ? "rfCheckSkip" : "rfCheckNo")) + "</strong></div>";
+        }
+      }
+      h += keypadHtml() +
+           '<button class="btn-done" data-rfchk="1"' + (sheet.amount || sheet.amount === 0 ? "" : " disabled") + ">" + esc(T("rfCheck")) + "</button>" +
+           '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
+      return h;
+    }
+
+    if (sheet.step === "rfsold") {
+      var nn = sheet.n;
+      h += "<h2>" + esc(T("rfHead")) + "</h2>" +
+           '<div class="big num" role="img" aria-label="' + esc(rfRangeTxt(sheet.a, sheet.b)) + '">' + (sheet.a === sheet.b ? String(sheet.a)
+             : sheet.a + ' <span class="rf-to">' + esc(T("rfUntil")) + "</span> " + sheet.b) + "</div>" +
+           '<p class="sub">' + esc(tp("rfHandN", nn).split("{0}").join(String(nn))) + "</p>";
+      r.wins.filter(function (x) { return (sheet.wins || []).indexOf(x.id) >= 0; })
+        .sort(function (x, y) { return x.no - y.no; }).forEach(function (x) {
+          h += '<div class="rf-chk win"><strong>' + esc(T("rfSoldWin", x.no, rfPrizeLabel(r, x).name)) + "</strong></div>";
+        });
+      if (sheet.over) { h += '<p class="sub rf-warn">' + esc(T("rfSoldOver", sheet.over)) + "</p>"; }
+      return h + '<button class="btn-done" data-cancel="1">' + esc(T("done")) + "</button>";
+    }
+
+    if (sheet.step === "rfpaste") {
+      return h + "<h2>" + esc(T("rfPaste")) + "</h2>" +
+        '<p class="sub">' + esc(T("rfPasteHint")) + "</p>" +
+        '<textarea class="txt" id="rfPaste" placeholder="' + esc(T("rfPastePh")) + '">' + esc(sheet.draft || "") + "</textarea>" +
+        '<button class="btn-done" data-rfpastedo="1">' + esc(T("rfPasteDo")) + "</button>" +
+        '<button class="btn-ghost" data-cancel="1">' + esc(T("back")) + "</button>";
+    }
+
+    if (sheet.step === "rftext") {
+      return h + "<h2>" + esc(T("rfWinList")) + "</h2>" +
+        '<textarea class="txt" readonly id="dump">' + esc(sheet.body) + "</textarea>" +
+        ((navigator.share || typeof window.__kasaShareFile === "function") ? '<button class="btn-done" data-rfsharetext="1">' + esc(T("docShare")) + "</button>" : "") +
+        '<button class="' + ((navigator.share || typeof window.__kasaShareFile === "function") ? "btn-ghost" : "btn-done") + '" data-copytext="1">' + esc(T("copy")) + "</button>" +
+        '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
+    }
+    return h;
+  }
+
+  var RF_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8Z"/></svg>';
+
+  // Kliknutí v tombole. Vrací true, když ho obsloužila.
+  function rfClick(d) {
+    var r = state.raffle;
+    if (d.rfon) {
+      if (state.mode !== "kasa") { return true; }
+      if (state.order.length) { showToast(T("basketBusy")); return true; }
+      var nr = rfNorm({ ev: state.evId, name: T("rfDefaultItem"), price: demoPrice(20), first: 1, auto: true, mode: "draw", at: Date.now() });
+      var it = rfAddItemHere(nr);
+      state.raffle = nr;
+      view = "raffle";
+      saveNow(); render(true);
+      showToast(T("rfOnToast", it.name));
+      return true;
+    }
+    if (!r) { return false; }
+    if (d.rfopen) { view = "raffle"; render(true); return true; }
+    if (d.rfend) {
+      var ce = T("confirmRfEnd"), pend = rfPendingN(r);
+      var it2 = rfItem();
+      ask(ce[0], (pend ? T("rfPendingNote", pend) + " " : "") + ce[1].split("{0}").join(it2 ? it2.name : T("rfDefaultItem")), ce[2], function () {
+        var ev = rfEvent(), iid = r.item;
+        if (ev && state.order.every(function (l) { return l.ref !== iid; })) {
+          if (ev.active) { state.items = state.items.filter(function (x) { return x.id !== iid; }); }
+          else { var pk = parkedById(ev.id); if (pk) { pk.items = pk.items.filter(function (x) { return x.id !== iid; }); } }
+        }
+        state.raffle = null;
+        if (view === "raffle") { view = "menu"; }
+        saveNow();
+        showToast(T("rfEndedToast"));
+      });
+      return true;
+    }
+    if (d.rfmove) {
+      if (state.order.length) { showToast(T("basketBusy")); return true; }
+      r.ev = state.evId;
+      rfAddItemHere(r);
+      saveNow(); render();
+      return true;
+    }
+    if (d.rfmode) {
+      if (r.wins.length || r.skips.length) { showToast(T("rfModeLocked")); return true; }
+      r.mode = d.rfmode === "instant" ? "instant" : "draw";
+      if (r.mode === "instant" && !r.last) { r.last = Math.max(r.first + 99, r.next - 1); }
+      save(); render(); return true;
+    }
+    if (d.rfauto) { r.auto = !r.auto; save(); render(); return true; }
+    if (d.rfdraw) {
+      if (r.mode !== "draw") { return true; }
+      sheet = { step: "rfdraw", pick: "", win: "", err: "" };
+      render(); return true;
+    }
+    if (d.rfdo) {
+      if (!sheet || sheet.step !== "rfdraw" || rfAnimTimer) { return true; }
+      sheet.win = "";
+      rfDoDraw("");
+      return true;
+    }
+    if (d.rfpick) { if (sheet && sheet.step === "rfdraw") { sheet.pick = d.rfpick; sheet.err = ""; render(); } return true; }
+    if (d.rfrepick) { if (sheet && sheet.step === "rfdraw") { sheet.win = ""; sheet.pick = ""; render(); } return true; }
+    if (d.rfskip) {
+      if (!sheet || sheet.step !== "rfdraw" || rfAnimTimer) { return true; }
+      var again = rfSkip(r, d.rfskip, Date.now());
+      if (!again) { return true; }
+      saveNow();
+      sheet.win = "";
+      rfDoDraw(again);
+      return true;
+    }
+    if (d.rfbig) { sheet = { step: "rfbig", win: d.rfbig, back: sheet }; render(); return true; }
+    if (d.rfcheck) { sheet = { step: "rfcheck", amount: 0, res: null }; render(); return true; }
+    if (d.rfchk) {
+      if (!sheet || sheet.step !== "rfcheck") { return true; }
+      var cr = rfCheck(r, sheet.amount, rfSalesSold());
+      sheet.res = { st: cr.st, id: cr.win ? cr.win.id : "" };
+      render();
+      say(cr.win ? T("rfWinsPrize", rfPrizeLabel(r, cr.win).name) : T(cr.st === "out" ? "rfCheckOut" : "rfCheckNo"));
+      return true;
+    }
+    if (d.rfgive) {
+      r.wins.forEach(function (w) { if (w.id === d.rfgive) { w.h = w.h ? 0 : Date.now(); } });
+      save(); render(); return true;
+    }
+    if (d.rfassign) {
+      var ar;
+      try { ar = rfInstant(r, rfRng, Date.now()); } catch (e) { ar = { err: "rng" }; }
+      if (ar.err) { showToast(T(ar.err === "few" ? "rfAssignErr" : "rfLastErr")); return true; }
+      saveNow(); render();
+      showToast(T("rfAssignedToast", ar.n));
+      return true;
+    }
+    if (d.rfreassign) {
+      if (rfGivenN(r)) { return true; }
+      var cra = T("confirmRfReassign");
+      ask(cra[0], cra[1], cra[2], function () {
+        r.wins = [];
+        var rr;
+        try { rr = rfInstant(r, rfRng, Date.now()); } catch (e) { rr = { err: "rng" }; }
+        saveNow();
+        if (rr.err) { showToast(T(rr.err === "few" ? "rfAssignErr" : "rfLastErr")); }
+      });
+      return true;
+    }
+    if (d.rfpadd) {
+      if (!rfCanAdd(r, 1, isPro())) { sheet = { step: "paywall", reason: "raffle" }; render(); return true; }
+      r.prizes.push({ id: uid(), name: "", donor: "", qty: 1, main: false });
+      save(); render();
+      var all = document.querySelectorAll(".rfpn");
+      if (all.length) { all[all.length - 1].focus(); }
+      return true;
+    }
+    if (d.rfpaste) { sheet = { step: "rfpaste", draft: "" }; render(); var pa = document.getElementById("rfPaste"); if (pa) { pa.focus(); } return true; }
+    if (d.rfpastedo) {
+      var box = document.getElementById("rfPaste");
+      var list = rfParsePaste(box ? box.value : "");
+      if (!list.length) { sheet = null; render(); return true; }
+      var addN = list.reduce(function (s, x) { return s + x.qty; }, 0);
+      if (!rfCanAdd(r, addN, isPro())) { sheet = { step: "paywall", reason: "raffle" }; render(); return true; }
+      list.forEach(function (x) { r.prizes.push({ id: uid(), name: x.name, donor: x.donor, qty: x.qty, main: false }); });
+      sheet = null; save(); render();
+      showToast(tp("rfAddedN", addN).split("{0}").join(String(addN)));
+      return true;
+    }
+    if (d.rfpmain) { var pm = rfPrize(r, d.rfpmain); if (pm) { pm.main = !pm.main; save(); render(); } return true; }
+    if (d.rfpq) {
+      var pq = rfPrize(r, d.rfpq), dd = parseInt(d.d, 10) || 0;
+      if (!pq) { return true; }
+      if (dd > 0 && !rfCanAdd(r, 1, isPro())) { sheet = { step: "paywall", reason: "raffle" }; render(); return true; }
+      var nq = pq.qty + dd;
+      if (nq < 1 || nq > 999 || nq < rfWonOf(r, pq.id)) { return true; }
+      pq.qty = nq; save(); render(); return true;
+    }
+    if (d.rfpup) {
+      var ix = parseInt(d.rfpup, 10);
+      if (ix > 0 && ix < r.prizes.length) { var mv = r.prizes.splice(ix, 1)[0]; r.prizes.splice(ix - 1, 0, mv); save(); render(); }
+      return true;
+    }
+    if (d.rfpdel) {
+      var pd = rfPrize(r, d.rfpdel);
+      if (!pd) { return true; }
+      if (rfWonOf(r, pd.id)) { showToast(T("rfPrizeWon")); return true; }
+      if (!pd.name && !pd.donor) { r.prizes = r.prizes.filter(function (p) { return p.id !== pd.id; }); save(); render(); return true; }
+      var cp = T("confirmRfDelPrize");
+      ask(cp[0], cp[1].split("{0}").join(pd.name || T("rfPrizeNameless")), cp[2], function () {
+        r.prizes = r.prizes.filter(function (p) { return p.id !== pd.id; });
+        save();
+      });
+      return true;
+    }
+    if (d.rfradd) {
+      var lastB = r.ranges.length ? r.ranges[r.ranges.length - 1][1] : r.first - 1;
+      var st = rfNoOk(lastB) ? lastB + 1 : r.first;
+      r.ranges.push([st, st + 99]);
+      save(); render(); return true;
+    }
+    if (d.rfrdel) { r.ranges.splice(parseInt(d.rfrdel, 10), 1); save(); render(); return true; }
+    if (d.rftext) { sheet = { step: "rftext", body: rfText() }; render(); return true; }
+    if (d.rfsharetext) {
+      var body = sheet && sheet.body ? sheet.body : rfText();
+      if (navigator.share && typeof window.__kasaShareFile !== "function") {
+        navigator.share({ title: T("rfWinList"), text: body }).catch(function () {});
+      } else {
+        rfShareFile(new Blob([body], { type: "text/plain" }), rfFileName("txt"), "text/plain", T("rfWinList"));
+      }
+      return true;
+    }
+    if (d.rfpdf) {
+      var blob;
+      try { blob = rfPdfBlob(); } catch (e) { showToast(T("pdfFail")); return true; }
+      rfShareFile(blob, rfFileName("pdf"), "application/pdf", T("rfWinList"));
+      return true;
+    }
+    return false;
+  }
+
+  // Psaní v tombole: rovnou do stavu, bez překreslení (klávesnice zůstane).
+  function rfInput(el) {
+    var r = state.raffle, ds = el.dataset;
+    if (!r) { return false; }
+    if (ds.rfpn || ds.rfpd) {
+      var p = rfPrize(r, ds.rfpn || ds.rfpd);
+      if (p) { if (ds.rfpn) { p.name = String(el.value).slice(0, 80); } else { p.donor = String(el.value).slice(0, 80); } save(); }
+      return true;
+    }
+    if (ds.rff) {
+      var it = rfItem(), v = String(el.value);
+      if (ds.rff === "name" && it) { it.name = v.slice(0, 60); r.name = it.name; }
+      else if (ds.rff === "price" && it) { var pr = parsePrice(v); if (!isNaN(pr) && pr >= 0) { it.price = mr(pr); r.price = it.price; } }
+      else if (ds.rff === "first" && !r.asg.length && !r.wins.length) {
+        var f = parseInt(v, 10);
+        if (rfNoOk(f)) { r.first = f; r.next = f; if (r.last && r.last < f) { r.last = 0; } }
+      } else if (ds.rff === "last" && !r.wins.length) {
+        var l = parseInt(v, 10);
+        r.last = rfNoOk(l) && l >= r.first ? l : 0;
+      }
+      save();
+      return true;
+    }
+    if (ds.rfr) {
+      var pr2 = ds.rfr.split(":"), g = r.ranges[parseInt(pr2[0], 10)];
+      if (g) { var n = parseInt(el.value, 10); g[pr2[1] === "1" ? 1 : 0] = rfNoOk(n) ? n : -1; save(); }
+      return true;
+    }
+    return false;
+  }
+
   // ---------- interaction ----------
 
-  var SEL = "[data-tab],[data-add],[data-custom],[data-step],[data-toggle],[data-clearask],[data-pay]," +
+  var SEL ="[data-tab],[data-add],[data-custom],[data-step],[data-toggle],[data-clearask],[data-pay]," +
             "[data-method],[data-note],[data-exact],[data-zero],[data-commit],[data-cancel],[data-scrim]," +
             "[data-dig],[data-back],[data-addcustom],[data-del],[data-copy],[data-copytext],[data-close]," +
             "[data-new],[data-rm],[data-mv],[data-reset],[data-undo],[data-hidetoast],[data-yes]," +
@@ -17246,7 +19389,11 @@
             "[data-eetsetup],[data-eetnotme],[data-eetundecide],[data-eetwho],[data-eettmo],[data-eetload],[data-eetenable],[data-eetrm]," +
             "[data-eetoff],[data-eetsend],[data-eettest],[data-eetstat],[data-eetpill],[data-eetrc],[data-eetunlockask],[data-eetunlock]," +
             "[data-eetrenew],[data-eethide],[data-eetgo],[data-rndmode]," +
-            "[data-qrset],[data-qrfmt],[data-qrclear],[data-buypass],[data-passauto],[data-passstart],[data-passsheet],[data-ac]";
+            "[data-qrset],[data-qrfmt],[data-qrclear],[data-buypass],[data-passauto],[data-passstart],[data-passsheet],[data-ac]," +
+            "[data-rfon],[data-rfopen],[data-rfend],[data-rfmove],[data-rfmode],[data-rfauto],[data-rfdraw],[data-rfdo],[data-rfpick]," +
+            "[data-rfrepick],[data-rfskip],[data-rfbig],[data-rfcheck],[data-rfchk],[data-rfgive],[data-rfassign],[data-rfreassign]," +
+            "[data-rfpadd],[data-rfpaste],[data-rfpastedo],[data-rfpmain],[data-rfpq],[data-rfpup],[data-rfpdel],[data-rfradd]," +
+            "[data-rfrdel],[data-rftext],[data-rfsharetext],[data-rfpdf]";
 
   document.addEventListener("click", function (ev) {
     if (suppressClick) { suppressClick = false; return; }
@@ -17284,9 +19431,10 @@
       // číslice navíc se ignoruje, dřív se částka potichu změnila na 999 999
       var nv = parseInt(String(sheet.amount) + d.dig, 10) || 0;
       if (nv <= 99999999) { sheet.amount = nv; }
+      if (sheet.step === "rfcheck") { sheet.res = null; }
       render(); return;
     }
-    if (d.back) { sheet.amount = Math.floor(sheet.amount / 10); render(); return; }
+    if (d.back) { sheet.amount = Math.floor(sheet.amount / 10); if (sheet.step === "rfcheck") { sheet.res = null; } render(); return; }
     if (d.cvat) {
       if (sheet) { sheet.vat = d.cvat === "-" ? "" : d.cvat; render(); }
       return;
@@ -17384,6 +19532,7 @@
     }
 
     if (d.ac) { cloudAction(d.ac); return; }
+    if (rfClick(d)) { return; }
     if (d.undo) { undoSale(d.undo); return; }
     if (d.hidetoast) { hideToast(); render(); return; }
 
@@ -17395,6 +19544,7 @@
       ask(cd[0], cd[1] + (dsale && dsale.eet && state.eet.cert ? " " + T("eetDelNote") : ""), cd[2], function () {
         var dst = eetStorno(dsale);
         state.sales = state.sales.filter(function (s) { return s.id !== id; });
+        rfVoidSale(id);
         saveNow(); pushDelete([id]);
         if (dst) { eetFlush(); }
       });
@@ -17506,7 +19656,9 @@
 
     if (d.close) {
       var cx = T("confirmClose");
-      ask(cx[0], cx[1], cx[2], function () {
+      // tombola uzávěrkou nekončí (čísla a výherci jsou v ní, ne v účtenkách)
+      var cxRf = state.raffle && state.raffle.ev === state.evId && rfPendingN(state.raffle) ? " " + T("rfCloseNote") : "";
+      ask(cx[0], cx[1] + cxRf, cx[2], function () {
         var s = stats();
         // účtenky si archiv nese s sebou, jinak by nešlo akci vrátit zpět
         // do kasy a doúčtovat ji
@@ -17742,6 +19894,7 @@
       var co = T("confirmDropOrder");
       ask(co[0].split("{0}").join(String(gone.no)), co[1] + (gone.eet && state.eet.cert ? " " + T("eetDelNote") : ""), co[2], function () {
         var gst = eetStorno(gone);
+        rfVoidSale(gone.id);
         var gAt = locateSale(gone.id);
         if (gAt) {
           var src = gAt.evId === state.evId ? state.sales : (parkedById(gAt.evId) || { sales: [] }).sales;
@@ -18359,6 +20512,8 @@
       if (el.id === "eetUnit") { sheet.unit = el.value; } else { sheet.pokl = el.value; }
       return;
     }
+
+    if (rfInput(el)) { return; }
 
     var nameId = el.dataset.nm;
     var priceId = el.dataset.pr;
