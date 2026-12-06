@@ -551,7 +551,7 @@ NL_JS = dict(
     fromXml='XML-bestand', spec='Specificatie-ID (BT-24)', file='Bestandsnaam',
     disclaimer='Weergegeven met de e-factuur viewer op deriverge.com/fixbill. Deze weergave toont de inhoud van het '
                'bestand. De factuur is daarbij niet getoetst aan een norm.',
-    shown='Weergegeven: {name}', reading='Bestand wordt gelezen …', exampleName='voorbeeld-xrechnung.xml',
+    shown='Weergegeven: {name}', reading='Bestand wordt gelezen …', exampleName='voorbeeld-factuur-nlcius.xml',
     errors=dict(
         too_large='Het bestand is groter dan 50 MB. Een e-factuur is meestal veel kleiner.',
         not_invoice='Dit is geen e-factuur die de viewer kan lezen. De viewer leest UBL 2.1 (ook NLCIUS en Peppol) '
@@ -582,6 +582,57 @@ NL_JS = dict(
                  '57': 'doorlopende opdracht', '58': 'SEPA-overboeking', '59': 'SEPA-incasso', '97': 'verrekening'},
 )
 
+# Example behind "Voorbeeld bekijken" on the Dutch page (U.sample in einvoice-viewer.js), shipped inline in the page
+# config so the page works offline once loaded. A fictional tiler invoices a fictional housing company: NLCIUS
+# (SI-UBL 2.0), 21 % and 9 % btw, KvK numbers, btw-ids, a fictional IBAN with a valid check digit (bank code TEST,
+# no real bank), payment terms. Addresses only @example.com. The totals add up (checked in test_einvoice_viewer.mjs).
+NL_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:nen.nl:nlcius:v1.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>2026-0142</cbc:ID>
+  <cbc:IssueDate>2026-12-04</cbc:IssueDate>
+  <cbc:DueDate>2027-01-03</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:Note>Badkamer en toilet, Kerkweg 8, Voorbeeldstad</cbc:Note>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>PO-7781</cbc:BuyerReference>
+  <cac:OrderReference><cbc:ID>PO-7781</cbc:ID></cac:OrderReference>
+  <cac:AccountingSupplierParty><cac:Party>
+    <cbc:EndpointID schemeID="0106">12345678</cbc:EndpointID>
+    <cac:PartyName><cbc:Name>Tegelzetbedrijf Voorbeeld</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>Dorpsstraat 3</cbc:StreetName><cbc:CityName>Voorbeeldstad</cbc:CityName><cbc:PostalZone>1234 AB</cbc:PostalZone><cac:Country><cbc:IdentificationCode>NL</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+    <cac:PartyTaxScheme><cbc:CompanyID>NL001234567B01</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Tegelzetbedrijf Voorbeeld B.V.</cbc:RegistrationName><cbc:CompanyID schemeID="0106">12345678</cbc:CompanyID></cac:PartyLegalEntity>
+    <cac:Contact><cbc:Name>Administratie</cbc:Name><cbc:ElectronicMail>factuur@example.com</cbc:ElectronicMail></cac:Contact>
+  </cac:Party></cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty><cac:Party>
+    <cbc:EndpointID schemeID="0106">87654321</cbc:EndpointID>
+    <cac:PartyName><cbc:Name>Woningbeheer Voorbeeld B.V.</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>Kerkweg 8</cbc:StreetName><cbc:CityName>Voorbeeldstad</cbc:CityName><cbc:PostalZone>1234 CD</cbc:PostalZone><cac:Country><cbc:IdentificationCode>NL</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+    <cac:PartyTaxScheme><cbc:CompanyID>NL009876543B01</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Woningbeheer Voorbeeld B.V.</cbc:RegistrationName><cbc:CompanyID schemeID="0106">87654321</cbc:CompanyID></cac:PartyLegalEntity>
+    <cac:Contact><cbc:ElectronicMail>inkoop@example.com</cbc:ElectronicMail></cac:Contact>
+  </cac:Party></cac:AccountingCustomerParty>
+  <cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cbc:PaymentID>2026-0142</cbc:PaymentID><cac:PayeeFinancialAccount><cbc:ID>NL13TEST0123456789</cbc:ID><cbc:Name>Tegelzetbedrijf Voorbeeld B.V.</cbc:Name></cac:PayeeFinancialAccount></cac:PaymentMeans>
+  <cac:PaymentTerms><cbc:Note>Betaling binnen 30 dagen onder vermelding van het factuurnummer.</cbc:Note></cac:PaymentTerms>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="EUR">292.28</cbc:TaxAmount>
+    <cac:TaxSubtotal><cbc:TaxableAmount currencyID="EUR">1027.50</cbc:TaxableAmount><cbc:TaxAmount currencyID="EUR">215.78</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal>
+    <cac:TaxSubtotal><cbc:TaxableAmount currencyID="EUR">850.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="EUR">76.50</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>9</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="EUR">1877.50</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="EUR">1877.50</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="EUR">2169.78</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID="EUR">2169.78</cbc:PayableAmount></cac:LegalMonetaryTotal>
+  <cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="HUR">12</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">540.00</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Tegelwerk badkamer</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">45.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+  <cac:InvoiceLine><cbc:ID>2</cbc:ID><cbc:InvoicedQuantity unitCode="MTK">15</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">487.50</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Wandtegels 30 x 60 cm, wit</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">32.50</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+  <cac:InvoiceLine><cbc:ID>3</cbc:ID><cbc:InvoicedQuantity unitCode="LS">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">850.00</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Schilderwerk toilet en gang, woning</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>9</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">850.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+</Invoice>
+"""
+
 NL_VIEWER = viewer(
     id='nl-ubl-factuur-viewer', lang='nl', html_lang='nl', path='nl/ubl-factuur-viewer/', locale='nl-NL',
     phrase='ubl factuur viewer, ubl factuur openen, ubl naar pdf omzetten',
@@ -604,7 +655,7 @@ NL_VIEWER = viewer(
                     'viewer toont de inhoud en controleert niet of de factuur aan een norm voldoet.',
             noscript='De viewer heeft JavaScript nodig. Zonder JavaScript kunt u het XML-bestand alleen als tekst in '
                      'een editor openen.'),
-    js=NL_JS,
+    js=dict(NL_JS, sample=NL_SAMPLE),
     in_app=('Met de app Fixbill maakt u uw eigen offertes en facturen direct op uw telefoon:',
             'Met de app Fixbill maakt u offertes en facturen op uw telefoon en opent u onderweg ook e-facturen:'),
     note=(NL_APP['app']['note'], NL_APP['app']['note']),

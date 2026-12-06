@@ -45,7 +45,7 @@ GP = 'https://play.google.com/store/apps/details?id=com.deriverge.fixbill'
 MAIL = 'info@deriverge.com'
 LEGAL_DATE = '2026-10-06'
 ASSET_V = '5'  # bump when fixbill.css or gen.js changes
-EV_V = '2'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (viewer and XRechnung pages load them)
+EV_V = '3'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (viewer and XRechnung pages load them)
 XR_V = '1'  # bump when xrechnung-gen.js changes
 
 e = html.escape

@@ -11,6 +11,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -397,6 +398,68 @@ await test('NL: niet-kloppende bedragen geven een Nederlandse melding', async ()
   const r = await nlRender(bad, 'x.xml');
   assert.ok(r.text.includes('Let op: de bedragen in dit bestand tellen niet precies op') && r.text.includes('BR-CO-16'));
 });
+
+// ------------------------------------------------------------------------------------------- example button per page
+// The page script runs in a vm with a fake DOM; a click on "example" must open the page's own sample (ui.sample) on the
+// Dutch page and the built-in XRechnung SAMPLE on the German, English and French pages.
+const VIEWER_SRC = fs.readFileSync(path.join(here, '..', 'einvoice-viewer.js'), 'utf8');
+function pageCfg(rel) {
+  const h = fs.readFileSync(path.join(here, '..', rel, 'index.html'), 'utf8');
+  return /<script type="application\/json" id="ev-cfg">([\s\S]*?)<\/script>/.exec(h)[1];
+}
+async function clickExample(rel) {
+  const ids = {};
+  const mk = (id) => { const e = new FakeEl('div'); e.listeners = {}; e.addEventListener = (t, f) => { (e.listeners[t] = e.listeners[t] || []).push(f); };
+    e.setAttribute = () => {}; e.classList = { add() {}, remove() {} }; e.contains = () => true; ids[id] = e; return e; };
+  ['gen', 'gen-doc', 'ev-msg', 'ev-file', 'ev-drop', 'ev-raw', 'ev-raw-pre', 'ev-side', 'ev-pick', 'ev-example'].forEach(mk);
+  const cfg = mk('ev-cfg'); cfg._t = pageCfg(rel).replace(/<\\\//g, '</');
+  const document = { getElementById: (id) => ids[id] || null, createElement: (t) => new FakeEl(t), querySelectorAll: () => [] };
+  const window = { addEventListener() {}, print() {} };
+  vm.runInNewContext(VIEWER_SRC, { document, window, TextEncoder, TextDecoder, console, Uint8Array, Promise });
+  ids['ev-example'].listeners.click.forEach((f) => f());
+  for (let i = 0; i < 50 && !ids['gen-doc'].children.length; i++) await new Promise((r) => setTimeout(r, 5));
+  return { doc: ids['gen-doc'].textContent.replace(/[  ]/g, ' '), raw: ids['ev-raw-pre'].textContent, msg: ids['ev-msg'].textContent,
+    cfg: JSON.parse(cfg._t) };
+}
+
+await test('NL: the Dutch example is an NLCIUS invoice whose totals add up', async () => {
+  const cfg = JSON.parse(pageCfg('nl/ubl-factuur-viewer').replace(/<\\\//g, '</'));
+  assert.ok(cfg.ui.sample, 'ui.sample on the Dutch page');
+  const r = await V.readEInvoice(enc(cfg.ui.sample));
+  const e = r.invoice;
+  assert.equal(V.profileName(e.guideline), 'NLCIUS (SI-UBL 2.0)');
+  assert.deepEqual(V.checkArithmetic(e), [], 'totals add up');
+  assert.deepEqual(V.checkArithmetic(e, 0), [], 'even with zero tax tolerance');
+  assert.deepEqual(e.vat.map((v) => v.rate), [21, 9]);
+  assert.match(e.seller.vatId, /^NL\d{9}B\d{2}$/);
+  assert.match(e.seller.legalId, /^\d{8}$/);
+  assert.equal(e.seller.legalScheme, '0106');
+  assert.ok(e.paymentTerms && e.iban, 'payment terms and IBAN');
+  // IBAN: valid check digits (mod 97), fictional bank code
+  const ib = e.iban.slice(4) + e.iban.slice(0, 4);
+  assert.equal(BigInt([...ib].map((c) => parseInt(c, 36)).join('')) % 97n, 1n, 'IBAN check digits');
+  assert.match(e.iban, /^NL\d{2}TEST/);
+  assert.ok(!/\+31|@(?!example\.com)/.test(cfg.ui.sample), 'no real contact data');
+  assert.equal(cfg.ui.exampleName, 'voorbeeld-factuur-nlcius.xml');
+});
+
+await test('example button: Dutch page opens its own UBL sample', async () => {
+  const r = await clickExample('nl/ubl-factuur-viewer');
+  assert.equal(r.raw, r.cfg.ui.sample);
+  assert.ok(r.doc.includes('Tegelzetbedrijf Voorbeeld') && r.doc.includes('€ 2.169,78') && r.doc.includes('NLCIUS (SI-UBL 2.0)'));
+  assert.ok(!r.doc.includes(r.cfg.ui.mismatch), 'no mismatch warning');
+  assert.ok(r.msg.includes('voorbeeld-factuur-nlcius.xml'));
+});
+
+for (const rel of ['de/e-rechnung-viewer', 'e-invoice-viewer', 'fr/lecteur-factur-x']) {
+  await test(`example button: ${rel} still opens the built-in sample`, async () => {
+    const r = await clickExample(rel);
+    assert.equal(r.cfg.ui.sample, undefined, 'no page sample');
+    assert.equal(r.raw, V.SAMPLE);
+    assert.ok(r.doc.includes('RE-2026-0042') && r.doc.includes('Muster Fliesen & Bad'));
+    assert.ok(r.msg.includes(r.cfg.ui.exampleName));
+  });
+}
 
 // ------------------------------------------------------------------------------------------- vadné a nepřátelské vstupy
 

@@ -1138,8 +1138,9 @@
 
   input.addEventListener('change', function () { openFile(input.files && input.files[0]); input.value = ''; });
   document.getElementById('ev-pick').addEventListener('click', function () { input.click(); });
+  // Ukázka: stránka může dodat vlastní (U.sample, např. nizozemská UBL), jinak vestavěná XRechnung.
   document.getElementById('ev-example').addEventListener('click', function () {
-    openBytes(new TextEncoder().encode(SAMPLE), U.exampleName);
+    openBytes(new TextEncoder().encode(U.sample || SAMPLE), U.exampleName);
   });
   Array.prototype.forEach.call(document.querySelectorAll('.ev-print'), function (b) {
     b.addEventListener('click', function () { window.print(); });
