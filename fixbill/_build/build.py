@@ -4,6 +4,7 @@
   /fixbill/                 English (x-default)       /fixbill/<lang>/   en-gb, cs, sk, de, fr, es, it, pl, pt
   /fixbill/<template>/...   template pages with an in-browser generator (texts_intent.py)
   e-invoice viewer pages    read XRechnung, ZUGFeRD, Factur-X and UBL in the browser (texts_einvoice.py)
+  XRechnung generator       German form that writes an XRechnung 3.0 (CII) file in the browser (texts_xrechnung.py)
 
 and replaces the /fixbill/ entries of /sitemap.xml (other entries stay as they are).
 privacy.html, support.html and terms.html are hand-written and not touched (the stores link to them).
@@ -26,9 +27,10 @@ from texts_extra import FAQ, LANG_EXTRA, PRO_PRICES, TPL_HEAD  # noqa: E402
 from texts_report import REPORT_PAGES  # noqa: E402
 from texts_handover import HANDOVER_PAGES  # noqa: E402
 from texts_einvoice import EINVOICE_PAGES  # noqa: E402
+from texts_xrechnung import XRECHNUNG_PAGES  # noqa: E402
 
 PAGES = [EN, EN_INVOICE, GB, GB_QUOTE, CS, CS_NABIDKA, SK_FAKTURA, SK_PONUKA, DE, DE_RECHNUNG, FR, FR_FACTURE, ES,
-         IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES + EINVOICE_PAGES
+         IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES + EINVOICE_PAGES + XRECHNUNG_PAGES
 
 FIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(FIX)
@@ -40,7 +42,8 @@ GP = 'https://play.google.com/store/apps/details?id=com.deriverge.fixbill'
 MAIL = 'info@deriverge.com'
 LEGAL_DATE = '2026-10-06'
 ASSET_V = '4'  # bump when fixbill.css or gen.js changes
-EV_V = '1'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (only the viewer pages load them)
+EV_V = '2'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (viewer and XRechnung pages load them)
+XR_V = '1'  # bump when xrechnung-gen.js changes
 
 e = html.escape
 BY_CODE = {L['code']: L for L in LANGS}
@@ -497,10 +500,91 @@ def viewer_html(P):
   </section>'''
 
 
+def xr_field(f):
+    """One control of the XRechnung form: label, control with id x-<name> and data-x, optional hint."""
+    name, label, kind, ph, hint, extra = f
+    if kind == 'info':
+        return f'<p class="w xr-info">{e(label)}</p>'
+    hid = f' aria-describedby="h-{name}"' if hint else ''
+    hint_html = f'<small class="xr-hint" id="h-{name}">{e(hint)}</small>' if hint else ''
+    attrs = f'name="{name}" id="x-{name}" data-x{hid}'
+    if ph:
+        attrs += f' placeholder="{e(ph)}"'
+    wide = kind in ('area', 'check') or name in ('s_name', 's_street', 's_legal', 'b_name', 'b_street', 'b_eaddr',
+                                                  'b_ref', 'iban', 's_eaddr', 's_email')
+    cls = ' class="w"' if wide else ''
+    if kind == 'check':
+        return (f'<label class="w chk"><input type="checkbox" {attrs} value="1">{e(label)}</label>{hint_html}')
+    if kind in ('text', 'email', 'tel'):
+        ac = {'email': ' autocomplete="email" inputmode="email"', 'tel': ' autocomplete="tel"'}.get(kind, '')
+        typ = 'tel' if kind == 'tel' else 'text'  # type=email would let the browser alter what was typed
+        ctl = f'<input type="{typ}" {attrs}{ac} spellcheck="false">'
+    elif kind == 'area':
+        ctl = f'<textarea {attrs} rows="2"></textarea>'
+    elif kind == 'date':
+        ctl = f'<input type="date" {attrs} data-off="{extra}">'
+    elif kind == 'sel':
+        opts = ''.join(f'<option value="{e(v)}"{" selected" if i == 0 else ""}>{e(t)}</option>'
+                       for i, (v, t) in enumerate(extra))
+        ctl = f'<select {attrs}>{opts}</select>'
+    else:
+        raise ValueError(kind)
+    return f'<label{cls}>{e(label)}{ctl}{hint_html}</label>'
+
+
+def xrechnung_html(P):
+    """XRechnung generator (fixbill/xrechnung-gen.js): the form, the list of what is still missing, the download
+    button and the readable preview drawn by the e-invoice viewer's renderer into #gen-doc."""
+    G = P['gen']
+    U = G['ui']
+    parts = []
+    for legend, fs in G['groups']:
+        if fs == 'lines':
+            parts.append(f'''      <fieldset>
+        <legend>{e(legend)}</legend>
+        <p class="gen-hint">{e(U["lines_hint"])}</p>
+        <div id="xr-lines" class="items"></div>
+        <div class="gen-actions"><button type="button" class="btn" id="xr-add">+ {e(U["add"])}</button></div>
+      </fieldset>''')
+            continue
+        inner = '\n          '.join(xr_field(f) for f in fs)
+        parts.append(f'''      <fieldset>
+        <legend>{e(legend)}</legend>
+        <div class="gf">
+          {inner}
+        </div>
+      </fieldset>''')
+    cfg_json = json.dumps(G['cfg'], ensure_ascii=False).replace('</', '<\\/')
+    return f'''  <section class="gen xr" id="gen" aria-label="{e(P["jump"])}">
+    <form class="gen-form" id="xr-form" autocomplete="off" novalidate>
+{chr(10).join(parts)}
+      <div class="gen-actions">
+        <button type="button" class="btn primary" id="xr-download-2" disabled>{e(U["download"])}</button>
+        <button type="button" class="btn" id="xr-reset">{e(U["reset"])}</button>
+      </div>
+      <p class="xr-count" id="xr-count" aria-hidden="true"></p>
+      <p class="gen-note">{e(U["privacy"])}</p>
+    </form>
+    <div class="gen-side">
+      <noscript><p class="ev-msg err">{e(U["noscript"])}</p></noscript>
+      <div class="xr-missing" id="xr-missing" role="status" aria-live="polite" hidden>
+        <h2>{e(U["missing_h"])}</h2>
+        <ul id="xr-missing-list"></ul>
+      </div>
+      <p class="xr-ready" id="xr-ready" role="status" hidden>{e(U["ready"])}</p>
+      <div class="gen-actions"><button type="button" class="btn primary" id="xr-download" disabled>{e(U["download"])}</button></div>
+      <div id="gen-doc" role="region" aria-label="{e(U["preview"])}"></div>
+    </div>
+    <script type="application/json" id="xr-cfg">{cfg_json}</script>
+  </section>'''
+
+
 def gen_html(P):
     G = P['gen']
     if G['kind'] == 'viewer':
         return viewer_html(P)
+    if G['kind'] == 'xrechnung':
+        return xrechnung_html(P)
     if G['kind'] in ('report', 'handover'):
         return report_html(P)
     U = G['ui']
@@ -598,11 +682,17 @@ def intent_page(P):
     </ul>
   </nav>
 '''
-    viewer = P['gen']['kind'] == 'viewer'
+    kind = P['gen']['kind']
+    if kind == 'viewer':
+        scripts = [f'/fixbill/einvoice-viewer.js?v={EV_V}']
+    elif kind == 'xrechnung':  # the viewer script first: its renderer draws the preview
+        scripts = [f'/fixbill/einvoice-viewer.js?v={EV_V}', f'/fixbill/xrechnung-gen.js?v={XR_V}']
+    else:
+        scripts = [f'/fixbill/gen.js?v={ASSET_V}']
+    styles = [f'/fixbill/einvoice-viewer.css?v={EV_V}'] if kind in ('viewer', 'xrechnung') else []
     out = head(lang=P['html_lang'], title=P['title'], desc=P['desc'], url=url, og_title=P['h1'], og_desc=P['desc'],
                og_locale=L['og_locale'], alternates=alternates_of(P), extra_ld=ld(data),
-               scripts=[f'/fixbill/einvoice-viewer.js?v={EV_V}' if viewer else f'/fixbill/gen.js?v={ASSET_V}'],
-               styles=[f'/fixbill/einvoice-viewer.css?v={EV_V}'] if viewer else [], campaign=camp)
+               scripts=scripts, styles=styles, campaign=camp)
     out += f'''
 <body class="tpl">
 {SPRITE}

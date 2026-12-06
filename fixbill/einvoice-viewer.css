@@ -1,4 +1,5 @@
-/* Prohlížeč e-faktur (fixbill/einvoice-viewer.js): jen na stránkách prohlížeče, doplňuje fixbill.css.
+/* Prohlížeč e-faktur (fixbill/einvoice-viewer.js) a generátor XRechnung (fixbill/xrechnung-gen.js, třídy xr-*):
+   jen na těchto stránkách, doplňuje fixbill.css.
    Tisk: fixbill.css tiskne z .tpl stránky jen #gen > .gen-side > #gen-doc, tedy jen zobrazenou fakturu. */
 .gen.viewer{display:block}
 .ev-drop{display:grid;justify-items:center;gap:12px;padding:30px 20px;border:2px dashed var(--line);border-radius:18px;background:var(--card);text-align:center;transition:border-color .15s,background .15s}
@@ -31,9 +32,38 @@
 .ev-raw summary{cursor:pointer;padding:14px 18px;font-weight:600}
 .ev-raw summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ev-raw pre{margin:0;padding:0 18px 18px;max-height:480px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:var(--body)}
+/* Generátor XRechnung: formulář vlevo, vpravo seznam chybějících údajů, stažení a náhled (pod 900 px pod sebou). */
+.gen.xr .gen-side{position:static}
+.xr-hint{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-2)}
+.xr-info{margin:0;font-size:13px;color:var(--ink-2)}
+.xr-item{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,.9fr) 34px}
+.xr-item .xr-pos,.xr-item .d{grid-column:1/-1}
+.xr-pos{margin:0;font-size:13px;font-weight:700;color:var(--ink-2)}
+.xr-c{display:block;min-width:0;font-size:12.5px;color:var(--ink-2)}
+.xr-c span{display:block;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xr-c input,.xr-c select{margin-top:0}
+.xr-ku .xr-item .r{display:none}
+.xr-ku .xr-item{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.2fr) 34px}
+.xr-missing{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:var(--amber-soft);color:var(--ink)}
+.xr-missing h2{margin:0 0 6px;font-size:16px}
+.xr-missing ul{margin:0;padding-left:18px}
+.xr-missing li{margin:2px 0}
+.xr-missing[hidden],.xr-ready[hidden]{display:none}
+.xr-jump{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer;overflow-wrap:anywhere}
+.xr-jump:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.xr-ready{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14.5px}
+.xr-count{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
+.xr-count:empty{display:none}
+.gen.xr .btn[disabled]{opacity:.5;cursor:not-allowed}
+.gen.xr .gen-side > .gen-actions{margin:0 0 14px}
+@media (max-width:480px){
+  .xr-item,.xr-ku .xr-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}
+  .xr-item .xr-x{grid-column:3;grid-row:3}
+}
 @media (max-width:480px){
   .ev-paper .d-items th:nth-child(3),.ev-paper .d-items td:nth-child(3){display:table-cell}
   .ev-lines th:nth-child(5),.ev-lines td:nth-child(5){display:none}
+  .ev-paper .d-items th{overflow-wrap:anywhere;letter-spacing:0}
 }
 @media print{
   .ev-paper .d-items th:nth-child(3),.ev-paper .d-items td:nth-child(3){display:table-cell}

@@ -852,14 +852,237 @@
       '    </ram:IncludedSupplyChainTradeLineItem>\n';
   }
 
+  // ------------------------------------------------------------------------------------------- zobrazení
+
+  /** Vykreslovač čitelné faktury: makeRenderer(U, locale) vrací funkci (out, res, fileName), která do prvku out
+      nakreslí fakturu res.invoice (res.container = 'xml'|'pdf'). Používá ho prohlížeč i generátor XRechnung
+      (fixbill/xrechnung-gen.js). Nedůvěryhodný obsah jde do stránky jen jako text. */
+  function makeRenderer(U, locale) {
+    var C = { locale: locale };
+    function el(tag, cls, text) {
+      var x = document.createElement(tag);
+      if (cls) x.className = cls;
+      if (text != null && text !== '') x.textContent = text;  // nedůvěryhodný obsah jen jako text
+      return x;
+    }
+    function add(parent, child) { if (child) parent.appendChild(child); return child; }
+    function fill(s, map) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] != null ? map[k] : m; }); }
+
+    function fmtDate(d) {
+      if (!d) return '';
+      var p = d.split('-');
+      try {
+        if (p.length === 2) {
+          return new Intl.DateTimeFormat(C.locale, { year: 'numeric', month: 'long', timeZone: 'UTC' })
+            .format(new Date(Date.UTC(+p[0], +p[1] - 1, 1)));
+        }
+        return new Intl.DateTimeFormat(C.locale, { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' })
+          .format(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])));
+      } catch (err) { return d; }
+    }
+    function fmtNum(v, maxFrac) {
+      try { return new Intl.NumberFormat(C.locale, { maximumFractionDigits: maxFrac }).format(v); }
+      catch (err) { return String(v); }
+    }
+    function fmtMoney(units, cur, minFrac, maxFrac) {
+      try {
+        return new Intl.NumberFormat(C.locale, { style: 'currency', currency: cur || 'EUR', minimumFractionDigits: minFrac,
+                                                 maximumFractionDigits: maxFrac }).format(units);
+      } catch (err) {
+        return fmtNum(units, maxFrac) + (cur ? ' ' + cur : '');
+      }
+    }
+    var CUR = 'EUR';
+    function money(cents) { return fmtMoney(cents / 100, CUR, 2, 2); }
+    function price(tenThousandths) { return fmtMoney(tenThousandths / 10000, CUR, 2, 4); }
+    function pct(r) { return fill(U.pct || '{n} %', { n: fmtNum(r, 3) }); }
+    function word(map, code) { return code && map[code] ? map[code] : ''; }
+    function unitText(code, qty) {
+      var w = U.units[code];
+      if (!w) return code || '';
+      if (Array.isArray(w)) return Math.abs(qty) === 1 ? w[0] : w[1];
+      return w;
+    }
+    function catText(code) {
+      var w = word(U.cats, code);
+      return w ? w + ' (' + code + ')' : code || '';
+    }
+    function iban(s) { return /^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(s) ? s.replace(/(.{4})/g, '$1 ').trim() : s; }
+
+    // Strana faktury: jméno, adresa, identifikátory.
+    function partyBlock(title, p) {
+      var d = el('div');
+      add(d, el('h3', null, title));
+      if (!p.name && !p.line1 && !p.city) { add(d, el('p', 'ph', U.missing)); return d; }
+      add(d, el('p', 'nm', p.name));
+      var addr = [p.line1, p.line2, [p.zip, p.city].filter(Boolean).join(' '), p.country].filter(Boolean).join('\n');
+      if (addr) add(d, el('p', 'pre', addr));
+      var rows = [[U.vatId, p.vatId], [U.taxNo, p.taxNumber], [U.legalId, p.legalId], [U.partyId, p.id],
+                  [U.legalInfo, p.additionalLegal], [U.contact, p.contactName], [U.phone, p.contactPhone],
+                  [U.email, p.contactEmail], [U.eAddress, p.electronicAddress]];
+      rows.forEach(function (r) { if (r[1]) add(d, el('p', 'ev-kv', r[0] + (U.sep || ': ') + r[1])); });
+      return d;
+    }
+
+    function table(head, rows, cls) {
+      var tb = el('table', 'd-items' + (cls ? ' ' + cls : ''));
+      var tr = add(add(tb, el('thead')), el('tr'));
+      head.forEach(function (h) { add(tr, el('th', null, h)); });
+      var body = add(tb, el('tbody'));
+      rows.forEach(function (r) {
+        var row = add(body, el('tr'));
+        r.forEach(function (c) {
+          var td = add(row, el('td'));
+          if (c && c.nodeType) td.appendChild(c);
+          else td.textContent = c == null ? '' : String(c);
+        });
+      });
+      return tb;
+    }
+
+    return function render(out, res, fileName) {
+      var e = res.invoice;
+      CUR = e.currency || 'EUR';
+      out.textContent = '';
+      var paper = add(out, el('div', 'paper ev-paper'));
+      var credit = isCreditNote(e);
+      var title = word(U.types, e.typeCode) || (credit ? U.types['381'] : U.types['380']);
+
+      // Hlava: druh dokladu, číslo, data.
+      var head = add(paper, el('div', 'd-head'));
+      var left = add(head, el('div'));
+      add(left, el('h2', 'd-title', title));
+      add(left, el('p', 'd-no', U.number + ' ' + (e.number || U.missing)));
+      var dl = add(head, el('dl', 'd-dates'));
+      function dd(label, v) { if (v) { add(dl, el('dt', null, label)); add(dl, el('dd', null, v)); } }
+      dd(U.issueDate, fmtDate(e.issueDate));
+      dd(U.dueDate, fmtDate(e.dueDate));
+      dd(U.deliveryDate, fmtDate(e.deliveryDate));
+      if (e.periodStart || e.periodEnd) dd(U.period, fmtDate(e.periodStart) + ' - ' + fmtDate(e.periodEnd));
+      dd(U.currency, e.currency);
+
+      // Strany.
+      var parties = add(paper, el('div', 'd-parties'));
+      add(parties, partyBlock(U.seller, e.seller));
+      add(parties, partyBlock(U.buyer, e.buyer));
+
+      // Odkazy.
+      var refs = [[U.buyerRef, e.buyerReference], [U.orderRef, e.orderReference],
+                  [U.preceding, e.precedingNumber ? e.precedingNumber + (e.precedingDate ? ' (' + fmtDate(e.precedingDate) + ')' : '') : '']]
+        .filter(function (r) { return r[1]; });
+      if (refs.length) {
+        var rb = add(paper, el('dl', 'd-pay ev-refs'));
+        refs.forEach(function (r) { add(rb, el('dt', null, r[0])); add(rb, el('dd', null, r[1])); });
+      }
+
+      // Řádky.
+      if (e.lines.length) {
+        add(paper, el('p', 'd-sub', U.lines));
+        add(paper, table([U.pos, U.desc, U.qty, U.price, U.vat, U.amount], e.lines.map(function (l, k) {
+          var d = el('div');
+          add(d, el('span', 'ev-name', l.name || U.missing));
+          if (l.description) add(d, el('span', 'ev-small pre', l.description));
+          if (l.note) add(d, el('span', 'ev-small pre', l.note));
+          if (l.allowance) {
+            add(d, el('span', 'ev-small', (l.allowance > 0 ? U.lineAllowance : U.lineCharge) + ': ' +
+                                           money(Math.abs(l.allowance))));
+          }
+          return [l.id || String(k + 1), d, fmtNum(l.qty, 4) + ' ' + unitText(l.unitCode, l.qty), price(l.netPrice),
+                  l.category === 'S' || l.rate ? pct(l.rate) : l.category, money(l.lineNet)];
+        }), 'ev-lines'));
+      } else {
+        add(paper, el('p', 'ev-note', U.noLines));
+      }
+
+      // Slevy a příplatky za celý doklad.
+      if (e.allowances.length) {
+        add(paper, el('p', 'd-sub', U.allowCharge));
+        add(paper, table([U.kind, U.reason, U.vat, U.amount], e.allowances.map(function (a) {
+          var reason = a.reason || a.reasonCode || '';
+          if (a.pct != null && a.base != null) reason += (reason ? ', ' : '') + pct(a.pct) + ' × ' + money(a.base);
+          return [a.charge ? U.charge : U.allowance, reason, a.category === 'S' || a.rate ? pct(a.rate) : a.category,
+                  (a.charge ? '' : '−') + money(a.amount)];
+        }), 'ev-ac'));
+      }
+
+      // Rozpis DPH.
+      if (e.vat.length) {
+        add(paper, el('p', 'd-sub', U.vatBreakdown));
+        add(paper, table([U.category, U.rate, U.basis, U.taxAmount], e.vat.map(function (v) {
+          var c = el('div');
+          add(c, el('span', null, catText(v.category)));
+          if (v.exemptionReason || v.exemptionCode) {
+            add(c, el('span', 'ev-small', [v.exemptionReason, v.exemptionCode].filter(Boolean).join(' · ')));
+          }
+          return [c, pct(v.rate), money(v.basis), money(v.tax)];
+        }), 'ev-vat'));
+      }
+
+      // Součty.
+      var tot = add(paper, el('div', 'd-tot'));
+      function row(label, v, big) {
+        var r = add(tot, el('div', big ? 'big' : null));
+        add(r, el('span', null, label));
+        add(r, el('span', null, v));
+      }
+      row(U.lineTotal, money(e.lineTotal));
+      if (e.allowanceTotal) row(U.allowanceTotal, '−' + money(e.allowanceTotal));
+      if (e.chargeTotal) row(U.chargeTotal, money(e.chargeTotal));
+      row(U.taxBasis, money(e.taxBasis));
+      row(U.taxTotal, money(e.taxTotal));
+      if (e.taxTotalTaxCurrency != null && e.taxCurrency) {
+        row(fill(U.taxInCurrency, { cur: e.taxCurrency }), fmtMoney(e.taxTotalTaxCurrency / 100, e.taxCurrency, 2, 2));
+      }
+      row(U.grandTotal, money(e.grandTotal));
+      if (e.prepaid) row(U.prepaid, '−' + money(e.prepaid));
+      if (e.rounding) row(U.rounding, money(e.rounding));
+      row(credit ? U.dueCredit : U.duePayable, money(e.duePayable), true);
+
+      // Platba.
+      var pay = [[U.means, e.paymentMeansCode ? (word(U.means_codes, e.paymentMeansCode) || U.code + ' ' + e.paymentMeansCode) : ''],
+                 [U.meansText, e.paymentMeansText], [U.iban, iban(e.iban)], [U.bic, e.bic],
+                 [U.accountName, e.accountName], [U.payRef, e.paymentReference], [U.dueDate, fmtDate(e.dueDate)],
+                 [U.terms, e.paymentTerms]].filter(function (r) { return r[1]; });
+      if (pay.length) {
+        add(paper, el('p', 'd-sub', U.payment));
+        var pd = add(paper, el('dl', 'd-pay'));
+        pay.forEach(function (r) { add(pd, el('dt', null, r[0])); add(pd, el('dd', null, r[1])); });
+      }
+
+      // Poznámky.
+      if (e.notes.length) {
+        add(paper, el('p', 'd-sub', U.notes));
+        add(paper, el('p', 'd-notes', e.notes.join('\n')));
+      }
+
+      // Nesrovnalost v součtech: jen neutrální poznámka.
+      var problems = checkArithmetic(e);
+      if (problems.length) add(paper, el('p', 'ev-note warn', U.mismatch + ' (EN 16931: ' + problems.join(', ') + ')'));
+
+      // Formát a upozornění, že jde jen o zobrazení.
+      var prof = profileName(e.guideline);
+      if (prof === 'EN 16931' && res.container === 'pdf') prof = 'Factur-X / ZUGFeRD EN 16931 (COMFORT)';
+      var syntax = e.syntax === 'cii' ? 'UN/CEFACT CII' : 'UBL 2.1 ' + e.root;
+      var fmt = add(paper, el('dl', 'd-pay ev-format'));
+      [[U.format, (prof ? prof + ', ' : '') + syntax],
+       [U.container, res.container === 'pdf' ? U.fromPdf : U.fromXml],
+       [U.spec, e.guideline || U.missing], [U.file, fileName]].forEach(function (r) {
+        if (r[1]) { add(fmt, el('dt', null, r[0])); add(fmt, el('dd', 'ev-break', r[1])); }
+      });
+      add(paper, el('p', 'd-made', U.disclaimer));
+    };
+  }
+
   var api = {
     readEInvoice: readEInvoice, parseEInvoiceXml: parseEInvoiceXml, parseXml: parseXml, innerText: innerText,
     extractInvoiceXmlFromPdf: extractInvoiceXmlFromPdf, inflateLimited: inflateLimited,
     checkArithmetic: checkArithmetic, profileName: profileName, isCreditNote: isCreditNote, ReadError: ReadError,
+    makeRenderer: makeRenderer,
     SAMPLE: SAMPLE, MAX_FILE: MAX_FILE, MAX_STREAM: MAX_STREAM,
   };
   if (typeof module === 'object' && module && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
+  window.FixbillEInvoice = api;
 
   // ------------------------------------------------------------------------------------------- stránka
 
@@ -876,224 +1099,17 @@
   var rawPre = document.getElementById('ev-raw-pre');
   var side = document.getElementById('ev-side');
 
-  function el(tag, cls, text) {
-    var x = document.createElement(tag);
-    if (cls) x.className = cls;
-    if (text != null && text !== '') x.textContent = text;  // nedůvěryhodný obsah jen jako text
-    return x;
-  }
-  function add(parent, child) { if (child) parent.appendChild(child); return child; }
-  function fill(s, map) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] != null ? map[k] : m; }); }
-
-  function fmtDate(d) {
-    if (!d) return '';
-    var p = d.split('-');
-    try {
-      if (p.length === 2) {
-        return new Intl.DateTimeFormat(C.locale, { year: 'numeric', month: 'long', timeZone: 'UTC' })
-          .format(new Date(Date.UTC(+p[0], +p[1] - 1, 1)));
-      }
-      return new Intl.DateTimeFormat(C.locale, { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' })
-        .format(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])));
-    } catch (err) { return d; }
-  }
-  function fmtNum(v, maxFrac) {
-    try { return new Intl.NumberFormat(C.locale, { maximumFractionDigits: maxFrac }).format(v); }
-    catch (err) { return String(v); }
-  }
-  function fmtMoney(units, cur, minFrac, maxFrac) {
-    try {
-      return new Intl.NumberFormat(C.locale, { style: 'currency', currency: cur || 'EUR', minimumFractionDigits: minFrac,
-                                               maximumFractionDigits: maxFrac }).format(units);
-    } catch (err) {
-      return fmtNum(units, maxFrac) + (cur ? ' ' + cur : '');
-    }
-  }
-  var CUR = 'EUR';
-  function money(cents) { return fmtMoney(cents / 100, CUR, 2, 2); }
-  function price(tenThousandths) { return fmtMoney(tenThousandths / 10000, CUR, 2, 4); }
-  function pct(r) { return fill(U.pct || '{n} %', { n: fmtNum(r, 3) }); }
-  function word(map, code) { return code && map[code] ? map[code] : ''; }
-  function unitText(code, qty) {
-    var w = U.units[code];
-    if (!w) return code || '';
-    if (Array.isArray(w)) return Math.abs(qty) === 1 ? w[0] : w[1];
-    return w;
-  }
-  function catText(code) {
-    var w = word(U.cats, code);
-    return w ? w + ' (' + code + ')' : code || '';
-  }
-  function iban(s) { return /^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(s) ? s.replace(/(.{4})/g, '$1 ').trim() : s; }
-
   function setMsg(text, isError) {
     msg.textContent = text || '';
     msg.className = 'ev-msg' + (isError ? ' err' : '');
     msg.setAttribute('role', isError ? 'alert' : 'status');
   }
 
-  // Strana faktury: jméno, adresa, identifikátory.
-  function partyBlock(title, p) {
-    var d = el('div');
-    add(d, el('h3', null, title));
-    if (!p.name && !p.line1 && !p.city) { add(d, el('p', 'ph', U.missing)); return d; }
-    add(d, el('p', 'nm', p.name));
-    var addr = [p.line1, p.line2, [p.zip, p.city].filter(Boolean).join(' '), p.country].filter(Boolean).join('\n');
-    if (addr) add(d, el('p', 'pre', addr));
-    var rows = [[U.vatId, p.vatId], [U.taxNo, p.taxNumber], [U.legalId, p.legalId], [U.partyId, p.id],
-                [U.legalInfo, p.additionalLegal], [U.contact, p.contactName], [U.phone, p.contactPhone],
-                [U.email, p.contactEmail], [U.eAddress, p.electronicAddress]];
-    rows.forEach(function (r) { if (r[1]) add(d, el('p', 'ev-kv', r[0] + (U.sep || ': ') + r[1])); });
-    return d;
-  }
-
-  function table(head, rows, cls) {
-    var tb = el('table', 'd-items' + (cls ? ' ' + cls : ''));
-    var tr = add(add(tb, el('thead')), el('tr'));
-    head.forEach(function (h) { add(tr, el('th', null, h)); });
-    var body = add(tb, el('tbody'));
-    rows.forEach(function (r) {
-      var row = add(body, el('tr'));
-      r.forEach(function (c) {
-        var td = add(row, el('td'));
-        if (c && c.nodeType) td.appendChild(c);
-        else td.textContent = c == null ? '' : String(c);
-      });
-    });
-    return tb;
-  }
+  function fill(s, map) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] != null ? map[k] : m; }); }
+  var draw = makeRenderer(U, C.locale);
 
   function render(res, fileName) {
-    var e = res.invoice;
-    CUR = e.currency || 'EUR';
-    out.textContent = '';
-    var paper = add(out, el('div', 'paper ev-paper'));
-    var credit = isCreditNote(e);
-    var title = word(U.types, e.typeCode) || (credit ? U.types['381'] : U.types['380']);
-
-    // Hlava: druh dokladu, číslo, data.
-    var head = add(paper, el('div', 'd-head'));
-    var left = add(head, el('div'));
-    add(left, el('h2', 'd-title', title));
-    add(left, el('p', 'd-no', U.number + ' ' + (e.number || U.missing)));
-    var dl = add(head, el('dl', 'd-dates'));
-    function dd(label, v) { if (v) { add(dl, el('dt', null, label)); add(dl, el('dd', null, v)); } }
-    dd(U.issueDate, fmtDate(e.issueDate));
-    dd(U.dueDate, fmtDate(e.dueDate));
-    dd(U.deliveryDate, fmtDate(e.deliveryDate));
-    if (e.periodStart || e.periodEnd) dd(U.period, fmtDate(e.periodStart) + ' - ' + fmtDate(e.periodEnd));
-    dd(U.currency, e.currency);
-
-    // Strany.
-    var parties = add(paper, el('div', 'd-parties'));
-    add(parties, partyBlock(U.seller, e.seller));
-    add(parties, partyBlock(U.buyer, e.buyer));
-
-    // Odkazy.
-    var refs = [[U.buyerRef, e.buyerReference], [U.orderRef, e.orderReference],
-                [U.preceding, e.precedingNumber ? e.precedingNumber + (e.precedingDate ? ' (' + fmtDate(e.precedingDate) + ')' : '') : '']]
-      .filter(function (r) { return r[1]; });
-    if (refs.length) {
-      var rb = add(paper, el('dl', 'd-pay ev-refs'));
-      refs.forEach(function (r) { add(rb, el('dt', null, r[0])); add(rb, el('dd', null, r[1])); });
-    }
-
-    // Řádky.
-    if (e.lines.length) {
-      add(paper, el('p', 'd-sub', U.lines));
-      add(paper, table([U.pos, U.desc, U.qty, U.price, U.vat, U.amount], e.lines.map(function (l, k) {
-        var d = el('div');
-        add(d, el('span', 'ev-name', l.name || U.missing));
-        if (l.description) add(d, el('span', 'ev-small pre', l.description));
-        if (l.note) add(d, el('span', 'ev-small pre', l.note));
-        if (l.allowance) {
-          add(d, el('span', 'ev-small', (l.allowance > 0 ? U.lineAllowance : U.lineCharge) + ': ' +
-                                         money(Math.abs(l.allowance))));
-        }
-        return [l.id || String(k + 1), d, fmtNum(l.qty, 4) + ' ' + unitText(l.unitCode, l.qty), price(l.netPrice),
-                l.category === 'S' || l.rate ? pct(l.rate) : l.category, money(l.lineNet)];
-      }), 'ev-lines'));
-    } else {
-      add(paper, el('p', 'ev-note', U.noLines));
-    }
-
-    // Slevy a příplatky za celý doklad.
-    if (e.allowances.length) {
-      add(paper, el('p', 'd-sub', U.allowCharge));
-      add(paper, table([U.kind, U.reason, U.vat, U.amount], e.allowances.map(function (a) {
-        var reason = a.reason || a.reasonCode || '';
-        if (a.pct != null && a.base != null) reason += (reason ? ', ' : '') + pct(a.pct) + ' × ' + money(a.base);
-        return [a.charge ? U.charge : U.allowance, reason, a.category === 'S' || a.rate ? pct(a.rate) : a.category,
-                (a.charge ? '' : '−') + money(a.amount)];
-      }), 'ev-ac'));
-    }
-
-    // Rozpis DPH.
-    if (e.vat.length) {
-      add(paper, el('p', 'd-sub', U.vatBreakdown));
-      add(paper, table([U.category, U.rate, U.basis, U.taxAmount], e.vat.map(function (v) {
-        var c = el('div');
-        add(c, el('span', null, catText(v.category)));
-        if (v.exemptionReason || v.exemptionCode) {
-          add(c, el('span', 'ev-small', [v.exemptionReason, v.exemptionCode].filter(Boolean).join(' · ')));
-        }
-        return [c, pct(v.rate), money(v.basis), money(v.tax)];
-      }), 'ev-vat'));
-    }
-
-    // Součty.
-    var tot = add(paper, el('div', 'd-tot'));
-    function row(label, v, big) {
-      var r = add(tot, el('div', big ? 'big' : null));
-      add(r, el('span', null, label));
-      add(r, el('span', null, v));
-    }
-    row(U.lineTotal, money(e.lineTotal));
-    if (e.allowanceTotal) row(U.allowanceTotal, '−' + money(e.allowanceTotal));
-    if (e.chargeTotal) row(U.chargeTotal, money(e.chargeTotal));
-    row(U.taxBasis, money(e.taxBasis));
-    row(U.taxTotal, money(e.taxTotal));
-    if (e.taxTotalTaxCurrency != null && e.taxCurrency) {
-      row(fill(U.taxInCurrency, { cur: e.taxCurrency }), fmtMoney(e.taxTotalTaxCurrency / 100, e.taxCurrency, 2, 2));
-    }
-    row(U.grandTotal, money(e.grandTotal));
-    if (e.prepaid) row(U.prepaid, '−' + money(e.prepaid));
-    if (e.rounding) row(U.rounding, money(e.rounding));
-    row(credit ? U.dueCredit : U.duePayable, money(e.duePayable), true);
-
-    // Platba.
-    var pay = [[U.means, e.paymentMeansCode ? (word(U.means_codes, e.paymentMeansCode) || U.code + ' ' + e.paymentMeansCode) : ''],
-               [U.meansText, e.paymentMeansText], [U.iban, iban(e.iban)], [U.bic, e.bic],
-               [U.accountName, e.accountName], [U.payRef, e.paymentReference], [U.dueDate, fmtDate(e.dueDate)],
-               [U.terms, e.paymentTerms]].filter(function (r) { return r[1]; });
-    if (pay.length) {
-      add(paper, el('p', 'd-sub', U.payment));
-      var pd = add(paper, el('dl', 'd-pay'));
-      pay.forEach(function (r) { add(pd, el('dt', null, r[0])); add(pd, el('dd', null, r[1])); });
-    }
-
-    // Poznámky.
-    if (e.notes.length) {
-      add(paper, el('p', 'd-sub', U.notes));
-      add(paper, el('p', 'd-notes', e.notes.join('\n')));
-    }
-
-    // Nesrovnalost v součtech: jen neutrální poznámka.
-    var problems = checkArithmetic(e);
-    if (problems.length) add(paper, el('p', 'ev-note warn', U.mismatch + ' (EN 16931: ' + problems.join(', ') + ')'));
-
-    // Formát a upozornění, že jde jen o zobrazení.
-    var prof = profileName(e.guideline);
-    if (prof === 'EN 16931' && res.container === 'pdf') prof = 'Factur-X / ZUGFeRD EN 16931 (COMFORT)';
-    var syntax = e.syntax === 'cii' ? 'UN/CEFACT CII' : 'UBL 2.1 ' + e.root;
-    var fmt = add(paper, el('dl', 'd-pay ev-format'));
-    [[U.format, (prof ? prof + ', ' : '') + syntax],
-     [U.container, res.container === 'pdf' ? U.fromPdf : U.fromXml],
-     [U.spec, e.guideline || U.missing], [U.file, fileName]].forEach(function (r) {
-      if (r[1]) { add(fmt, el('dt', null, r[0])); add(fmt, el('dd', 'ev-break', r[1])); }
-    });
-    add(paper, el('p', 'd-made', U.disclaimer));
-
+    draw(out, res, fileName);
     rawPre.textContent = res.xml.length > 2000000 ? res.xml.slice(0, 2000000) + '\n…' : res.xml;
     rawBox.hidden = false;
     side.hidden = false;

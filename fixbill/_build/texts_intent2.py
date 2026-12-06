@@ -445,7 +445,7 @@ DE_RECHNUNG = dict(
 <p>Seit 2025 gilt: Ihr Gesamtumsatz lag im vorangegangenen Kalenderjahr nicht über 25.000 Euro und überschreitet im laufenden Jahr 100.000 Euro nicht (§ 19 UStG). Wird die Grenze von 100.000 Euro im laufenden Jahr überschritten, endet die Befreiung sofort, schon für den Umsatz, mit dem Sie die Grenze überschreiten. Ab dann stellen Sie Rechnungen mit Umsatzsteuer aus; in der Vorlage wählen Sie dafür 19 % oder 7 %.</p>
 
 <h2>E-Rechnung, PDF oder Papier?</h2>
-<p>Kleinunternehmer müssen auch gegenüber Geschäftskunden keine E-Rechnung im strukturierten Format ausstellen. Empfangen können müssen sie E-Rechnungen aber seit dem 1. Januar 2025. Eine Rechnung auf Papier ist immer möglich. Eine PDF-Rechnung per E-Mail setzt voraus, dass der Empfänger damit einverstanden ist; eine besondere Form ist dafür nicht vorgeschrieben. Diese Vorlage erzeugt ein PDF oder einen Ausdruck, keine E-Rechnung.</p>
+<p>Kleinunternehmer müssen auch gegenüber Geschäftskunden keine E-Rechnung im strukturierten Format ausstellen. Empfangen können müssen sie E-Rechnungen aber seit dem 1. Januar 2025. Eine Rechnung auf Papier ist immer möglich. Eine PDF-Rechnung per E-Mail setzt voraus, dass der Empfänger damit einverstanden ist; eine besondere Form ist dafür nicht vorgeschrieben. Diese Vorlage erzeugt ein PDF oder einen Ausdruck, keine E-Rechnung. Eine E-Rechnung im Format XRechnung erstellen Sie mit <a href="/fixbill/de/xrechnung-erstellen/">XRechnung erstellen</a>.</p>
 <p>Eine E-Rechnung bekommen und sie lässt sich nicht öffnen? Der <a href="/fixbill/de/e-rechnung-viewer/">E-Rechnung Viewer</a> zeigt XRechnung und ZUGFeRD lesbar im Browser an.</p>
 
 <h2>Kleinbetragsrechnung bis 250 Euro</h2>

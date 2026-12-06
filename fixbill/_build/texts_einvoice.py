@@ -187,7 +187,7 @@ DE_VIEWER = viewer(
 <li>Für Umsätze im Jahr 2027 gilt das bis Ende 2027 nur noch, wenn der Gesamtumsatz des Rechnungsstellers im Vorjahr höchstens 800 000 Euro betragen hat (§ 27 Abs. 38 Nr. 2 UStG). Wer mehr Umsatz hatte, stellt also ab dem 1. Januar 2027 E-Rechnungen aus, alle anderen spätestens ab dem 1. Januar 2028.</li>
 <li>Kleinbetragsrechnungen bis 250 Euro (§ 33 UStDV) und Rechnungen von Kleinunternehmern (§ 34a UStDV) dürfen immer als sonstige Rechnung übermittelt werden, also auch auf Papier oder als PDF.</li>
 </ul>
-<p>Eigene Rechnungen als PDF erstellen Sie mit der <a href="/fixbill/de/rechnung-kleinunternehmer/">Rechnungsvorlage für Kleinunternehmer</a>.</p>
+<p>Eine eigene XRechnung erstellen Sie kostenlos mit <a href="/fixbill/de/xrechnung-erstellen/">XRechnung erstellen</a>. Eigene Rechnungen als PDF erstellen Sie mit der <a href="/fixbill/de/rechnung-kleinunternehmer/">Rechnungsvorlage für Kleinunternehmer</a>.</p>
 ''',
     fine='Der Viewer gibt den Inhalt einer E-Rechnung lesbar wieder. Er untersucht die Rechnung nicht auf Richtigkeit '
          'oder Normkonformität und ist keine Steuerberatung. Rechtsstand: Dezember 2026. Im Zweifel fragen Sie Ihren '
