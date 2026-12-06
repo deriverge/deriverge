@@ -446,6 +446,7 @@ DE_RECHNUNG = dict(
 
 <h2>E-Rechnung, PDF oder Papier?</h2>
 <p>Kleinunternehmer müssen auch gegenüber Geschäftskunden keine E-Rechnung im strukturierten Format ausstellen. Empfangen können müssen sie E-Rechnungen aber seit dem 1. Januar 2025. Eine Rechnung auf Papier ist immer möglich. Eine PDF-Rechnung per E-Mail setzt voraus, dass der Empfänger damit einverstanden ist; eine besondere Form ist dafür nicht vorgeschrieben. Diese Vorlage erzeugt ein PDF oder einen Ausdruck, keine E-Rechnung.</p>
+<p>Eine E-Rechnung bekommen und sie lässt sich nicht öffnen? Der <a href="/fixbill/de/e-rechnung-viewer/">E-Rechnung Viewer</a> zeigt XRechnung und ZUGFeRD lesbar im Browser an.</p>
 
 <h2>Kleinbetragsrechnung bis 250 Euro</h2>
 <p>Bei Rechnungen bis 250 Euro Gesamtbetrag genügen nach § 33 UStDV Ihr Name und Ihre Anschrift, das Datum, Menge und Art der Leistung und der Betrag mit dem Hinweis auf die Steuerbefreiung.</p>
@@ -790,6 +791,7 @@ FR_FACTURE = dict(
 <h2>Facture électronique : ce qui change</h2>
 <p>Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. Les micro-entreprises, y compris en franchise en base de TVA, devront en émettre pour leurs clients professionnels établis en France à partir du 1er septembre 2027, en passant par une plateforme agréée. À cette date s'ajoutent aussi de nouvelles mentions, dont le SIREN du client et la nature de l'opération (livraison de biens, prestation de services ou les deux).</p>
 <p>Ce modèle produit un PDF ou une impression, pas une facture électronique au sens de cette réforme, et l'application Fixbill non plus. Il reste adapté aux factures adressées aux particuliers, qui ne sont pas concernées par l'obligation.</p>
+<p>Vous avez reçu une facture électronique et vous ne parvenez pas à la lire ? Le <a href="/fixbill/fr/lecteur-factur-x/">lecteur Factur-X</a> l'affiche dans votre navigateur.</p>
 
 <h2>Être payé à temps</h2>
 <ul>

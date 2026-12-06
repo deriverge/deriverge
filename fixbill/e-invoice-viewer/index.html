@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Invoice Viewer: Open XRechnung, ZUGFeRD, Factur-X and UBL Files Free</title>
+<meta name="description" content="Open an e-invoice in your browser: drop an XRechnung, ZUGFeRD, Factur-X or UBL file (XML or PDF), read it as a normal invoice and save it as a PDF. Nothing is uploaded.">
+<link rel="canonical" href="https://deriverge.com/fixbill/e-invoice-viewer/">
+<link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/e-invoice-viewer/">
+<link rel="alternate" hreflang="de" href="https://deriverge.com/fixbill/de/e-rechnung-viewer/">
+<link rel="alternate" hreflang="fr" href="https://deriverge.com/fixbill/fr/lecteur-factur-x/">
+<link rel="alternate" hreflang="x-default" href="https://deriverge.com/fixbill/e-invoice-viewer/">
+<link rel="icon" type="image/png" sizes="192x192" href="/fixbill/icon-192.png">
+<link rel="apple-touch-icon" href="/fixbill/icon-192.png">
+<meta name="apple-itunes-app" content="app-id=6819481858, affiliate-data=pt=129332661&amp;ct=tpl-en-e-invoice-viewer-banner">
+<meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F18" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fixbill">
+<meta property="og:title" content="E-invoice viewer for XRechnung, ZUGFeRD, Factur-X and UBL">
+<meta property="og:description" content="Open an e-invoice in your browser: drop an XRechnung, ZUGFeRD, Factur-X or UBL file (XML or PDF), read it as a normal invoice and save it as a PDF. Nothing is uploaded.">
+<meta property="og:url" content="https://deriverge.com/fixbill/e-invoice-viewer/">
+<meta property="og:image" content="https://deriverge.com/fixbill/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fixbill">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fixbill/fixbill.css?v=4">
+<link rel="stylesheet" href="/fixbill/einvoice-viewer.css?v=1">
+<script>(function(d,u){d.classList.add(/android/i.test(u)?'os-android':(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))?'os-ios':'os-desktop')})(document.documentElement,navigator.userAgent)</script>
+<script src="/fixbill/einvoice-viewer.js?v=1" defer></script>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "E-invoice viewer for XRechnung, ZUGFeRD, Factur-X and UBL",
+  "url": "https://deriverge.com/fixbill/e-invoice-viewer/",
+  "description": "Open an e-invoice in your browser: drop an XRechnung, ZUGFeRD, Factur-X or UBL file (XML or PDF), read it as a normal invoice and save it as a PDF. Nothing is uploaded.",
+  "inLanguage": "en",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "EUR"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "deriverge s.r.o.",
+   "url": "https://deriverge.com/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Fixbill",
+    "item": "https://deriverge.com/fixbill/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "E-invoice viewer",
+    "item": "https://deriverge.com/fixbill/e-invoice-viewer/"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Is my invoice uploaded?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. The file is read and displayed in your browser. It is not sent to deriverge or anyone else and is not stored anywhere. Once the page has loaded, the viewer works offline too."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How do I turn an XML invoice into a PDF?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Open the XML file here, tap “Print or save as PDF” and choose “Save as PDF” in the print dialog. Only the invoice is printed. The PDF is a readable copy, not an e-invoice, so keep the XML file as well."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does the viewer check whether the e-invoice is valid?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. It shows the content and does not check whether the file meets EN 16931, XRechnung or Peppol rules. It only tells you when the amounts do not add up to the totals stated in the file."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Which formats can I open?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "XRechnung in both syntaxes (CII and UBL), ZUGFeRD 2 and later, and Factur-X, as an XML file or as a PDF with the XML embedded, plus UBL 2.1 invoices and credit notes such as those sent over Peppol. The old ZUGFeRD 1.0 format is not supported."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does it work on a Mac and on my phone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes, in current versions of Safari, Chrome, Firefox and Edge on Windows, Mac, iPhone, iPad and Android. There is nothing to install."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body class="tpl">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 19.5v.5M19.5 14h.5"/></g></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l4.5 4.5L9 19H4.5v-4.5z"/><path d="M12.5 6.5L17 11M13 21h7"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a5.5 5.5 0 0 1 3 4.9v.9"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></g></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5zM5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/></g></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9M10 8h6M10 12h6"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></symbol>
+  <symbol id="qr" viewBox="0 0 25 25"><path fill="currentColor" shape-rendering="crispEdges" d="M0 0h7v1H0zM8 0h1v1H8zM13 0h1v1H13zM18 0h7v1H18zM0 1h1v1H0zM6 1h1v1H6zM9 1h4v1H9zM14 1h3v1H14zM18 1h1v1H18zM24 1h1v1H24zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h3v1H8zM12 2h5v1H12zM18 2h1v1H18zM20 2h3v1H20zM24 2h1v1H24zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h3v1H8zM12 3h1v1H12zM14 3h1v1H14zM16 3h1v1H16zM18 3h1v1H18zM20 3h3v1H20zM24 3h1v1H24zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h2v1H8zM12 4h1v1H12zM15 4h1v1H15zM18 4h1v1H18zM20 4h3v1H20zM24 4h1v1H24zM0 5h1v1H0zM6 5h1v1H6zM9 5h2v1H9zM12 5h5v1H12zM18 5h1v1H18zM24 5h1v1H24zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h7v1H18zM8 7h1v1H8zM10 7h4v1H10zM15 7h2v1H15zM1 8h1v1H1zM6 8h1v1H6zM8 8h1v1H8zM12 8h1v1H12zM15 8h1v1H15zM17 8h6v1H17zM24 8h1v1H24zM1 9h1v1H1zM3 9h1v1H3zM8 9h1v1H8zM10 9h4v1H10zM16 9h1v1H16zM19 9h1v1H19zM21 9h4v1H21zM0 10h2v1H0zM3 10h1v1H3zM5 10h2v1H5zM8 10h5v1H8zM16 10h1v1H16zM20 10h1v1H20zM24 10h1v1H24zM1 11h4v1H1zM13 11h1v1H13zM16 11h1v1H16zM19 11h3v1H19zM24 11h1v1H24zM0 12h3v1H0zM4 12h1v1H4zM6 12h2v1H6zM13 12h2v1H13zM16 12h7v1H16zM24 12h1v1H24zM1 13h5v1H1zM9 13h1v1H9zM11 13h2v1H11zM14 13h3v1H14zM18 13h1v1H18zM21 13h1v1H21zM24 13h1v1H24zM1 14h1v1H1zM6 14h1v1H6zM10 14h1v1H10zM12 14h3v1H12zM18 14h1v1H18zM21 14h1v1H21zM23 14h1v1H23zM1 15h5v1H1zM8 15h1v1H8zM11 15h5v1H11zM18 15h5v1H18zM24 15h1v1H24zM2 16h1v1H2zM6 16h2v1H6zM9 16h1v1H9zM11 16h1v1H11zM13 16h1v1H13zM15 16h6v1H15zM22 16h3v1H22zM10 17h1v1H10zM13 17h4v1H13zM20 17h2v1H20zM23 17h1v1H23zM0 18h7v1H0zM8 18h1v1H8zM10 18h2v1H10zM14 18h3v1H14zM18 18h1v1H18zM20 18h1v1H20zM23 18h1v1H23zM0 19h1v1H0zM6 19h1v1H6zM14 19h1v1H14zM16 19h1v1H16zM20 19h2v1H20zM23 19h2v1H23zM0 20h1v1H0zM2 20h3v1H2zM6 20h1v1H6zM10 20h5v1H10zM16 20h6v1H16zM24 20h1v1H24zM0 21h1v1H0zM2 21h3v1H2zM6 21h1v1H6zM9 21h1v1H9zM11 21h5v1H11zM20 21h2v1H20zM23 21h2v1H23zM0 22h1v1H0zM2 22h3v1H2zM6 22h1v1H6zM10 22h2v1H10zM13 22h2v1H13zM16 22h2v1H16zM21 22h1v1H21zM23 22h2v1H23zM0 23h1v1H0zM6 23h1v1H6zM11 23h4v1H11zM19 23h6v1H19zM0 24h7v1H0zM8 24h3v1H8zM14 24h1v1H14zM17 24h1v1H17zM19 24h6v1H19z"/></symbol>
+  <symbol id="sig" viewBox="0 0 120 40"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M4 30c8-10 14-20 19-19 6 1-6 21 0 21s12-22 19-21c6 1-5 17 1 17 5 0 8-9 13-9 4 0 2 7 7 7 6 0 10-6 17-7 8-1 14 1 36-3"/></symbol>
+</svg>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/fixbill/"><img class="logo" src="/fixbill/icon-192.png" alt="" width="46" height="46"><span><b>Fixbill</b><small>Estimates and invoices</small></span></a>
+    <span class="top-apps"><a class="top-app d" href="#app">Fixbill App</a><a class="top-app i" href="https://apps.apple.com/app/id6819481858?pt=129332661&amp;ct=tpl-en-e-invoice-viewer-top&amp;mt=8">App Store</a><a class="top-app a" href="https://play.google.com/store/apps/details?id=com.deriverge.fixbill&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtpl-en-e-invoice-viewer-top">Google Play</a></span>
+  </header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/fixbill/">Fixbill</a> &rsaquo; <span>E-invoice viewer</span></nav>
+  <section class="intro">
+    <h1>E-invoice viewer for XRechnung, ZUGFeRD, Factur-X and UBL</h1>
+    <p class="lede">Got an invoice as an XML file and all you see is code? Drop the file here. The viewer turns XRechnung, ZUGFeRD, Factur-X and UBL invoices into a readable invoice you can print or save as a PDF. The file is not uploaded: everything happens in your browser.</p>
+    <a class="jump" href="#gen">Open an e-invoice</a>
+  </section>
+
+  <section class="gen viewer" id="gen" aria-label="Open an e-invoice">
+    <div class="ev-drop" id="ev-drop">
+      <span class="ev-ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+      <h2>Drop your e-invoice here</h2>
+      <p>An XML file (XRechnung, UBL, Peppol) or a PDF with the invoice embedded (ZUGFeRD, Factur-X), up to 50 MB.</p>
+      <div class="gen-actions">
+        <button type="button" class="btn primary" id="ev-pick">Choose a file</button>
+        <button type="button" class="btn" id="ev-example">See an example</button>
+      </div>
+      <input type="file" id="ev-file" class="ev-hide" accept=".xml,.pdf,application/xml,text/xml,application/pdf" tabindex="-1" aria-hidden="true">
+      <p class="gen-note">The file is read in your browser only. It is not uploaded or stored anywhere. The viewer shows the content; it does not check whether the invoice meets any standard.</p>
+    </div>
+    <noscript><p class="ev-msg err">The viewer needs JavaScript. Without it you can only open the XML file as text in an editor.</p></noscript>
+    <p class="ev-msg" id="ev-msg" role="status" aria-live="polite"></p>
+    <div class="gen-side" id="ev-side" hidden>
+      <div class="gen-actions"><button type="button" class="btn primary ev-print">Print or save as PDF</button></div>
+      <div id="gen-doc" role="region" aria-label="Readable view of the e-invoice"></div>
+    </div>
+    <details class="ev-raw" id="ev-raw" hidden><summary>Show the XML source</summary><pre id="ev-raw-pre"></pre></details>
+    <script type="application/json" id="ev-cfg">{"id": "en-e-invoice-viewer", "locale": "en-GB", "ui": {"number": "No.", "missing": "not given", "pct": "{n}%", "issueDate": "Invoice date", "dueDate": "Due date", "deliveryDate": "Delivery date", "period": "Billing period", "currency": "Currency", "seller": "Seller", "buyer": "Buyer", "vatId": "VAT ID", "taxNo": "Tax number", "legalId": "Company registration", "partyId": "Identifier", "legalInfo": "Additional legal information", "contact": "Contact", "phone": "Phone", "email": "E-mail", "eAddress": "Electronic address", "buyerRef": "Buyer reference", "orderRef": "Purchase order", "preceding": "Refers to invoice", "lines": "Invoice lines", "pos": "#", "desc": "Description", "qty": "Quantity", "price": "Unit price (net)", "vat": "VAT", "amount": "Net amount", "lineAllowance": "Line discount", "lineCharge": "Line charge", "noLines": "The file contains no invoice lines.", "allowCharge": "Discounts and charges", "kind": "Type", "reason": "Reason", "charge": "Charge", "allowance": "Discount", "vatBreakdown": "VAT breakdown", "category": "Category", "rate": "Rate", "basis": "Taxable amount", "taxAmount": "VAT amount", "lineTotal": "Sum of lines", "allowanceTotal": "Discounts", "chargeTotal": "Charges", "taxBasis": "Total net", "taxTotal": "VAT", "taxInCurrency": "VAT in {cur}", "grandTotal": "Total incl. VAT", "prepaid": "Already paid", "rounding": "Rounding", "duePayable": "Amount due", "dueCredit": "Credit amount", "payment": "Payment", "means": "Payment method", "meansText": "Payment note", "code": "Code", "iban": "IBAN", "bic": "BIC", "accountName": "Account holder", "payRef": "Payment reference", "terms": "Payment terms", "notes": "Notes", "mismatch": "Note: the amounts in this file do not add up exactly to the totals it states. What you see is what the file contains. If in doubt, ask the sender.", "format": "Format", "container": "File", "fromPdf": "PDF with embedded XML (ZUGFeRD / Factur-X)", "fromXml": "XML file", "spec": "Specification identifier (BT-24)", "file": "File name", "disclaimer": "Shown with the e-invoice viewer at deriverge.com/fixbill. This view reproduces the content of the file. The invoice has not been checked for compliance with any standard.", "shown": "Showing {name}", "reading": "Reading the file …", "exampleName": "example-xrechnung.xml", "errors": {"too_large": "The file is larger than 50 MB. An e-invoice is usually much smaller.", "not_invoice": "This is not an e-invoice the viewer can read. It reads XRechnung, ZUGFeRD and Factur-X (CII) and UBL 2.1, as an XML file or as a PDF with the XML embedded.", "no_xml_in_pdf": "There is no e-invoice inside this PDF. It is probably an ordinary PDF invoice that any PDF reader can open.", "encrypted": "This PDF is encrypted, so the viewer cannot read the invoice embedded in it.", "bad_xml": "The XML file is damaged or incomplete and cannot be read.", "dtd": "The XML file contains a DTD or entity declarations. For safety the viewer does not open such files; e-invoices never contain them.", "zugferd1": "This invoice uses the old ZUGFeRD 1.0 format. The viewer reads ZUGFeRD 2 and later.", "read_error": "The file could not be read."}, "types": {"380": "Invoice", "381": "Credit note", "384": "Corrected invoice", "389": "Self-billed invoice", "326": "Partial invoice", "386": "Prepayment invoice", "875": "Partial construction invoice", "876": "Partial final construction invoice", "877": "Final construction invoice", "261": "Self-billed credit note", "751": "Invoice information for accounting purposes"}, "units": {"C62": ["piece", "pieces"], "H87": ["piece", "pieces"], "EA": ["each", "each"], "HUR": ["hour", "hours"], "MIN": ["minute", "minutes"], "DAY": ["day", "days"], "WEE": ["week", "weeks"], "MON": ["month", "months"], "ANN": ["year", "years"], "MTK": "m²", "MTQ": "m³", "MTR": "m", "KMT": "km", "CMT": "cm", "MMT": "mm", "KGM": "kg", "GRM": "g", "TNE": "t", "LTR": "l", "MLT": "ml", "KWH": "kWh", "LS": "lump sum", "SET": ["set", "sets"], "PR": ["pair", "pairs"], "XPK": ["pack", "packs"], "P1": "%"}, "cats": {"S": "taxable", "Z": "zero rated", "E": "exempt", "AE": "reverse charge", "K": "intra-community supply", "G": "export outside the EU", "O": "outside the scope of VAT", "L": "IGIC (Canary Islands)", "M": "IPSI (Ceuta and Melilla)"}, "means_codes": {"1": "not specified", "10": "cash", "20": "cheque", "30": "credit transfer", "42": "payment to bank account", "48": "bank card", "49": "direct debit", "57": "standing order", "58": "SEPA credit transfer", "59": "SEPA direct debit", "97": "clearing between partners"}}}</script>
+  </section>
+
+  <article class="prose">
+<h2>How to open an e-invoice</h2>
+<ol>
+<li>Save the attachment from the e-mail: a file ending in .xml, or a PDF.</li>
+<li>Drop the file on the box above or tap “Choose a file”. This works on Windows, Mac, iPhone and Android.</li>
+<li>Read the invoice: seller, buyer, lines, VAT, totals and bank details appear where you would expect them on a paper invoice.</li>
+<li>To keep a readable copy, tap “Print or save as PDF” and pick “Save as PDF” in the print dialog.</li>
+</ol>
+<p>Once the page has loaded, the viewer also works offline. Your file never leaves your device.</p>
+
+<h2>What the viewer shows</h2>
+<ul>
+<li>document type and number: invoice, credit note, partial or final invoice,</li>
+<li>invoice date, due date, delivery date or billing period,</li>
+<li>seller and buyer with address, VAT ID, tax number and contact details,</li>
+<li>the buyer reference (the Leitweg-ID on invoices to German public bodies) and the purchase order number,</li>
+<li>every line with quantity, unit, unit price and VAT rate, plus discounts and charges,</li>
+<li>the VAT breakdown by rate, net and gross totals, prepayments and the amount due,</li>
+<li>payment terms, IBAN and BIC, and for credit notes the number of the original invoice,</li>
+<li>the format (for example XRechnung 3.0, Factur-X EN 16931 or Peppol BIS Billing 3.0) and, if you want, the raw XML.</li>
+</ul>
+<p>Unit codes such as C62, HUR or MTK and VAT categories such as AE are shown as words: pieces, hours, m², reverse charge.</p>
+
+<h2>What the viewer does not do</h2>
+<p>The viewer shows what is in the file. It does not check whether the invoice meets EN 16931, XRechnung or Peppol rules, and it cannot tell you whether the invoice is correct. If the amounts do not add up to the totals stated in the file, you see a neutral note. Whether to pay and how to book the invoice is up to you or your accountant.</p>
+
+<h2>XRechnung, ZUGFeRD, Factur-X and UBL</h2>
+<p><strong>XRechnung</strong> is the German e-invoice: a pure XML file with no picture, written in one of two syntaxes, CII or UBL. <strong>ZUGFeRD</strong> (Germany) and <strong>Factur-X</strong> (France) are PDF files with the invoice data embedded as XML: any PDF reader shows the picture, this viewer shows the data. <strong>UBL</strong> invoices are common in the Netherlands, Belgium and the Nordic countries and on the Peppol network. A plain PDF invoice with no XML inside is not an e-invoice.</p>
+
+<h2>Where e-invoices are already required</h2>
+<ul>
+<li>Germany: since 1 January 2025 every business must be able to receive e-invoices from other domestic businesses. Issuing them becomes mandatory step by step, from 1 January 2027 for businesses with more than 800,000 euros of turnover in the previous year, and from 1 January 2028 for the rest. Small-amount invoices up to 250 euros and invoices from businesses under the small business scheme (Kleinunternehmer) are exempt from issuing.</li>
+<li>France: since 1 September 2026 every business must be able to receive e-invoices, and large and mid-sized companies must issue them. Small businesses and micro-enterprises follow on 1 September 2027.</li>
+</ul>
+<p>To write your own invoice as a PDF, use the <a href="/fixbill/invoice-template/">free invoice template</a>.</p>
+    <p class="fine">The viewer displays the content of an e-invoice. It does not check the invoice for accuracy or compliance and is not tax advice. Last checked December 2026. When in doubt, ask your accountant.</p>
+  </article>
+
+  <section class="faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Is my invoice uploaded?</summary><p>No. The file is read and displayed in your browser. It is not sent to deriverge or anyone else and is not stored anywhere. Once the page has loaded, the viewer works offline too.</p></details>
+    <details><summary>How do I turn an XML invoice into a PDF?</summary><p>Open the XML file here, tap “Print or save as PDF” and choose “Save as PDF” in the print dialog. Only the invoice is printed. The PDF is a readable copy, not an e-invoice, so keep the XML file as well.</p></details>
+    <details><summary>Does the viewer check whether the e-invoice is valid?</summary><p>No. It shows the content and does not check whether the file meets EN 16931, XRechnung or Peppol rules. It only tells you when the amounts do not add up to the totals stated in the file.</p></details>
+    <details><summary>Which formats can I open?</summary><p>XRechnung in both syntaxes (CII and UBL), ZUGFeRD 2 and later, and Factur-X, as an XML file or as a PDF with the XML embedded, plus UBL 2.1 invoices and credit notes such as those sent over Peppol. The old ZUGFeRD 1.0 format is not supported.</p></details>
+    <details><summary>Does it work on a Mac and on my phone?</summary><p>Yes, in current versions of Safari, Chrome, Firefox and Edge on Windows, Mac, iPhone, iPad and Android. There is nothing to install.</p></details>
+  </section>
+
+  <section class="app-box" id="app">
+    <div>
+      <h2>Estimates and invoices from your phone</h2>
+      <p>Fixbill is an app for writing your own estimates and invoices on your phone:</p>
+      <ul>
+        <li>turn a signed estimate into an invoice with one tap (Pro)</li>
+        <li>a scan-to-pay QR code for your own PayPal or Stripe payment link</li>
+        <li>bank payments matched from your statement (CAMT.053, MT940, CSV) (Pro)</li>
+        <li>an alert when an invoice is overdue and a polite reminder with one tap</li>
+      </ul>
+      <div class="badges">
+        <a class="s-as" href="https://apps.apple.com/app/id6819481858?pt=129332661&amp;ct=tpl-en-e-invoice-viewer&amp;mt=8"><img class="as" src="/fixbill/badge-appstore.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <a class="s-gp" href="https://play.google.com/store/apps/details?id=com.deriverge.fixbill&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtpl-en-e-invoice-viewer"><img class="gp" src="/fixbill/badge-googleplay-en.png" alt="Get it on Google Play" width="184" height="71"></a>
+      </div>
+      <p class="dl-qr"><img src="/fixbill/qr-get.svg" alt="QR code to download Fixbill" width="88" height="88" loading="lazy"><span>Scan with your phone camera to get Fixbill.</span></p>
+      <p class="note">Free for 5 documents a month. Your data stays on your phone.</p>
+    </div>
+    <img class="appicon" src="/fixbill/icon-512.png" alt="" width="96" height="96">
+  </section>
+
+  <nav class="related" aria-label="More free templates">
+    <h2>More free templates</h2>
+    <ul>
+    <li><a href="/fixbill/estimate-template/">Estimate template for contractors</a></li>
+    <li><a href="/fixbill/invoice-template/">Invoice template</a></li>
+    <li><a href="/fixbill/en-gb/tradesman-invoice-template/" lang="en-GB">Tradesman invoice template (UK)</a></li>
+    <li><a href="/fixbill/en-gb/builders-quote-template/" lang="en-GB">Builders quote template (UK)</a></li>
+    <li><a href="/fixbill/work-order-template/">Work order template</a></li>
+    <li><a href="/fixbill/en-gb/job-sheet-template/" lang="en-GB">Job sheet template (UK)</a></li>
+    <li><a href="/fixbill/job-completion-form/">Job completion form</a></li>
+    <li><a href="/fixbill/en-gb/snag-list-template/" lang="en-GB">Snag list and sign-off sheet (UK)</a></li>
+    </ul>
+  </nav>
+</main>
+  <footer>
+    <p><a href="/fixbill/support.html#en">Support</a> &middot; <a href="/fixbill/privacy.html#en">Privacy</a> &middot; <a href="/fixbill/terms.html#en">Terms of use</a></p>
+    <p>Free templates: <a href="/fixbill/estimate-template/" lang="en">Estimate template for contractors</a> &middot; <a href="/fixbill/invoice-template/" lang="en">Invoice template</a> &middot; <a href="/fixbill/en-gb/tradesman-invoice-template/" lang="en-GB">Tradesman invoice template (UK)</a> &middot; <a href="/fixbill/en-gb/builders-quote-template/" lang="en-GB">Builders quote template (UK)</a> &middot; <a href="/fixbill/cs/faktura-vzor/" lang="cs">Faktura vzor</a> &middot; <a href="/fixbill/cs/cenova-nabidka-vzor/" lang="cs">Cenová nabídka vzor</a> &middot; <a href="/fixbill/sk/faktura-vzor/" lang="sk">Faktúra vzor</a> &middot; <a href="/fixbill/sk/cenova-ponuka-vzor/" lang="sk">Cenová ponuka vzor</a> &middot; <a href="/fixbill/de/kostenvoranschlag-vorlage/" lang="de">Kostenvoranschlag Vorlage</a> &middot; <a href="/fixbill/de/rechnung-kleinunternehmer/" lang="de">Rechnungsvorlage Kleinunternehmer</a> &middot; <a href="/fixbill/fr/modele-devis-artisan/" lang="fr">Modèle de devis artisan</a> &middot; <a href="/fixbill/fr/facture-auto-entrepreneur/" lang="fr">Modèle de facture auto-entrepreneur</a> &middot; <a href="/fixbill/es/modelo-presupuesto-obra/" lang="es">Modelo de presupuesto de obra</a> &middot; <a href="/fixbill/it/modello-preventivo-edile/" lang="it">Modello preventivo lavori edili</a> &middot; <a href="/fixbill/pl/kosztorys-wzor/" lang="pl">Kosztorys wzór</a> &middot; <a href="/fixbill/pt/modelo-orcamento-servico/" lang="pt-BR">Modelo de orçamento de serviço</a> &middot; <a href="/fixbill/work-order-template/" lang="en">Work order template</a> &middot; <a href="/fixbill/en-gb/job-sheet-template/" lang="en-GB">Job sheet template (UK)</a> &middot; <a href="/fixbill/cs/vykaz-prace-vzor/" lang="cs">Výkaz práce vzor</a> &middot; <a href="/fixbill/sk/vykaz-prace-vzor/" lang="sk">Výkaz práce vzor</a> &middot; <a href="/fixbill/de/regiebericht-vorlage/" lang="de">Regiebericht Vorlage</a> &middot; <a href="/fixbill/de/arbeitsbericht-vorlage/" lang="de">Arbeitsbericht Vorlage</a> &middot; <a href="/fixbill/fr/bon-intervention-modele/" lang="fr">Bon d&#x27;intervention modèle</a> &middot; <a href="/fixbill/es/parte-de-trabajo-plantilla/" lang="es">Parte de trabajo plantilla</a> &middot; <a href="/fixbill/it/rapportino-di-lavoro-modello/" lang="it">Rapportino di lavoro modello</a> &middot; <a href="/fixbill/pl/protokol-wykonania-prac-wzor/" lang="pl">Protokół wykonania prac wzór</a> &middot; <a href="/fixbill/pt/modelo-ordem-de-servico/" lang="pt-BR">Modelo de ordem de serviço</a> &middot; <a href="/fixbill/job-completion-form/" lang="en">Job completion form</a> &middot; <a href="/fixbill/en-gb/snag-list-template/" lang="en-GB">Snag list and sign-off sheet (UK)</a> &middot; <a href="/fixbill/cs/predavaci-protokol-dila-vzor/" lang="cs">Předávací protokol díla vzor</a> &middot; <a href="/fixbill/sk/preberaci-protokol-diela-vzor/" lang="sk">Preberací protokol diela vzor</a> &middot; <a href="/fixbill/de/abnahmeprotokoll-vorlage/" lang="de">Abnahmeprotokoll Vorlage</a> &middot; <a href="/fixbill/fr/pv-reception-travaux-modele/" lang="fr">PV de réception de travaux modèle</a> &middot; <a href="/fixbill/es/acta-recepcion-obra-modelo/" lang="es">Acta de recepción de obra modelo</a> &middot; <a href="/fixbill/it/verbale-fine-lavori-fac-simile/" lang="it">Verbale di fine lavori fac simile</a> &middot; <a href="/fixbill/pl/protokol-odbioru-robot-wzor/" lang="pl">Protokół odbioru robót wzór</a> &middot; <a href="/fixbill/pt/termo-de-entrega-de-obra-modelo/" lang="pt-BR">Termo de entrega de obra modelo</a> &middot; <a href="/fixbill/e-invoice-viewer/" lang="en">E-invoice viewer</a> &middot; <a href="/fixbill/de/e-rechnung-viewer/" lang="de">E-Rechnung Viewer</a> &middot; <a href="/fixbill/fr/lecteur-factur-x/" lang="fr">Lecteur Factur-X</a></p>
+    <p>Languages: <strong aria-current="page">English</strong> &middot; <a href="/fixbill/en-gb/" lang="en-GB" hreflang="en-GB">English (UK)</a> &middot; <a href="/fixbill/cs/" lang="cs" hreflang="cs">Čeština</a> &middot; <a href="/fixbill/sk/" lang="sk" hreflang="sk">Slovenčina</a> &middot; <a href="/fixbill/de/" lang="de" hreflang="de">Deutsch</a> &middot; <a href="/fixbill/fr/" lang="fr" hreflang="fr">Français</a> &middot; <a href="/fixbill/es/" lang="es" hreflang="es">Español</a> &middot; <a href="/fixbill/it/" lang="it" hreflang="it">Italiano</a> &middot; <a href="/fixbill/pl/" lang="pl" hreflang="pl">Polski</a> &middot; <a href="/fixbill/pt/" lang="pt-BR" hreflang="pt">Português</a></p>
+    <p>Operator: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></p>
+  </footer>
+</div>
+</body>
+</html>

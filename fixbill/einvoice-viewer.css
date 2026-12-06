@@ -1,0 +1,42 @@
+/* Prohlížeč e-faktur (fixbill/einvoice-viewer.js): jen na stránkách prohlížeče, doplňuje fixbill.css.
+   Tisk: fixbill.css tiskne z .tpl stránky jen #gen > .gen-side > #gen-doc, tedy jen zobrazenou fakturu. */
+.gen.viewer{display:block}
+.ev-drop{display:grid;justify-items:center;gap:12px;padding:30px 20px;border:2px dashed var(--line);border-radius:18px;background:var(--card);text-align:center;transition:border-color .15s,background .15s}
+.ev-drop.over{border-color:var(--blue);background:var(--soft)}
+.ev-drop .ev-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--soft);color:var(--blue)}
+.ev-drop .ev-ic svg{width:26px;height:26px}
+.ev-drop h2{margin:0;font-size:20px}
+.ev-drop p{margin:0;max-width:36em;color:var(--ink-2);font-size:15px}
+.ev-drop .gen-actions{justify-content:center;margin:0}
+.ev-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ev-msg{margin:14px 0 0;min-height:1.5em;font-size:15px;color:var(--ink-2)}
+.ev-msg.err{padding:12px 14px;border-radius:12px;background:var(--amber-soft);color:var(--ink)}
+.ev-msg:empty{display:none}
+.gen.viewer .gen-side{position:static;margin-top:20px}
+.gen.viewer .gen-side[hidden],.ev-raw[hidden]{display:none}
+.ev-paper .d-sub{margin-top:18px !important}
+.ev-paper .d-parties p{margin:0 0 1px}
+.ev-kv{color:#374151;font-size:11.5px}
+.ev-name{display:block;font-weight:600}
+.ev-small{display:block;color:#4B5563;font-size:11px}
+.ev-paper .d-items td:first-child{color:#6B7280;width:2.2em}
+.ev-paper .d-items td:nth-child(2),.ev-paper .d-items th:nth-child(2){text-align:left}
+.ev-ac td:first-child,.ev-vat td:first-child{width:auto !important;color:#111827 !important}
+.ev-refs,.ev-format{margin:0 0 14px !important}
+.ev-format{margin-top:18px !important;background:#F9FAFB}
+.ev-break{word-break:break-all;font-weight:400 !important}
+.ev-note{margin:12px 0 0 !important;padding:9px 12px;border-radius:4px;background:#F3F4F6;color:#374151}
+.ev-note.warn{border-left:3px solid #9CA3AF}
+.ev-raw{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ev-raw summary{cursor:pointer;padding:14px 18px;font-weight:600}
+.ev-raw summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ev-raw pre{margin:0;padding:0 18px 18px;max-height:480px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:var(--body)}
+@media (max-width:480px){
+  .ev-paper .d-items th:nth-child(3),.ev-paper .d-items td:nth-child(3){display:table-cell}
+  .ev-lines th:nth-child(5),.ev-lines td:nth-child(5){display:none}
+}
+@media print{
+  .ev-paper .d-items th:nth-child(3),.ev-paper .d-items td:nth-child(3){display:table-cell}
+  .ev-lines th:nth-child(5),.ev-lines td:nth-child(5){display:table-cell}
+  .ev-paper .d-items tr,.ev-format,.ev-note{break-inside:avoid}
+}

@@ -3,6 +3,7 @@
 
   /fixbill/                 English (x-default)       /fixbill/<lang>/   en-gb, cs, sk, de, fr, es, it, pl, pt
   /fixbill/<template>/...   template pages with an in-browser generator (texts_intent.py)
+  e-invoice viewer pages    read XRechnung, ZUGFeRD, Factur-X and UBL in the browser (texts_einvoice.py)
 
 and replaces the /fixbill/ entries of /sitemap.xml (other entries stay as they are).
 privacy.html, support.html and terms.html are hand-written and not touched (the stores link to them).
@@ -24,9 +25,10 @@ from texts_intent2 import (CS_NABIDKA, DE_RECHNUNG, EN_INVOICE, FR_FACTURE, GB_Q
 from texts_extra import FAQ, LANG_EXTRA, PRO_PRICES, TPL_HEAD  # noqa: E402
 from texts_report import REPORT_PAGES  # noqa: E402
 from texts_handover import HANDOVER_PAGES  # noqa: E402
+from texts_einvoice import EINVOICE_PAGES  # noqa: E402
 
 PAGES = [EN, EN_INVOICE, GB, GB_QUOTE, CS, CS_NABIDKA, SK_FAKTURA, SK_PONUKA, DE, DE_RECHNUNG, FR, FR_FACTURE, ES,
-         IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES
+         IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES + EINVOICE_PAGES
 
 FIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(FIX)
@@ -38,6 +40,7 @@ GP = 'https://play.google.com/store/apps/details?id=com.deriverge.fixbill'
 MAIL = 'info@deriverge.com'
 LEGAL_DATE = '2026-10-06'
 ASSET_V = '4'  # bump when fixbill.css or gen.js changes
+EV_V = '1'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (only the viewer pages load them)
 
 e = html.escape
 BY_CODE = {L['code']: L for L in LANGS}
@@ -156,7 +159,7 @@ def offers(L):
 
 
 def head(*, lang, title, desc, url, og_title, og_desc, og_locale, alternates, extra_ld, page_lang=None,
-         scripts=(), campaign=None):
+         scripts=(), styles=(), campaign=None):
     banner = f', affiliate-data={e(as_campaign(campaign + "-banner"))}' if campaign else ''
     alt = ''.join(f'\n<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alternates)
     og_alt = ''
@@ -165,6 +168,7 @@ def head(*, lang, title, desc, url, og_title, og_desc, og_locale, alternates, ex
                          for L in LANGS if L['og_locale'] != og_locale)
     data = f' data-page-lang="{page_lang}"' if page_lang else ''
     js = ''.join(f'\n<script src="{s}" defer></script>' for s in scripts)
+    css = ''.join(f'\n<link rel="stylesheet" href="{s}">' for s in styles)
     if len(title) > 65 and title.endswith(' | Fixbill'):
         title = title[:-len(' | Fixbill')]  # the search phrase matters more than the brand in a long title
     return f'''<!DOCTYPE html>
@@ -191,7 +195,7 @@ def head(*, lang, title, desc, url, og_title, og_desc, og_locale, alternates, ex
 <meta property="og:image:alt" content="Fixbill">
 <meta property="og:locale" content="{og_locale}">{og_alt}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/fixbill/fixbill.css?v={ASSET_V}">
+<link rel="stylesheet" href="/fixbill/fixbill.css?v={ASSET_V}">{css}
 {OS_JS}{js}
 {extra_ld}
 </head>'''
@@ -463,8 +467,40 @@ def report_html(P):
   </section>'''
 
 
+def viewer_html(P):
+    """E-invoice viewer (fixbill/einvoice-viewer.js): file picker, drop area, example, the invoice view in #gen-doc
+    (the only part that prints, see the print rules in fixbill.css) and the raw XML below it."""
+    G = P['gen']
+    U = G['ui']
+    cfg = dict(id=P['id'], locale=G['locale'], ui=G['js'])
+    cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
+    return f'''  <section class="gen viewer" id="gen" aria-label="{e(P["jump"])}">
+    <div class="ev-drop" id="ev-drop">
+      <span class="ev-ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+      <h2>{e(U["drop_h"])}</h2>
+      <p>{e(U["drop_p"])}</p>
+      <div class="gen-actions">
+        <button type="button" class="btn primary" id="ev-pick">{e(U["pick"])}</button>
+        <button type="button" class="btn" id="ev-example">{e(U["example"])}</button>
+      </div>
+      <input type="file" id="ev-file" class="ev-hide" accept=".xml,.pdf,application/xml,text/xml,application/pdf" tabindex="-1" aria-hidden="true">
+      <p class="gen-note">{e(U["privacy"])}</p>
+    </div>
+    <noscript><p class="ev-msg err">{e(U["noscript"])}</p></noscript>
+    <p class="ev-msg" id="ev-msg" role="status" aria-live="polite"></p>
+    <div class="gen-side" id="ev-side" hidden>
+      <div class="gen-actions"><button type="button" class="btn primary ev-print">{e(U["print"])}</button></div>
+      <div id="gen-doc" role="region" aria-label="{e(U["preview"])}"></div>
+    </div>
+    <details class="ev-raw" id="ev-raw" hidden><summary>{e(U["raw"])}</summary><pre id="ev-raw-pre"></pre></details>
+    <script type="application/json" id="ev-cfg">{cfg_json}</script>
+  </section>'''
+
+
 def gen_html(P):
     G = P['gen']
+    if G['kind'] == 'viewer':
+        return viewer_html(P)
     if G['kind'] in ('report', 'handover'):
         return report_html(P)
     U = G['ui']
@@ -562,9 +598,11 @@ def intent_page(P):
     </ul>
   </nav>
 '''
+    viewer = P['gen']['kind'] == 'viewer'
     out = head(lang=P['html_lang'], title=P['title'], desc=P['desc'], url=url, og_title=P['h1'], og_desc=P['desc'],
                og_locale=L['og_locale'], alternates=alternates_of(P), extra_ld=ld(data),
-               scripts=[f'/fixbill/gen.js?v={ASSET_V}'], campaign=camp)
+               scripts=[f'/fixbill/einvoice-viewer.js?v={EV_V}' if viewer else f'/fixbill/gen.js?v={ASSET_V}'],
+               styles=[f'/fixbill/einvoice-viewer.css?v={EV_V}'] if viewer else [], campaign=camp)
     out += f'''
 <body class="tpl">
 {SPRITE}
