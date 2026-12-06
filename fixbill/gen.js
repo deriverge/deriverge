@@ -1,7 +1,8 @@
-/* Fixbill template generator: fills a quote, invoice or job report in the browser and prints it (Save as PDF).
-   Nothing is sent anywhere. The form is rendered by fixbill/_build/build.py, the page config sits in #gen-cfg.
-   Job reports (C.kind == 'report') have three line lists, an optional price switch and signature pads; the
-   signatures live only in this page and are never written to localStorage. */
+/* Fixbill template generator: fills a quote, invoice, job report or handover protocol in the browser and prints
+   it (Save as PDF). Nothing is sent anywhere. The form is rendered by fixbill/_build/build.py, the page config sits
+   in #gen-cfg. Job reports (C.kind == 'report') have three line lists, an optional price switch and signature pads;
+   handover protocols (C.kind == 'handover') have a result choice, a defects list, a list of handed-over items and
+   the same pads. The signatures live only in this page and are never written to localStorage. */
 (function () {
   'use strict';
   var cfgEl = document.getElementById('gen-cfg');
@@ -11,6 +12,8 @@
   var C = JSON.parse(cfgEl.textContent);
   var D = C.doc, U = C.ui;
   var REPORT = C.kind === 'report';
+  var HANDOVER = C.kind === 'handover';
+  var LINES = REPORT || HANDOVER;  // lists of lines that may be empty, signature pads
   var KEY = 'fixbill-gen:' + C.id;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -32,16 +35,26 @@
   var fields = Array.prototype.slice.call(form.querySelectorAll('[data-f]'));
   var byName = {};
   fields.forEach(function (el) { byName[el.name] = el; });
-  // Checkboxes are stored as '1' or ''.
-  function getV(el) { return el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value; }
-  function setV(el, v) { if (el.type === 'checkbox') el.checked = !!v; else el.value = v; }
+  // Checkboxes are stored as '1' or '', a radio group as the value of its checked button.
+  function getV(el) {
+    if (el.type === 'radio') {
+      var on = form.querySelector('input[type=radio][name="' + el.name + '"]:checked');
+      return on ? on.value : '';
+    }
+    return el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value;
+  }
+  function setV(el, v) {
+    if (el.type === 'radio') el.checked = el.value === v;
+    else if (el.type === 'checkbox') el.checked = !!v;
+    else el.value = v;
+  }
 
   // Line lists: quotes and invoices have one ('items'), job reports have labour, material and travel.
   var LISTS = C.lists || [{ key: 'items', box: 'gen-items', add: 'gen-add', cols: ['d', 'q', 'u', 'p'],
     labels: [U.desc, U.qty, U.unit, U.price], ex: C.items }];
   function blank(L) {
     var r = {};
-    L.cols.forEach(function (c) { r[c] = c === 'q' && !REPORT ? '1' : ''; });
+    L.cols.forEach(function (c) { r[c] = c === 'q' && !LINES ? '1' : ''; });
     return r;
   }
 
@@ -91,7 +104,8 @@
     box.textContent = '';
     state[L.key].forEach(function (it, idx) {
       var row = document.createElement('div');
-      row.className = REPORT ? 'item r' + L.cols.length : 'item';
+      row.className = LINES ? 'item r' + L.cols.length : 'item';
+      if (HANDOVER) row.className += ' k-' + L.key;
       L.cols.forEach(function (c, k) {
         var el = input(c, it[c], L.labels[k], c === 'q' || c === 'p' ? 'decimal' : null);
         el.addEventListener('input', function () {
@@ -107,7 +121,7 @@
       x.title = U.remove;
       x.addEventListener('click', function () {
         state[L.key].splice(idx, 1);
-        if (!state[L.key].length && !REPORT) state[L.key].push(blank(L));
+        if (!state[L.key].length && !LINES) state[L.key].push(blank(L));
         drawList(L);
         update();
       });
@@ -117,7 +131,7 @@
   }
   function drawLists() { LISTS.forEach(drawList); }
 
-  // ---- signature pads (job reports) ----
+  // ---- signature pads (job reports, handover protocols) ----
   // Strokes are kept as points relative to the pad (0..1), so the pad can be resized and the signature
   // exported at a fixed size. Plain canvas and pointer events, no library.
   var pads = {};
@@ -200,7 +214,7 @@
       clear: function () { strokes = []; cur = null; img = ''; draw(); }
     };
   }
-  if (REPORT) {
+  if (LINES) {
     (C.sign || []).forEach(function (s) { var p = Pad(s[0]); if (p) pads[s[0]] = p; });
     Array.prototype.forEach.call(form.querySelectorAll('[data-pad-clear]'), function (b) {
       b.addEventListener('click', function () {
@@ -329,6 +343,7 @@
       box.appendChild(line);
       box.appendChild(el('p', null, label));
       if (withPads && s[0] === 'cust' && val('signer')) box.appendChild(el('p', 'nm', val('signer')));
+      if (withPads && s[0] === 'contr' && val('signer_c')) box.appendChild(el('p', 'nm', val('signer_c')));
       sg.appendChild(box);
     });
     paper.appendChild(sg);
@@ -446,8 +461,58 @@
     return paper;
   }
 
+  // Handover protocol: what is handed over, the result (accepted, accepted with defects, refused), the defects
+  // with place and agreed deadline, handed-over documents and items, remarks, two signatures.
+  function result() {
+    var r = val('result');
+    return D.res && D.res[r] ? r : 'ok';
+  }
+  function lineTable(paper, L, numbered) {
+    var rows = filled(L);
+    if (!rows.length) return;
+    paper.appendChild(el('h3', 'd-sub', L.title));
+    var tbl = el('table', 'd-items d-list'), thead = el('thead'), tr = el('tr');
+    if (numbered) tr.appendChild(el('th', 'n', D.nr));
+    L.head.forEach(function (h) { tr.appendChild(el('th', null, h)); });
+    thead.appendChild(tr);
+    tbl.appendChild(thead);
+    var tb = el('tbody');
+    rows.forEach(function (it, i) {
+      var r = el('tr');
+      if (numbered) r.appendChild(el('td', 'n', String(i + 1)));
+      L.cols.forEach(function (c) { r.appendChild(el('td', null, it[c] || '')); });
+      tb.appendChild(r);
+    });
+    tbl.appendChild(tb);
+    paper.appendChild(tbl);
+  }
+  function renderHandover() {
+    var res = result();
+    var paper = el('div', 'paper handover');
+    head(paper);
+    ['job', 'site'].forEach(function (k) { block(paper, k); });
+    block(paper, 'subject', true);
+    var box = el('div', 'd-result r-' + res);
+    box.appendChild(el('h3', null, D.resultH));
+    box.appendChild(el('p', 'res', D.res[res]));
+    if (res === 'defects' && D.reserve) box.appendChild(el('p', null, D.reserve));
+    if (res === 'refused') {
+      var why = el('p', null, D.reasonL + ' ');
+      why.appendChild(val('reason') ? document.createTextNode(val('reason')) : el('span', 'ph', phText('reason')));
+      box.appendChild(why);
+    }
+    paper.appendChild(box);
+    LISTS.forEach(function (L) {
+      if (L.key === 'defects' && res === 'ok') return;
+      lineTable(paper, L, L.key === 'defects');
+    });
+    if (val('notes')) block(paper, 'notes');
+    signBoxes(paper, 'd-sign rep', true);
+    return paper;
+  }
+
   function render() {
-    var paper = REPORT ? renderReport() : renderDoc();
+    var paper = REPORT ? renderReport() : HANDOVER ? renderHandover() : renderDoc();
     paper.appendChild(el('p', 'd-made', C.made));
     out.textContent = '';
     out.appendChild(paper);
@@ -457,6 +522,11 @@
     fields.forEach(function (f) { state.f[f.name] = getV(f); });
     if (byName.taxrate) byName.taxrate.closest('label').hidden = !(byName.tax && byName.tax.value === 'custom');
     if (byName.prices) form.classList.toggle('no-prices', !byName.prices.checked);
+    if (HANDOVER) {
+      var res = result();
+      ['ok', 'defects', 'refused'].forEach(function (r) { form.classList.toggle('res-' + r, r === res); });
+      if (byName.reason) byName.reason.closest('label').hidden = res !== 'refused';
+    }
     save();
     render();
   }
