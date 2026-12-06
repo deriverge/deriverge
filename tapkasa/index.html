@@ -12630,15 +12630,15 @@
     return !!(cm && cm.cfgc && isObj(cm.cfgc.p) && cm.cfgc.p.email === true);
   }
 
-  // Má smysl účet nepřihlášenému nabízet? Jen když server potvrdil aspoň jednu
-  // cestu přihlášení, která na tomto zařízení projde. Bez odpovědi serveru ne:
-  // nabídka, která skončí chybovou hláškou, je horší než žádná. Jakmile server
-  // přihlášení zapne, účet se v aplikaci objeví sám, bez nové verze.
+  // Má smysl účet nepřihlášenému nabízet? Jen když server potvrdil přihlášení
+  // kódem z e-mailu: to jediné funguje všude (iPhone, Android i web). Účet
+  // založený jen přes Apple by na Androidu ani na webu nešel otevřít, a přenos
+  // mezi zařízeními je jeho smysl. Bez odpovědi serveru také ne: nabídka, která
+  // skončí chybovou hláškou, je horší než žádná. Jakmile server e-mail zapne,
+  // účet se v aplikaci objeví sám, bez nové verze.
   function ckOffered() {
     if (cloudOn() || (cm && cm.expired)) { return true; }
-    if (!cm || !cm.cfgc || !isObj(cm.cfgc.p)) { return false; }
-    var o = ckProviders();
-    return ckMailOn() || o.apple || o.google;
+    return ckMailOn();
   }
 
   function ckLoadConfig() {

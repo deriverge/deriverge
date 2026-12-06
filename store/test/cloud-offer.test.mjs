@@ -27,12 +27,13 @@ const andBridges = { __kasaAuthBrowser() {} };
 
 ok('bez odpovědi serveru se účet nenabízí (iOS)', !env({ tok: '' }, true, true, iosBridges).ckOffered());
 ok('bez odpovědi serveru se účet nenabízí (web)', !env(null, false, false).ckOffered());
-ok('iPhone: Apple stačí, účet se nabízí', env(cfg(now), true, true, iosBridges).ckOffered());
+ok('iPhone: jen s Apple se účet nenabízí (nešel by otevřít na Androidu ani na webu)', !env(cfg(now), true, true, iosBridges).ckOffered());
+ok('iPhone: e-mail zapnutý, účet se nabízí', env(cfg({ ...now, email: true }), true, true, iosBridges).ckOffered());
 ok('iPhone: e-mail vypnutý, tlačítko e-mailu se neukáže', !env(cfg(now), true, true, iosBridges).ckMailOn());
 ok('Android: bez e-mailu a Google se účet nenabízí', !env(cfg(now), true, false, andBridges).ckOffered());
 ok('web: bez e-mailu, Apple a Google se účet nenabízí', !env(cfg(now), false, false).ckOffered());
 ok('Android: e-mail zapnutý, účet se nabízí', env(cfg({ ...now, email: true }), true, false, andBridges).ckOffered());
-ok('Android: Google zapnutý, účet se nabízí', env(cfg({ ...now, google: true }), true, false, andBridges).ckOffered());
+ok('Android: jen s Google se účet nenabízí', !env(cfg({ ...now, google: true }), true, false, andBridges).ckOffered());
 ok('web: e-mail zapnutý, účet se nabízí', env(cfg({ ...now, email: true }), false, false).ckOffered());
 ok('iPhone bez Apple i e-mailu: nenabízí se', !env(cfg({ ...now, apple: false }), true, true, iosBridges).ckOffered());
 ok('přihlášený vidí účet vždy', env({ tok: 't', cfgc: null }, true, false, andBridges).ckOffered());
