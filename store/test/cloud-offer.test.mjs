@@ -39,5 +39,10 @@ ok('iPhone bez Apple i e-mailu: nenabízí se', !env(cfg({ ...now, apple: false 
 ok('přihlášený vidí účet vždy', env({ tok: 't', cfgc: null }, true, false, andBridges).ckOffered());
 ok('skončená relace: účet zůstává vidět', env({ tok: '', expired: true }, true, false, andBridges).ckOffered());
 ok('stará odpověď bez klíče email: e-mail se nepovažuje za potvrzený', !env(cfg({ apple: false }), false, false).ckMailOn());
+// Úvodní věta průvodce: zmínka o účtu jen tam, kde se účet nabízí; každý jazyk má i znění bez účtu.
+const intro = (src.match(/^    obIntro: "/gm) || []).length, local = (src.match(/^    obIntroLocal: "/gm) || []).length;
+ok('každý jazyk má úvodní větu i bez účtu (' + intro + ' a ' + local + ')', intro > 0 && intro === local);
+ok('průvodce volí úvodní větu podle nabídky účtu', src.includes('T(ckOffered() ? "obIntro" : "obIntroLocal")'));
+ok('znění bez účtu o cloudu nemluví', !/^    obIntroLocal: ".*(cloud|nube|nuvem|chmur|Konto|účt|account)/im.test(src));
 console.log(fails ? `\n${fails} FAIL, ${oks} OK` : `\nvše OK (${oks})`);
 process.exit(fails ? 1 : 0);
