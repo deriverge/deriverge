@@ -189,6 +189,7 @@
   // Česká účtenka v korunách s odběratelem má nadpis faktury (kind 1 a 2,
   // stejně jako RCPT_CZ_INV v aplikaci). Jen česky, proto mimo L10N.
   var CZ_INV = ["Faktura", "Faktura, daňový doklad"], CZ_INV_NO = "Faktura č. {0}", CZ_DUZP = "Datum uskutečnění plnění: {0}";
+  var CZ_INV_NOTE = "Doklad vystavil prodejce uvedený nahoře. Je celý uložený v odkazu, který jste otevřeli; stránka ho jen zobrazuje a nikam neposílá. Tapkasa obsah dokladu neověřuje.";
 
   var app = document.getElementById("app");
   function el(tag, cls, text) {
@@ -302,7 +303,7 @@
     btn.addEventListener("click", function () { window.print(); });
     app.appendChild(btn);
 
-    var note = el("p", "note", T.note + " ");
+    var note = el("p", "note", (o.kind ? CZ_INV_NOTE : T.note) + " ");
     var a = el("a", "", T.made);
     a.href = /^\.\.\/[a-z./-]*$/.test(T.home) ? T.home : "../pos.html";
     a.rel = "noopener";

@@ -186,6 +186,14 @@ prostředí, ostrý do produkčního.
   nastavení EET: nejde do párování ani do synchronizace s účtem, záloha dat
   ji nese. Jádro mezi `EETU:CORE:START/END`, test
   `store/test/eet-units.test.mjs`.
+- **Začátek evidence (od 1.6.0)**: ostré prostředí do 1. 1. 2027 spojení
+  nepřijímá. S ostrým certifikátem proto před 1. 1. 2027 0:00 pražského
+  času žádný záznam nevzniká (jinak by čekal ve frontě a v lednu odešel
+  s prosincovým datem); zkušební certifikát eviduje hned. Menu v té době
+  říká „Připraveno“, zkouška spojení vysvětlí, proč ještě nejde. Záznamy,
+  které stihla zapsat 1.5.0, se při načtení stavu zahodí i se značkou na
+  účtu. Jádro mezi `EETS:CORE:START/END`, test
+  `store/test/eet-start.test.mjs`.
 - **Dvě zařízení**: výdej nic neodesílá, nastavení EET se nekopíruje.
   Obnova zálohy na telefonu s EET nechá jeho nastavení a převezme
   neodeslané tržby; na telefonu bez EET převezme nastavení a chce znovu
