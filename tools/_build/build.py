@@ -1512,7 +1512,7 @@ def page_job_feed():
         by_hand = plan == 'scale' or per_day > 2000
         start = (f'<a href="{BILLING_URL}/checkout?feed={urllib.parse.quote(key)}" rel="nofollow">{"Ask for this feed" if by_hand else "Start the free trial"}</a>'
                  if BILLING_LIVE else f'<a href="/tools/job-postings-data/{slug}/">See the data</a>')
-        return (f'<tr><td><a href="/tools/job-postings-data/{slug}/">{esc(label)}</a></td><td class="num">{st["jobs"]:,}</td><td class="num">{max(1, per_day):,}</td>'
+        return (f'<tr><td><a href="/tools/job-postings-data/{slug}/">{esc(label)}</a></td><td class="num">{feed_jobs(st):,}</td><td class="num">{max(1, per_day):,}</td>'
                 f'<td>{pname}, ${price} a month</td><td class="nowrap">{start}</td></tr>')
     feed_rows = feed_row('REMOTE') + ''.join(feed_row(cc) for cc in JOBS['pages'])
     # The picker: where (remote or a country) and what (all jobs or one category). The script reads the same numbers as the tables.
@@ -1520,7 +1520,7 @@ def page_job_feed():
     for cc in ['REMOTE'] + JOBS['pages']:
         st = JOBS['countries'][cc]
         where.append({'k': 'remote' if cc == 'REMOTE' else f'country:{cc}', 'n': 'Remote jobs worldwide' if cc == 'REMOTE' else cname(cc),
-                      'in': '' if cc == 'REMOTE' else in_country(cc), 's': 'remote' if cc == 'REMOTE' else cslug(cc), 'j': st['jobs'], 'd': max(1, feed_plan(cc)[0]),
+                      'in': '' if cc == 'REMOTE' else in_country(cc), 's': 'remote' if cc == 'REMOTE' else cslug(cc), 'j': feed_jobs(st), 'd': max(1, feed_plan(cc)[0]),
                       'c': {cat: [n, pd] for cat, n, pd, _ in cat_feeds(cc)}})
     picker_data = json.dumps({'billing': BILLING_URL if BILLING_LIVE else '', 'catLive': bool(BILLING_LIVE and CATEGORY_FEEDS_LIVE),
                               'prices': FEED_PRICES, 'cats': {c: [CAT_LABEL[c], cat_low(c)] for c in CAT_LABEL if c != 'other'}, 'where': where},
@@ -1540,7 +1540,7 @@ def page_job_feed():
       <p class="note">Numbers from the index of {esc(built)}. <a href="#h-start-online">Every country feed in one table</a>, and <a href="#h-start">what happens after the checkout</a>.</p>''', hid='pick')
     start_online = section('// all feeds', 'Every country feed', f'''      <div class="prose"><p>All open jobs of one country, or all remote jobs. For one job category in a country, use <a href="#h-pick">the picker at the top</a> or the table on the country's page.</p></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Feed</th><th class="num">Open jobs</th><th class="num">New jobs a day</th><th>Plan</th><th></th></tr></thead><tbody>{feed_rows}</tbody></table></div>
-      <p class="note">Open jobs and new jobs a day from the index of {esc(built)}, the daily average of the last 7 days. Each country name opens its numbers and a free CSV sample. Running a remote job board for one country? <a href="/tools/job-postings-data/remote/#h-remote-to">{n_remote_to} feeds of remote jobs open to candidates in one country</a> start online too.</p>''', hid='start-online')
+      <p class="note">Open jobs and new jobs a day from the index of {esc(built)}, the daily average of the last 7 days. Each country name opens its numbers and a free CSV sample. {FEED_SKIP_NOTE} Running a remote job board for one country? <a href="/tools/job-postings-data/remote/#h-remote-to">{n_remote_to} feeds of remote jobs open to candidates in one country</a> start online too.</p>''', hid='start-online')
     mail = ('mailto:info@deriverge.com?subject=' + urllib.parse.quote('Job data feed') + '&body=' + urllib.parse.quote(
         'Company:\nWhat the data is for:\nCountries, systems or job categories you need:\nDelivery (daily file or API) and format (JSON Lines or CSV):\n'))
     body = '\n'.join([
@@ -2064,6 +2064,21 @@ def remote_to_searches(cc):
              'descriptionKeywords': ['anywhere in the world', 'from any country', 'in any country', 'any time zone', 'any timezone', d['names'][0], 'hire globally', 'hire worldwide']}]
 
 
+def feed_jobs(s):
+    """Open jobs a feed of this country holds: the index without the systems the feed leaves out (see FEED_SKIPS in
+    ats-aggregate.mjs; Workday cannot be re-checked since 19 November 2026)."""
+    return s.get('feedJobs', s['jobs'])
+
+
+def feed_left_out(s):
+    """(jobs the feed leaves out, names of the systems) for one country."""
+    return s['jobs'] - feed_jobs(s), [ATS[a]['name'] for a in s.get('feedSkips', []) if a in ATS]
+
+
+FEED_SKIP_NOTE = ('Jobs from employers on Workday are in the index but not in the feeds at the moment: Workday does not let us '
+                  're-read its pages, and a feed carries only jobs we can check again every night.')
+
+
 def feed_plan(cc):
     s = JOBS['countries'][cc]
     per_day = round(s['new7'] / 7)
@@ -2096,7 +2111,7 @@ def cat_feeds(cc):
     """[(category, open jobs, new jobs a day, plan)] of one country or of remote jobs, largest first."""
     s = JOBS['countries'][cc]
     out = []
-    for cat, n in s['cat'].items():
+    for cat, n in s.get('catFeed', s['cat']).items():
         per_day = s.get('catNew7', {}).get(cat, 0) / 7
         if cat != 'other' and n >= CAT_FEED_MIN_JOBS and per_day >= CAT_FEED_MIN_PER_DAY:
             out.append((cat, n, max(1, round(per_day)), plan_for(round(per_day))))
@@ -2134,7 +2149,7 @@ def category_feeds_section(cc):
     how = ('Start online in two minutes' if BILLING_LIVE and CATEGORY_FEEDS_LIVE else 'Write to us and your feed runs within one working day')
     inner = (f'''      <div class="prose"><p>{who} needs only its own jobs. Each feed below holds one job category{"" if remote else " in " + esc(in_country(cc))}: every open job on the first day (the newest 5,000 on Starter, 20,000 on the larger plans), then the jobs added and closed each day, with descriptions, as JSON Lines, CSV and an XML feed for job board software. {how}; every feed starts with a free two-week trial.</p></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Feed</th><th class="num">Open jobs</th><th class="num">New jobs a day</th><th>Plan</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>
-      <p class="note">Open jobs on {fmt_date(JOBS["generatedAt"][:10])} and the daily average of new jobs over the 7 days before. The category is read from the job title, or from the department when the title says nothing.</p>''')
+      <p class="note">Open jobs on {fmt_date(JOBS["generatedAt"][:10])} and the daily average of new jobs over the 7 days before. The category is read from the job title, or from the department when the title says nothing. {FEED_SKIP_NOTE}</p>''')
     return section('by category', f'{"Remote job" if remote else cname(cc) + " job"} feeds by category', inner, hid='by-category')
 
 
@@ -2263,9 +2278,10 @@ def feed_offer(cc, s):
     per_day, plan = feed_plan(cc)
     name, price = FEED_PRICES[plan]
     where = 'remote jobs' if cc == 'REMOTE' else f'jobs in {in_country(cc)}'
-    first = min(s['jobs'], 5000 if plan == 'starter' else 20000)  # maxItems of the first run, see write_feed_plans
-    day_one = 'every open job on the first day' if first >= s['jobs'] else f'the {first:,} newest open jobs on the first day'
-    text = (f'All {s["jobs"]:,} open {where} fit the <strong>{name} plan at ${price} a month</strong>: {day_one}, '
+    n = feed_jobs(s)
+    first = min(n, 5000 if plan == 'starter' else 20000)  # maxItems of the first run, see write_feed_plans
+    day_one = 'every open job on the first day' if first >= n else f'the {first:,} newest open jobs on the first day'
+    text = (f'The feed of {n:,} open {where} fits the <strong>{name} plan at ${price} a month</strong>: {day_one}, '
             f'then about {per_day:,} new jobs a day, with descriptions, added and closed files, XML for job board software and your own feed page.')
     if plan != 'starter':
         text += ' A narrower selection of up to 100 new jobs a day, for one city, job category or level, is the <strong>Starter plan at $29 a month</strong>.'

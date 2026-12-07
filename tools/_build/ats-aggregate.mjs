@@ -76,11 +76,14 @@ const meta = JSON.parse(readFileSync(join(dir, 'meta.json'), 'utf8'));
 const genDay = meta.generatedAt.slice(0, 10);
 const since7 = new Date(Date.parse(genDay) - 6 * 86_400_000).toISOString().slice(0, 10); // the last 7 days, today included
 const LATEST = 300;
+// Systems the feed leaves out because their jobs cannot be re-checked right now (UNVERIFIED_ATS in the feed actor,
+// datova_slevarna/actors/job-feed/src/shape.ts). feedJobs and catFeed count what a feed of the country really holds.
+const FEED_SKIPS = new Set(['workday']);
 const cstat = new Map();
 const glob = { jobs: 0, remote: 0, new7: 0, cat: {}, sen: {}, employers: new Set() };
 function cs(cc) {
   let s = cstat.get(cc);
-  if (!s) { s = { jobs: 0, remote: 0, new7: 0, emp: new Map(), cat: {}, catNew7: {}, sen: {}, ats: {}, city: new Map(), cc: {}, latest: [], floor: null }; cstat.set(cc, s); }
+  if (!s) { s = { jobs: 0, feedJobs: 0, remote: 0, new7: 0, emp: new Map(), cat: {}, catFeed: {}, catNew7: {}, sen: {}, ats: {}, city: new Map(), cc: {}, latest: [], floor: null }; cstat.set(cc, s); }
   return s;
 }
 const inc = (o, k) => { o[k] = (o[k] ?? 0) + 1; };
@@ -132,6 +135,7 @@ for await (const line of rl) {
     s.jobs++;
     if (wa === 'remote') s.remote++;
     if (isNew) { s.new7++; inc(s.catNew7, cat); }
+    if (!FEED_SKIPS.has(r.a)) { s.feedJobs++; inc(s.catFeed, cat); }
     s.emp.set(id, (s.emp.get(id) ?? 0) + 1);
     inc(s.cat, cat); inc(s.sen, sen); inc(s.ats, r.a);
     if (cc === 'REMOTE') for (const x of ccs) inc(s.cc, x);
@@ -191,7 +195,7 @@ for (const [cc, s] of cstat) {
   const cities = [...s.city.values()].sort((x, y) => y.n - x.n).slice(0, 12)
     .map((e) => [[...e.spell.entries()].sort((x, y) => y[1] - x[1])[0][0], e.n]);
   countries[cc] = {
-    jobs: s.jobs, remote: s.remote, new7: s.new7, employers: s.emp.size, cat: s.cat, catNew7: s.catNew7, sen: s.sen, ats: s.ats, cities, top,
+    jobs: s.jobs, feedJobs: s.feedJobs, feedSkips: [...FEED_SKIPS], remote: s.remote, new7: s.new7, employers: s.emp.size, cat: s.cat, catFeed: s.catFeed, catNew7: s.catNew7, sen: s.sen, ats: s.ats, cities, top,
     cc: cc === 'REMOTE' ? s.cc : undefined,
     latest: s.latest.slice(0, LATEST).map(({ k, ...j }) => j),
   };
