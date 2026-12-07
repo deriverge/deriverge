@@ -47,7 +47,7 @@ TOPICS = ['stall', 'xmas', 'club', 'festival', 'fair', 'raffle', 'eet', 'buvette
 # pages then say it already works in the web version (/tapkasa/ is deployed from this repository together with the
 # pages) and that the App Store and Google Play get it with the 1.4.0 update. Flip to True once 1.4.0 is live in both
 # stores and rebuild. The texts replace the token %AVAIL% in the raffle page texts.
-RAFFLE_IN_STORES = False
+RAFFLE_IN_STORES = True
 # Google Play released 1.4.0 on 6 December 2026 while the App Store was still reviewing it. Until RAFFLE_IN_STORES
 # flips, the pages then say that Android and the web version already have the raffle and the App Store gets it with
 # the update. Set to False to go back to the sentence that names both stores as still coming.
