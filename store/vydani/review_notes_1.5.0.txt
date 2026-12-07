@@ -1,0 +1,31 @@
+Version 1.5.0 adds an optional daily mode for sellers who are open every day (a permanent stall, café or bistro) and a customer receipt on request. No account or login is needed; every feature works right after opening the app. The app follows the device language and you can pick English on the first screen.
+
+NEW IN 1.5.0: DAILY OPERATION
+A seller who is open every day does not want to close an "event" by hand each evening. With the optional setting "Daily operation" (Menu tab):
+- The app closes each day by itself: sales from previous days move to "Closed days" and order numbers start from one again. A new day starts at 4:00 local time, so a bar selling past midnight is not interrupted. A bill in progress is never interrupted.
+- The Stats tab gets a Today / Week / Month / Year switch with revenue, payment methods, days (or months) and best-selling items for the period.
+- Two exports for the seller's accountant, shared through the system share sheet: "Spreadsheet for your accountant (CSV)", one row per day, and "Daily sales (PDF)".
+- For sellers using Czech koruna who do not charge VAT, the Year view shows how the revenue recorded in the app compares with the Czech VAT registration threshold. It is information only.
+Everything is computed on the device from the seller's own sales. Nothing new is uploaded.
+
+NEW IN 1.5.0: CUSTOMER RECEIPT ON REQUEST
+Small stalls have no printer, but a customer may ask for a receipt.
+- After a payment the confirmation message has a "Receipt" button; every sale in Stats has one too. It shows the seller details the seller entered, date and time, items, total and, when the seller charges VAT, the breakdown by rate.
+- "QR code for the customer" shows a QR code. It contains a link to https://deriverge.com/tapkasa/u/ with the whole receipt in the part of the address after "#". That part is never sent to our server: the page is static and only displays the receipt in the customer's own browser, where they can save or print it. Nothing is stored anywhere.
+- "Share" sends the same receipt as plain text through the system share sheet.
+- As before, the app does not process or verify any payment; the receipt only records what the seller entered.
+
+TRY IT IN TWO MINUTES (one device, English)
+1. Sell tab: tap an item, then Charge, Cash, Exact, Done. In the message at the bottom tap "Receipt". Tap "QR code for the customer" to see the code, then "Back" and "Close".
+2. Menu tab: scroll to "Daily operation" and tap "Daily operation off" to turn it on.
+3. Stats tab: use the Today / Week / Month / Year switch at the top. In Week tap "Spreadsheet for your accountant (CSV)"; the system share sheet opens.
+
+OPTIONAL ACCOUNT: PRESENT IN THE CODE, SWITCHED OFF IN THIS VERSION
+The code contains an optional account for a later release. It is switched off on our server, so this version shows no sign-in and no account anywhere, exactly as 1.3.1 and 1.4.0. While the Menu tab or the first-launch screen is open, the app occasionally asks our server which optional online features are available (GET /v1/config, no identifier, no token, no user data); the answer is that sign-in is not available. No demo account is needed.
+
+UNCHANGED FROM EARLIER VERSIONS
+- The Pro subscription and the Event Pass (tapkasa.pass.event72, consumable, unlocks Pro on this device for 72 hours) can be tested with a sandbox account.
+- Pairing a second device (Pickup role) needs two devices: on the first open Menu and create a pairing code as Pro, on the second choose Pickup and enter the code.
+- EET 2.0 (Czech electronic sales records) is optional and only offered for the CZK currency; without the seller's own certificate nothing is sent.
+- "QR transfer" only displays the seller's own bank details as a QR code; the app does not process or verify payments.
+- The raffle helper added in 1.4.0 is unchanged: it only helps the organiser with paper tickets on site; no tickets are sold through the app or online and the app collects no money.
