@@ -6,7 +6,7 @@ není potřeba; nepovinný účet se synchronizací viz kapitola Účet a synchr
 a Google Play (nativní obal je v `../mobile/`, podklady pro obchody v `../store/`).
 
 Webová verze běží na `https://www.deriverge.com/tapkasa/`. Aktuální verze
-aplikace: **1.4.0**.
+aplikace: **1.5.0**.
 
 ## První spuštění
 
@@ -297,6 +297,59 @@ Menu. Rozběhnutá tombola má svůj blok v Menu hned nahoře pod tarifem.
 - Jádro (čísla, osudí, losování, okamžitá výhra, kontrola, normalizace) je
   mezi značkami `RAFFLE:CORE:START`/`END`, testy
   `store/test/tombola.test.mjs`.
+
+## Denní provoz (od 1.5.0)
+
+Pro stálý stánek, kavárnu nebo bistro, které prodává každý den. Zapíná se
+v Menu (blok Denní provoz, `state.daily`), nebo z nabídky v Přehledu, která
+se jednou ukáže tomu, kdo má v otevřené akci účtenky aspoň ze tří dnů.
+
+- **Uzávěrka sama**: `dayRoll()` přesune účtenky z předchozích dnů mezi
+  uzavřené akce, každý den zvlášť (`archiveSales`, archiv nese `day`), a
+  čísla objednávek začnou od jedničky. Spouští se po startu (až je přečtená
+  kopie z IndexedDB), po návratu do aplikace, jednou za pět minut a před
+  první položkou nového účtu. Rozpracovaný účet ani otevřené okno neruší.
+  Nový den začíná ve čtyři ráno (`DAY_CUT_H`), ať bar prodávající přes
+  půlnoc neuzavírá uprostřed večera; výkazy se ale dělí podle kalendářního
+  data účtenky. Den vrácený do kasy se ten den znovu neuzavře (`rollHold`).
+  Ruční tlačítko se v denním provozu jmenuje Uzavřít den.
+- **Přehled za období**: přepínač Dnes, Týden, Měsíc, Rok s listováním
+  zpět. Tržba, platby, průměr na den, nejlepší den, dny (v roce měsíce)
+  a nejprodávanější položky. Počítá `perStats` z otevřených akcí i archivu
+  podle času účtenky; výsledek se drží v `perCache`, dokud se stav nezmění.
+  Seznam uzavřených dnů ukazuje posledních 14, starší na tlačítko.
+- **Pro účetní**: Tabulka pro účetní (CSV: řádek za den, platby, tržby
+  podle sazeb DPH, rozpis daně pod tabulkou; středník a desetinná čárka
+  tam, kde je jazyk píše) a Tržby po dnech (PDF). Souhrn tržeb (PDF) se
+  otevře rovnou se zvoleným obdobím.
+- **Hranice pro DPH**: roční pohled u koruny a neplátce ukáže, kolik tržeb
+  Tapkasou prošlo proti hranici 2 000 000 Kč (plátce od 1. ledna dalšího
+  roku) a 2 536 500 Kč (hned následující den), § 6 zákona o DPH ve znění
+  od 1. 1. 2027. Je to orientační údaj: počítá se celý obrat firmy.
+- Nastavení je na zařízení, na účet se nepřenáší. Když tentýž den uzavřou
+  dvě zařízení na jednom účtu, postará se o to dosavadní `ckDedupe`
+  (účtenka patří jen dřív uzavřenému archivu).
+- Testy jádra (mezi značkami `DAY:CORE`): `store/test/daily.test.mjs`.
+
+## Účtenka pro zákazníka (od 1.5.0)
+
+Stánek tiskárnu nemá, ale doklad o prodeji musí na požádání vydat
+(živnostenský zákon, § 31 odst. 14). Tlačítko Účtenka je v hlášce po
+zaplacení a u každé účtenky v Přehledu. Ukáže prodejce (Údaje prodejce),
+číslo (den a čas prodeje), položky, celkem, u plátce rozpis DPH, způsob
+platby a poznámku o EET, když byla tržba odeslána.
+
+- **QR kód pro zákazníka** vede na `https://deriverge.com/tapkasa/u/` a
+  celou účtenku nese v části adresy za křížkem (`rcptPack`). Ta se na
+  server neposílá; statická stránka `u/index.html` ji jen vykreslí, nabídne
+  tisk a nic neukládá. Texty z odkazu jdou do stránky jen jako prostý
+  text. Odkaz delší než `RCPT_QR_MAX` kód nedostane a nabídne se sdílení.
+- **Sdílet** pošle účtenku jako text.
+- Zákon o EET účtenku ani potvrzovací kód na ní nevyžaduje, proto účtenka
+  nese jen větu, že je tržba evidována.
+- Testy (značky `RCPT:CORE` v aplikaci, `RCPT:PAGE` a `RCPT:L10N` na
+  stránce): `store/test/receipt.test.mjs`. Hlídá i to, že stránka čte
+  odkaz stejně jako aplikace a má texty pro každý jazyk aplikace.
 
 ## Data
 
