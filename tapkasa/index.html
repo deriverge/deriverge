@@ -837,6 +837,18 @@
   .per-ar svg{width:19px;height:19px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .per-ar.nx svg{transform:rotate(180deg)}
   .per-ar:disabled{opacity:.3}
+  /* účtenka pro zákazníka */
+  .rcp{margin-top:12px;padding:14px;border:1px solid var(--rule);border-radius:var(--r-btn);background:#fff;color:#15120E;font-size:14px;line-height:1.5;text-align:left}
+  .rcp .rs{padding-bottom:10px;border-bottom:1px dashed #C9C2B6;font-size:13px;overflow-wrap:anywhere}
+  .rcp .rs strong{font-size:15px}
+  .rcp .rs.warn{color:var(--accent)}
+  .rcp .rm{padding:9px 0;font-size:12px;color:#5F5749;overflow-wrap:anywhere}
+  .rcp .rl{display:flex;gap:12px;align-items:baseline;padding:3px 0}
+  .rcp .rl span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+  .rcp .rl .num{font-family:var(--mono);font-weight:600;white-space:nowrap}
+  .rcp .rl.tot{margin-top:6px;padding-top:9px;border-top:1px solid #15120E;font-weight:700;font-size:16px}
+  .rcp .rl.tot .num{font-weight:700}
+  .toast button.rc{color:#fff}
   .vatw{margin:16px 16px 0}
   .vatw .r{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--ink)}
   .vatw .r .nm{flex:1;min-width:0;font-weight:600}
@@ -8813,6 +8825,15 @@
       closedDaysHead: "Uzavřené dny", closeDay: "Uzavřít den",
       confirmCloseDay: ["Uzavřít den", "Dnešní účtenky se uloží mezi uzavřené dny a prodej začne od nuly. Jinak to Tapkasa udělá sama další den ráno.", "Uzavřít den"],
       moreArch: "Zobrazit starší ({0})",
+      rcTitle: "Účtenka", rcBtn: "Účtenka",
+      rcNo: "Účtenka č. {0}", rcOrder: "objednávka {0}",
+      rcPaid: "Zaplaceno {0}", rcTip: "Spropitné: {0}",
+      rcEet: "Tržba je evidována v EET.",
+      rcQrBtn: "QR kód pro zákazníka",
+      rcQrAria: "QR kód s účtenkou",
+      rcQrHint: "Zákazník namíří foťák telefonu na kód a účtenka se mu otevře v prohlížeči. Může si ji uložit nebo vytisknout.",
+      rcTooLong: "Účtenka je na QR kód příliš dlouhá. Pošlete ji zákazníkovi přes Sdílet.",
+      rcNoSeller: "Na účtence chybí údaje prodejce. Doplníte je v Menu, v části Údaje prodejce.",
       vatwHead: "Hranice pro DPH v roce {0}",
       vatwText: "Tržby v Tapkase: {0} z {1}. Kdo za kalendářní rok překročí obrat {1}, stává se plátcem DPH od 1. ledna dalšího roku, nad {2} hned následující den. Počítá se celý obrat firmy, i tržby mimo Tapkasu.",
       vatwOver: "Tržby v Tapkase ({0}) překročily hranici {1}. Od 1. ledna dalšího roku se stáváte plátcem DPH a přihlášku je potřeba podat včas. Nad {2} vzniká plátcovství hned následující den. Proberte to s účetní.",
@@ -8843,6 +8864,15 @@
       closedDaysHead: "Closed days", closeDay: "Close the day",
       confirmCloseDay: ["Close the day", "Today's sales move to the closed days and selling starts from zero. Otherwise Tapkasa does this by itself the next morning.", "Close the day"],
       moreArch: "Show older ({0})",
+      rcTitle: "Receipt", rcBtn: "Receipt",
+      rcNo: "Receipt no. {0}", rcOrder: "order {0}",
+      rcPaid: "Paid: {0}", rcTip: "Tip: {0}",
+      rcEet: "The sale is recorded in EET.",
+      rcQrBtn: "QR code for the customer",
+      rcQrAria: "QR code with the receipt",
+      rcQrHint: "The customer points their phone camera at the code and the receipt opens in their browser. They can save or print it.",
+      rcTooLong: "The receipt is too long for a QR code. Send it to the customer with Share.",
+      rcNoSeller: "The receipt has no seller details. Add them in Menu, under Seller details.",
       vatwHead: "VAT threshold in {0}",
       vatwText: "Revenue in Tapkasa: {0} of {1}. A business whose turnover in a calendar year exceeds {1} becomes a Czech VAT payer from 1 January of the next year, above {2} from the following day. The whole turnover of the business counts, including sales outside Tapkasa.",
       vatwOver: "Revenue in Tapkasa ({0}) has passed the {1} threshold. You become a Czech VAT payer from 1 January of the next year and must register in time. Above {2} it applies from the following day. Talk to your accountant.",
@@ -14622,7 +14652,8 @@
         h += '<div class="tx"><i class="dot ' + methodDot(t.method) + '"></i>' +
              '<div class="mid"><div class="w">' + esc(what) + "</div>" +
              '<div class="s">' + esc(whenStr(t.ts)) + " · " + esc(methodLower(t.method)) +
-               (t.tip > 0 ? " · " + esc(T("toastTip", czk(t.tip))) : "") + eetRcMark(t, eetMap) + "</div></div>" +
+               (t.tip > 0 ? " · " + esc(T("toastTip", czk(t.tip))) : "") + eetRcMark(t, eetMap) +
+               ' · <button class="eetm" data-rcpt="' + esc(t.id) + '">' + esc(T("rcBtn")) + "</button></div></div>" +
              '<span class="a">' + czk(t.total) + "</span>" +
              '<button class="del" data-del="' + t.id + '" aria-label="' + esc(T("delReceiptAria")) + '">' + SVG.close + "</button></div>";
       });
@@ -16276,6 +16307,8 @@
            '<button class="btn-ghost" data-cancel="1">' + esc(T("back")) + "</button>";
     }
 
+    if (sheet.step === "rcpt") { h += rcptSheet(); }
+
     if (sheet.step === "text") {
       h += "<h2>" + esc(sheet.title) + "</h2>" +
            '<textarea class="txt" readonly id="dump">' + esc(sheet.body) + "</textarea>" +
@@ -17125,6 +17158,7 @@
     if (sheet && sheet.step === "color") { wheelInit(); }
     paint("toastSlot", toast
       ? '<div class="toast' + (sheet ? " up" : "") + '"><span class="t">' + esc(toast.text) + "</span>" +
+        (toast.undo && state.mode === "kasa" ? '<button class="rc" data-rcpt="' + toast.undo + '">' + esc(T("rcBtn")) + "</button>" : "") +
         (toast.undo ? '<button data-undo="' + toast.undo + '">' + esc(T("undoBtn")) + "</button>" : "") +
         '<button class="x" data-hidetoast="1" aria-label="' + esc(T("close")) + '">' + SVG.close + "</button></div>"
       : "");
@@ -18402,6 +18436,209 @@
         '" data-daily="' + (on ? "off" : "on") + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? SVG.check : "") +
         esc(T(on ? "dailyOn" : "dailyOff")) + "</button></div>" +
       '<p class="hint">' + esc(T("dailyHint")) + "</p>";
+  }
+
+  // ==================== Účtenka pro zákazníka (1.5.0) ====================
+  // Stánek tiskárnu nemá, ale doklad o prodeji musí na požádání vydat
+  // (živnostenský zákon, § 31 odst. 14: prodejce, IČO, datum, zboží, cena).
+  // Účtenka se proto ukáže na obrazovce, pošle sdílením, nebo si ji zákazník
+  // načte foťákem z QR kódu. Kód nese odkaz na deriverge.com/tapkasa/u/ a
+  // celou účtenku v části za křížkem: ta se na server neposílá, stránka ji
+  // jen vykreslí v prohlížeči zákazníka. Jádro testuje receipt.test.mjs,
+  // stejné čtení odkazu má stránka tapkasa/u/index.html.
+
+  // RCPT:CORE:START
+  var RCPT_URL = "https://deriverge.com/tapkasa/u/";
+  var RCPT_QR_MAX = 1100;   // delší odkaz dá kód, který z displeje nejde číst
+
+  function rcptB64(t) {
+    return btoa(unescape(encodeURIComponent(t))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function rcptUnB64(t) {
+    t = String(t).replace(/-/g, "+").replace(/_/g, "/");
+    while (t.length % 4) { t += "="; }
+    return decodeURIComponent(escape(atob(t)));
+  }
+
+  // Číslo účtenky: den a čas prodeje, v jedné kase se neopakuje.
+  function rcptNo(ts) {
+    var d = new Date(ts), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+
+  // Rozpis daně jedné účtenky, stejným postupem jako souhrn tržeb. vatOn =
+  // plátce s cenami včetně daně; připočtená daň nese základ i daň sama.
+  function rcptVat(sale, vatOn, menu, vrd) {
+    var rows = [], lineSum = 0;
+    sale.lines.forEach(function (l) { lineSum += l.qty * l.price; });
+    if (typeof sale.taxRate === "number") {
+      var base = typeof sale.taxBase === "number" ? sale.taxBase : lineSum;
+      rows.push({ rate: sale.taxRate, base: vrd(base), tax: vrd(sale.tax || 0) });
+      if (vrd(lineSum - base)) { rows.push({ rate: null, base: vrd(lineSum - base), tax: 0 }); }
+      return rows;
+    }
+    if (!vatOn) { return rows; }
+    var gross = {}, any = false;
+    sale.lines.forEach(function (l) {
+      var k = perVat(l.name, l.vat, menu);
+      if (k !== "") { any = true; }
+      gross[k] = (gross[k] || 0) + l.qty * l.price;
+    });
+    if (!any) { return rows; }
+    Object.keys(gross).sort(function (x, y) { return (parseFloat(x) || 0) - (parseFloat(y) || 0); }).forEach(function (k) {
+      var g = gross[k];
+      if (k === "") { rows.push({ rate: null, base: vrd(g), tax: 0 }); return; }
+      var b = vrd(g / (1 + parseFloat(k) / 100));
+      rows.push({ rate: parseFloat(k), base: b, tax: vrd(g - b) });
+    });
+    return rows;
+  }
+
+  // Účtenka jako prostý objekt: z něj vzniká obrazovka, text i odkaz.
+  function rcptMake(sale, seller, cur, lang, vatRows, eet) {
+    return {
+      seller: (seller || []).slice(0, 12), no: rcptNo(sale.ts), ord: sale.no || 0, ts: sale.ts,
+      method: sale.method === "cash" ? "cash" : sale.method === "qr" ? "qr" : "card",
+      total: sale.total || 0, tip: sale.tip > 0 ? sale.tip : 0, rnd: sale.rnd || 0, cur: cur, lang: lang,
+      lines: sale.lines.map(function (l) { return { n: l.name, p: l.price, q: l.qty }; }),
+      vat: vatRows || [], added: typeof sale.taxRate === "number", eet: !!eet
+    };
+  }
+
+  function rcptPack(o) {
+    var a = [1, o.seller, o.no, o.ord, Math.round(o.ts / 1000), o.method === "cash" ? 0 : o.method === "qr" ? 2 : 1,
+             o.total, o.tip, o.rnd, o.cur, o.lang,
+             o.lines.map(function (l) { return [l.n, l.p, l.q]; }),
+             o.vat.map(function (v) { return [v.rate, v.base, v.tax]; }), o.added ? 1 : 0, o.eet ? 1 : 0];
+    return "1." + rcptB64(JSON.stringify(a));
+  }
+
+  // Zpátky z odkazu. Cokoli nečekaného dá null; texty se ořežou a čísla
+  // musí být čísla, protože odkaz může poslat kdokoli.
+  function rcptUnpack(str) {
+    try {
+      str = String(str || "").replace(/^#/, "");
+      if (str.slice(0, 2) !== "1." || str.length > 6000) { return null; }
+      var a = JSON.parse(rcptUnB64(str.slice(2)));
+      if (!Array.isArray(a) || a[0] !== 1) { return null; }
+      var num = function (x) { return typeof x === "number" && isFinite(x) ? x : 0; };
+      var txt = function (x, n) { return typeof x === "string" ? x.slice(0, n) : ""; };
+      var o = {
+        seller: (Array.isArray(a[1]) ? a[1] : []).slice(0, 12).map(function (x) { return txt(x, 160); }).filter(Boolean),
+        no: txt(a[2], 24), ord: Math.floor(num(a[3])), ts: num(a[4]) * 1000,
+        method: a[5] === 0 ? "cash" : a[5] === 2 ? "qr" : "card",
+        total: num(a[6]), tip: num(a[7]), rnd: num(a[8]),
+        cur: typeof a[9] === "string" && /^[A-Z]{3}$/.test(a[9]) ? a[9] : "",
+        lang: typeof a[10] === "string" && /^[a-z]{2}$/.test(a[10]) ? a[10] : "en",
+        lines: (Array.isArray(a[11]) ? a[11] : []).slice(0, 200).filter(Array.isArray).map(function (l) {
+          return { n: txt(l[0], 120), p: num(l[1]), q: num(l[2]) };
+        }),
+        vat: (Array.isArray(a[12]) ? a[12] : []).slice(0, 12).filter(Array.isArray).map(function (v) {
+          return { rate: typeof v[0] === "number" && isFinite(v[0]) ? v[0] : null, base: num(v[1]), tax: num(v[2]) };
+        }),
+        added: a[13] === 1, eet: a[14] === 1
+      };
+      if (!o.lines.length || !o.ts) { return null; }
+      return o;
+    } catch (e) { return null; }
+  }
+  // RCPT:CORE:END
+
+  // Účtenka kdekoli: v otevřených akcích i v uzavřených dnech.
+  function rcptFind(id) {
+    var hit = null;
+    eachOpenEvent(function (ev) {
+      if (hit) { return; }
+      ev.sales.forEach(function (x) { if (!hit && x.id === id) { hit = { sale: x, items: ev.items }; } });
+    });
+    if (hit) { return hit; }
+    for (var i = state.archives.length - 1; i >= 0 && !hit; i--) {
+      var a = state.archives[i];
+      if (!Array.isArray(a.sales)) { continue; }
+      for (var j = 0; j < a.sales.length; j++) {
+        if (a.sales[j] && a.sales[j].id === id) { hit = { sale: a.sales[j], items: Array.isArray(a.items) && a.items.length ? a.items : state.items }; break; }
+      }
+    }
+    return hit;
+  }
+
+  function rcptOf(id) {
+    var f = rcptFind(id);
+    if (!f || !Array.isArray(f.sale.lines)) { return null; }
+    var sent = !!f.sale.eet && (eetBySale()[f.sale.id] || "ok") === "ok";
+    return rcptMake(f.sale, sellerLines(), state.currency, state.lang, rcptVat(f.sale, vatIncl(), f.items, vr), sent);
+  }
+
+  function rcptWhen(ts) {
+    try { return new Date(ts).toLocaleDateString(langInfo().loc) + " " + clock(ts); } catch (e) { return rcptNo(ts); }
+  }
+
+  function rcptVatLine(v) {
+    return v.rate === null
+      ? T("docVatNone") + ": " + vatMoney(v.base)
+      : T("docVatRate") + " " + rateTxt(v.rate) + " %: " + T("docVatBase") + " " + vatMoney(v.base) + ", " + T("docVatTax") + " " + vatMoney(v.tax);
+  }
+
+  function rcptPaid(o) {
+    return T("rcPaid", o.method === "cash" ? T("cashLower") : o.method === "qr" ? T("qrLower") : T("cardLower"));
+  }
+
+  // Účtenka jako text ke sdílení (zpráva, e-mail).
+  function rcptText(o) {
+    var out = [];
+    o.seller.forEach(function (ln) { out.push(ln); });
+    if (o.seller.length) { out.push(""); }
+    out.push(T("rcNo", o.no));
+    out.push(rcptWhen(o.ts) + (o.ord ? " · " + T("rcOrder", o.ord) : ""));
+    out.push("");
+    o.lines.forEach(function (l) { out.push(l.q + "× " + l.n + "  " + czk(l.q * l.p)); });
+    out.push("");
+    out.push(T("docTotal") + ": " + czk(o.total));
+    o.vat.forEach(function (v) { out.push(rcptVatLine(v)); });
+    if (o.tip) { out.push(T("rcTip", czk(o.tip))); }
+    if (o.rnd) { out.push(T("rndLine", rndTxt(o.rnd))); }
+    out.push(rcptPaid(o));
+    if (o.eet) { out.push(T("rcEet")); }
+    return out.join("\n");
+  }
+
+  function rcptHtml(o) {
+    var h = '<div class="rcp">';
+    if (o.seller.length) {
+      h += '<div class="rs">' + o.seller.map(function (ln, i) { return i === 0 ? "<strong>" + esc(ln) + "</strong>" : esc(ln); }).join("<br>") + "</div>";
+    } else {
+      h += '<div class="rs warn">' + esc(T("rcNoSeller")) + "</div>";
+    }
+    h += '<div class="rm">' + esc(T("rcNo", o.no)) + "<br>" + esc(rcptWhen(o.ts)) + (o.ord ? " · " + esc(T("rcOrder", o.ord)) : "") + "</div>";
+    o.lines.forEach(function (l) {
+      h += '<div class="rl"><span>' + l.q + "× " + esc(l.n) + '</span><span class="num">' + czk(l.q * l.p) + "</span></div>";
+    });
+    h += '<div class="rl tot"><span>' + esc(T("docTotal")) + '</span><span class="num">' + czk(o.total) + "</span></div>";
+    var foot = [];
+    o.vat.forEach(function (v) { foot.push(rcptVatLine(v)); });
+    if (o.tip) { foot.push(T("rcTip", czk(o.tip))); }
+    if (o.rnd) { foot.push(T("rndLine", rndTxt(o.rnd))); }
+    foot.push(rcptPaid(o));
+    if (o.eet) { foot.push(T("rcEet")); }
+    return h + '<div class="rm">' + foot.map(esc).join("<br>") + "</div></div>";
+  }
+
+  function rcptSheet() {
+    var o = rcptOf(sheet.id);
+    if (!o) { return "<h2>" + esc(T("rcTitle")) + '</h2><p class="sub">' + esc(T("docEmpty")) + '</p><button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>"; }
+    var h = "<h2>" + esc(T("rcTitle")) + "</h2>";
+    if (sheet.qr) {
+      var url = RCPT_URL + "#" + rcptPack(o);
+      var svg = url.length <= RCPT_QR_MAX ? qrSvg(url, T("rcQrAria")) : "";
+      return h + (svg ? '<div class="qrpay">' + svg + '</div><p class="sub" style="text-align:center">' + esc(T("rcQrHint")) + "</p>"
+                      : '<p class="sub qr-err">' + esc(T("rcTooLong")) + "</p>") +
+             '<button class="btn-done" data-rcptqr="0">' + esc(T("back")) + "</button>" +
+             '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
+    }
+    return h + rcptHtml(o) +
+           '<button class="btn-done" data-rcptqr="1">' + esc(T("rcQrBtn")) + "</button>" +
+           '<button class="btn-ghost" data-rcptshare="1">' + esc(T("docShare")) + "</button>" +
+           '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
   }
 
   // ==================== EET 2.0: evidence tržeb ====================
@@ -20197,7 +20434,7 @@
             "[data-tourskip],[data-tourstart],[data-offlinehelp],[data-country],[data-docmail],[data-docshare],[data-docsave],[data-sellersheet],[data-archopen],[data-archdel],[data-vatmode],[data-langsheet],[data-cursheet],[data-setlang],[data-setcur],[data-paywall],[data-buy]," +
             "[data-restorebuy],[data-oblang],[data-obcur],[data-obnext],[data-obback],[data-obdemo],[data-obempty]," +
             "[data-evsheet],[data-evswitch],[data-evnew],[data-evcreate],[data-evdel],[data-cvat],[data-backupfile]," +
-            "[data-diag],[data-shortok],[data-rescue],[data-nudgehide],[data-sign],[data-adddep],[data-queuemode],[data-serveall],[data-morerc],[data-firstitem],[data-per],[data-peroff],[data-perdoc],[data-perpdf],[data-percsv],[data-daily],[data-dailyno],[data-morearch]," +
+            "[data-diag],[data-shortok],[data-rescue],[data-nudgehide],[data-sign],[data-adddep],[data-queuemode],[data-serveall],[data-morerc],[data-firstitem],[data-per],[data-peroff],[data-perdoc],[data-perpdf],[data-percsv],[data-daily],[data-dailyno],[data-morearch],[data-rcpt],[data-rcptqr],[data-rcptshare]," +
             "[data-tip],[data-tipother],[data-tipset],[data-taxmode],[data-itx],[data-tipsmode],[data-obtax],[data-obxmas],[data-xmas]," +
             "[data-eetsetup],[data-eetnotme],[data-eetundecide],[data-eetwho],[data-eettmo],[data-eetload],[data-eetenable],[data-eetrm]," +
             "[data-eetoff],[data-eetsend],[data-eettest],[data-eetstat],[data-eetpill],[data-eetrc],[data-eetunlockask],[data-eetunlock]," +
@@ -20718,6 +20955,26 @@
       render(); return;
     }
     if (d.perpdf) { perExportPdf(); return; }
+
+    // ---------- účtenka pro zákazníka ----------
+    if (d.rcpt) {
+      if (!rcptFind(d.rcpt)) { return; }
+      hideToast();
+      sheet = { step: "rcpt", id: d.rcpt, qr: false };
+      render(); return;
+    }
+    if (d.rcptqr) { if (sheet && sheet.step === "rcpt") { sheet.qr = d.rcptqr === "1"; render(); } return; }
+    if (d.rcptshare) {
+      var ro = sheet && sheet.step === "rcpt" ? rcptOf(sheet.id) : null;
+      if (!ro) { return; }
+      var rtxt = rcptText(ro);
+      if (navigator.share && typeof window.__kasaShareFile !== "function") {
+        navigator.share({ title: T("rcTitle") + " " + ro.no, text: rtxt }).catch(function () {});
+      } else {
+        rfShareFile(new Blob([rtxt], { type: "text/plain" }), "uctenka-" + ro.no + ".txt", "text/plain", T("rcTitle") + " " + ro.no);
+      }
+      return;
+    }
     if (d.percsv) { perExportCsv(); return; }
 
     if (d.serve) {
