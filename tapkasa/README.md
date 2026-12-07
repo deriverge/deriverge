@@ -303,16 +303,27 @@ Menu. Rozběhnutá tombola má svůj blok v Menu hned nahoře pod tarifem.
 Pro stálý stánek, kavárnu nebo bistro, které prodává každý den. Zapíná se
 v Menu (blok Denní provoz, `state.daily`), nebo z nabídky v Přehledu, která
 se jednou ukáže tomu, kdo má v otevřené akci účtenky aspoň ze tří dnů.
+Když by zapnutí hned uzavřelo dřívější dny, aplikace se napřed zeptá
+(`confirmDailyOn`): vícedenní akci by rozdělilo po dnech a zpátky to nejde.
 
 - **Uzávěrka sama**: `dayRoll()` přesune účtenky z předchozích dnů mezi
   uzavřené akce, každý den zvlášť (`archiveSales`, archiv nese `day`), a
   čísla objednávek začnou od jedničky. Spouští se po startu (až je přečtená
   kopie z IndexedDB), po návratu do aplikace, jednou za pět minut a před
   první položkou nového účtu. Rozpracovaný účet ani otevřené okno neruší.
-  Nový den začíná ve čtyři ráno (`DAY_CUT_H`), ať bar prodávající přes
-  půlnoc neuzavírá uprostřed večera; výkazy se ale dělí podle kalendářního
-  data účtenky. Den vrácený do kasy se ten den znovu neuzavře (`rollHold`).
+  Nový den začíná ve čtyři ráno místního času (`DAY_CUT_H`, i v den změny
+  času), ať bar prodávající přes půlnoc neuzavírá uprostřed večera; výkazy
+  se ale dělí podle kalendářního data účtenky. Den vrácený do kasy se ten
+  den znovu neuzavře (`rollHold`); když už dnes běží prodej, vrací se do
+  téže akce a další uzávěrka účtenky zase rozdělí po dnech.
   Ruční tlačítko se v denním provozu jmenuje Uzavřít den.
+- **Spárovaná zařízení**: uzávěrka dne posílá protějšku zprávu `clear`
+  s hranicí (`at` = začátek dnešního obchodního dne, `bizDayStart`) a se
+  značkou `day`. Výdej zahodí jen objednávky před hranicí. Druhá kasa své
+  kopie nemaže, ale uzavře do stejných dnů, takže obě kasy mají uzavřené
+  dny celé a nic se neztratí, ani když k druhé kase všechno nedoputovalo.
+  Kasa se starší verzí aplikace účtenky před hranicí jen smaže, jako při
+  ruční uzávěrce akce.
 - **Přehled za období**: přepínač Dnes, Týden, Měsíc, Rok s listováním
   zpět. Tržba, platby, průměr na den, nejlepší den, dny (v roce měsíce)
   a nejprodávanější položky. Počítá `perStats` z otevřených akcí i archivu
@@ -343,7 +354,8 @@ platby a poznámku o EET, když byla tržba odeslána.
   celou účtenku nese v části adresy za křížkem (`rcptPack`). Ta se na
   server neposílá; statická stránka `u/index.html` ji jen vykreslí, nabídne
   tisk a nic neukládá. Texty z odkazu jdou do stránky jen jako prostý
-  text. Odkaz delší než `RCPT_QR_MAX` kód nedostane a nabídne se sdílení.
+  text, stránka má přísnou Content-Security-Policy (žádná síť) a říká, že
+  obsah účtenky neověřuje: do odkazu si může kdokoli napsat cokoli. Odkaz delší než `RCPT_QR_MAX` kód nedostane a nabídne se sdílení.
 - **Sdílet** pošle účtenku jako text.
 - Zákon o EET účtenku ani potvrzovací kód na ní nevyžaduje, proto účtenka
   nese jen větu, že je tržba evidována.

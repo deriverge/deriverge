@@ -8,7 +8,7 @@ process.env.TZ = 'Europe/Prague';
 const src = fs.readFileSync(process.argv[2] || 'tapkasa/index.html', 'utf8');
 const a = src.indexOf('// DAY:CORE:START'), b = src.indexOf('// DAY:CORE:END');
 if (a < 0 || b < a) { throw new Error('značky DAY:CORE chybí'); }
-const names = ['DAY_CUT_H', 'dayKeyOf', 'bizDayOf', 'dayDate', 'daySplit', 'perRange', 'perRateKey', 'perVat', 'perStats',
+const names = ['DAY_CUT_H', 'dayKeyOf', 'bizDayOf', 'dayDate', 'bizDayStart', 'dayGroups', 'daySplit', 'perRange', 'perRateKey', 'perVat', 'perStats',
   'perMonths', 'perCsv'];
 const D = new Function(src.slice(a, b) + '\nreturn {' + names.join(',') + '};')();
 
@@ -27,6 +27,27 @@ ok('dayDate: zpět na datum', D.dayDate('2027-01-05').getDate() === 5 && D.dayDa
 {
   // přechod na letní čas (29. 3. 2026, 2:00 → 3:00) nesmí den posunout
   ok('bizDayOf: noc změny času', D.bizDayOf(at(2026, 3, 29, 3, 30)) === '2026-03-28' && D.bizDayOf(at(2026, 3, 29, 5, 0)) === '2026-03-29');
+  // hranice zůstává ve čtyři místního času i v den změny (dřív se posunula na pátou, na podzim na třetí)
+  ok('bizDayOf: letní čas, 4:30 už je nový den', D.bizDayOf(at(2026, 3, 29, 4, 30)) === '2026-03-29');
+  ok('bizDayOf: zimní čas, 3:30 je ještě včerejšek', D.bizDayOf(at(2026, 10, 25, 3, 30)) === '2026-10-24' &&
+    D.bizDayOf(at(2026, 10, 25, 4, 0)) === '2026-10-25');
+}
+{
+  ok('bizDayStart: ráno je to dnešní čtvrtá', D.bizDayStart(at(2026, 12, 8, 9, 0)) === at(2026, 12, 8, 4, 0));
+  ok('bizDayStart: po půlnoci ještě včerejší čtvrtá', D.bizDayStart(at(2026, 12, 8, 3, 0)) === at(2026, 12, 7, 4, 0));
+  ok('bizDayStart: v den změny času', D.bizDayStart(at(2026, 3, 29, 12, 0)) === at(2026, 3, 29, 4, 0) &&
+    D.bizDayStart(at(2026, 10, 25, 12, 0)) === at(2026, 10, 25, 4, 0));
+  // hranice, kterou uzávěrka dne posílá spárovanému zařízení, musí dělit
+  // účtenky stejně jako daySplit: nic dnešního pod ní, nic staršího nad ní
+  const now = at(2026, 12, 8, 9, 0), cut = D.bizDayStart(now) - 1;
+  const probe = [at(2026, 12, 7, 8), at(2026, 12, 7, 23, 59), at(2026, 12, 8, 0, 30), at(2026, 12, 8, 3, 59),
+    at(2026, 12, 8, 4, 0), at(2026, 12, 8, 8, 59), at(2026, 12, 6, 12)].map((t) => sale(t, 10));
+  const sp = D.daySplit(probe, now);
+  ok('bizDayStart: hranice pro protějšek sedí s daySplit', probe.every((x) => (x.ts <= cut) === (sp.keep.indexOf(x) < 0)));
+  const g = D.dayGroups(probe);
+  ok('dayGroups: po obchodních dnech, seřazené', g.keys.join() === '2026-12-06,2026-12-07,2026-12-08' &&
+    g.by['2026-12-07'].length === 4 && g.by['2026-12-08'].length === 2 && g.by['2026-12-06'].length === 1);
+  ok('dayGroups: účtenka bez času nespadne', D.dayGroups([{ id: 'x' }]).keys.length === 1);
 }
 
 // ---------- uzávěrka po dnech ----------
