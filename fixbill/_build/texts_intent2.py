@@ -117,7 +117,7 @@ CS_NABIDKA = dict(
                  'položky z vlastního ceníku a fotky ze zakázky přímo v nabídce (fotky v Pro)',
                  'faktura s QR Platbou a variabilním symbolem',
                  'přehled, které nabídky zákazník přijal a které faktury jsou po splatnosti'],
-        note='Zdarma 5 dokladů měsíčně. Data zůstávají v telefonu.'),
+        note='Zdarma 5 dokladů měsíčně. Funguje bez účtu.'),
     faq=[
         ('Musí mít cenová nabídka razítko a podpis?',
          'Ne. Zákon formu nepředepisuje. Podpis zákazníka pod větou „Nabídku přijímám“ se ale hodí jako důkaz, že '
@@ -147,7 +147,7 @@ _SK_APP = dict(
              'QR kód s vaším vlastným odkazom na platbu cez PayPal alebo Stripe',
              'párovanie platieb z výpisu banky (CAMT.053, MT940, CSV) (Pro)',
              'upozornenie na faktúry po splatnosti a upomienka jedným ťuknutím'],
-    note='Zadarmo 5 dokladov mesačne. Dáta zostávajú v telefóne.')
+    note='Zadarmo 5 dokladov mesačne. Funguje bez účtu.')
 
 SK_FAKTURA = dict(
     id='sk-faktura-vzor', lang='sk', html_lang='sk', path='sk/faktura-vzor/', phrase='faktúra vzor',
@@ -467,7 +467,7 @@ DE_RECHNUNG = dict(
                  'Ihr Kunde unterschreibt das Angebot auf dem Display, daraus wird mit einem Tippen die Rechnung (Pro)',
                  'Zahlungsabgleich per Kontoauszug (CAMT.053, MT940, CSV) (Pro)',
                  'Hinweis bei überfälligen Rechnungen und Zahlungserinnerung mit einem Tippen'],
-        note='Kostenlos für 5 Dokumente pro Monat. Ihre Daten bleiben auf dem Handy. Fixbill erstellt PDF-Rechnungen, '
+        note='Kostenlos für 5 Dokumente pro Monat. Kein Konto nötig. Fixbill erstellt PDF-Rechnungen, '
              'keine E-Rechnungen.'),
     faq=[
         ('Darf ich als Kleinunternehmer Umsatzsteuer ausweisen?',
@@ -584,7 +584,7 @@ GB_QUOTE = dict(
                  'work and materials from your own price list, and job photos on the quote (photos in Pro)',
                  'a QR code for your own PayPal or Stripe payment link on the invoice',
                  'see which quotes were accepted and which invoices are overdue'],
-        note='Free for 5 documents a month. Your data stays on your phone.'),
+        note='Free for 5 documents a month. No account needed.'),
     faq=[
         ('Is a quote legally binding?',
          'Once the customer accepts a quote, you have a contract at that price for the work described. That is why '
@@ -694,7 +694,7 @@ EN_INVOICE = dict(
                  'a scan-to-pay QR code for your own PayPal or Stripe payment link',
                  'bank payments matched from your statement (CAMT.053, MT940, CSV) (Pro)',
                  'an alert when an invoice is overdue and a polite reminder with one tap'],
-        note='Free for 5 documents a month. Your data stays on your phone.'),
+        note='Free for 5 documents a month. No account needed.'),
     faq=[
         ('What is the difference between an estimate and an invoice?',
          'An estimate tells the client what the job should cost before you start. An invoice asks for payment for '
@@ -810,7 +810,7 @@ FR_FACTURE = dict(
                  'factures avec QR code EPC pour le virement',
                  'rapprochement des paiements à partir de votre relevé bancaire (CAMT.053, MT940, CSV) (Pro)',
                  'alerte en cas de retard de paiement et relance en un geste'],
-        note='Gratuit pour 5 documents par mois. Vos données restent sur votre téléphone. Fixbill produit des '
+        note='Gratuit pour 5 documents par mois. Sans compte obligatoire. Fixbill produit des '
              'factures PDF, pas des factures électroniques.'),
     faq=[
         ('Un auto-entrepreneur doit-il écrire « EI » sur ses factures ?',
@@ -926,7 +926,7 @@ PT_ORCAMENTO = dict(
                  'itens da sua tabela de preços e fotos do serviço no orçamento (fotos no Pro)',
                  'QR code do seu próprio link de pagamento do PayPal ou Stripe',
                  'aviso de vencimento e lembrete educado com um toque'],
-        note='Grátis até 5 documentos por mês. Seus dados ficam no celular.'),
+        note='Grátis até 5 documentos por mês. Não precisa de conta.'),
     faq=[
         ('Por quanto tempo vale um orçamento?',
          'Se o orçamento não disser outra coisa, vale por dez dias a contar do recebimento pelo consumidor, conforme '

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deriverge</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://deriverge-cloud.deriverge-gateway.workers.dev; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<meta name="theme-color" content="#F5F7FB">
+<style>
+  :root{--bg:#F5F7FB;--card:#FFFFFF;--line:#E2E7F0;--ink:#0E1726;--ink-2:#566176;--blue:#1F5EFF}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+  main{max-width:440px;margin:0 auto;padding:56px 20px}
+  .brand{display:inline-block;margin-bottom:22px;font-weight:700;font-size:17px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
+  p{margin:0}
+  .muted{color:var(--ink-2);font-size:15px;margin-top:10px}
+  .spin{width:28px;height:28px;margin:4px auto 16px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+  a.btn{display:block;margin-top:20px;padding:13px 16px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <span class="brand">deriverge</span>
+  <section>
+    <div class="spin" id="spin"></div>
+    <p id="msg"></p>
+    <p class="muted" id="hint" hidden></p>
+    <a class="btn" id="open" hidden></a>
+  </section>
+</main>
+<script>
+/* Google sends people back here after they choose their account. The signed identity token sits in the address
+   fragment (it never reaches a server log); this page hands it to our sign-in service and goes where it says:
+   back to the app, to the web version, or to the account page. Nothing is stored here. */
+(function () {
+  'use strict';
+  var API = 'https://deriverge-cloud.deriverge-gateway.workers.dev';
+  var T = {
+    en: ['Finishing sign-in…', 'Back to the app', 'If the app did not open by itself, tap the button.', 'The sign-in did not finish. Go back to the app and try again.'],
+    cs: ['Dokončuji přihlášení…', 'Zpět do aplikace', 'Pokud se aplikace neotevřela sama, klepněte na tlačítko.', 'Přihlášení se nedokončilo. Vraťte se do aplikace a zkuste to znovu.'],
+    sk: ['Dokončujem prihlásenie…', 'Späť do aplikácie', 'Ak sa aplikácia neotvorila sama, ťuknite na tlačidlo.', 'Prihlásenie sa nedokončilo. Vráťte sa do aplikácie a skúste to znova.'],
+    de: ['Anmeldung wird abgeschlossen…', 'Zurück zur App', 'Falls sich die App nicht von selbst geöffnet hat, tippen Sie auf die Schaltfläche.', 'Die Anmeldung wurde nicht abgeschlossen. Gehen Sie zurück zur App und versuchen Sie es erneut.'],
+    fr: ['Connexion en cours…', 'Retour à l’application', 'Si l’application ne s’est pas ouverte toute seule, touchez le bouton.', 'La connexion n’a pas abouti. Revenez dans l’application et réessayez.'],
+    es: ['Terminando el inicio de sesión…', 'Volver a la app', 'Si la app no se ha abierto sola, toque el botón.', 'El inicio de sesión no se completó. Vuelva a la app e inténtelo de nuevo.'],
+    it: ['Accesso in corso…', 'Torna all’app', 'Se l’app non si è aperta da sola, tocchi il pulsante.', 'L’accesso non è stato completato. Torni all’app e riprovi.'],
+    pl: ['Kończę logowanie…', 'Wróć do aplikacji', 'Jeśli aplikacja nie otworzyła się sama, dotknij przycisku.', 'Logowanie nie zostało dokończone. Wróć do aplikacji i spróbuj ponownie.'],
+    pt: ['A concluir o início de sessão…', 'Voltar à app', 'Se a app não abriu sozinha, toque no botão.', 'O início de sessão não foi concluído. Volte à app e tente de novo.']
+  };
+  var lang = 'en', prefs = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < prefs.length; i++) { var l = String(prefs[i]).slice(0, 2).toLowerCase(); if (T[l]) { lang = l; break; } }
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  var $ = function (id) { return document.getElementById(id); };
+  $('msg').textContent = t[0];
+
+  function fail() {
+    $('spin').hidden = true;
+    $('msg').textContent = t[3];
+  }
+
+  // Only addresses of ours are followed, whatever the answer says.
+  var APPS = { 'com.deriverge.fixbill': 1, 'com.deriverge.tapkasa': 1 };
+  function go(url) {
+    var web = /^https:\/\/(www\.)?deriverge\.com\//.test(url);
+    var m = /^(com\.deriverge\.[a-z]+):\/\/auth\?([A-Za-z0-9_=&.%-]+)$/.exec(url);
+    if (web) { location.replace(url); return; }
+    if (!m || !APPS[m[1]]) { fail(); return; }
+    // On Android the address names the app's package: only our app can receive it, whatever else claims the scheme.
+    var target = /Android/i.test(navigator.userAgent)
+      ? 'intent://auth?' + m[2] + '#Intent;scheme=' + m[1] + ';package=' + m[1] + ';end'
+      : url;
+    var open = $('open');
+    open.href = target;
+    open.textContent = t[1];
+    // Browsers sometimes refuse to leave for an app without a tap: the button is there for that.
+    setTimeout(function () { $('spin').hidden = true; $('msg').hidden = true; $('hint').textContent = t[2]; $('hint').hidden = false; open.hidden = false; }, 1200);
+    location.href = target;
+  }
+
+  var raw = location.hash.replace(/^#/, '') || location.search.replace(/^\?/, '');
+  try { history.replaceState(null, '', location.pathname); } catch (e) { /* the token is gone from the address bar when possible */ }
+  var q = new URLSearchParams(raw);
+  var state = q.get('state');
+  if (!state) { fail(); return; }
+  var body = { state: state };
+  if (q.get('id_token')) body.id_token = q.get('id_token'); else body.error = q.get('error') || 'cancelled';
+  fetch(API + '/v1/auth/google/finish', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && typeof d.url === 'string') go(d.url); else fail(); })
+    .catch(fail);
+})();
+</script>
+</body>
+</html>

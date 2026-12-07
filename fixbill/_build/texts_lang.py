@@ -14,7 +14,7 @@ EN = dict(
     desc='Estimates and invoices on your phone for contractors: PDF in two minutes, client signature on screen, payment QR codes and reminders. Free for 5 documents a month.',
     og_title='Fixbill: estimates and invoices for contractors',
     og_desc='Write the estimate on site, let your client sign on screen, add a payment QR code and see who has paid. '
-            'No account, your data stays on your phone.',
+            'No account needed. Your data stays on your phone unless you turn on sync.',
     brand_sub='Estimates and invoices', menu='Language',
     eyebrow='For iPhone and Android',
     h1='Estimates and invoices for contractors, done in <em>two minutes</em>',
@@ -43,8 +43,8 @@ EN = dict(
          'transfer QR code, and in the Czech Republic a QR Platba code.'),
         ('bank', True, 'Bank payments matched for you',
          'Import a bank statement (CAMT.053, MT940 or CSV). Fixbill matches payments to invoices by reference and '
-         'amount and asks you about anything uncertain. Partial payments and overpayments too. Your bank data never '
-         'leaves your phone.'),
+         'amount and asks you about anything uncertain. Partial payments and overpayments too. Without an account, your '
+         'bank data never leaves your phone.'),
         ('bell', False, 'Know who owes you',
          'Unpaid, part-paid and overdue invoices at a glance, an alert when an invoice becomes overdue and a polite '
          'reminder with one tap.'),
@@ -64,12 +64,24 @@ EN = dict(
         ('Price promise', 'Your price stays the same', 'We will not raise the price of your subscription while it '
          'stays active. Cancel any time in your App Store or Google Play account.', False),
     ],
-    priv_h='Your data stays on your phone',
-    priv_p='Fixbill needs no account. Your business profile, clients, items, documents, photos, signatures and bank '
-           'statements are stored only on your device. We never see them.',
+    priv_h='Your data stays on your phone unless you turn on sync',
+    priv_p='Fixbill works without an account. Your business profile, clients, items, documents, photos, '
+           'signatures and bank statements are stored on your device and we do not see them. If you sign in, '
+           'which is optional, they are also kept on our servers in the EU, so that your devices stay in sync '
+           'and a new phone picks up where the old one left off. You can delete the account and everything '
+           'stored with it at any time.',
     priv_link='Read the privacy policy',
-    checks=['No account, no analytics, no ads, no tracking.',
-            'Documents leave your phone only when you share them, to the app or service you pick.',
+    sync_h='On your phone, your tablet and in your browser',
+    sync_p='Sign in, no password needed, and your estimates, invoices, clients and price list stay in sync on all your devices. A new phone has everything back as soon as you sign in. The account is optional and sync is free, on the free plan too.',
+    sync_link='Open Fixbill in your browser',
+    sync_checks=[
+        'Works with no signal: documents are saved on the device and sync once you are back online.',
+        'No password to remember.',
+        'Your documents stay readable on your phone and can be exported even if you stop paying.',
+        'Delete the account and its cloud copy at any time, in the app or on the web.',
+    ],
+    checks=['No analytics, no ads, no tracking. The account is optional.',
+            'Without an account, documents leave your phone only when you share them, to the app or service you pick.',
             'Backups are files you save wherever you choose.',
             'Company lookup sends only the number you look up to a public registry.'],
     cta_h='Get Fixbill', cta_sub='Questions? Write to {mail}.',
@@ -78,18 +90,19 @@ EN = dict(
     offer='Free download with 5 documents a month. Fixbill Pro is an in-app purchase: monthly, yearly or a one-time '
           'lifetime purchase.',
     ld_desc='Estimate and invoice app for contractors and small businesses: PDF estimates and invoices, client '
-            'signatures, payment QR codes, bank payment matching, reminders. Data stays on the device.',
+            'signatures, payment QR codes, bank payment matching, reminders. Works without an account.',
 )
 
 EN_GB = dict(EN)
 EN_GB.update(
+    sync_p='Sign in, no password needed, and your quotes, invoices, customers and price list stay in sync on all your devices. A new phone has everything back as soon as you sign in. The account is optional and sync is free, on the free plan too.',
     code='en-gb', path='en-gb/', hreflang='en-GB', html_lang='en-GB', og_locale='en_GB', name='English (UK)',
     currency='GBP',
     title='Quote and Invoice App for Tradesmen and Sole Traders | Fixbill',
     desc='Quotes and invoices on your phone for tradesmen and sole traders: PDF in two minutes, customer signature on screen and reminders. Free for 5 documents a month.',
     og_title='Fixbill: quotes and invoices for tradesmen',
     og_desc='Write the quote on site, let your customer sign on screen, add a payment link QR code and see who has '
-            'paid. No account, your data stays on your phone.',
+            'paid. No account needed. Your data stays on your phone unless you turn on sync.',
     brand_sub='Quotes and invoices',
     h1='Quotes and invoices for tradesmen, done in <em>two minutes</em>',
     lede='Made for tradesmen, sole traders and small firms. Write the quote on site, let your customer sign it on '
@@ -114,8 +127,8 @@ EN_GB.update(
          'from us. Your bank details go on the invoice too.'),
         ('bank', True, 'Bank payments matched for you',
          'Import a bank statement (CAMT.053, MT940 or CSV). Fixbill matches payments to invoices by reference and '
-         'amount and asks you about anything uncertain. Part payments and overpayments too. Your bank data never '
-         'leaves your phone.'),
+         'amount and asks you about anything uncertain. Part payments and overpayments too. Without an account, your bank '
+         'data never leaves your phone.'),
         ('bell', False, 'Know who owes you',
          'Unpaid, part-paid and overdue invoices at a glance, an alert when an invoice becomes overdue and a polite '
          'reminder with one tap.'),
@@ -136,7 +149,7 @@ EN_GB.update(
     offer='Free download with 5 documents a month. Fixbill Pro is an in-app purchase: monthly, yearly or a one-time '
           'lifetime purchase.',
     ld_desc='Quote and invoice app for tradesmen and sole traders: PDF quotes and invoices, customer signatures, '
-            'payment link QR codes, bank payment matching, reminders. Data stays on the device.',
+            'payment link QR codes, bank payment matching, reminders. Works without an account.',
 )
 
 CS = dict(
@@ -146,7 +159,7 @@ CS = dict(
     desc='Faktury a cenové nabídky v telefonu pro živnostníky a řemeslníky: PDF za dvě minuty, podpis zákazníka na displeji, QR platba a upomínky. Zdarma 5 dokladů měsíčně.',
     og_title='Fixbill: faktura a cenová nabídka za dvě minuty',
     og_desc='Nabídku napíšete na místě, zákazník ji podepíše na displeji, faktura má QR platbu a platby z banky se '
-            'spárují samy. Bez účtu, data zůstávají v telefonu.',
+            'spárují samy. Funguje bez účtu a data zůstávají v telefonu, dokud si nezapnete synchronizaci.',
     brand_sub='Nabídky a faktury', menu='Jazyk',
     eyebrow='Pro iPhone a Android',
     h1='Faktura a cenová nabídka za <em>dvě minuty</em>',
@@ -174,8 +187,8 @@ CS = dict(
          'i vlastní odkaz na platbu přes PayPal nebo Stripe.'),
         ('bank', True, 'Párování plateb z banky',
          'Nahrajete výpis (GPC, CAMT.053, MT940 nebo CSV) nebo napojíte Fio vlastním tokenem. Platby se k fakturám '
-         'přiřadí podle variabilního symbolu a částky, sporné vám Fixbill nabídne k potvrzení. Data z banky neopustí '
-         'telefon.'),
+         'přiřadí podle variabilního symbolu a částky, sporné vám Fixbill nabídne k potvrzení. Bez účtu data z banky '
+         'neopustí telefon.'),
         ('bell', False, 'Kdo vám dluží',
          'Hned vidíte neuhrazené, částečně zaplacené a faktury po splatnosti. Fixbill upozorní na fakturu po splatnosti '
          'a zdvořilou upomínku pošlete jedním klepnutím.'),
@@ -195,12 +208,23 @@ CS = dict(
         ('Cenový slib', 'Cena se vám nezmění', 'Cenu vašeho předplatného nezvýšíme, dokud zůstane aktivní. Zrušit ho '
          'můžete kdykoli v účtu App Store nebo Google Play.', False),
     ],
-    priv_h='Data zůstávají ve vašem telefonu',
-    priv_p='Fixbill nepotřebuje účet. Údaje o firmě, klienti, položky, doklady, fotky, podpisy i výpisy z banky jsou '
-           'uložené jen ve vašem zařízení a my je nikdy nevidíme.',
+    priv_h='Data zůstávají ve vašem telefonu, dokud si nezapnete synchronizaci',
+    priv_p='Fixbill funguje bez účtu. Údaje o firmě, klienti, položky, doklady, fotky, podpisy i výpisy z '
+           'banky jsou uložené ve vašem zařízení a my je nevidíme. Když se přihlásíte, což je dobrovolné, '
+           'ukládají se i na naše servery v EU, aby se vaše zařízení synchronizovala a nový telefon navázal '
+           'tam, kde starý skončil. Účet i všechno, co je s ním uložené, můžete kdykoli smazat.',
     priv_link='Přečtěte si zásady ochrany soukromí',
-    checks=['Žádný účet, analytika, reklamy ani sledování.',
-            'Doklady opustí telefon, jen když je sami sdílíte, a to do aplikace nebo služby, kterou vyberete.',
+    sync_h='V telefonu, v tabletu i v prohlížeči',
+    sync_p='Přihlaste se bez hesla a nabídky, faktury, klienti i ceník se vám srovnají na všech zařízeních. Nový telefon má po přihlášení všechno zpátky. Účet je dobrovolný a synchronizace je zdarma, i v bezplatné verzi.',
+    sync_link='Otevřít Fixbill v prohlížeči',
+    sync_checks=[
+        'Funguje i bez signálu: doklady se uloží v zařízení a srovnají se, až budete zase online.',
+        'Žádné heslo k zapamatování.',
+        'Doklady si v telefonu přečtete a vyexportujete, i když přestanete platit.',
+        'Účet i jeho kopii v cloudu smažete kdykoli, v aplikaci nebo na webu.',
+    ],
+    checks=['Žádná analytika, reklamy ani sledování. Účet je dobrovolný.',
+            'Bez účtu doklady opustí telefon, jen když je sami sdílíte, a to do aplikace nebo služby, kterou vyberete.',
             'Zálohy jsou soubory, které uložíte, kam chcete.',
             'Vyhledání firmy pošle do veřejného rejstříku jen hledané číslo.'],
     cta_h='Stáhněte si Fixbill', cta_sub='Máte dotaz? Napište na {mail}.',
@@ -208,7 +232,7 @@ CS = dict(
     f_templates='Vzory zdarma', f_langs='Jazyky', en_suffix='',
     offer='Stažení zdarma, 5 dokladů měsíčně. Fixbill Pro je nákup v aplikaci: měsíčně, ročně nebo jednorázově navždy.',
     ld_desc='Aplikace na faktury a cenové nabídky pro živnostníky a řemeslníky: PDF doklady, podpis zákazníka, QR '
-            'platba, párování plateb z výpisu, upomínky. Data zůstávají v telefonu.',
+            'platba, párování plateb z výpisu, upomínky. Funguje bez účtu.',
 )
 
 SK = dict(
@@ -218,7 +242,7 @@ SK = dict(
     desc='Faktúry a cenové ponuky v telefóne pre živnostníkov a remeselníkov: PDF za dve minúty, podpis zákazníka na displeji a upomienky. Zadarmo 5 dokladov mesačne.',
     og_title='Fixbill: faktúra a cenová ponuka za dve minúty',
     og_desc='Ponuku napíšete na mieste, zákazník ju podpíše na displeji a z ponuky jedným ťuknutím urobíte faktúru. '
-            'Bez účtu, dáta zostávajú v telefóne.',
+            'Funguje bez účtu a dáta zostávajú v telefóne, kým si nezapnete synchronizáciu.',
     brand_sub='Ponuky a faktúry', menu='Jazyk',
     eyebrow='Pre iPhone a Android',
     h1='Faktúra a cenová ponuka za <em>dve minúty</em>',
@@ -246,7 +270,8 @@ SK = dict(
          'naskenuje. Žiadne poplatky navyše od nás.'),
         ('bank', True, 'Párovanie platieb z banky',
          'Nahráte výpis z banky (CAMT.053, MT940 alebo CSV). Platby sa k faktúram priradia podľa platobnej referencie '
-         'a sumy, nejasné vám Fixbill ponúkne na potvrdenie. Dáta z banky neopustia telefón.'),
+         'a sumy, nejasné vám Fixbill ponúkne na potvrdenie. Bez účtu dáta z banky '
+         'neopustia telefón.'),
         ('bell', False, 'Kto vám dlží',
          'Hneď vidíte neuhradené, čiastočne zaplatené faktúry aj faktúry po splatnosti. Fixbill upozorní na faktúru '
          'po splatnosti a zdvorilú upomienku pošlete jedným ťuknutím.'),
@@ -265,12 +290,23 @@ SK = dict(
         ('Cenový sľub', 'Cena sa vám nezmení', 'Cenu vášho predplatného nezvýšime, kým zostane aktívne. Zrušiť ho '
          'môžete kedykoľvek v účte App Store alebo Google Play.', False),
     ],
-    priv_h='Dáta zostávajú vo vašom telefóne',
-    priv_p='Fixbill nepotrebuje účet. Údaje o firme, klienti, položky, doklady, fotky, podpisy aj výpisy z banky sú '
-           'uložené len vo vašom zariadení a my ich nikdy nevidíme.',
+    priv_h='Dáta zostávajú vo vašom telefóne, kým si nezapnete synchronizáciu',
+    priv_p='Fixbill funguje bez účtu. Údaje o firme, klienti, položky, doklady, fotky, podpisy aj výpisy z '
+           'banky sú uložené vo vašom zariadení a my ich nevidíme. Keď sa prihlásite, čo je dobrovoľné, '
+           'ukladajú sa aj na naše servery v EÚ, aby sa vaše zariadenia synchronizovali a nový telefón '
+           'nadviazal tam, kde starý skončil. Účet aj všetko, čo je s ním uložené, môžete kedykoľvek zmazať.',
     priv_link='Zásady ochrany súkromia (v angličtine)',
-    checks=['Žiadny účet, analytika, reklamy ani sledovanie.',
-            'Doklady opustia telefón, len keď ich sami zdieľate, a to do aplikácie alebo služby, ktorú vyberiete.',
+    sync_h='V telefóne, v tablete aj v prehliadači',
+    sync_p='Prihláste sa bez hesla a ponuky, faktúry, klienti aj cenník sa vám zosynchronizujú na všetkých zariadeniach. Nový telefón má po prihlásení všetko späť. Účet je dobrovoľný a synchronizácia je zadarmo, aj v bezplatnej verzii.',
+    sync_link='Otvoriť Fixbill v prehliadači',
+    sync_checks=[
+        'Funguje aj bez signálu: doklady sa uložia v zariadení a zosynchronizujú sa, keď budete znova online.',
+        'Žiadne heslo na zapamätanie.',
+        'Doklady si v telefóne prečítate a vyexportujete, aj keď prestanete platiť.',
+        'Účet aj jeho kópiu v cloude zmažete kedykoľvek, v aplikácii alebo na webe.',
+    ],
+    checks=['Žiadna analytika, reklamy ani sledovanie. Účet je dobrovoľný.',
+            'Bez účtu doklady opustia telefón, len keď ich sami zdieľate, a to do aplikácie alebo služby, ktorú vyberiete.',
             'Zálohy sú súbory, ktoré uložíte, kam chcete.',
             'Vyhľadanie firmy pošle do verejného registra len hľadané číslo.'],
     cta_h='Stiahnite si Fixbill', cta_sub='Máte otázku? Napíšte na {mail}.',
@@ -279,7 +315,7 @@ SK = dict(
     offer='Stiahnutie zadarmo, 5 dokladov mesačne. Fixbill Pro je nákup v aplikácii: mesačne, ročne alebo jednorazovo '
           'navždy.',
     ld_desc='Aplikácia na faktúry a cenové ponuky pre živnostníkov a remeselníkov: PDF doklady, podpis zákazníka, '
-            'odkaz na platbu s QR kódom, párovanie platieb, upomienky. Dáta zostávajú v telefóne.',
+            'odkaz na platbu s QR kódom, párovanie platieb, upomienky. Funguje bez účtu.',
 )
 
 DE = dict(
@@ -289,7 +325,7 @@ DE = dict(
     desc='Rechnungen und Angebote per Handy für Handwerker: PDF in zwei Minuten, Unterschrift auf dem Display, GiroCode und Zahlungserinnerungen. 5 Dokumente im Monat kostenlos.',
     og_title='Fixbill: Rechnung und Angebot in zwei Minuten',
     og_desc='Angebot vor Ort schreiben, auf dem Display unterschreiben lassen, Rechnung mit GiroCode senden und sehen, '
-            'wer bezahlt hat. Kein Konto, Ihre Daten bleiben auf dem Handy.',
+            'wer bezahlt hat. Kein Konto nötig. Ihre Daten bleiben auf dem Handy, bis Sie die Synchronisierung einschalten.',
     brand_sub='Angebote und Rechnungen', menu='Sprache',
     eyebrow='Für iPhone und Android',
     h1='Rechnung und Angebot in <em>zwei Minuten</em>',
@@ -318,8 +354,8 @@ DE = dict(
          'Banking-App. Dazu können Sie Ihren eigenen PayPal- oder Stripe-Zahlungslink hinzufügen.'),
         ('bank', True, 'Zahlungen automatisch zugeordnet',
          'Kontoauszug importieren (CAMT.053, MT940 oder CSV): Fixbill ordnet Zahlungen über Verwendungszweck und Betrag '
-         'den Rechnungen zu und fragt bei Unklarem nach. Auch Teil- und Überzahlungen. Ihre Bankdaten verlassen nie '
-         'das Handy.'),
+         'den Rechnungen zu und fragt bei Unklarem nach. Auch Teil- und Überzahlungen. Ohne Konto verlassen Ihre '
+         'Bankdaten nie das Handy.'),
         ('bell', False, 'Offene Posten im Blick',
          'Offene, teilweise bezahlte und überfällige Rechnungen auf einen Blick, ein Hinweis bei Überfälligkeit und '
          'eine freundliche Zahlungserinnerung mit einem Tippen.'),
@@ -341,12 +377,24 @@ DE = dict(
         ('Preisversprechen', 'Ihr Preis bleibt gleich', 'Solange Ihr Abo aktiv ist, erhöhen wir seinen Preis nicht. '
          'Kündigen können Sie jederzeit in Ihrem App-Store- oder Google-Play-Konto.', False),
     ],
-    priv_h='Ihre Daten bleiben auf Ihrem Handy',
-    priv_p='Fixbill braucht kein Konto. Firmendaten, Kunden, Positionen, Dokumente, Fotos, Unterschriften und '
-           'Kontoauszüge werden nur auf Ihrem Gerät gespeichert. Wir sehen sie nie.',
+    priv_h='Ihre Daten bleiben auf Ihrem Handy, bis Sie die Synchronisierung einschalten',
+    priv_p='Fixbill funktioniert ohne Konto. Firmendaten, Kunden, Positionen, Dokumente, Fotos, Unterschriften '
+           'und Kontoauszüge werden auf Ihrem Gerät gespeichert, und wir sehen sie nicht. Wenn Sie sich '
+           'anmelden, was freiwillig ist, liegen sie zusätzlich auf unseren Servern in der EU, damit Ihre '
+           'Geräte synchron bleiben und ein neues Handy dort weitermacht, wo das alte aufgehört hat. Das Konto '
+           'und alles, was damit gespeichert ist, können Sie jederzeit löschen.',
     priv_link='Zur Datenschutzerklärung',
-    checks=['Kein Konto, keine Analyse, keine Werbung, kein Tracking.',
-            'Dokumente verlassen Ihr Handy nur, wenn Sie sie teilen, und zwar an die App oder den Dienst Ihrer Wahl.',
+    sync_h='Auf dem Handy, dem Tablet und im Browser',
+    sync_p='Melden Sie sich ohne Passwort an, und Angebote, Rechnungen, Kunden und Preisliste bleiben auf allen Ihren Geräten auf demselben Stand. Auf einem neuen Handy ist nach der Anmeldung alles wieder da. Das Konto ist freiwillig und die Synchronisierung kostenlos, auch in der Gratisversion.',
+    sync_link='Fixbill im Browser öffnen',
+    sync_checks=[
+        'Funktioniert ohne Netz: Dokumente werden auf dem Gerät gespeichert und abgeglichen, sobald Sie wieder online sind.',
+        'Kein Passwort, das man sich merken muss.',
+        'Ihre Dokumente bleiben auf dem Handy lesbar und exportierbar, auch wenn Sie nicht mehr zahlen.',
+        'Konto und Cloud-Kopie löschen Sie jederzeit, in der App oder im Web.',
+    ],
+    checks=['Keine Analyse, keine Werbung, kein Tracking. Das Konto ist freiwillig.',
+            'Ohne Konto verlassen Dokumente Ihr Handy nur, wenn Sie sie teilen, und zwar an die App oder den Dienst Ihrer Wahl.',
             'Sicherungen sind Dateien, die Sie speichern, wo Sie möchten.',
             'Die Firmensuche sendet nur die gesuchte Nummer an ein öffentliches Register.'],
     cta_h='Fixbill laden', cta_sub='Fragen? Schreiben Sie an {mail}.',
@@ -355,7 +403,7 @@ DE = dict(
     offer='Kostenloser Download mit 5 Dokumenten pro Monat. Fixbill Pro ist ein In-App-Kauf: monatlich, jährlich oder '
           'einmalig für immer.',
     ld_desc='App für Angebote und Rechnungen für Handwerker und Kleinunternehmer: PDF, Kundenunterschrift, GiroCode, '
-            'Zahlungsabgleich, Zahlungserinnerungen. Die Daten bleiben auf dem Gerät.',
+            'Zahlungsabgleich, Zahlungserinnerungen. Funktioniert ohne Konto.',
 )
 
 FR = dict(
@@ -366,13 +414,13 @@ FR = dict(
     desc="Devis et factures sur votre téléphone pour artisans : PDF en deux minutes, signature du client à l'écran et relances. Gratuit pour 5 documents par mois.",
     og_title='Fixbill : devis et factures en deux minutes',
     og_desc="Rédigez le devis sur le chantier, faites-le signer sur l'écran, ajoutez un QR code de paiement et voyez "
-            "qui a payé. Sans compte, vos données restent sur votre téléphone.",
+            "qui a payé. Sans compte obligatoire : vos données restent sur votre téléphone tant que vous n'activez pas la synchronisation.",
     brand_sub='Devis et factures', menu='Langue',
     eyebrow='Pour iPhone et Android',
     h1='Devis et factures en <em>deux minutes</em>, sur le chantier',
     lede="Pour les artisans, les auto-entrepreneurs et les petites entreprises. Rédigez le devis sur place, faites-le "
          "signer sur votre écran et transformez-le en facture d'un geste. Vous voyez tout de suite qui a payé.",
-    note='Gratuit pour 5 documents par mois. Sans compte.',
+    note='Gratuit pour 5 documents par mois. Sans compte obligatoire.',
     hero_alt="Exemple de facture dans Fixbill : rénovation de salle de bains, trois lignes, total 810,50 €, à payer, "
              "avec un QR code de paiement. Le client a signé le devis sur l'écran.",
     mock=dict(biz='Votre entreprise', doc='Facture F2026-0042', chip='À payer', job='Rénovation de salle de bains',
@@ -394,8 +442,8 @@ FR = dict(
          "Vous pouvez aussi ajouter votre propre lien de paiement PayPal ou Stripe."),
         ('bank', True, 'Paiements bancaires rapprochés',
          "Importez un relevé (CAMT.053, MT940 ou CSV) : Fixbill rapproche les paiements des factures par référence et "
-         "montant et vous demande de confirmer les cas douteux. Paiements partiels et trop-perçus compris. Vos données "
-         "bancaires ne quittent jamais le téléphone."),
+         "montant et vous demande de confirmer les cas douteux. Paiements partiels et trop-perçus compris. Sans compte, vos "
+         "données bancaires ne quittent jamais le téléphone."),
         ('bell', False, 'Suivi des impayés',
          "Factures impayées, payées en partie ou en retard d'un coup d'œil, une alerte en cas de retard et une relance "
          "polie en un geste."),
@@ -416,12 +464,24 @@ FR = dict(
         ('Prix garanti', 'Votre prix ne bouge pas', "Nous n'augmenterons pas le prix de votre abonnement tant qu'il "
          "reste actif. Résiliez quand vous voulez depuis votre compte App Store ou Google Play.", False),
     ],
-    priv_h='Vos données restent sur votre téléphone',
-    priv_p="Fixbill ne demande aucun compte. Profil de l'entreprise, clients, articles, documents, photos, signatures "
-           "et relevés bancaires sont stockés uniquement sur votre appareil. Nous ne les voyons jamais.",
+    priv_h="Vos données restent sur votre téléphone tant que vous n'activez pas la synchronisation",
+    priv_p="Fixbill fonctionne sans compte. Profil de l'entreprise, clients, articles, documents, photos, "
+           "signatures et relevés bancaires sont stockés sur votre appareil et nous ne les voyons pas. Si vous "
+           "vous connectez, ce qui est facultatif, ils sont aussi conservés sur nos serveurs dans l'UE, pour "
+           "que vos appareils restent synchronisés et qu'un nouveau téléphone reprenne là où l'ancien s'est "
+           "arrêté. Vous pouvez supprimer le compte et tout ce qui y est enregistré à tout moment.",
     priv_link='Lire la politique de confidentialité',
-    checks=["Pas de compte, pas d'analytique, pas de publicité, pas de suivi.",
-            "Un document ne quitte votre téléphone que si vous le partagez, vers l'application ou le service de votre "
+    sync_h='Sur votre téléphone, votre tablette et dans votre navigateur',
+    sync_p='Connectez-vous sans mot de passe : vos devis, factures, clients et tarifs restent synchronisés sur tous vos appareils. Sur un nouveau téléphone, tout revient dès la connexion. Le compte est facultatif et la synchronisation est gratuite, y compris dans la version gratuite.',
+    sync_link='Ouvrir Fixbill dans le navigateur',
+    sync_checks=[
+        "Fonctionne sans réseau : les documents sont enregistrés sur l'appareil et synchronisés dès que vous êtes de nouveau en ligne.",
+        'Aucun mot de passe à retenir.',
+        'Vos documents restent lisibles et exportables sur votre téléphone, même si vous arrêtez de payer.',
+        "Supprimez le compte et sa copie dans le cloud à tout moment, dans l'application ou sur le web.",
+    ],
+    checks=["Pas d'analytique, pas de publicité, pas de suivi. Le compte est facultatif.",
+            "Sans compte, un document ne quitte votre téléphone que si vous le partagez, vers l'application ou le service de votre "
             "choix.",
             'Les sauvegardes sont des fichiers que vous enregistrez où vous voulez.',
             "La recherche d'entreprise n'envoie que le numéro recherché à un registre public."],
@@ -431,7 +491,7 @@ FR = dict(
     offer="Téléchargement gratuit avec 5 documents par mois. Fixbill Pro est un achat intégré : au mois, à l'année ou "
           "en achat unique à vie.",
     ld_desc="Application de devis et factures pour artisans et auto-entrepreneurs : PDF, signature du client, QR code "
-            "de paiement, rapprochement bancaire, relances. Les données restent sur l'appareil.",
+            "de paiement, rapprochement bancaire, relances. Fonctionne sans compte.",
 )
 
 ES = dict(
@@ -442,14 +502,14 @@ ES = dict(
     desc='Presupuestos y facturas desde el móvil para autónomos y reformas: PDF en dos minutos, firma del cliente en pantalla y recordatorios. Gratis hasta 5 documentos al mes.',
     og_title='Fixbill: presupuestos de obra en dos minutos',
     og_desc='Haz el presupuesto en la obra, deja que el cliente lo firme en tu pantalla y envíaselo en PDF antes de '
-            'irte. Sin cuenta, tus datos se quedan en tu móvil.',
+            'irte. No hace falta cuenta: tus datos se quedan en tu móvil mientras no actives la sincronización.',
     brand_sub='Presupuestos y facturas', menu='Idioma',
     eyebrow='Para iPhone y Android',
     h1='Presupuestos de obra en <em>dos minutos</em>, desde el móvil',
     lede='Para autónomos, profesionales de obras y reformas y pequeñas empresas. Haz el presupuesto en la visita, deja '
          'que el cliente lo firme en tu pantalla y conviértelo en factura con un toque. Ves al momento quién te ha '
          'pagado.',
-    note='Gratis hasta 5 documentos al mes. Sin registro.',
+    note='Gratis hasta 5 documentos al mes. Sin registro obligatorio.',
     hero_alt='Ejemplo de presupuesto en Fixbill: reforma de baño, tres partidas, total 662,50 €, aceptado, con el '
              'código QR del enlace de pago. El cliente lo firmó en la pantalla.',
     mock=dict(biz='Tu empresa', doc='Presupuesto P-2026-042', chip='Aceptado', job='Reforma de baño',
@@ -471,8 +531,8 @@ ES = dict(
          'comisiones extra por nuestra parte.'),
         ('bank', True, 'Cobros del banco conciliados',
          'Importa un extracto (CAMT.053, MT940 o CSV): Fixbill asigna los cobros a las facturas por referencia e '
-         'importe y te pregunta por los dudosos. También pagos parciales y en exceso. Tus datos bancarios no salen del '
-         'móvil.'),
+         'importe y te pregunta por los dudosos. También pagos parciales y en exceso. Sin cuenta, tus datos '
+         'bancarios no salen del móvil.'),
         ('bell', False, 'Quién te debe',
          'Facturas pendientes, cobradas en parte y vencidas de un vistazo, un aviso cuando una vence y un recordatorio '
          'amable con un toque.'),
@@ -492,12 +552,24 @@ ES = dict(
         ('Precio garantizado', 'Tu precio no cambia', 'No subiremos el precio de tu suscripción mientras siga activa. '
          'Cancélala cuando quieras en tu cuenta de App Store o Google Play.', False),
     ],
-    priv_h='Tus datos se quedan en tu móvil',
-    priv_p='Fixbill no necesita cuenta. Los datos de tu negocio, clientes, conceptos, documentos, fotos, firmas y '
-           'extractos bancarios se guardan solo en tu dispositivo. Nosotros nunca los vemos.',
+    priv_h='Tus datos se quedan en tu móvil mientras no actives la sincronización',
+    priv_p='Fixbill funciona sin cuenta. Los datos de tu negocio, clientes, conceptos, documentos, fotos, '
+           'firmas y extractos bancarios se guardan en tu dispositivo y nosotros no los vemos. Si inicias '
+           'sesión, algo opcional, también se guardan en nuestros servidores en la UE, para que tus '
+           'dispositivos estén sincronizados y un móvil nuevo siga donde lo dejó el anterior. Puedes eliminar '
+           'la cuenta y todo lo guardado en ella cuando quieras.',
     priv_link='Política de privacidad (en inglés)',
-    checks=['Sin cuenta, sin analítica, sin anuncios y sin seguimiento.',
-            'Los documentos solo salen del móvil cuando tú los compartes, con la app o el servicio que elijas.',
+    sync_h='En el móvil, en la tableta y en el navegador',
+    sync_p='Inicia sesión sin contraseña y tus presupuestos, facturas, clientes y lista de precios se mantienen sincronizados en todos tus dispositivos. En un móvil nuevo lo recuperas todo al iniciar sesión. La cuenta es opcional y la sincronización es gratis, también en la versión gratuita.',
+    sync_link='Abrir Fixbill en el navegador',
+    sync_checks=[
+        'Funciona sin cobertura: los documentos se guardan en el dispositivo y se sincronizan cuando vuelves a tener conexión.',
+        'Sin contraseña que recordar.',
+        'Tus documentos se pueden leer y exportar en el móvil aunque dejes de pagar.',
+        'Elimina la cuenta y su copia en la nube cuando quieras, en la app o en la web.',
+    ],
+    checks=['Sin analítica, sin anuncios y sin seguimiento. La cuenta es opcional.',
+            'Sin cuenta, los documentos solo salen del móvil cuando tú los compartes, con la app o el servicio que elijas.',
             'Las copias de seguridad son archivos que guardas donde quieras.',
             'La búsqueda de empresas solo envía a un registro público el número que buscas.'],
     cta_h='Descarga Fixbill', cta_sub='¿Tienes dudas? Escribe a {mail}.',
@@ -506,7 +578,7 @@ ES = dict(
     offer='Descarga gratis con 5 documentos al mes. Fixbill Pro es una compra dentro de la app: mensual, anual o un '
           'pago único para siempre.',
     ld_desc='App de presupuestos y facturas para autónomos de obras y reformas: PDF, firma del cliente, enlace de pago '
-            'con QR, conciliación bancaria, recordatorios. Los datos se quedan en el dispositivo.',
+            'con QR, conciliación bancaria, recordatorios. Funciona sin cuenta.',
 )
 
 IT = dict(
@@ -516,8 +588,8 @@ IT = dict(
     title='Fixbill: app per preventivi edili e artigiani (iPhone, Android)',
     desc='Preventivi in PDF dal telefono per artigiani e imprese edili: pronti in due minuti, firma del cliente sullo schermo e promemoria. Gratis fino a 5 documenti al mese.',
     og_title='Fixbill: preventivi in due minuti',
-    og_desc='Scrivi il preventivo in cantiere, fallo firmare sullo schermo e invialo in PDF prima di andare via. Senza '
-            'account, i tuoi dati restano sul telefono.',
+    og_desc='Scrivi il preventivo in cantiere, fallo firmare sullo schermo e invialo in PDF prima di andare via. Non serve '
+            'un account: i tuoi dati restano sul telefono finché non attivi la sincronizzazione.',
     brand_sub='Preventivi in PDF', menu='Lingua',
     eyebrow='Per iPhone e Android',
     h1='Preventivi in <em>due minuti</em>, direttamente in cantiere',
@@ -564,12 +636,24 @@ IT = dict(
         ('Prezzo garantito', 'Il tuo prezzo non cambia', 'Non aumenteremo il prezzo del tuo abbonamento finché resta '
          'attivo. Puoi disdirlo quando vuoi dal tuo account App Store o Google Play.', False),
     ],
-    priv_h='I tuoi dati restano sul telefono',
-    priv_p="Fixbill non richiede un account. Dati dell'impresa, clienti, voci, documenti, foto e firme sono salvati "
-           "solo sul tuo dispositivo. Noi non li vediamo mai.",
+    priv_h='I tuoi dati restano sul telefono finché non attivi la sincronizzazione',
+    priv_p="Fixbill funziona senza account. Dati dell'impresa, clienti, voci, documenti, foto e firme sono "
+           "salvati sul tuo dispositivo e noi non li vediamo. Se accedi, ed è facoltativo, vengono conservati "
+           "anche sui nostri server nell'UE, così i tuoi dispositivi restano sincronizzati e un telefono nuovo "
+           "riparte da dove si era fermato il vecchio. Puoi eliminare l'account e tutto ciò che vi è salvato "
+           "in qualsiasi momento.",
     priv_link='Informativa sulla privacy (in inglese)',
-    checks=['Nessun account, nessuna analisi, niente pubblicità né tracciamento.',
-            "I documenti lasciano il telefono solo quando li condividi tu, con l'app o il servizio che scegli.",
+    sync_h='Sul telefono, sul tablet e nel browser',
+    sync_p="Accedi senza password e preventivi, clienti e listino restano sincronizzati su tutti i tuoi dispositivi. Su un telefono nuovo ritrovi tutto appena accedi. L'account è facoltativo e la sincronizzazione è gratuita, anche nella versione gratuita.",
+    sync_link='Apri Fixbill nel browser',
+    sync_checks=[
+        'Funziona senza rete: i documenti vengono salvati sul dispositivo e sincronizzati quando torni online.',
+        'Nessuna password da ricordare.',
+        'I documenti restano leggibili ed esportabili sul telefono anche se smetti di pagare.',
+        "Puoi eliminare l'account e la sua copia nel cloud in qualsiasi momento, nell'app o sul web.",
+    ],
+    checks=["Nessuna analisi, niente pubblicità né tracciamento. L'account è facoltativo.",
+            "Senza account, i documenti lasciano il telefono solo quando li condividi tu, con l'app o il servizio che scegli.",
             'I backup sono file che salvi dove vuoi.',
             "La ricerca di un'impresa invia a un registro pubblico solo il numero cercato."],
     cta_h='Scarica Fixbill', cta_sub='Domande? Scrivi a {mail}.',
@@ -578,7 +662,7 @@ IT = dict(
     offer="Download gratuito con 5 documenti al mese. Fixbill Pro è un acquisto in app: mensile, annuale o una tantum "
           "per sempre.",
     ld_desc='App per preventivi per artigiani e imprese edili: PDF, firma del cliente, link di pagamento con QR code, '
-            'promemoria. I dati restano sul dispositivo.',
+            'promemoria. Funziona senza account.',
 )
 
 PL = dict(
@@ -587,8 +671,8 @@ PL = dict(
     title='Fixbill: aplikacja do wyceny i kosztorysów dla fachowców',
     desc='Wyceny i kosztorysy w PDF z telefonu dla fachowców: gotowe w dwie minuty, podpis klienta na ekranie i przypomnienia. Za darmo do 5 dokumentów miesięcznie.',
     og_title='Fixbill: wycena i kosztorys w dwie minuty',
-    og_desc='Przygotuj wycenę u klienta, daj ją podpisać na ekranie i wyślij PDF, zanim wyjdziesz. Bez konta, dane '
-            'zostają w Twoim telefonie.',
+    og_desc='Przygotuj wycenę u klienta, daj ją podpisać na ekranie i wyślij PDF, zanim wyjdziesz. Konto nie jest '
+            'potrzebne: dane zostają w Twoim telefonie, dopóki nie włączysz synchronizacji.',
     brand_sub='Wyceny i kosztorysy', menu='Język',
     eyebrow="Na iPhone'a i Androida",
     h1='Wycena i kosztorys w <em>dwie minuty</em>, prosto z telefonu',
@@ -635,12 +719,24 @@ PL = dict(
         ('Gwarancja ceny', 'Twoja cena się nie zmieni', 'Nie podniesiemy ceny Twojej subskrypcji, dopóki jest aktywna. '
          'Anulujesz ją w każdej chwili w koncie App Store lub Google Play.', False),
     ],
-    priv_h='Twoje dane zostają w telefonie',
-    priv_p='Fixbill nie wymaga konta. Dane firmy, klienci, pozycje, dokumenty, zdjęcia i podpisy są zapisane tylko na '
-           'Twoim urządzeniu. Nigdy ich nie widzimy.',
+    priv_h='Twoje dane zostają w telefonie, dopóki nie włączysz synchronizacji',
+    priv_p='Fixbill działa bez konta. Dane firmy, klienci, pozycje, dokumenty, zdjęcia i podpisy są zapisane '
+           'na Twoim urządzeniu i my ich nie widzimy. Jeśli się zalogujesz, co jest dobrowolne, są też '
+           'przechowywane na naszych serwerach w UE, żeby Twoje urządzenia były zsynchronizowane, a nowy '
+           'telefon zaczynał tam, gdzie skończył stary. Konto i wszystko, co jest z nim zapisane, możesz '
+           'usunąć w każdej chwili.',
     priv_link='Polityka prywatności (po angielsku)',
-    checks=['Bez konta, analityki, reklam i śledzenia.',
-            'Dokumenty opuszczają telefon tylko wtedy, gdy sam je udostępnisz, do wybranej aplikacji lub usługi.',
+    sync_h='W telefonie, na tablecie i w przeglądarce',
+    sync_p='Zaloguj się bez hasła, a wyceny, kosztorysy, klienci i cennik będą zsynchronizowane na wszystkich Twoich urządzeniach. Na nowym telefonie po zalogowaniu wszystko wraca. Konto jest opcjonalne, a synchronizacja bezpłatna, także w wersji darmowej.',
+    sync_link='Otwórz Fixbill w przeglądarce',
+    sync_checks=[
+        'Działa bez zasięgu: dokumenty zapisują się na urządzeniu i synchronizują, gdy znów będziesz online.',
+        'Żadnego hasła do zapamiętania.',
+        'Dokumenty na telefonie możesz czytać i eksportować, nawet jeśli przestaniesz płacić.',
+        'Konto i jego kopię w chmurze usuniesz w każdej chwili, w aplikacji lub na stronie.',
+    ],
+    checks=['Bez analityki, reklam i śledzenia. Konto jest dobrowolne.',
+            'Bez konta dokumenty opuszczają telefon tylko wtedy, gdy sam je udostępnisz, do wybranej aplikacji lub usługi.',
             'Kopie zapasowe to pliki, które zapisujesz, gdzie chcesz.',
             'Wyszukiwanie firmy wysyła do publicznego rejestru tylko szukany numer.'],
     cta_h='Pobierz Fixbill', cta_sub='Masz pytanie? Napisz na {mail}.',
@@ -649,7 +745,7 @@ PL = dict(
     offer='Pobranie za darmo, 5 dokumentów miesięcznie. Fixbill Pro to zakup w aplikacji: miesięcznie, rocznie lub '
           'jednorazowo na zawsze.',
     ld_desc='Aplikacja do wycen i kosztorysów dla fachowców: PDF, podpis klienta, link do płatności z kodem QR, '
-            'przypomnienia. Dane zostają na urządzeniu.',
+            'przypomnienia. Działa bez konta.',
 )
 
 PT = dict(
@@ -659,8 +755,8 @@ PT = dict(
     title='Fixbill: app de orçamento de serviço para autônomos e prestadores',
     desc='Orçamentos de serviço em PDF pelo celular para autônomos: prontos em dois minutos, assinatura do cliente na tela e lembretes. Grátis até 5 documentos por mês.',
     og_title='Fixbill: orçamento de serviço em dois minutos',
-    og_desc='Faça o orçamento na visita, peça a assinatura do cliente na tela e envie o PDF antes de sair. Sem conta, '
-            'seus dados ficam no celular.',
+    og_desc='Faça o orçamento na visita, peça a assinatura do cliente na tela e envie o PDF antes de sair. Não precisa '
+            'de conta: seus dados ficam no celular enquanto você não ativar a sincronização.',
     brand_sub='Orçamentos de serviço', menu='Idioma',
     eyebrow='Para iPhone e Android',
     h1='Orçamento de serviço em <em>dois minutos</em>, direto do celular',
@@ -705,12 +801,24 @@ PT = dict(
         ('Preço garantido', 'Seu preço não muda', 'Não aumentaremos o preço da sua assinatura enquanto ela estiver '
          'ativa. Cancele quando quiser na sua conta da App Store ou do Google Play.', False),
     ],
-    priv_h='Seus dados ficam no seu celular',
-    priv_p='O Fixbill não precisa de conta. Dados da empresa, clientes, itens, documentos, fotos e assinaturas ficam '
-           'salvos apenas no seu aparelho. Nós nunca os vemos.',
+    priv_h='Seus dados ficam no seu celular enquanto você não ativar a sincronização',
+    priv_p='O Fixbill funciona sem conta. Dados da empresa, clientes, itens, documentos, fotos e assinaturas '
+           'ficam salvos no seu aparelho e nós não os vemos. Se você entrar com uma conta, o que é opcional, '
+           'eles também ficam guardados em nossos servidores na UE, para que seus aparelhos fiquem '
+           'sincronizados e um celular novo continue de onde o antigo parou. Você pode excluir a conta e tudo '
+           'o que está guardado nela quando quiser.',
     priv_link='Política de privacidade (em inglês)',
-    checks=['Sem conta, sem análise, sem anúncios e sem rastreamento.',
-            'Os documentos só saem do celular quando você os compartilha, com o app ou serviço que escolher.',
+    sync_h='No celular, no tablet e no navegador',
+    sync_p='Entre sem senha e seus orçamentos, clientes e tabela de preços ficam sincronizados em todos os seus aparelhos. Em um celular novo, tudo volta assim que você entra. A conta é opcional e a sincronização é gratuita, também na versão gratuita.',
+    sync_link='Abrir o Fixbill no navegador',
+    sync_checks=[
+        'Funciona sem sinal: os documentos ficam salvos no aparelho e sincronizam quando você volta a ficar online.',
+        'Nenhuma senha para lembrar.',
+        'Seus documentos continuam legíveis e exportáveis no celular mesmo se você parar de pagar.',
+        'Exclua a conta e a cópia na nuvem quando quiser, no app ou na web.',
+    ],
+    checks=['Sem análise, sem anúncios e sem rastreamento. A conta é opcional.',
+            'Sem conta, os documentos só saem do celular quando você os compartilha, com o app ou serviço que escolher.',
             'Os backups são arquivos que você salva onde quiser.',
             'Funciona sem internet, mesmo na obra.'],
     cta_h='Baixe o Fixbill', cta_sub='Dúvidas? Escreva para {mail}.',
@@ -719,7 +827,7 @@ PT = dict(
     offer='Download grátis com 5 documentos por mês. O Fixbill Pro é uma compra no app: mensal, anual ou vitalícia com '
           'pagamento único.',
     ld_desc='App de orçamento de serviço para autônomos e prestadores: PDF, assinatura do cliente, link de pagamento '
-            'com QR code, lembretes. Os dados ficam no aparelho.',
+            'com QR code, lembretes. Funciona sem conta.',
 )
 
 LANGS = [EN, EN_GB, CS, SK, DE, FR, ES, IT, PL, PT]

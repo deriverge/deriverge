@@ -12,7 +12,7 @@ T = dict(
     note='Kostenlos für 10 bezahlte Bons pro Tag. Ohne Anmeldung.',
     sticky='Kassieren mit dem Handy',
     ld_desc='Kassen-App für Marktstand, Weihnachtsmarkt, Vereinsfest und Schulfest. Rechnet das Rückgeld aus, '
-            'nummeriert Bestellungen, verwaltet Pfand und läuft ohne Internet. Die Daten bleiben auf dem Gerät. '
+            'nummeriert Bestellungen, verwaltet Pfand und läuft ohne Internet und ohne Konto. '
             'Keine TSE.',
     offer='Kostenlos für 10 bezahlte Bons pro Tag. Tapkasa Pro ist ein Abo in der App (monatlich oder jährlich).',
     h_how='So funktioniert es',
@@ -35,8 +35,9 @@ T = dict(
                             'ohne Internet.'),
         ('Pfand', 'Pfand für Tasse oder Becher und die Pfandrückgabe als eigene Artikel, in der Übersicht getrennt '
                   'vom Umsatz.'),
-        ('Ihre Daten bleiben bei Ihnen', 'Kein Konto, keine Cloud. Eine Sicherung speichern Sie als Datei, wo Sie '
-                                         'möchten.'),
+        ('Ihre Daten bleiben bei Ihnen', 'Kein Konto nötig. Eine Sicherung speichern Sie als Datei, wo Sie '
+                                         'möchten, oder Sie melden sich an und Ihre Geräte gleichen sich von '
+                                         'selbst ab.'),
     ],
     h_shots='So sieht Tapkasa aus',
     shot_alts=['Verkaufsbildschirm von Tapkasa: farbige Artikelkarten mit Preisen und der zu zahlende Betrag',
@@ -73,8 +74,9 @@ T = dict(
          'Nein. Tapkasa zählt und notiert Ihre Verkäufe, hat aber keine TSE, ist kein zertifiziertes Kassensystem '
          'und stellt keine Belege oder Rechnungen aus.'),
         ('Wo liegen meine Daten?',
-         'Nur auf Ihrem Gerät. Tapkasa hat keine Konten und keine Cloud. Eine Sicherung speichern Sie als Datei und '
-         'laden sie auf einem neuen Handy wieder.'),
+         'Auf Ihrem Gerät. Tapkasa funktioniert ohne Konto: Eine Sicherung speichern Sie als Datei und laden sie '
+         'auf einem neuen Handy wieder. Wenn Sie sich anmelden, was freiwillig ist, liegen die Daten zusätzlich '
+         'auf unseren Servern in der EU, damit Ihre Geräte synchron bleiben.'),
         ('Welche Sprachen und Währungen gibt es?',
          'Neun Sprachen (Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Polnisch, Tschechisch '
          'und Slowakisch) und 33 Währungen, darunter Euro und Schweizer Franken.'),
@@ -197,9 +199,9 @@ T = dict(
                  'Die Umsatzübersicht schicken Sie als PDF an den Kassenwart oder den Vorstand. Nach dem Fest '
                  'wählen Sie „Event abschließen“: Die Einnahmen wandern ins Archiv und beim nächsten Mal beginnen '
                  'Sie bei null.</p>'),
-                ('Kein Konto, keine Prüfung, keine Gebühren',
+                ('Keine Anmeldung, keine Prüfung, keine Gebühren',
                  '<p>Tapkasa verlangt keine Registrierung, keine Vereinsunterlagen und keine Bankverbindung und '
-                 'behält nichts von den Einnahmen ein. Das Geld liegt in Ihrer Kasse. Die Daten bleiben auf dem '
+                 'behält nichts von den Einnahmen ein. Das Geld liegt in Ihrer Kasse. Ohne Anmeldung bleiben die Daten auf dem '
                  'Handy, mit dem kassiert wird.</p>'),
                 ('Größere Feste: Theke und Küche getrennt',
                  '<p>Beim Sommerfest oder Feuerwehrfest kann ein Handy an der Theke kassieren, während ein zweites '
@@ -213,7 +215,7 @@ T = dict(
                  'Tage kostenlos. Für ein einzelnes Fest gibt es auch den Event-Pass: ein einmaliger Kauf in der App, '
                  'der Pro auf diesem Gerät für 72 Stunden freischaltet.'),
                 ('Muss sich der Verein registrieren?',
-                 'Nein. Sie laden Tapkasa und öffnen die App. Es wird kein Konto angelegt und nichts geprüft.'),
+                 'Nein. Sie laden Tapkasa und öffnen die App. Sie müssen kein Konto anlegen, und es wird nichts geprüft.'),
                 ('Ist Tapkasa eine Bonkasse? Druckt die App Bons?',
                  'Nein. Tapkasa druckt keine Bons und keine Wertmarken und stellt keine Belege aus. Statt eines '
                  'Bons mit Nummer kann ein zweites Handy an der Ausgabe die Bestellungen mit Nummer zeigen und '

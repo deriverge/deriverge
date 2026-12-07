@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fixbill">
 <meta property="og:title" content="Fixbill: faktura a cenová nabídka za dvě minuty">
-<meta property="og:description" content="Nabídku napíšete na místě, zákazník ji podepíše na displeji, faktura má QR platbu a platby z banky se spárují samy. Bez účtu, data zůstávají v telefonu.">
+<meta property="og:description" content="Nabídku napíšete na místě, zákazník ji podepíše na displeji, faktura má QR platbu a platby z banky se spárují samy. Funguje bez účtu a data zůstávají v telefonu, dokud si nezapnete synchronizaci.">
 <meta property="og:url" content="https://deriverge.com/fixbill/cs/">
 <meta property="og:image" content="https://deriverge.com/fixbill/og.png">
 <meta property="og:image:width" content="1200">
@@ -53,7 +53,7 @@
  "operatingSystem": "iOS, Android",
  "applicationCategory": "BusinessApplication",
  "inLanguage": "cs",
- "description": "Aplikace na faktury a cenové nabídky pro živnostníky a řemeslníky: PDF doklady, podpis zákazníka, QR platba, párování plateb z výpisu, upomínky. Data zůstávají v telefonu.",
+ "description": "Aplikace na faktury a cenové nabídky pro živnostníky a řemeslníky: PDF doklady, podpis zákazníka, QR platba, párování plateb z výpisu, upomínky. Funguje bez účtu.",
  "url": "https://deriverge.com/fixbill/cs/",
  "downloadUrl": "https://apps.apple.com/app/id6819481858",
  "installUrl": "https://play.google.com/store/apps/details?id=com.deriverge.fixbill",
@@ -153,10 +153,24 @@
     <div class="card"><span class="ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Nabídky a faktury v PDF</h3><p>Vyberete zákazníka, přidáte práci a materiál z ceníku a pošlete úhledné PDF s vaším logem rovnou ze zakázky: e-mailem, přes messenger nebo jinou aplikací. Čtyři šablony dokladů.</p></div>
     <div class="card"><span class="ic a"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>Podpis přímo na místě<span class="pro">PRO</span></h3><p>Zákazník podepíše nabídku na vašem displeji. Přidáte fotky ze zakázky a přijatou nabídku převedete na fakturu jedním klepnutím.</p></div>
     <div class="card"><span class="ic"><svg aria-hidden="true"><use href="#i-qr"/></svg></span><h3>QR platba na každé faktuře</h3><p>Na faktuře je QR Platba s variabilním symbolem, zákazník ji jen naskenuje v bankovní aplikaci. Přidat můžete i vlastní odkaz na platbu přes PayPal nebo Stripe.</p></div>
-    <div class="card"><span class="ic a"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><h3>Párování plateb z banky<span class="pro">PRO</span></h3><p>Nahrajete výpis (GPC, CAMT.053, MT940 nebo CSV) nebo napojíte Fio vlastním tokenem. Platby se k fakturám přiřadí podle variabilního symbolu a částky, sporné vám Fixbill nabídne k potvrzení. Data z banky neopustí telefon.</p></div>
+    <div class="card"><span class="ic a"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><h3>Párování plateb z banky<span class="pro">PRO</span></h3><p>Nahrajete výpis (GPC, CAMT.053, MT940 nebo CSV) nebo napojíte Fio vlastním tokenem. Platby se k fakturám přiřadí podle variabilního symbolu a částky, sporné vám Fixbill nabídne k potvrzení. Bez účtu data z banky neopustí telefon.</p></div>
     <div class="card"><span class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><h3>Kdo vám dluží</h3><p>Hned vidíte neuhrazené, částečně zaplacené a faktury po splatnosti. Fixbill upozorní na fakturu po splatnosti a zdvořilou upomínku pošlete jedním klepnutím.</p></div>
     <div class="card"><span class="ic a"><svg aria-hidden="true"><use href="#i-stack"/></svg></span><h3>Zálohy, dobropisy a export pro účetní</h3><p>Zálohové faktury, daňové doklady k přijaté platbě, konečné faktury se zápočtem záloh, dobropisy a opakované faktury. Export pro účetní v PDF, ISDOC, XML pro POHODU a CSV. Firmy doplníte z ARES podle IČO.</p></div>
   </div>
+
+  <section class="private">
+    <div>
+      <h2>V telefonu, v tabletu i v prohlížeči</h2>
+      <p>Přihlaste se bez hesla a nabídky, faktury, klienti i ceník se vám srovnají na všech zařízeních. Nový telefon má po přihlášení všechno zpátky. Účet je dobrovolný a synchronizace je zdarma, i v bezplatné verzi.</p>
+      <p><a href="/fixbill/app/">Otevřít Fixbill v prohlížeči</a></p>
+    </div>
+    <ul class="checks">
+      <li>Funguje i bez signálu: doklady se uloží v zařízení a srovnají se, až budete zase online.</li>
+      <li>Žádné heslo k zapamatování.</li>
+      <li>Doklady si v telefonu přečtete a vyexportujete, i když přestanete platit.</li>
+      <li>Účet i jeho kopii v cloudu smažete kdykoli, v aplikaci nebo na webu.</li>
+    </ul>
+  </section>
 
   <h2>Vzory zdarma k vyplnění online</h2>
   <p class="sub">Bez aplikace: vyplníte formulář, zkontrolujete náhled a uložíte PDF. Nic se nikam neodesílá.</p>
@@ -180,13 +194,13 @@
 
   <section class="private">
     <div>
-      <h2>Data zůstávají ve vašem telefonu</h2>
-      <p>Fixbill nepotřebuje účet. Údaje o firmě, klienti, položky, doklady, fotky, podpisy i výpisy z banky jsou uložené jen ve vašem zařízení a my je nikdy nevidíme.</p>
+      <h2>Data zůstávají ve vašem telefonu, dokud si nezapnete synchronizaci</h2>
+      <p>Fixbill funguje bez účtu. Údaje o firmě, klienti, položky, doklady, fotky, podpisy i výpisy z banky jsou uložené ve vašem zařízení a my je nevidíme. Když se přihlásíte, což je dobrovolné, ukládají se i na naše servery v EU, aby se vaše zařízení synchronizovala a nový telefon navázal tam, kde starý skončil. Účet i všechno, co je s ním uložené, můžete kdykoli smazat.</p>
       <p><a href="/fixbill/privacy.html#cs">Přečtěte si zásady ochrany soukromí</a></p>
     </div>
     <ul class="checks">
-      <li>Žádný účet, analytika, reklamy ani sledování.</li>
-      <li>Doklady opustí telefon, jen když je sami sdílíte, a to do aplikace nebo služby, kterou vyberete.</li>
+      <li>Žádná analytika, reklamy ani sledování. Účet je dobrovolný.</li>
+      <li>Bez účtu doklady opustí telefon, jen když je sami sdílíte, a to do aplikace nebo služby, kterou vyberete.</li>
       <li>Zálohy jsou soubory, které uložíte, kam chcete.</li>
       <li>Vyhledání firmy pošle do veřejného rejstříku jen hledané číslo.</li>
     </ul>

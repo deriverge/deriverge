@@ -112,7 +112,7 @@ CS = dict(
                  'zákazník podepíše nabídku na displeji a z nabídky uděláte fakturu jedním klepnutím (Pro)',
                  'párování plateb z výpisu banky (GPC, CAMT.053, MT940, CSV) nebo přes Fio (Pro)',
                  'upozornění na faktury po splatnosti a upomínka jedním klepnutím'],
-        note='Zdarma 5 dokladů měsíčně. Data zůstávají v telefonu.'),
+        note='Zdarma 5 dokladů měsíčně. Funguje bez účtu.'),
 )
 
 DE = dict(
@@ -213,7 +213,7 @@ DE = dict(
                  'Rechnungen mit GiroCode (EPC-QR-Code) für die Überweisung',
                  'Zahlungsabgleich per Kontoauszug (CAMT.053, MT940, CSV) (Pro)',
                  'Hinweis bei überfälligen Rechnungen und Zahlungserinnerung mit einem Tippen'],
-        note='Kostenlos für 5 Dokumente pro Monat. Ihre Daten bleiben auf dem Handy.'),
+        note='Kostenlos für 5 Dokumente pro Monat. Kein Konto nötig.'),
 )
 
 FR = dict(
@@ -315,7 +315,7 @@ FR = dict(
                  'factures avec QR code EPC pour le virement',
                  'rapprochement des paiements à partir de votre relevé bancaire (CAMT.053, MT940, CSV) (Pro)',
                  'alerte en cas de retard de paiement et relance en un geste'],
-        note='Gratuit pour 5 documents par mois. Vos données restent sur votre téléphone.'),
+        note='Gratuit pour 5 documents par mois. Sans compte obligatoire.'),
 )
 
 IT = dict(
@@ -414,7 +414,7 @@ IT = dict(
                  'foto del cantiere allegate al preventivo (Pro)',
                  'link di pagamento PayPal o Stripe con QR code sul documento',
                  'avviso alla scadenza e sollecito gentile con un tocco'],
-        note='Gratis fino a 5 documenti al mese. I dati restano sul telefono.'),
+        note='Gratis fino a 5 documenti al mese. Non serve un account.'),
 )
 
 GB = dict(
@@ -514,7 +514,7 @@ GB = dict(
                  'a QR code for your own PayPal or Stripe payment link',
                  'bank payments matched from your statement (CAMT.053, MT940, CSV) (Pro)',
                  'an alert when an invoice is overdue and a polite reminder with one tap'],
-        note='Free for 5 documents a month. Your data stays on your phone.'),
+        note='Free for 5 documents a month. No account needed.'),
 )
 
 ES = dict(
@@ -616,7 +616,7 @@ ES = dict(
                  'enlace de pago de PayPal o Stripe con código QR en el documento',
                  'cobros del banco conciliados a partir del extracto (CAMT.053, MT940, CSV) (Pro)',
                  'aviso de facturas vencidas y recordatorio amable con un toque'],
-        note='Gratis hasta 5 documentos al mes. Tus datos se quedan en tu móvil.'),
+        note='Gratis hasta 5 documentos al mes. Sin registro obligatorio.'),
 )
 
 PL = dict(
@@ -718,7 +718,7 @@ PL = dict(
                  'zdjęcia z budowy dołączone do wyceny (Pro)',
                  'link do płatności PayPal lub Stripe z kodem QR na dokumencie',
                  'powiadomienie o terminie płatności i uprzejme przypomnienie jednym dotknięciem'],
-        note='Za darmo do 5 dokumentów miesięcznie. Dane zostają w telefonie.'),
+        note='Za darmo do 5 dokumentów miesięcznie. Konto nie jest potrzebne.'),
 )
 
 EN = dict(
@@ -821,7 +821,7 @@ EN = dict(
                  'a scan-to-pay QR code for your own PayPal or Stripe payment link',
                  'bank payments matched from your statement (CAMT.053, MT940, CSV) (Pro)',
                  'an alert when an invoice is overdue and a polite reminder with one tap'],
-        note='Free for 5 documents a month. Your data stays on your phone.'),
+        note='Free for 5 documents a month. No account needed.'),
 )
 
 PAGES = [EN, GB, CS, DE, FR, ES, IT, PL]

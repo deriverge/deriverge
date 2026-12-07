@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deriverge account</title>
+<meta name="description" content="Account for Fixbill and Tapkasa: see what is stored, sign out your devices or delete the account and its data.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.deriverge.com/account/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<meta name="theme-color" content="#F5F7FB">
+<style>
+  :root{--bg:#F5F7FB;--card:#FFFFFF;--line:#E2E7F0;--soft:#E9EFFF;--ink:#0E1726;--ink-2:#566176;--blue:#1F5EFF;--red:#C62828}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+  main{max-width:520px;margin:0 auto;padding:36px 20px 60px}
+  .brand{display:inline-block;margin-bottom:22px;color:inherit;text-decoration:none;font-weight:700;font-size:17px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+  h1{font-size:26px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+  h2{font-size:15px;line-height:1.35;margin:26px 0 6px;color:var(--ink-2);font-weight:600}
+  p{margin:0 0 14px}
+  .muted{color:var(--ink-2)}
+  label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+  input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  #code{font-size:24px;letter-spacing:8px;text-align:center}
+  button{width:100%;font:inherit;font-weight:600;padding:13px 16px;border-radius:12px;border:1px solid transparent;cursor:pointer;margin-top:14px}
+  button:disabled{opacity:.55;cursor:default}
+  .primary{background:var(--blue);color:#fff}
+  .ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .danger{background:#fff;border-color:var(--red);color:var(--red)}
+  .link{background:none;border:0;color:var(--blue);padding:6px 0;width:auto;font-weight:500;margin-top:8px}
+  .msg{background:var(--soft);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:15px}
+  .msg.err{background:#FDECEC;color:#8E1B1B}
+  ul{list-style:none;padding:0;margin:0}
+  li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  li:last-child{border-bottom:0}
+  li small{color:var(--ink-2);display:block}
+  .note{font-size:14px;color:var(--ink-2);margin-top:22px}
+  footer{margin-top:28px;color:var(--ink-2);font-size:14px}
+  footer a{color:var(--ink-2)}
+  [hidden]{display:none!important}
+  @media (max-width:480px){main{padding:24px 16px 48px}section{padding:22px 18px;border-radius:16px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">deriverge</a>
+  <section>
+    <h1 id="t-title"></h1>
+    <div id="v-out">
+      <p class="muted" id="t-lead"></p>
+      <div id="providers">
+        <button class="ghost" id="b-apple" hidden></button>
+        <button class="ghost" id="b-google" hidden></button>
+      </div>
+      <form id="f-email" novalidate>
+        <label for="email" id="t-email"></label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+        <button class="primary" id="b-send" type="submit"></button>
+      </form>
+      <form id="f-code" hidden novalidate>
+        <p class="msg" id="t-sent"></p>
+        <label for="code" id="t-code"></label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required>
+        <button class="primary" id="b-signin" type="submit"></button>
+        <button class="link" id="b-other" type="button"></button>
+      </form>
+    </div>
+    <div id="v-in" hidden>
+      <p id="t-signed"></p>
+      <h2 id="t-stored"></h2>
+      <ul id="l-apps"></ul>
+      <h2 id="t-devices"></h2>
+      <ul id="l-devices"></ul>
+      <button class="ghost" id="b-out"></button>
+      <button class="danger" id="b-del"></button>
+      <p class="note" id="t-delnote"></p>
+    </div>
+    <p class="msg" id="msg" role="status" hidden></p>
+    <p class="note" id="t-hidden"></p>
+  </section>
+  <footer>deriverge s.r.o. · <a href="mailto:info@deriverge.com">info@deriverge.com</a> · <a href="/fixbill/privacy.html">Fixbill privacy</a> · <a href="/tapkasa/privacy.html">Tapkasa privacy</a></footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var L = {
+    en: { title: "Your account", lead: "One account for Fixbill and Tapkasa. Sign in to see what is stored on our servers, sign out your devices or delete the account.", email: "E-mail address", send: "Send code", code: "Code from the e-mail", sent: "We sent a six-digit code to {email}.", signin: "Sign in", other: "Use another address", apple: "Continue with Apple", google: "Continue with Google", signed: "Signed in as {email}", stored: "Stored on our servers", row: "{app}: records {n}, files {mb} MB", none: "Nothing is stored in this account yet.", devices: "Signed-in devices", here: "this browser", out: "Sign out on all devices", del: "Delete account", delnote: "Deleting removes the account and everything stored in it for both apps from our servers. Data inside the apps on your devices stays there. This cannot be undone.", delask: "Really delete the account and all its data on our servers?", deleted: "The account has been deleted.", outdone: "You are signed out on all devices.", hidden: "Signed in with Apple and a hidden e-mail address? Delete the account in the app (Settings or Menu, Account, Delete account), or write to info@deriverge.com.", e_bad_email: "Enter a valid e-mail address.", e_code_invalid: "The code is not correct.", e_code_expired: "The code has expired. Ask for a new one.", e_rate_limited: "Too many attempts. Try again later.", e_mail_unavailable: "Sign-in by e-mail is not available right now.", e_generic: "Something went wrong. Try again.", e_cancelled: "The sign-in was cancelled." },
+    cs: { title: "Váš účet", lead: "Jeden účet pro Fixbill i Tapkasu. Po přihlášení uvidíte, co je uložené na našich serverech, můžete odhlásit svá zařízení nebo účet smazat.", email: "E-mailová adresa", send: "Poslat kód", code: "Kód z e-mailu", sent: "Na adresu {email} jsme poslali šestimístný kód.", signin: "Přihlásit se", other: "Použít jinou adresu", apple: "Pokračovat přes Apple", google: "Pokračovat přes Google", signed: "Přihlášený účet: {email}", stored: "Uloženo na našich serverech", row: "{app}: záznamy {n}, soubory {mb} MB", none: "V tomto účtu zatím není nic uloženo.", devices: "Přihlášená zařízení", here: "tento prohlížeč", out: "Odhlásit na všech zařízeních", del: "Smazat účet", delnote: "Smazáním odstraníte z našich serverů účet a vše, co je v něm pro obě aplikace uložené. Data v aplikacích na vašich zařízeních zůstanou. Smazání nejde vrátit.", delask: "Opravdu smazat účet a všechna jeho data na našich serverech?", deleted: "Účet je smazaný.", outdone: "Jste odhlášeni na všech zařízeních.", hidden: "Přihlašujete se přes Apple se skrytou adresou? Účet smažete v aplikaci (Nastavení nebo Menu, Účet, Smazat účet), nebo napište na info@deriverge.com.", e_bad_email: "Zadejte platnou e-mailovou adresu.", e_code_invalid: "Kód nesouhlasí.", e_code_expired: "Platnost kódu vypršela. Nechte si poslat nový.", e_rate_limited: "Příliš mnoho pokusů. Zkuste to později.", e_mail_unavailable: "Přihlášení e-mailem teď není dostupné.", e_generic: "Něco se nepovedlo. Zkuste to znovu.", e_cancelled: "Přihlášení bylo zrušeno." },
+    sk: { title: "Váš účet", lead: "Jeden účet pre Fixbill aj Tapkasu. Po prihlásení uvidíte, čo je uložené na našich serveroch, môžete odhlásiť svoje zariadenia alebo účet zmazať.", email: "E-mailová adresa", send: "Poslať kód", code: "Kód z e-mailu", sent: "Na adresu {email} sme poslali šesťmiestny kód.", signin: "Prihlásiť sa", other: "Použiť inú adresu", apple: "Pokračovať cez Apple", google: "Pokračovať cez Google", signed: "Prihlásený účet: {email}", stored: "Uložené na našich serveroch", row: "{app}: záznamy {n}, súbory {mb} MB", none: "V tomto účte zatiaľ nie je nič uložené.", devices: "Prihlásené zariadenia", here: "tento prehliadač", out: "Odhlásiť na všetkých zariadeniach", del: "Zmazať účet", delnote: "Zmazaním odstránite z našich serverov účet a všetko, čo je v ňom pre obe aplikácie uložené. Dáta v aplikáciách na vašich zariadeniach zostanú. Zmazanie sa nedá vrátiť.", delask: "Naozaj zmazať účet a všetky jeho dáta na našich serveroch?", deleted: "Účet je zmazaný.", outdone: "Ste odhlásení na všetkých zariadeniach.", hidden: "Prihlasujete sa cez Apple so skrytou adresou? Účet zmažete v aplikácii (Nastavenia alebo Menu, Účet, Zmazať účet), alebo napíšte na info@deriverge.com.", e_bad_email: "Zadajte platnú e-mailovú adresu.", e_code_invalid: "Kód nesúhlasí.", e_code_expired: "Platnosť kódu vypršala. Dajte si poslať nový.", e_rate_limited: "Príliš veľa pokusov. Skúste to neskôr.", e_mail_unavailable: "Prihlásenie e-mailom teraz nie je dostupné.", e_generic: "Niečo sa nepodarilo. Skúste to znova.", e_cancelled: "Prihlásenie bolo zrušené." },
+    de: { title: "Ihr Konto", lead: "Ein Konto für Fixbill und Tapkasa. Nach der Anmeldung sehen Sie, was auf unseren Servern gespeichert ist, können Ihre Geräte abmelden oder das Konto löschen.", email: "E-Mail-Adresse", send: "Code senden", code: "Code aus der E-Mail", sent: "Wir haben einen sechsstelligen Code an {email} gesendet.", signin: "Anmelden", other: "Andere Adresse verwenden", apple: "Mit Apple fortfahren", google: "Mit Google fortfahren", signed: "Angemeldet als {email}", stored: "Auf unseren Servern gespeichert", row: "{app}: Einträge {n}, Dateien {mb} MB", none: "In diesem Konto ist noch nichts gespeichert.", devices: "Angemeldete Geräte", here: "dieser Browser", out: "Auf allen Geräten abmelden", del: "Konto löschen", delnote: "Beim Löschen werden das Konto und alles, was darin für beide Apps gespeichert ist, von unseren Servern entfernt. Die Daten in den Apps auf Ihren Geräten bleiben erhalten. Das lässt sich nicht rückgängig machen.", delask: "Konto und alle zugehörigen Daten auf unseren Servern wirklich löschen?", deleted: "Das Konto wurde gelöscht.", outdone: "Sie sind auf allen Geräten abgemeldet.", hidden: "Sie melden sich mit Apple und verborgener E-Mail-Adresse an? Löschen Sie das Konto in der App (Einstellungen oder Menü, Konto, Konto löschen) oder schreiben Sie an info@deriverge.com.", e_bad_email: "Geben Sie eine gültige E-Mail-Adresse ein.", e_code_invalid: "Der Code stimmt nicht.", e_code_expired: "Der Code ist abgelaufen. Fordern Sie einen neuen an.", e_rate_limited: "Zu viele Versuche. Versuchen Sie es später noch einmal.", e_mail_unavailable: "Die Anmeldung per E-Mail ist gerade nicht verfügbar.", e_generic: "Etwas ist schiefgegangen. Versuchen Sie es erneut.", e_cancelled: "Die Anmeldung wurde abgebrochen." },
+    fr: { title: "Votre compte", lead: "Un seul compte pour Fixbill et Tapkasa. Une fois connecté, vous voyez ce qui est stocké sur nos serveurs, vous pouvez déconnecter vos appareils ou supprimer le compte.", email: "Adresse e-mail", send: "Envoyer le code", code: "Code reçu par e-mail", sent: "Nous avons envoyé un code à six chiffres à {email}.", signin: "Se connecter", other: "Utiliser une autre adresse", apple: "Continuer avec Apple", google: "Continuer avec Google", signed: "Connecté en tant que {email}", stored: "Stocké sur nos serveurs", row: "{app} : enregistrements {n}, fichiers {mb} Mo", none: "Rien n’est encore stocké dans ce compte.", devices: "Appareils connectés", here: "ce navigateur", out: "Se déconnecter sur tous les appareils", del: "Supprimer le compte", delnote: "La suppression retire de nos serveurs le compte et tout ce qu’il contient pour les deux applications. Les données présentes dans les applications sur vos appareils y restent. Cette action est irréversible.", delask: "Supprimer vraiment le compte et toutes ses données sur nos serveurs ?", deleted: "Le compte a été supprimé.", outdone: "Vous êtes déconnecté sur tous les appareils.", hidden: "Vous vous connectez avec Apple et une adresse masquée ? Supprimez le compte dans l’application (Réglages ou Menu, Compte, Supprimer le compte) ou écrivez à info@deriverge.com.", e_bad_email: "Saisissez une adresse e-mail valide.", e_code_invalid: "Le code est incorrect.", e_code_expired: "Le code a expiré. Demandez-en un nouveau.", e_rate_limited: "Trop de tentatives. Réessayez plus tard.", e_mail_unavailable: "La connexion par e-mail est indisponible pour le moment.", e_generic: "Une erreur s’est produite. Réessayez.", e_cancelled: "La connexion a été annulée." },
+    es: { title: "Su cuenta", lead: "Una sola cuenta para Fixbill y Tapkasa. Al iniciar sesión verá qué hay guardado en nuestros servidores y podrá cerrar la sesión en sus dispositivos o eliminar la cuenta.", email: "Correo electrónico", send: "Enviar código", code: "Código del correo", sent: "Hemos enviado un código de seis cifras a {email}.", signin: "Iniciar sesión", other: "Usar otra dirección", apple: "Continuar con Apple", google: "Continuar con Google", signed: "Sesión iniciada como {email}", stored: "Guardado en nuestros servidores", row: "{app}: registros {n}, archivos {mb} MB", none: "Todavía no hay nada guardado en esta cuenta.", devices: "Dispositivos con sesión iniciada", here: "este navegador", out: "Cerrar sesión en todos los dispositivos", del: "Eliminar la cuenta", delnote: "Al eliminarla se borran de nuestros servidores la cuenta y todo lo guardado en ella para las dos aplicaciones. Los datos que hay en las aplicaciones de sus dispositivos se conservan. Esta acción no se puede deshacer.", delask: "¿Eliminar de verdad la cuenta y todos sus datos en nuestros servidores?", deleted: "La cuenta se ha eliminado.", outdone: "Se ha cerrado la sesión en todos los dispositivos.", hidden: "¿Inicia sesión con Apple y una dirección oculta? Elimine la cuenta en la aplicación (Ajustes o Menú, Cuenta, Eliminar la cuenta) o escriba a info@deriverge.com.", e_bad_email: "Introduzca una dirección de correo válida.", e_code_invalid: "El código no es correcto.", e_code_expired: "El código ha caducado. Solicite uno nuevo.", e_rate_limited: "Demasiados intentos. Inténtelo más tarde.", e_mail_unavailable: "El inicio de sesión por correo no está disponible ahora.", e_generic: "Algo ha fallado. Inténtelo de nuevo.", e_cancelled: "Se ha cancelado el inicio de sesión." },
+    it: { title: "Il vostro account", lead: "Un solo account per Fixbill e Tapkasa. Dopo l’accesso vedete che cosa è salvato sui nostri server, potete disconnettere i dispositivi o eliminare l’account.", email: "Indirizzo e-mail", send: "Invia il codice", code: "Codice ricevuto via e-mail", sent: "Abbiamo inviato un codice di sei cifre a {email}.", signin: "Accedi", other: "Usa un altro indirizzo", apple: "Continua con Apple", google: "Continua con Google", signed: "Accesso effettuato come {email}", stored: "Salvato sui nostri server", row: "{app}: elementi {n}, file {mb} MB", none: "In questo account non è ancora salvato nulla.", devices: "Dispositivi connessi", here: "questo browser", out: "Disconnetti tutti i dispositivi", del: "Elimina l’account", delnote: "Con l’eliminazione vengono rimossi dai nostri server l’account e tutto ciò che contiene per entrambe le app. I dati nelle app sui vostri dispositivi restano dove sono. L’operazione non si può annullare.", delask: "Eliminare davvero l’account e tutti i suoi dati sui nostri server?", deleted: "L’account è stato eliminato.", outdone: "Siete stati disconnessi da tutti i dispositivi.", hidden: "Accedete con Apple e un indirizzo nascosto? Eliminate l’account nell’app (Impostazioni o Menu, Account, Elimina l’account) oppure scrivete a info@deriverge.com.", e_bad_email: "Inserite un indirizzo e-mail valido.", e_code_invalid: "Il codice non è corretto.", e_code_expired: "Il codice è scaduto. Richiedetene uno nuovo.", e_rate_limited: "Troppi tentativi. Riprovate più tardi.", e_mail_unavailable: "L’accesso via e-mail non è disponibile in questo momento.", e_generic: "Qualcosa non ha funzionato. Riprovate.", e_cancelled: "L’accesso è stato annullato." },
+    pl: { title: "Konto", lead: "Jedno konto dla Fixbill i Tapkasa. Po zalogowaniu widać, co jest zapisane na naszych serwerach, można wylogować swoje urządzenia albo usunąć konto.", email: "Adres e-mail", send: "Wyślij kod", code: "Kod z e-maila", sent: "Na adres {email} wysłaliśmy sześciocyfrowy kod.", signin: "Zaloguj", other: "Użyj innego adresu", apple: "Kontynuuj z Apple", google: "Kontynuuj z Google", signed: "Zalogowano jako {email}", stored: "Zapisane na naszych serwerach", row: "{app}: rekordy {n}, pliki {mb} MB", none: "Na tym koncie nie ma jeszcze żadnych danych.", devices: "Zalogowane urządzenia", here: "ta przeglądarka", out: "Wyloguj na wszystkich urządzeniach", del: "Usuń konto", delnote: "Usunięcie kasuje z naszych serwerów konto i wszystko, co jest w nim zapisane dla obu aplikacji. Dane w aplikacjach na urządzeniach zostają. Tej operacji nie da się cofnąć.", delask: "Na pewno usunąć konto i wszystkie jego dane z naszych serwerów?", deleted: "Konto zostało usunięte.", outdone: "Wylogowano na wszystkich urządzeniach.", hidden: "Logowanie przez Apple z ukrytym adresem? Konto można usunąć w aplikacji (Ustawienia lub Menu, Konto, Usuń konto) albo napisać na info@deriverge.com.", e_bad_email: "Proszę podać prawidłowy adres e-mail.", e_code_invalid: "Kod jest nieprawidłowy.", e_code_expired: "Kod wygasł. Proszę poprosić o nowy.", e_rate_limited: "Zbyt wiele prób. Proszę spróbować później.", e_mail_unavailable: "Logowanie przez e-mail jest teraz niedostępne.", e_generic: "Coś poszło nie tak. Proszę spróbować ponownie.", e_cancelled: "Logowanie zostało anulowane." },
+    pt: { title: "A sua conta", lead: "Uma só conta para o Fixbill e a Tapkasa. Depois de iniciar sessão vê o que está guardado nos nossos servidores e pode terminar a sessão nos seus dispositivos ou eliminar a conta.", email: "Endereço de e-mail", send: "Enviar código", code: "Código do e-mail", sent: "Enviámos um código de seis dígitos para {email}.", signin: "Iniciar sessão", other: "Usar outro endereço", apple: "Continuar com a Apple", google: "Continuar com o Google", signed: "Sessão iniciada como {email}", stored: "Guardado nos nossos servidores", row: "{app}: registos {n}, ficheiros {mb} MB", none: "Ainda não há nada guardado nesta conta.", devices: "Dispositivos com sessão iniciada", here: "este navegador", out: "Terminar sessão em todos os dispositivos", del: "Eliminar a conta", delnote: "Ao eliminar, a conta e tudo o que nela está guardado para as duas aplicações são removidos dos nossos servidores. Os dados nas aplicações dos seus dispositivos mantêm-se. Esta ação não pode ser anulada.", delask: "Eliminar mesmo a conta e todos os seus dados nos nossos servidores?", deleted: "A conta foi eliminada.", outdone: "A sessão foi terminada em todos os dispositivos.", hidden: "Inicia sessão com a Apple e um endereço oculto? Elimine a conta na aplicação (Definições ou Menu, Conta, Eliminar a conta) ou escreva para info@deriverge.com.", e_bad_email: "Introduza um endereço de e-mail válido.", e_code_invalid: "O código não está correto.", e_code_expired: "O código expirou. Peça um novo.", e_rate_limited: "Demasiadas tentativas. Tente mais tarde.", e_mail_unavailable: "O início de sessão por e-mail não está disponível neste momento.", e_generic: "Algo correu mal. Tente novamente.", e_cancelled: "O início de sessão foi cancelado." }
+  };
+
+  var q = new URLSearchParams(location.search);
+  var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  // Jiný server jen při vývoji na vlastním počítači.
+  var API = (local && q.get("api")) || "https://deriverge-cloud.deriverge-gateway.workers.dev";
+  var APP = "fixbill";   // účet je společný; relace jen potřebuje jméno jedné z aplikací
+  var NAMES = { fixbill: "Fixbill", tapkasa: "Tapkasa" };
+
+  function pickLang() {
+    var want = [q.get("lang")].concat(navigator.languages || [navigator.language || "en"]);
+    for (var i = 0; i < want.length; i++) {
+      var c = String(want[i] || "").toLowerCase().slice(0, 2);
+      if (L[c]) { return c; }
+    }
+    return "en";
+  }
+  var lang = pickLang(), S = L[lang];
+  document.documentElement.lang = lang;
+  var $ = function (id) { return document.getElementById(id); };
+  var T = function (k, vars) {
+    var s = S[k] || L.en[k] || k;
+    if (vars) { Object.keys(vars).forEach(function (n) { s = s.replace("{" + n + "}", vars[n]); }); }
+    return s;
+  };
+  [["t-title", "title"], ["t-lead", "lead"], ["t-email", "email"], ["b-send", "send"], ["t-code", "code"], ["b-signin", "signin"], ["b-other", "other"],
+   ["b-apple", "apple"], ["b-google", "google"], ["t-stored", "stored"], ["t-devices", "devices"], ["b-out", "out"], ["b-del", "del"],
+   ["t-delnote", "delnote"], ["t-hidden", "hidden"]].forEach(function (p) { $(p[0]).textContent = T(p[1]); });
+  document.title = T("title") + " · deriverge";
+
+  var token = null, email = "";
+  try { token = sessionStorage.getItem("dv.token"); } catch (e) {}
+
+  function say(text, isErr) {
+    var m = $("msg");
+    m.hidden = !text;
+    m.textContent = text || "";
+    m.className = "msg" + (isErr ? " err" : "");
+  }
+  function errText(body) {
+    var code = body && body.error;
+    return S["e_" + code] ? T("e_" + code) : T("e_generic");
+  }
+  function api(method, path, body) {
+    var h = {};
+    if (body !== undefined) { h["content-type"] = "application/json"; }
+    if (token) { h.authorization = "Bearer " + token; }
+    return fetch(API + path, { method: method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+      .catch(function () { return { ok: false, status: 0, body: {} }; });
+  }
+  function setToken(t) {
+    token = t;
+    try { if (t) { sessionStorage.setItem("dv.token", t); } else { sessionStorage.removeItem("dv.token"); } } catch (e) {}
+  }
+  function busy(on) {
+    Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { b.disabled = on; });
+  }
+  function showOut() { $("v-out").hidden = false; $("v-in").hidden = true; $("f-email").hidden = false; $("f-code").hidden = true; $("t-hidden").hidden = false; }
+
+  function showIn(me) {
+    $("v-out").hidden = true; $("v-in").hidden = false; $("t-hidden").hidden = true;
+    $("t-signed").textContent = T("signed", { email: me.user.email || "Apple ID" });
+    var apps = $("l-apps"); apps.textContent = "";
+    var names = Object.keys(me.apps || {});
+    if (!names.length) { var none = document.createElement("li"); none.textContent = T("none"); apps.appendChild(none); }
+    names.forEach(function (a) {
+      var li = document.createElement("li");
+      li.textContent = T("row", { app: NAMES[a] || a, n: me.apps[a].records, mb: (me.apps[a].file_bytes / 1e6).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+      apps.appendChild(li);
+    });
+    var dev = $("l-devices"); dev.textContent = "";
+    (me.sessions || []).forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = (NAMES[s.app] || s.app) + (s.device ? " · " + s.device : "") + (s.current ? " (" + T("here") + ")" : "");
+      var sm = document.createElement("small");
+      sm.textContent = new Date(s.seen_at).toLocaleDateString(lang);
+      li.appendChild(sm);
+      dev.appendChild(li);
+    });
+  }
+  function loadMe() {
+    return api("GET", "/v1/me").then(function (r) {
+      if (r.ok) { showIn(r.body); return; }
+      setToken(null); showOut();
+      if (r.status !== 401) { say(errText(r.body), true); }
+    });
+  }
+
+  // ---- přihlášení kódem z e-mailu ----
+  $("f-email").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    email = $("email").value.trim();
+    say(""); busy(true);
+    api("POST", "/v1/auth/email/start", { email: email, app: APP, lang: lang }).then(function (r) {
+      busy(false);
+      if (!r.ok) { say(errText(r.body), true); return; }
+      $("f-email").hidden = true; $("f-code").hidden = false;
+      $("t-sent").textContent = T("sent", { email: email });
+      $("code").value = r.body.dev_code || "";
+      $("code").focus();
+    });
+  });
+  $("b-other").addEventListener("click", function () { say(""); showOut(); $("email").focus(); });
+  $("f-code").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    say(""); busy(true);
+    api("POST", "/v1/auth/email/verify", { email: email, code: $("code").value, app: APP, device: "deriverge.com/account", lang: lang }).then(function (r) {
+      busy(false);
+      if (!r.ok) { say(errText(r.body), true); return; }
+      setToken(r.body.token);
+      loadMe();
+    });
+  });
+
+  // ---- přihlášení v prohlížeči (Google, Apple) ----
+  function b64u(bytes) {
+    var s = "";
+    for (var i = 0; i < bytes.length; i++) { s += String.fromCharCode(bytes[i]); }
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function startBrowser(provider) {
+    var cv = b64u(crypto.getRandomValues(new Uint8Array(32)));
+    try { sessionStorage.setItem("dv.cv", cv); } catch (e) {}
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(cv)).then(function (d) {
+      var ret = local ? location.origin + location.pathname + (q.get("api") ? "?api=" + encodeURIComponent(q.get("api")) : "") : "account";
+      location.href = API + "/v1/auth/" + provider + "/start?app=" + APP + "&ret=" + encodeURIComponent(ret) + "&cc=" + b64u(new Uint8Array(d)) + "&lang=" + lang;
+    });
+  }
+  $("b-apple").addEventListener("click", function () { startBrowser("apple"); });
+  $("b-google").addEventListener("click", function () { startBrowser("google"); });
+
+  // ---- přihlášený účet ----
+  $("b-out").addEventListener("click", function () {
+    busy(true);
+    api("POST", "/v1/auth/logout", { all: true }).then(function (r) {
+      busy(false);
+      if (!r.ok) { say(errText(r.body), true); return; }
+      setToken(null); showOut(); say(T("outdone"));
+    });
+  });
+  $("b-del").addEventListener("click", function () {
+    if (!window.confirm(T("delask"))) { return; }
+    busy(true);
+    api("DELETE", "/v1/me").then(function (r) {
+      busy(false);
+      if (!r.ok) { say(errText(r.body), true); return; }
+      setToken(null); showOut(); say(T("deleted"));
+    });
+  });
+
+  // ---- start ----
+  function cleanAddress() {
+    q.delete("signin_code"); q.delete("signin_error");
+    var rest = q.toString();
+    history.replaceState(null, "", location.pathname + (rest ? "?" + rest : ""));
+  }
+  api("GET", "/v1/config").then(function (r) {
+    var p = (r.body && r.body.providers) || {};
+    $("b-apple").hidden = !p.apple_web;
+    $("b-google").hidden = !p.google;
+    $("f-email").hidden = $("f-email").hidden || (r.ok && !p.email && (p.apple_web || p.google));
+  });
+  var back = q.get("signin_code"), failed = q.get("signin_error");
+  if (back) {
+    var cv = null;
+    try { cv = sessionStorage.getItem("dv.cv"); sessionStorage.removeItem("dv.cv"); } catch (e) {}
+    cleanAddress();
+    api("POST", "/v1/auth/exchange", { code: back, cv: cv || "", app: APP, device: "deriverge.com/account" }).then(function (r) {
+      if (!r.ok) { showOut(); say(T("e_generic"), true); return; }
+      setToken(r.body.token);
+      loadMe();
+    });
+  } else {
+    if (failed) { cleanAddress(); say(T(failed === "cancelled" ? "e_cancelled" : "e_generic"), true); }
+    if (token) { loadMe(); } else { showOut(); }
+  }
+})();
+</script>
+</body>
+</html>

@@ -11,8 +11,8 @@ T = dict(
     note='Gratis fino a 10 conti pagati al giorno. Senza registrazione.',
     sticky='La cassa in tasca',
     ld_desc='Una cassa semplice sul telefono per bancarelle, mercatini di Natale, sagre e feste della scuola. '
-            'Calcola il resto, mette in coda gli ordini, gestisce le cauzioni e funziona senza internet. I dati '
-            'restano sul dispositivo.',
+            'Calcola il resto, mette in coda gli ordini, gestisce le cauzioni e funziona senza internet e '
+            'senza account.',
     offer="Gratis fino a 10 conti pagati al giorno. Tapkasa Pro è un abbonamento nell'app (mensile o annuale).",
     h_how='Come funziona',
     how=[
@@ -34,7 +34,8 @@ T = dict(
                                 'internet.'),
         ('Cauzioni', 'La cauzione per la tazza o il bicchiere e il suo reso sono articoli separati, distinti dalle '
                      'vendite nel riepilogo.'),
-        ('I dati restano tuoi', 'Niente account e niente cloud. Salvi una copia di backup in un file, dove vuoi.'),
+        ('I dati restano tuoi', 'Non serve un account. Salvi una copia di backup in un file, dove vuoi, oppure '
+                                'accedi e i tuoi dispositivi si sincronizzano da soli.'),
     ],
     h_shots="Com'è fatta Tapkasa",
     shot_alts=['Schermata di vendita di Tapkasa: schede colorate degli articoli con i prezzi e il totale da pagare',
@@ -69,8 +70,9 @@ T = dict(
          'No. Tapkasa conta e registra le vendite, ma non è un registratore telematico, non invia dati al fisco e '
          'non emette scontrini né fatture.'),
         ('Dove sono i miei dati?',
-         'Solo sul tuo dispositivo. Tapkasa non ha account né cloud. Puoi salvare un backup in un file e caricarlo '
-         'su un telefono nuovo.'),
+         "Sul tuo dispositivo. Tapkasa funziona senza account: puoi salvare un backup in un file e caricarlo su un "
+         "telefono nuovo. Se accedi, ed è facoltativo, i dati vengono conservati anche sui nostri server nell'UE, "
+         "così i tuoi dispositivi restano sincronizzati."),
         ('In quali lingue e valute funziona?',
          'In nove lingue (italiano, inglese, tedesco, francese, spagnolo, portoghese, polacco, ceco e slovacco) e in '
          '33 valute, tra cui euro e franco svizzero.'),
@@ -179,9 +181,9 @@ T = dict(
                  '<p>Il riepilogo mostra il totale delle vendite, contanti e carta separati e quanti pezzi sono '
                  'stati venduti. Invialo in PDF al tesoriere o al direttivo. Dopo la festa scegli «Chiudere '
                  'l’evento»: l’incasso va in archivio e la volta dopo riparti da zero.</p>'),
-                ('Niente account, niente verifiche, niente commissioni',
+                ('Niente registrazione, niente verifiche, niente commissioni',
                  '<p>Tapkasa non chiede registrazione, codice fiscale dell’associazione o conto bancario e non '
-                 'trattiene nulla dall’incasso. I soldi vanno nella vostra cassetta. I dati restano sul telefono '
+                 'trattiene nulla dall’incasso. I soldi vanno nella vostra cassetta. Senza accedere, i dati restano sul telefono '
                  'usato alla cassa.</p>'),
                 ('Eventi più grandi: bar e cucina separati',
                  '<p>A una sagra o a una festa di paese un telefono può incassare al bar mentre un altro mostra gli '
@@ -193,7 +195,7 @@ T = dict(
                  'Per una festa piccola, sì: 10 conti pagati al giorno sono gratis. Se aspettate più persone, '
                  'attivate prima Tapkasa Pro; i nuovi abbonati hanno 14 giorni di prova gratuita.'),
                 ("L'associazione deve registrarsi?",
-                 'No. Si scarica Tapkasa e si apre. Non si crea nessun account e non viene verificato nulla.'),
+                 'No. Si scarica Tapkasa e si apre. Non serve creare un account e non viene verificato nulla.'),
             ],
         ),
         # Lotteria (raffle) from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.it. Not

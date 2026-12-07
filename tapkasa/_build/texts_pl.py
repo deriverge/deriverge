@@ -12,7 +12,7 @@ T = dict(
     note='Za darmo 10 opłaconych rachunków dziennie. Bez rejestracji.',
     sticky='Kasa w kieszeni',
     ld_desc='Prosta kasa w telefonie na stoisko, jarmark, kiermasz i festyn szkolny. Liczy resztę, ustawia '
-            'zamówienia w kolejce, obsługuje kaucje zwrotne i działa bez internetu. Dane zostają w urządzeniu. To '
+            'zamówienia w kolejce, obsługuje kaucje zwrotne i działa bez internetu i bez konta. To '
             'nie jest kasa fiskalna.',
     offer='Za darmo 10 opłaconych rachunków dziennie. Tapkasa Pro to subskrypcja w aplikacji (miesięczna lub roczna).',
     h_how='Jak to działa',
@@ -35,8 +35,8 @@ T = dict(
                                  'nawet bez zasięgu.'),
         ('Kaucje zwrotne', 'Kaucja za kubek i jej zwrot jako osobne pozycje, w podsumowaniu pokazane oddzielnie od '
                            'utargu.'),
-        ('Dane zostają na miejscu', 'Bez konta i bez chmury. Kopię zapasową zapisuje się do pliku w dowolnym '
-                                    'miejscu.'),
+        ('Dane zostają na miejscu', 'Konto nie jest potrzebne. Kopię zapasową zapisuje się do pliku w dowolnym '
+                                    'miejscu albo po zalogowaniu urządzenia synchronizują się same.'),
     ],
     h_shots='Jak wygląda Tapkasa',
     shot_alts=['Ekran sprzedaży Tapkasy: kolorowe kafelki pozycji z cenami i kwota do zapłaty',
@@ -71,8 +71,9 @@ T = dict(
          'Nie. Tapkasa liczy i zapisuje sprzedaż, ale nie jest kasą fiskalną, nie wysyła danych do urzędów i nie '
          'wystawia paragonów fiskalnych ani faktur.'),
         ('Gdzie są dane?',
-         'Tylko w urządzeniu. Tapkasa nie ma kont ani chmury. Kopię zapasową można zapisać do pliku i wczytać na '
-         'nowym telefonie.'),
+         'W urządzeniu. Tapkasa działa bez konta: kopię zapasową można zapisać do pliku i wczytać na nowym '
+         'telefonie. Po zalogowaniu, które jest dobrowolne, dane są też przechowywane na naszych serwerach w UE, '
+         'żeby urządzenia były zsynchronizowane.'),
         ('W jakich językach i walutach działa?',
          'W dziewięciu językach (polski, angielski, niemiecki, czeski, słowacki, francuski, włoski, hiszpański '
          'i portugalski) oraz w 33 walutach, w tym w złotych i euro.'),
@@ -181,9 +182,9 @@ T = dict(
                  '<p>Podsumowanie pokazuje utarg łącznie, osobno gotówkę i karty oraz ile czego sprzedano. '
                  'Zestawienie sprzedaży można wysłać jako PDF skarbnikowi albo zarządowi. Po imprezie wybiera się '
                  '„Zamknięcie imprezy”: utarg trafia do archiwum, a następnym razem zaczyna się od zera.</p>'),
-                ('Bez konta, bez weryfikacji, bez prowizji',
+                ('Bez rejestracji, bez weryfikacji, bez prowizji',
                  '<p>Tapkasa nie wymaga rejestracji, numeru KRS ani konta bankowego i nie pobiera prowizji od '
-                 'utargu. Pieniądze trafiają do własnej kasetki. Dane zostają w telefonie używanym przy kasie.</p>'),
+                 'utargu. Pieniądze trafiają do własnej kasetki. Bez logowania dane zostają w telefonie używanym przy kasie.</p>'),
                 ('Większa impreza: bufet i kuchnia osobno',
                  '<p>Na balu albo festynie jeden telefon może kasować przy bufecie, a drugi pokazywać zamówienia '
                  'w kuchni. Wystarczy do tego jedna subskrypcja Tapkasa Pro, którą nowi subskrybenci testują 14 dni '
@@ -194,7 +195,7 @@ T = dict(
                  'Na małą imprezę tak: 10 opłaconych rachunków dziennie jest za darmo. Przy większej liczbie gości '
                  'warto wcześniej włączyć Tapkasa Pro, nowi subskrybenci mają 14 dni próby za darmo.'),
                 ('Czy stowarzyszenie musi się rejestrować?',
-                 'Nie. Tapkasę wystarczy pobrać i otworzyć. Nie zakłada się konta i nic nie jest weryfikowane.'),
+                 'Nie. Tapkasę wystarczy pobrać i otworzyć. Nie trzeba zakładać konta i nic nie jest weryfikowane.'),
             ],
         ),
         # Loteria fantowa (raffle) from app version 1.4.0, see the note in texts_cs.py. Terms as in RF_I18N.pl.

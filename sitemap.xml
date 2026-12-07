@@ -1375,7 +1375,7 @@
   <url><loc>https://deriverge.com/sealslim/privacy.html</loc><lastmod>2026-10-05</lastmod><priority>0.3</priority></url>
   <url>
     <loc>https://deriverge.com/fixbill/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1391,7 +1391,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/en-gb/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1407,7 +1407,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/cs/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1423,7 +1423,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/sk/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1439,7 +1439,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/de/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1455,7 +1455,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/fr/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1471,7 +1471,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/es/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1487,7 +1487,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/it/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1503,7 +1503,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/pl/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1519,7 +1519,7 @@
   </url>
   <url>
     <loc>https://deriverge.com/fixbill/pt/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deriverge.com/fixbill/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://deriverge.com/fixbill/en-gb/"/>
@@ -1533,69 +1533,69 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://deriverge.com/fixbill/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deriverge.com/fixbill/"/>
   </url>
-  <url><loc>https://deriverge.com/fixbill/estimate-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/invoice-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/en-gb/tradesman-invoice-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/en-gb/builders-quote-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/cs/faktura-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/cs/cenova-nabidka-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/sk/faktura-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/sk/cenova-ponuka-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/kostenvoranschlag-vorlage/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/rechnung-kleinunternehmer/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/fr/modele-devis-artisan/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/fr/facture-auto-entrepreneur/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/es/modelo-presupuesto-obra/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/it/modello-preventivo-edile/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pl/kosztorys-wzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pt/modelo-orcamento-servico/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/work-order-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/en-gb/job-sheet-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/cs/vykaz-prace-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/sk/vykaz-prace-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/regiebericht-vorlage/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/arbeitsbericht-vorlage/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/fr/bon-intervention-modele/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/es/parte-de-trabajo-plantilla/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/it/rapportino-di-lavoro-modello/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pl/protokol-wykonania-prac-wzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pt/modelo-ordem-de-servico/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/nl/werkbon-maken/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/job-completion-form/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/en-gb/snag-list-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/cs/predavaci-protokol-dila-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/sk/preberaci-protokol-diela-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/abnahmeprotokoll-vorlage/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/fr/pv-reception-travaux-modele/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/es/acta-recepcion-obra-modelo/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/it/verbale-fine-lavori-fac-simile/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pl/protokol-odbioru-robot-wzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pt/termo-de-entrega-de-obra-modelo/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/nl/opleverformulier/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/e-invoice-viewer/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/e-rechnung-viewer/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/fr/lecteur-factur-x/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/nl/ubl-factuur-viewer/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/xrechnung-erstellen/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/delivery-receipt-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/en-gb/delivery-note-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/cs/dodaci-list-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/sk/dodaci-list-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/lieferschein-vorlage/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/fr/bon-de-livraison-vierge/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/es/albaran-online/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pl/dowod-dostawy-wzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/nl/pakbon-maken/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/payment-receipt-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/en-gb/receipt-of-payment-template/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/cs/prijmovy-doklad-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/sk/prijmovy-doklad-vzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/de/quittung-vorlage/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/fr/recu-de-paiement-modele/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/es/recibo-de-pago-para-rellenar/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/it/ricevuta-generica-non-fiscale/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/pl/pokwitowanie-odbioru-pieniedzy-wzor/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://deriverge.com/fixbill/nl/kwitantie-maken/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/estimate-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/invoice-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/en-gb/tradesman-invoice-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/en-gb/builders-quote-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/cs/faktura-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/cs/cenova-nabidka-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/sk/faktura-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/sk/cenova-ponuka-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/kostenvoranschlag-vorlage/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/rechnung-kleinunternehmer/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/fr/modele-devis-artisan/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/fr/facture-auto-entrepreneur/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/es/modelo-presupuesto-obra/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/it/modello-preventivo-edile/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pl/kosztorys-wzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pt/modelo-orcamento-servico/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/work-order-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/en-gb/job-sheet-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/cs/vykaz-prace-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/sk/vykaz-prace-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/regiebericht-vorlage/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/arbeitsbericht-vorlage/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/fr/bon-intervention-modele/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/es/parte-de-trabajo-plantilla/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/it/rapportino-di-lavoro-modello/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pl/protokol-wykonania-prac-wzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pt/modelo-ordem-de-servico/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/nl/werkbon-maken/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/job-completion-form/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/en-gb/snag-list-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/cs/predavaci-protokol-dila-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/sk/preberaci-protokol-diela-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/abnahmeprotokoll-vorlage/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/fr/pv-reception-travaux-modele/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/es/acta-recepcion-obra-modelo/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/it/verbale-fine-lavori-fac-simile/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pl/protokol-odbioru-robot-wzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pt/termo-de-entrega-de-obra-modelo/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/nl/opleverformulier/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/e-invoice-viewer/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/e-rechnung-viewer/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/fr/lecteur-factur-x/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/nl/ubl-factuur-viewer/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/xrechnung-erstellen/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/delivery-receipt-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/en-gb/delivery-note-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/cs/dodaci-list-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/sk/dodaci-list-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/lieferschein-vorlage/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/fr/bon-de-livraison-vierge/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/es/albaran-online/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pl/dowod-dostawy-wzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/nl/pakbon-maken/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/payment-receipt-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/en-gb/receipt-of-payment-template/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/cs/prijmovy-doklad-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/sk/prijmovy-doklad-vzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/de/quittung-vorlage/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/fr/recu-de-paiement-modele/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/es/recibo-de-pago-para-rellenar/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/it/ricevuta-generica-non-fiscale/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/pl/pokwitowanie-odbioru-pieniedzy-wzor/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://deriverge.com/fixbill/nl/kwitantie-maken/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://deriverge.com/fixbill/support.html</loc><lastmod>2026-10-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://deriverge.com/fixbill/privacy.html</loc><lastmod>2026-10-06</lastmod><priority>0.3</priority></url>
   <url><loc>https://deriverge.com/fixbill/terms.html</loc><lastmod>2026-10-06</lastmod><priority>0.3</priority></url>
