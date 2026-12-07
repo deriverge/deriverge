@@ -4,6 +4,7 @@
   /fixbill/                 English (x-default)       /fixbill/<lang>/   en-gb, cs, sk, de, fr, es, it, pl, pt
   Dutch (nl) has tool pages only and no language page (texts_lang.TOOL_LANGS)
   /fixbill/<template>/...   template pages with an in-browser generator (texts_intent.py)
+  Czech invoice pages       faktura-vzor and faktura-online: ARES lookup and QR Platba (texts_faktura_cz.py, czpay.js)
   e-invoice viewer pages    read XRechnung, ZUGFeRD, Factur-X and UBL in the browser (texts_einvoice.py)
   XRechnung generator       German form that writes an XRechnung 3.0 (CII) file in the browser (texts_xrechnung.py)
   delivery notes, receipts  generator pages of the kinds 'delivery' and 'receipt' (texts_delivery_receipt.py)
@@ -31,8 +32,9 @@ from texts_handover import HANDOVER_PAGES  # noqa: E402
 from texts_einvoice import EINVOICE_PAGES  # noqa: E402
 from texts_xrechnung import XRECHNUNG_PAGES  # noqa: E402
 from texts_delivery_receipt import DOC_PAGES  # noqa: E402
+from texts_faktura_cz import CS_ONLINE  # noqa: E402
 
-PAGES = [EN, EN_INVOICE, GB, GB_QUOTE, CS, CS_NABIDKA, SK_FAKTURA, SK_PONUKA, DE, DE_RECHNUNG, FR, FR_FACTURE, ES,
+PAGES = [EN, EN_INVOICE, GB, GB_QUOTE, CS, CS_ONLINE, CS_NABIDKA, SK_FAKTURA, SK_PONUKA, DE, DE_RECHNUNG, FR, FR_FACTURE, ES,
          IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES + EINVOICE_PAGES + XRECHNUNG_PAGES + DOC_PAGES
 
 FIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,7 +46,8 @@ AS_PT = '129332661'  # App Store Connect provider id: public, it only names the 
 GP = 'https://play.google.com/store/apps/details?id=com.deriverge.fixbill'
 MAIL = 'info@deriverge.com'
 LEGAL_DATE = '2026-10-06'
-ASSET_V = '5'  # bump when fixbill.css or gen.js changes
+ASSET_V = '6'  # bump when fixbill.css or gen.js changes
+CZ_V = '1'  # bump when czpay.js changes (Czech invoice pages: ARES, QR Platba)
 EV_V = '3'  # bump when einvoice-viewer.js or einvoice-viewer.css changes (viewer and XRechnung pages load them)
 XR_V = '1'  # bump when xrechnung-gen.js changes
 
@@ -389,6 +392,16 @@ def field(f, G):
     if kind == 'check':
         return (f'<label class="w chk"><input type="checkbox" {attrs} value="1"{" checked" if default else ""}>'
                 f'{e(label)}</label>')
+    if kind == 'ico':  # IČO with the ARES button (Czech invoice pages, gen.js with fixbill/czpay.js)
+        p = name[0]
+        return (f'<div class="w ares-row"><label>{e(label)}<input type="text" {attrs} value="{e(default)}" '
+                f'inputmode="numeric" maxlength="12" spellcheck="false" aria-describedby="ares-msg-{p}"></label>'
+                f'<button type="button" class="btn ares" id="ares-btn-{p}">{e(G["cz"]["aresBtn"])}</button>'
+                f'<p class="ares-msg" id="ares-msg-{p}" role="status" aria-live="polite"></p></div>')
+    if name == 'account' and G.get('cz'):  # the line under it says whether the QR Platba code is on the invoice
+        return (f'<label class="w">{e(label)}<input type="text" {attrs} value="{e(default)}" spellcheck="false" '
+                f'aria-describedby="acc-msg"><small class="gen-hint acc-msg" id="acc-msg" aria-live="polite">'
+                f'</small></label>')
     if kind == 'text':
         mode = ' inputmode="decimal"' if name in ('taxrate', 'amount', 'balance') else ''
         ctl = f'<input type="text" {attrs} value="{e(default)}"{mode}>'
@@ -611,14 +624,19 @@ def gen_html(P):
       </fieldset>''')
     cfg = dict(id=P['id'], locale=G['locale'], currency=G['currency'], decComma=G['decComma'],
                refFromNumber=G['refFromNumber'], dates=G['dates'], pay=G['pay'], sign=G['sign'], made=G['made'],
-               doc=G['doc'], ui={k: U[k] for k in ('desc', 'qty', 'unit', 'price', 'remove', 'resetAsk')},
+               doc=G['doc'], ui={k: U[k] for k in ('desc', 'qty', 'unit', 'price', 'remove', 'resetAsk', 'next',
+                                                   'nextAsk') if k in U},
                items=G['items'])
+    for k in ('store', 'cz'):  # shared draft, Czech ARES and QR Platba texts
+        if G.get(k):
+            cfg[k] = G[k]
+    next_btn = f'\n        <button type="button" class="btn" id="gen-next">{e(U["next"])}</button>' if U.get('next') else ''
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
     return f'''  <section class="gen" id="gen" aria-label="{e(P["jump"])}">
     <form class="gen-form" id="gen-form" autocomplete="off" novalidate>
 {chr(10).join(parts)}
       <div class="gen-actions">
-        <button type="button" class="btn primary gen-print">{e(U["print"])}</button>
+        <button type="button" class="btn primary gen-print">{e(U["print"])}</button>{next_btn}
         <button type="button" class="btn" id="gen-reset">{e(U["reset"])}</button>
       </div>
       <p class="gen-note">{e(U["privacy"])}</p>
@@ -692,6 +710,8 @@ def intent_page(P):
         scripts = [f'/fixbill/einvoice-viewer.js?v={EV_V}']
     elif kind == 'xrechnung':  # the viewer script first: its renderer draws the preview
         scripts = [f'/fixbill/einvoice-viewer.js?v={EV_V}', f'/fixbill/xrechnung-gen.js?v={XR_V}']
+    elif P['gen'].get('cz'):  # czpay.js first: gen.js reads window.FixbillCZ when it starts
+        scripts = [f'/fixbill/czpay.js?v={CZ_V}', f'/fixbill/gen.js?v={ASSET_V}']
     else:
         scripts = [f'/fixbill/gen.js?v={ASSET_V}']
     styles = [f'/fixbill/einvoice-viewer.css?v={EV_V}'] if kind in ('viewer', 'xrechnung') else []

@@ -56,7 +56,10 @@ FAQ = {
         ('Může neplátce DPH vystavit fakturu?',
          'Ano. Faktura neplátce je běžný obchodní a účetní doklad, jen na ní není DPH. Ve vzoru zvolte „Neplátce '
          'DPH“.'),
-        _FREE['cs'],
+        ('Je vzor opravdu zdarma?',
+         'Ano. Vzor na této stránce je zdarma bez omezení a bez registrace. Údaje zůstávají ve vašem prohlížeči, jen '
+         'tlačítko Načíst z ARES pošle zadané IČO do veřejného registru. V aplikaci Fixbill je zdarma 5 dokladů '
+         'měsíčně.'),
     ],
     'de-kostenvoranschlag': [
         ('Wie lange ist ein Kostenvoranschlag gültig?',

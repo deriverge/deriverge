@@ -1,11 +1,15 @@
 /* Fixbill template generator: fills a quote, invoice, job report, handover protocol, delivery note or payment
-   receipt in the browser and prints it (Save as PDF). Nothing is sent anywhere. The form is rendered by
+   receipt in the browser and prints it (Save as PDF). Nothing is sent anywhere, with one exception: on the Czech
+   invoice pages (C.cz) the button "Načíst z ARES" asks the public ARES register for the typed IČO, only when the
+   visitor clicks it. The same pages put a QR Platba code on the invoice (fixbill/czpay.js). The form is rendered by
    fixbill/_build/build.py, the page config sits in #gen-cfg. Job reports (C.kind == 'report') have three line lists,
    an optional price switch and signature pads; handover protocols (C.kind == 'handover') have a result choice, a
    defects list, a list of handed-over items and the same pads. Delivery notes (C.kind == 'delivery') have one list
    of goods without prices and a "received by" block with name, date and pad; payment receipts (C.kind == 'receipt')
    have no lines, an amount with an optional amount in words typed by the visitor, the payment method and one pad.
-   The signatures live only in this page and are never written to localStorage. */
+   The signatures live only in this page and are never written to localStorage. C.store lets pages share one draft
+   (the Czech invoice pages share the supplier); C.ui.next adds "next invoice": keeps the supplier, clears the buyer
+   and the lines and raises the number by one. */
 (function () {
   'use strict';
   var cfgEl = document.getElementById('gen-cfg');
@@ -19,7 +23,8 @@
   var DELIVERY = C.kind === 'delivery';
   var RECEIPT = C.kind === 'receipt';
   var LINES = REPORT || HANDOVER || DELIVERY || RECEIPT;  // lists of lines that may be empty, signature pads
-  var KEY = 'fixbill-gen:' + C.id;
+  var KEY = 'fixbill-gen:' + (C.store || C.id);
+  var CZ = C.cz && window.FixbillCZ ? window.FixbillCZ : null;  // ARES and QR Platba (Czech invoice pages)
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function isoDay(off) {
@@ -281,6 +286,11 @@
     ['addr', 'ids', 'extra', 'contact'].forEach(function (k) {
       if (byName[prefix + k]) {
         var t = val(prefix + k);
+        // an IČO typed only into the ARES field still gets onto the invoice
+        if (!t && k === 'ids' && CZ && CZ.icoOk(val(prefix + 'ico'))) {
+          s.appendChild(el('p', 'pre', C.cz.icoL + ' ' + CZ.icoOk(val(prefix + 'ico'))));
+          return;
+        }
         if (t || k === 'addr') s.appendChild(v('p', 'pre', prefix + k));
       }
     });
@@ -314,6 +324,7 @@
     b.appendChild(v('p', 'pre', k));
     paper.appendChild(b);
   }
+  function grand(net, tax) { return tax.none ? net : r2(net + r2(net * tax.rate / 100)); }
   function totals(paper, net, tax) {
     var tot = el('div', 'd-tot');
     function row(a, b, cls) {
@@ -397,11 +408,47 @@
       w.appendChild(el('dd', null, k === 'due' ? date(k) : t));
       pay.appendChild(w);
     });
-    if (any) paper.appendChild(pay);
+    var qr = CZ ? qrInfo(grand(net, tax)) : null;
+    if (qr && qr.text) {
+      // pay details and the QR code side by side; without a code the document stays as before
+      var row = el('div', 'd-payrow');
+      if (any) row.appendChild(pay);
+      var fig = el('figure', 'd-qr');
+      var img = el('img');
+      img.src = CZ.qrDataUrl(qr.text);
+      img.alt = C.cz.qrAlt;
+      img.width = img.height = 112;
+      fig.appendChild(img);
+      fig.appendChild(el('figcaption', null, C.cz.qrCap));
+      row.appendChild(fig);
+      paper.appendChild(row);
+    } else if (any) paper.appendChild(pay);
 
     if (val('notes')) paper.appendChild(el('p', 'd-notes', val('notes')));
     if (C.sign) signBoxes(paper, 'd-sign', false);
     return paper;
+  }
+
+  // QR Platba for the invoice: {text, msg} where msg is the line under the account field ('' when empty).
+  function invoiceNet() {
+    var net = 0;
+    state.items.forEach(function (it) {
+      if (!String(it.d || '').trim() && !String(it.p || '').trim()) return;
+      net = r2(net + r2(num(it.q) * num(it.p)));
+    });
+    return net;
+  }
+  function qrInfo(total) {
+    var M = C.cz.msg, acc = CZ.account(val('account'));
+    if (acc.err === 'empty') return { text: '', msg: M.empty };
+    if (acc.err) return { text: '', msg: M[acc.err], bad: true };
+    if ((val('cur') || C.currency) !== 'CZK') return { text: '', msg: M.cur };
+    if (!(total > 0)) return { text: '', msg: M.amount };
+    var ref = val('ref') || (C.refFromNumber ? val('number') : '');
+    var text = CZ.spd({ iban: acc.iban, amount: total, vs: ref, msg: (D.title + ' ' + val('number')).trim() });
+    if (!text) return { text: '', msg: M.big, bad: true };
+    var vsOk = !ref || !!CZ.vs(ref);
+    return { text: text, msg: (vsOk ? M.ok : M.okNoVs).replace('{iban}', CZ.ibanShow(acc.iban)) };
   }
 
   // Job report: what was done, who worked how long, what was used; prices only when switched on.
@@ -603,6 +650,14 @@
       ['ok', 'defects', 'refused'].forEach(function (r) { form.classList.toggle('res-' + r, r === res); });
       if (byName.reason) byName.reason.closest('label').hidden = res !== 'refused';
     }
+    if (CZ) {
+      var am = document.getElementById('acc-msg');
+      if (am) {
+        var qi = qrInfo(grand(invoiceNet(), taxInfo()));
+        am.textContent = qi.msg;
+        am.className = 'gen-hint acc-msg' + (qi.bad ? ' bad' : qi.text ? ' ok' : '');
+      }
+    }
     save();
     render();
   }
@@ -630,6 +685,101 @@
     drawLists();
     update();
   });
+
+  // ---- ARES (Czech invoice pages): fills name, address, IČO and DIČ of the supplier or the buyer ----
+  // The answer is foreign data: it goes only through FixbillCZ.ares (strings at known places, cut lengths) and
+  // into form fields as plain values, never as HTML.
+  var ARES_URL = 'https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/';
+  function aresLookup(p) {
+    var btn = document.getElementById('ares-btn-' + p), msg = document.getElementById('ares-msg-' + p);
+    var M = C.cz.msg;
+    function say(t, cls) { if (msg) { msg.textContent = t; msg.className = 'ares-msg' + (cls ? ' ' + cls : ''); } }
+    var raw = val(p + '_ico').replace(/\s/g, '');
+    if (/^\d{1,7}$/.test(raw)) raw = ('0000000' + raw).slice(-8);  // older IČO are written without leading zeros
+    var ico = CZ.icoOk(raw);
+    if (!ico) { say(raw ? M.aresBad : M.aresEmpty, 'bad'); return; }
+    if (btn && btn.disabled) return;
+    if (btn) btn.disabled = true;
+    say(M.aresBusy, 'busy');
+    var ctl = null, tmo = null;
+    try { ctl = typeof AbortController === 'function' ? new AbortController() : null; } catch (e) { ctl = null; }
+    if (ctl) tmo = setTimeout(function () { try { ctl.abort(); } catch (e) { /* ignore */ } }, 10000);
+    function done(text, cls, a) {
+      if (tmo) clearTimeout(tmo);
+      if (btn) btn.disabled = false;
+      if (a) {
+        var ids = C.cz.icoL + ' ' + a.ico + (a.dic ? '\n' + C.cz.dicL + ' ' + a.dic : '');
+        var put = function (n, x) { if (byName[n]) setV(byName[n], x); };
+        put(p + '_name', a.name);
+        put(p + '_addr', [a.street, (a.zip + ' ' + a.city).trim()].filter(Boolean).join('\n'));
+        put(p + '_ids', ids);
+        put(p + '_ico', a.ico);
+        if (p === 's' && byName.s_extra) {
+          // the trade register sentence fits only a sole trader registered under the Trade Licensing Act
+          var ex = val('s_extra');
+          if (a.form === '101' && !ex) put('s_extra', C.cz.fo);
+          else if (a.form !== '101' && ex === C.cz.fo) { put('s_extra', ''); text += ' ' + M.aresReg; }
+        }
+        update();
+      }
+      say(text, cls);
+    }
+    var opt = { headers: { Accept: 'application/json' }, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' };
+    if (ctl) opt.signal = ctl.signal;
+    try {
+      window.fetch(ARES_URL + ico, opt).then(function (r) {
+        if (r.status === 404 || r.status === 400) return null;
+        if (!r.ok) throw new Error('ares ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        var a = j ? CZ.ares(j, ico) : null;
+        if (a) done(M.aresOk.replace('{name}', a.name), 'ok', a);
+        else done(M.aresNo.replace('{ico}', ico), 'bad');
+      }, function () { done(M.aresFail, 'bad'); });
+    } catch (e) { done(M.aresFail, 'bad'); }
+  }
+  if (CZ) {
+    ['s', 'b'].forEach(function (p) {
+      var b = document.getElementById('ares-btn-' + p);
+      if (b) b.addEventListener('click', function () { aresLookup(p); });
+      var f = byName[p + '_ico'];
+      if (f) f.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); aresLookup(p); }
+      });
+    });
+  }
+
+  // ---- next invoice: same supplier, payment and settings; new buyer and lines, number + 1, fresh dates ----
+  function nextNumber(s) {
+    var m = /^(.*?)(\d+)(\D*)$/.exec(String(s || ''));
+    if (!m) return String(s || '');
+    var n = String(Number(m[2]) + 1);
+    if (n.length < m[2].length) n = (m[2].replace(/\d/g, '0') + n).slice(-m[2].length);
+    return m[1] + n + m[3];
+  }
+  var nextBtn = document.getElementById('gen-next');
+  if (nextBtn && U.next) {
+    nextBtn.addEventListener('click', function () {
+      if (U.nextAsk && !window.confirm(U.nextAsk)) return;
+      update();
+      fields.forEach(function (f) {
+        var n = f.name;
+        if (/^b_/.test(n) || n === 'ref') state.f[n] = '';
+        else if (f.dataset.off != null) state.f[n] = defaults.f[n];
+      });
+      state.f.number = nextNumber(state.f.number);
+      LISTS.forEach(function (L) { state[L.key] = [blank(L)]; });
+      fields.forEach(function (f) { setV(f, state.f[f.name]); });
+      ['ares-msg-s', 'ares-msg-b'].forEach(function (id) {
+        var m = document.getElementById(id);
+        if (m) m.textContent = '';
+      });
+      drawLists();
+      update();
+      var first = byName.b_ico || byName.b_name;
+      if (first && first.focus) first.focus();
+    });
+  }
 
   // Printing: the print stylesheet shows only the document; the title becomes the PDF file name.
   var oldTitle = document.title;

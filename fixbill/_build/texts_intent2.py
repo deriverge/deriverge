@@ -11,6 +11,10 @@ from texts_intent import CS, DE, EN, FR, GB
 def derive(base, **over):
     """A new generator config from a page in the same language: keeps labels, replaces what differs."""
     g = dict(base['gen'])
+    # invoice-only parts of the Czech invoice (ARES, QR Platba, shared draft, "Další faktura") stay there
+    for k in ('cz', 'store'):
+        g.pop(k, None)
+    g['ui'] = {k: v for k, v in g['ui'].items() if k not in ('next', 'nextAsk')}
     for k in ('doc', 'ui'):
         if k in over:
             over[k] = dict(g[k], **over[k])
@@ -35,6 +39,8 @@ CS_NABIDKA = dict(
         sign=['Datum a podpis zhotovitele', 'Nabídku přijímám: datum a podpis zákazníka'],
         doc=dict(title='Cenová nabídka', seller='Zhotovitel', buyer='Zákazník', total='Cena celkem'),
         ui=dict(preview='Náhled nabídky',
+                privacy='Údaje zůstávají jen ve vašem prohlížeči (uloží se pro příští návštěvu na tomto zařízení). '
+                        'PDF uložíte v dialogu tisku volbou „Uložit jako PDF“.',
                 noscript='Generátor potřebuje zapnutý JavaScript. Co má nabídka obsahovat, najdete níže.'),
         groups=[
             ('Zhotovitel (vy)', [

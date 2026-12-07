@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faktura vzor 2026 zdarma: vyplnění online a uložení do PDF</title>
-<meta name="description" content="Vzor faktury zdarma k vyplnění přímo v prohlížeči, pro neplátce i plátce DPH, s povinnými údaji podle českých předpisů. Uložte jako PDF nebo vytiskněte, nic se nikam neodesílá.">
+<meta name="description" content="Vzor faktury zdarma k vyplnění přímo v prohlížeči, pro neplátce i plátce DPH, s povinnými údaji podle českých předpisů, firmou z ARES a QR Platbou. Uložte jako PDF nebo vytiskněte.">
 <link rel="canonical" href="https://deriverge.com/fixbill/cs/faktura-vzor/">
 <link rel="icon" type="image/png" sizes="192x192" href="/fixbill/icon-192.png">
 <link rel="apple-touch-icon" href="/fixbill/icon-192.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fixbill">
 <meta property="og:title" content="Vzor faktury zdarma k vyplnění online">
-<meta property="og:description" content="Vzor faktury zdarma k vyplnění přímo v prohlížeči, pro neplátce i plátce DPH, s povinnými údaji podle českých předpisů. Uložte jako PDF nebo vytiskněte, nic se nikam neodesílá.">
+<meta property="og:description" content="Vzor faktury zdarma k vyplnění přímo v prohlížeči, pro neplátce i plátce DPH, s povinnými údaji podle českých předpisů, firmou z ARES a QR Platbou. Uložte jako PDF nebo vytiskněte.">
 <meta property="og:url" content="https://deriverge.com/fixbill/cs/faktura-vzor/">
 <meta property="og:image" content="https://deriverge.com/fixbill/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,9 +22,10 @@
 <meta property="og:image:alt" content="Fixbill">
 <meta property="og:locale" content="cs_CZ">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/fixbill/fixbill.css?v=5">
+<link rel="stylesheet" href="/fixbill/fixbill.css?v=6">
 <script>(function(d,u){d.classList.add(/android/i.test(u)?'os-android':(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))?'os-ios':'os-desktop')})(document.documentElement,navigator.userAgent)</script>
-<script src="/fixbill/gen.js?v=5" defer></script>
+<script src="/fixbill/czpay.js?v=1" defer></script>
+<script src="/fixbill/gen.js?v=6" defer></script>
 <script type="application/ld+json">
 [
  {
@@ -32,7 +33,7 @@
   "@type": "WebApplication",
   "name": "Vzor faktury zdarma k vyplnění online",
   "url": "https://deriverge.com/fixbill/cs/faktura-vzor/",
-  "description": "Vzor faktury zdarma k vyplnění přímo v prohlížeči, pro neplátce i plátce DPH, s povinnými údaji podle českých předpisů. Uložte jako PDF nebo vytiskněte, nic se nikam neodesílá.",
+  "description": "Vzor faktury zdarma k vyplnění přímo v prohlížeči, pro neplátce i plátce DPH, s povinnými údaji podle českých předpisů, firmou z ARES a QR Platbou. Uložte jako PDF nebo vytiskněte.",
   "inLanguage": "cs",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Any",
@@ -92,7 +93,7 @@
     "name": "Je vzor opravdu zdarma?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Ano. Vzor na této stránce je zdarma bez omezení a údaje neopouštějí váš prohlížeč. V aplikaci Fixbill je zdarma 5 dokladů měsíčně."
+     "text": "Ano. Vzor na této stránce je zdarma bez omezení a bez registrace. Údaje zůstávají ve vašem prohlížeči, jen tlačítko Načíst z ARES pošle zadané IČO do veřejného registru. V aplikaci Fixbill je zdarma 5 dokladů měsíčně."
     }
    }
   ]
@@ -123,7 +124,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/fixbill/cs/">Fixbill</a> &rsaquo; <span>Faktura vzor</span></nav>
   <section class="intro">
     <h1>Vzor faktury zdarma k vyplnění online</h1>
-    <p class="lede">Vyplňte údaje, zkontrolujte náhled a fakturu si vytiskněte nebo uložte jako PDF. Vzor počítá s povinnými údaji pro neplátce i plátce DPH. Všechno se děje jen ve vašem prohlížeči, nic neodesíláme.</p>
+    <p class="lede">Vyplňte údaje, zkontrolujte náhled a fakturu si vytiskněte nebo uložte jako PDF. Vzor počítá s povinnými údaji pro neplátce i plátce DPH. Údaje zůstávají ve vašem prohlížeči, jen tlačítko Načíst z ARES se zeptá veřejného registru na zadané IČO.</p>
     <a class="jump" href="#gen">Vyplnit fakturu</a>
   </section>
 
@@ -132,6 +133,7 @@
       <fieldset>
         <legend>Dodavatel (vy)</legend>
         <div class="gf">
+          <div class="w ares-row"><label>IČO<input type="text" name="s_ico" id="f-s_ico" data-f data-label="IČO" placeholder="8 číslic" value="" inputmode="numeric" maxlength="12" spellcheck="false" aria-describedby="ares-msg-s"></label><button type="button" class="btn ares" id="ares-btn-s">Načíst z ARES</button><p class="ares-msg" id="ares-msg-s" role="status" aria-live="polite"></p></div>
           <label class="w">Jméno nebo firma<input type="text" name="s_name" id="f-s_name" data-f data-label="Jméno nebo firma" placeholder="Jan Novák" value=""></label>
           <label class="w">Adresa sídla nebo místa podnikání<textarea name="s_addr" id="f-s_addr" data-f data-label="Adresa sídla nebo místa podnikání" placeholder="Ulice a číslo
 PSČ a obec" rows="3"></textarea></label>
@@ -143,6 +145,7 @@ PSČ a obec" rows="3"></textarea></label>
       <fieldset>
         <legend>Odběratel</legend>
         <div class="gf">
+          <div class="w ares-row"><label>IČO<input type="text" name="b_ico" id="f-b_ico" data-f data-label="IČO" placeholder="8 číslic" value="" inputmode="numeric" maxlength="12" spellcheck="false" aria-describedby="ares-msg-b"></label><button type="button" class="btn ares" id="ares-btn-b">Načíst z ARES</button><p class="ares-msg" id="ares-msg-b" role="status" aria-live="polite"></p></div>
           <label class="w">Jméno nebo firma<input type="text" name="b_name" id="f-b_name" data-f data-label="Jméno nebo firma" placeholder="Odběratel s.r.o." value=""></label>
           <label class="w">Adresa<textarea name="b_addr" id="f-b_addr" data-f data-label="Adresa" placeholder="Ulice a číslo
 PSČ a obec" rows="3"></textarea></label>
@@ -173,7 +176,7 @@ PSČ a obec" rows="3"></textarea></label>
       <fieldset>
         <legend>Platba</legend>
         <div class="gf">
-          <label>Číslo účtu<input type="text" name="account" id="f-account" data-f data-label="Číslo účtu" placeholder="123456789/0100" value=""></label>
+          <label class="w">Číslo účtu<input type="text" name="account" id="f-account" data-f data-label="Číslo účtu" placeholder="123456789/0100 nebo IBAN" value="" spellcheck="false" aria-describedby="acc-msg"><small class="gen-hint acc-msg" id="acc-msg" aria-live="polite"></small></label>
           <label>Variabilní symbol<input type="text" name="ref" id="f-ref" data-f data-label="Variabilní symbol" placeholder="doplní se z čísla faktury" value=""></label>
           <label class="w">Způsob úhrady<input type="text" name="method" id="f-method" data-f data-label="Způsob úhrady" value="Převodem na účet"></label>
           <label class="w">Poznámka na faktuře<textarea name="notes" id="f-notes" data-f data-label="Poznámka na faktuře" placeholder="Například: Děkujeme za zakázku." rows="3"></textarea></label>
@@ -181,15 +184,16 @@ PSČ a obec" rows="3"></textarea></label>
       </fieldset>
       <div class="gen-actions">
         <button type="button" class="btn primary gen-print">Vytisknout nebo uložit PDF</button>
+        <button type="button" class="btn" id="gen-next">Další faktura</button>
         <button type="button" class="btn" id="gen-reset">Začít znovu</button>
       </div>
-      <p class="gen-note">Údaje zůstávají jen ve vašem prohlížeči (uloží se pro příští návštěvu na tomto zařízení). PDF uložíte v dialogu tisku volbou „Uložit jako PDF“.</p>
+      <p class="gen-note">Údaje zůstávají jen ve vašem prohlížeči (uloží se pro příští návštěvu na tomto zařízení). Jen když klepnete na Načíst z ARES, stránka se zeptá veřejného registru ARES Ministerstva financí na zadané IČO. PDF uložíte v dialogu tisku volbou „Uložit jako PDF“.</p>
     </form>
     <div class="gen-side">
       <div class="gen-actions"><button type="button" class="btn primary gen-print">Vytisknout nebo uložit PDF</button></div>
       <div id="gen-doc" role="region" aria-label="Náhled faktury"><noscript><p>Generátor potřebuje zapnutý JavaScript. Povinné údaje faktury najdete níže.</p></noscript></div>
     </div>
-    <script type="application/json" id="gen-cfg">{"id": "cs-faktura-vzor", "locale": "cs-CZ", "currency": "CZK", "decComma": true, "refFromNumber": true, "dates": ["issue", "supply", "due"], "pay": ["account", "ref", "method"], "sign": null, "made": "Vytvořeno ve Fixbill · deriverge.com/fixbill", "doc": {"title": "Faktura", "no": "č.", "seller": "Dodavatel", "buyer": "Odběratel", "desc": "Popis", "qty": "Množství", "unit": "Jedn.", "price": "Cena za jedn.", "priceNet": "Cena bez DPH", "amount": "Celkem", "amountNet": "Bez DPH", "net": "Základ daně", "tax": "DPH", "total": "Celkem k úhradě"}, "ui": {"desc": "Popis práce nebo zboží", "qty": "Množství", "unit": "Jednotka", "price": "Cena za jednotku", "remove": "Odebrat položku", "resetAsk": "Smazat vyplněné údaje a vrátit ukázku?"}, "items": [["Obklad stěn", "12", "m²", "950"], ["Lepidlo a spárovací hmota", "1", "ks", "2100"], ["Práce", "6", "h", "650"]]}</script>
+    <script type="application/json" id="gen-cfg">{"id": "cs-faktura-vzor", "locale": "cs-CZ", "currency": "CZK", "decComma": true, "refFromNumber": true, "dates": ["issue", "supply", "due"], "pay": ["account", "ref", "method"], "sign": null, "made": "Vytvořeno ve Fixbill · deriverge.com/fixbill", "doc": {"title": "Faktura", "no": "č.", "seller": "Dodavatel", "buyer": "Odběratel", "desc": "Popis", "qty": "Množství", "unit": "Jedn.", "price": "Cena za jedn.", "priceNet": "Cena bez DPH", "amount": "Celkem", "amountNet": "Bez DPH", "net": "Základ daně", "tax": "DPH", "total": "Celkem k úhradě"}, "ui": {"desc": "Popis práce nebo zboží", "qty": "Množství", "unit": "Jednotka", "price": "Cena za jednotku", "remove": "Odebrat položku", "resetAsk": "Smazat vyplněné údaje a vrátit ukázku?", "next": "Další faktura", "nextAsk": "Máte tuto fakturu uloženou? Další faktura ponechá vaše údaje a platbu, vymaže odběratele a položky a zvýší číslo faktury o jedna."}, "items": [["Obklad stěn", "12", "m²", "950"], ["Lepidlo a spárovací hmota", "1", "ks", "2100"], ["Práce", "6", "h", "650"]], "store": "cs-faktura-vzor", "cz": {"icoL": "IČO:", "dicL": "DIČ:", "fo": "Fyzická osoba zapsaná v živnostenském rejstříku.", "aresBtn": "Načíst z ARES", "qrAlt": "QR kód pro platbu převodem", "qrCap": "QR Platba", "msg": {"empty": "Vyplňte číslo účtu a na faktuře bude i QR Platba.", "format": "Číslo účtu zadejte ve tvaru číslo/kód banky, s předčíslím jako předčíslí-číslo/kód banky, nebo jako IBAN.", "acc": "Číslo účtu nesedí, nevychází kontrolní součet. Zkontrolujte předčíslí a číslo. QR Platbu na fakturu zatím nedáme.", "iban": "IBAN nesedí, nevycházejí kontrolní číslice. Zkontrolujte ho. QR Platbu na fakturu zatím nedáme.", "foreign": "QR Platba funguje jen s českým účtem. Zadejte české číslo účtu nebo IBAN začínající CZ.", "cur": "QR Platbu dáváme jen na faktury v korunách.", "amount": "QR Platba se objeví, až bude na faktuře částka k úhradě.", "big": "Částka je na QR Platbu příliš vysoká. Fakturu můžete vystavit i bez ní.", "ok": "Na faktuře je QR Platba na účet {iban} s částkou a variabilním symbolem.", "okNoVs": "Na faktuře je QR Platba na účet {iban} s částkou, ale bez variabilního symbolu: ten může mít nejvýš 10 číslic.", "aresEmpty": "Zadejte IČO (8 číslic) a klepněte na Načíst z ARES.", "aresBad": "Tohle IČO nevypadá správně: má 8 číslic a poslední z nich je kontrolní.", "aresBusy": "Hledám v ARES…", "aresOk": "Vyplněno z ARES ({name}). Údaje prosím zkontrolujte.", "aresNo": "IČO {ico} v ARES není. Vyplňte údaje ručně.", "aresFail": "ARES teď neodpovídá. Vyplňte údaje ručně, nebo to zkuste za chvíli.", "aresReg": "U firmy doplňte do pole Zápis v rejstříku soud a spisovou značku."}}}</script>
   </section>
 
   <article class="prose">
@@ -224,8 +228,9 @@ PSČ a obec" rows="3"></textarea></label>
 <li><strong>Variabilní symbol</strong> je nejčastěji číslo faktury. Vzor ho z čísla doplní sám, když pole necháte prázdné.</li>
 <li><strong>Splatnost</strong> 14 dní je běžná. Mezi podnikateli platí, že lhůta delší než 60 dní musí být výslovně sjednaná a nesmí být vůči věřiteli hrubě nespravedlivá (§ 1963 občanského zákoníku).</li>
 <li><strong>Číslování</strong> držte v jedné řadě bez mezer, například 2026001, 2026002.</li>
-<li><strong>QR Platba</strong> zákazníkovi ušetří přepisování čísla účtu. V aplikaci Fixbill se na fakturu přidá sama, i s variabilním symbolem a částkou.</li>
+<li><strong>QR Platba</strong> zákazníkovi ušetří přepisování čísla účtu. Když ve vzoru vyplníte číslo účtu, QR kód s částkou a variabilním symbolem se na fakturu přidá sám. V aplikaci Fixbill je na každé faktuře také.</li>
 </ul>
+<p>Chcete jen rychle vystavit fakturu bez čtení? Zkuste <a href="/fixbill/cs/faktura-online/">fakturu online bez registrace</a>: stejný formulář s načtením firmy z ARES, QR Platbou a tlačítkem Další faktura.</p>
     <p class="fine">Vzor je obecná pomůcka, ne právní ani daňová rada. Stav k listopadu 2026. Ve sporných případech se obraťte na účetní nebo daňového poradce.</p>
   </article>
 
@@ -233,7 +238,7 @@ PSČ a obec" rows="3"></textarea></label>
     <h2>Časté otázky</h2>
     <details><summary>Musí být na faktuře razítko a podpis?</summary><p>Ne. Razítko ani podpis zákon u faktury nevyžaduje. Důležité jsou údaje o dodavateli, odběrateli, plnění a ceně.</p></details>
     <details><summary>Může neplátce DPH vystavit fakturu?</summary><p>Ano. Faktura neplátce je běžný obchodní a účetní doklad, jen na ní není DPH. Ve vzoru zvolte „Neplátce DPH“.</p></details>
-    <details><summary>Je vzor opravdu zdarma?</summary><p>Ano. Vzor na této stránce je zdarma bez omezení a údaje neopouštějí váš prohlížeč. V aplikaci Fixbill je zdarma 5 dokladů měsíčně.</p></details>
+    <details><summary>Je vzor opravdu zdarma?</summary><p>Ano. Vzor na této stránce je zdarma bez omezení a bez registrace. Údaje zůstávají ve vašem prohlížeči, jen tlačítko Načíst z ARES pošle zadané IČO do veřejného registru. V aplikaci Fixbill je zdarma 5 dokladů měsíčně.</p></details>
   </section>
 
   <section class="app-box" id="app">
@@ -259,6 +264,7 @@ PSČ a obec" rows="3"></textarea></label>
   <nav class="related" aria-label="Další vzory zdarma">
     <h2>Další vzory zdarma</h2>
     <ul>
+    <li><a href="/fixbill/cs/faktura-online/">Faktura online</a></li>
     <li><a href="/fixbill/cs/cenova-nabidka-vzor/">Cenová nabídka vzor</a></li>
     <li><a href="/fixbill/cs/vykaz-prace-vzor/">Výkaz práce vzor</a></li>
     <li><a href="/fixbill/cs/predavaci-protokol-dila-vzor/">Předávací protokol díla vzor</a></li>
@@ -269,7 +275,7 @@ PSČ a obec" rows="3"></textarea></label>
 </main>
   <footer>
     <p><a href="/fixbill/support.html#cs">Podpora</a> &middot; <a href="/fixbill/privacy.html#cs">Soukromí</a> &middot; <a href="/fixbill/terms.html#cs">Podmínky použití</a></p>
-    <p>Vzory zdarma: <a href="/fixbill/estimate-template/" lang="en">Estimate template for contractors</a> &middot; <a href="/fixbill/invoice-template/" lang="en">Invoice template</a> &middot; <a href="/fixbill/en-gb/tradesman-invoice-template/" lang="en-GB">Tradesman invoice template (UK)</a> &middot; <a href="/fixbill/en-gb/builders-quote-template/" lang="en-GB">Builders quote template (UK)</a> &middot; <a href="/fixbill/cs/faktura-vzor/" lang="cs">Faktura vzor</a> &middot; <a href="/fixbill/cs/cenova-nabidka-vzor/" lang="cs">Cenová nabídka vzor</a> &middot; <a href="/fixbill/sk/faktura-vzor/" lang="sk">Faktúra vzor</a> &middot; <a href="/fixbill/sk/cenova-ponuka-vzor/" lang="sk">Cenová ponuka vzor</a> &middot; <a href="/fixbill/de/kostenvoranschlag-vorlage/" lang="de">Kostenvoranschlag Vorlage</a> &middot; <a href="/fixbill/de/rechnung-kleinunternehmer/" lang="de">Rechnungsvorlage Kleinunternehmer</a> &middot; <a href="/fixbill/fr/modele-devis-artisan/" lang="fr">Modèle de devis artisan</a> &middot; <a href="/fixbill/fr/facture-auto-entrepreneur/" lang="fr">Modèle de facture auto-entrepreneur</a> &middot; <a href="/fixbill/es/modelo-presupuesto-obra/" lang="es">Modelo de presupuesto de obra</a> &middot; <a href="/fixbill/it/modello-preventivo-edile/" lang="it">Modello preventivo lavori edili</a> &middot; <a href="/fixbill/pl/kosztorys-wzor/" lang="pl">Kosztorys wzór</a> &middot; <a href="/fixbill/pt/modelo-orcamento-servico/" lang="pt-BR">Modelo de orçamento de serviço</a> &middot; <a href="/fixbill/work-order-template/" lang="en">Work order template</a> &middot; <a href="/fixbill/en-gb/job-sheet-template/" lang="en-GB">Job sheet template (UK)</a> &middot; <a href="/fixbill/cs/vykaz-prace-vzor/" lang="cs">Výkaz práce vzor</a> &middot; <a href="/fixbill/sk/vykaz-prace-vzor/" lang="sk">Výkaz práce vzor</a> &middot; <a href="/fixbill/de/regiebericht-vorlage/" lang="de">Regiebericht Vorlage</a> &middot; <a href="/fixbill/de/arbeitsbericht-vorlage/" lang="de">Arbeitsbericht Vorlage</a> &middot; <a href="/fixbill/fr/bon-intervention-modele/" lang="fr">Bon d&#x27;intervention modèle</a> &middot; <a href="/fixbill/es/parte-de-trabajo-plantilla/" lang="es">Parte de trabajo plantilla</a> &middot; <a href="/fixbill/it/rapportino-di-lavoro-modello/" lang="it">Rapportino di lavoro modello</a> &middot; <a href="/fixbill/pl/protokol-wykonania-prac-wzor/" lang="pl">Protokół wykonania prac wzór</a> &middot; <a href="/fixbill/pt/modelo-ordem-de-servico/" lang="pt-BR">Modelo de ordem de serviço</a> &middot; <a href="/fixbill/nl/werkbon-maken/" lang="nl">Werkbon maken</a> &middot; <a href="/fixbill/job-completion-form/" lang="en">Job completion form</a> &middot; <a href="/fixbill/en-gb/snag-list-template/" lang="en-GB">Snag list and sign-off sheet (UK)</a> &middot; <a href="/fixbill/cs/predavaci-protokol-dila-vzor/" lang="cs">Předávací protokol díla vzor</a> &middot; <a href="/fixbill/sk/preberaci-protokol-diela-vzor/" lang="sk">Preberací protokol diela vzor</a> &middot; <a href="/fixbill/de/abnahmeprotokoll-vorlage/" lang="de">Abnahmeprotokoll Vorlage</a> &middot; <a href="/fixbill/fr/pv-reception-travaux-modele/" lang="fr">PV de réception de travaux modèle</a> &middot; <a href="/fixbill/es/acta-recepcion-obra-modelo/" lang="es">Acta de recepción de obra modelo</a> &middot; <a href="/fixbill/it/verbale-fine-lavori-fac-simile/" lang="it">Verbale di fine lavori fac simile</a> &middot; <a href="/fixbill/pl/protokol-odbioru-robot-wzor/" lang="pl">Protokół odbioru robót wzór</a> &middot; <a href="/fixbill/pt/termo-de-entrega-de-obra-modelo/" lang="pt-BR">Termo de entrega de obra modelo</a> &middot; <a href="/fixbill/nl/opleverformulier/" lang="nl">Opleverformulier</a> &middot; <a href="/fixbill/e-invoice-viewer/" lang="en">E-invoice viewer</a> &middot; <a href="/fixbill/de/e-rechnung-viewer/" lang="de">E-Rechnung Viewer</a> &middot; <a href="/fixbill/fr/lecteur-factur-x/" lang="fr">Lecteur Factur-X</a> &middot; <a href="/fixbill/nl/ubl-factuur-viewer/" lang="nl">UBL factuur viewer</a> &middot; <a href="/fixbill/de/xrechnung-erstellen/" lang="de">XRechnung erstellen</a> &middot; <a href="/fixbill/delivery-receipt-template/" lang="en">Delivery receipt template</a> &middot; <a href="/fixbill/en-gb/delivery-note-template/" lang="en-GB">Delivery note template (UK)</a> &middot; <a href="/fixbill/cs/dodaci-list-vzor/" lang="cs">Dodací list vzor</a> &middot; <a href="/fixbill/sk/dodaci-list-vzor/" lang="sk">Dodací list vzor</a> &middot; <a href="/fixbill/de/lieferschein-vorlage/" lang="de">Lieferschein Vorlage</a> &middot; <a href="/fixbill/fr/bon-de-livraison-vierge/" lang="fr">Bon de livraison vierge</a> &middot; <a href="/fixbill/es/albaran-online/" lang="es">Albarán online</a> &middot; <a href="/fixbill/pl/dowod-dostawy-wzor/" lang="pl">Dowód dostawy wzór</a> &middot; <a href="/fixbill/nl/pakbon-maken/" lang="nl">Pakbon maken</a> &middot; <a href="/fixbill/payment-receipt-template/" lang="en">Payment receipt template</a> &middot; <a href="/fixbill/en-gb/receipt-of-payment-template/" lang="en-GB">Receipt of payment template (UK)</a> &middot; <a href="/fixbill/cs/prijmovy-doklad-vzor/" lang="cs">Příjmový doklad vzor</a> &middot; <a href="/fixbill/sk/prijmovy-doklad-vzor/" lang="sk">Príjmový doklad vzor</a> &middot; <a href="/fixbill/de/quittung-vorlage/" lang="de">Quittung Vorlage</a> &middot; <a href="/fixbill/fr/recu-de-paiement-modele/" lang="fr">Reçu de paiement modèle</a> &middot; <a href="/fixbill/es/recibo-de-pago-para-rellenar/" lang="es">Recibo de pago</a> &middot; <a href="/fixbill/it/ricevuta-generica-non-fiscale/" lang="it">Ricevuta di pagamento</a> &middot; <a href="/fixbill/pl/pokwitowanie-odbioru-pieniedzy-wzor/" lang="pl">Pokwitowanie odbioru pieniędzy wzór</a> &middot; <a href="/fixbill/nl/kwitantie-maken/" lang="nl">Kwitantie maken</a></p>
+    <p>Vzory zdarma: <a href="/fixbill/estimate-template/" lang="en">Estimate template for contractors</a> &middot; <a href="/fixbill/invoice-template/" lang="en">Invoice template</a> &middot; <a href="/fixbill/en-gb/tradesman-invoice-template/" lang="en-GB">Tradesman invoice template (UK)</a> &middot; <a href="/fixbill/en-gb/builders-quote-template/" lang="en-GB">Builders quote template (UK)</a> &middot; <a href="/fixbill/cs/faktura-vzor/" lang="cs">Faktura vzor</a> &middot; <a href="/fixbill/cs/faktura-online/" lang="cs">Faktura online</a> &middot; <a href="/fixbill/cs/cenova-nabidka-vzor/" lang="cs">Cenová nabídka vzor</a> &middot; <a href="/fixbill/sk/faktura-vzor/" lang="sk">Faktúra vzor</a> &middot; <a href="/fixbill/sk/cenova-ponuka-vzor/" lang="sk">Cenová ponuka vzor</a> &middot; <a href="/fixbill/de/kostenvoranschlag-vorlage/" lang="de">Kostenvoranschlag Vorlage</a> &middot; <a href="/fixbill/de/rechnung-kleinunternehmer/" lang="de">Rechnungsvorlage Kleinunternehmer</a> &middot; <a href="/fixbill/fr/modele-devis-artisan/" lang="fr">Modèle de devis artisan</a> &middot; <a href="/fixbill/fr/facture-auto-entrepreneur/" lang="fr">Modèle de facture auto-entrepreneur</a> &middot; <a href="/fixbill/es/modelo-presupuesto-obra/" lang="es">Modelo de presupuesto de obra</a> &middot; <a href="/fixbill/it/modello-preventivo-edile/" lang="it">Modello preventivo lavori edili</a> &middot; <a href="/fixbill/pl/kosztorys-wzor/" lang="pl">Kosztorys wzór</a> &middot; <a href="/fixbill/pt/modelo-orcamento-servico/" lang="pt-BR">Modelo de orçamento de serviço</a> &middot; <a href="/fixbill/work-order-template/" lang="en">Work order template</a> &middot; <a href="/fixbill/en-gb/job-sheet-template/" lang="en-GB">Job sheet template (UK)</a> &middot; <a href="/fixbill/cs/vykaz-prace-vzor/" lang="cs">Výkaz práce vzor</a> &middot; <a href="/fixbill/sk/vykaz-prace-vzor/" lang="sk">Výkaz práce vzor</a> &middot; <a href="/fixbill/de/regiebericht-vorlage/" lang="de">Regiebericht Vorlage</a> &middot; <a href="/fixbill/de/arbeitsbericht-vorlage/" lang="de">Arbeitsbericht Vorlage</a> &middot; <a href="/fixbill/fr/bon-intervention-modele/" lang="fr">Bon d&#x27;intervention modèle</a> &middot; <a href="/fixbill/es/parte-de-trabajo-plantilla/" lang="es">Parte de trabajo plantilla</a> &middot; <a href="/fixbill/it/rapportino-di-lavoro-modello/" lang="it">Rapportino di lavoro modello</a> &middot; <a href="/fixbill/pl/protokol-wykonania-prac-wzor/" lang="pl">Protokół wykonania prac wzór</a> &middot; <a href="/fixbill/pt/modelo-ordem-de-servico/" lang="pt-BR">Modelo de ordem de serviço</a> &middot; <a href="/fixbill/nl/werkbon-maken/" lang="nl">Werkbon maken</a> &middot; <a href="/fixbill/job-completion-form/" lang="en">Job completion form</a> &middot; <a href="/fixbill/en-gb/snag-list-template/" lang="en-GB">Snag list and sign-off sheet (UK)</a> &middot; <a href="/fixbill/cs/predavaci-protokol-dila-vzor/" lang="cs">Předávací protokol díla vzor</a> &middot; <a href="/fixbill/sk/preberaci-protokol-diela-vzor/" lang="sk">Preberací protokol diela vzor</a> &middot; <a href="/fixbill/de/abnahmeprotokoll-vorlage/" lang="de">Abnahmeprotokoll Vorlage</a> &middot; <a href="/fixbill/fr/pv-reception-travaux-modele/" lang="fr">PV de réception de travaux modèle</a> &middot; <a href="/fixbill/es/acta-recepcion-obra-modelo/" lang="es">Acta de recepción de obra modelo</a> &middot; <a href="/fixbill/it/verbale-fine-lavori-fac-simile/" lang="it">Verbale di fine lavori fac simile</a> &middot; <a href="/fixbill/pl/protokol-odbioru-robot-wzor/" lang="pl">Protokół odbioru robót wzór</a> &middot; <a href="/fixbill/pt/termo-de-entrega-de-obra-modelo/" lang="pt-BR">Termo de entrega de obra modelo</a> &middot; <a href="/fixbill/nl/opleverformulier/" lang="nl">Opleverformulier</a> &middot; <a href="/fixbill/e-invoice-viewer/" lang="en">E-invoice viewer</a> &middot; <a href="/fixbill/de/e-rechnung-viewer/" lang="de">E-Rechnung Viewer</a> &middot; <a href="/fixbill/fr/lecteur-factur-x/" lang="fr">Lecteur Factur-X</a> &middot; <a href="/fixbill/nl/ubl-factuur-viewer/" lang="nl">UBL factuur viewer</a> &middot; <a href="/fixbill/de/xrechnung-erstellen/" lang="de">XRechnung erstellen</a> &middot; <a href="/fixbill/delivery-receipt-template/" lang="en">Delivery receipt template</a> &middot; <a href="/fixbill/en-gb/delivery-note-template/" lang="en-GB">Delivery note template (UK)</a> &middot; <a href="/fixbill/cs/dodaci-list-vzor/" lang="cs">Dodací list vzor</a> &middot; <a href="/fixbill/sk/dodaci-list-vzor/" lang="sk">Dodací list vzor</a> &middot; <a href="/fixbill/de/lieferschein-vorlage/" lang="de">Lieferschein Vorlage</a> &middot; <a href="/fixbill/fr/bon-de-livraison-vierge/" lang="fr">Bon de livraison vierge</a> &middot; <a href="/fixbill/es/albaran-online/" lang="es">Albarán online</a> &middot; <a href="/fixbill/pl/dowod-dostawy-wzor/" lang="pl">Dowód dostawy wzór</a> &middot; <a href="/fixbill/nl/pakbon-maken/" lang="nl">Pakbon maken</a> &middot; <a href="/fixbill/payment-receipt-template/" lang="en">Payment receipt template</a> &middot; <a href="/fixbill/en-gb/receipt-of-payment-template/" lang="en-GB">Receipt of payment template (UK)</a> &middot; <a href="/fixbill/cs/prijmovy-doklad-vzor/" lang="cs">Příjmový doklad vzor</a> &middot; <a href="/fixbill/sk/prijmovy-doklad-vzor/" lang="sk">Príjmový doklad vzor</a> &middot; <a href="/fixbill/de/quittung-vorlage/" lang="de">Quittung Vorlage</a> &middot; <a href="/fixbill/fr/recu-de-paiement-modele/" lang="fr">Reçu de paiement modèle</a> &middot; <a href="/fixbill/es/recibo-de-pago-para-rellenar/" lang="es">Recibo de pago</a> &middot; <a href="/fixbill/it/ricevuta-generica-non-fiscale/" lang="it">Ricevuta di pagamento</a> &middot; <a href="/fixbill/pl/pokwitowanie-odbioru-pieniedzy-wzor/" lang="pl">Pokwitowanie odbioru pieniędzy wzór</a> &middot; <a href="/fixbill/nl/kwitantie-maken/" lang="nl">Kwitantie maken</a></p>
     <p>Jazyky: <a href="/fixbill/" lang="en" hreflang="en">English</a> &middot; <a href="/fixbill/en-gb/" lang="en-GB" hreflang="en-GB">English (UK)</a> &middot; <strong aria-current="page">Čeština</strong> &middot; <a href="/fixbill/sk/" lang="sk" hreflang="sk">Slovenčina</a> &middot; <a href="/fixbill/de/" lang="de" hreflang="de">Deutsch</a> &middot; <a href="/fixbill/fr/" lang="fr" hreflang="fr">Français</a> &middot; <a href="/fixbill/es/" lang="es" hreflang="es">Español</a> &middot; <a href="/fixbill/it/" lang="it" hreflang="it">Italiano</a> &middot; <a href="/fixbill/pl/" lang="pl" hreflang="pl">Polski</a> &middot; <a href="/fixbill/pt/" lang="pt-BR" hreflang="pt">Português</a></p>
     <p>Provozovatel: <a href="/">deriverge s.r.o.</a> &middot; <a href="mailto:info@deriverge.com">info@deriverge.com</a></p>
   </footer>

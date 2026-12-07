@@ -184,7 +184,8 @@ CS = dict(
          'faktury. Export pro účetní v PDF, ISDOC, XML pro POHODU a CSV. Firmy doplníte z ARES podle IČO.'),
     ],
     h_tpl='Vzory zdarma k vyplnění online',
-    tpl_sub='Bez aplikace: vyplníte formulář, zkontrolujete náhled a uložíte PDF. Nic se nikam neodesílá.',
+    tpl_sub='Bez aplikace: vyplníte formulář, zkontrolujete náhled a uložíte PDF. Údaje zůstávají ve vašem '
+            'prohlížeči, u faktury můžete firmu načíst z ARES podle IČO.',
     h_price='Férové ceny', price_sub='Žádné týdenní plány a žádné zdražování, dokud předplatné trvá.',
     plans=[
         ('Zdarma', '5 dokladů měsíčně', 'Nabídky a faktury zdarma každý měsíc. Na každém dokladu je malá patička '
