@@ -33,6 +33,33 @@ public class DocSharePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewContr
         let text = call.getString("text") ?? ""
         let mode = call.getString("mode") ?? "share"
 
+        // Prostý text bez souboru (účtenka pro zákazníka): jde poslat jako
+        // zpráva, ne jako příloha.
+        if mode == "text" {
+            if text.isEmpty {
+                call.reject("empty text")
+                return
+            }
+            DispatchQueue.main.async {
+                guard let host = self.bridge?.viewController else {
+                    call.reject("no view controller")
+                    return
+                }
+                let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+                if let pop = sheet.popoverPresentationController {
+                    // iPad: nabídka musí mít kotvu, jinak aplikace spadne
+                    pop.sourceView = host.view
+                    pop.sourceRect = CGRect(x: host.view.bounds.midX, y: host.view.bounds.maxY - 80, width: 1, height: 1)
+                    pop.permittedArrowDirections = []
+                }
+                sheet.completionWithItemsHandler = { _, completed, _, _ in
+                    call.resolve(["result": completed ? "share" : "cancel"])
+                }
+                host.present(sheet, animated: true)
+            }
+            return
+        }
+
         guard let bytes = Data(base64Encoded: data, options: .ignoreUnknownCharacters), !bytes.isEmpty else {
             call.reject("bad data")
             return
@@ -121,7 +148,8 @@ public class DocSharePlugin: CAPPlugin, CAPBridgedPlugin, MFMailComposeViewContr
         })
         if n.isEmpty || n.hasPrefix(".") { n = "doklad" + n }
         let low = n.lowercased()
-        if !low.hasSuffix(".pdf") && !low.hasSuffix(".json") { n += ".pdf" }
+        // tabulka pro účetní (.csv) a text (.txt) od 1.5.0; cokoli jiného je PDF
+        if !low.hasSuffix(".pdf") && !low.hasSuffix(".json") && !low.hasSuffix(".csv") && !low.hasSuffix(".txt") { n += ".pdf" }
         return n
     }
 }

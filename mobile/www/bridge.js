@@ -100,6 +100,9 @@
       }
     };
     window.__kasaSaveFile = true;
+    // od 1.5.0: DocShare umí mode "text" (sdílení prostého textu bez souboru)
+    // a soubory .csv a .txt
+    window.__kasaShareText = true;
   }
 
   // Přihlášení k účtu deriverge (tapkasa/index.html, cloudApple a cloudBrowser).

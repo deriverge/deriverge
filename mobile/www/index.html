@@ -21337,11 +21337,15 @@
     if (d.rcptshare) {
       var ro = sheet && sheet.step === "rcpt" ? rcptOf(sheet.id) : null;
       if (!ro) { return; }
-      var rtxt = rcptText(ro);
-      if (navigator.share && typeof window.__kasaShareFile !== "function") {
-        navigator.share({ title: T("rcTitle") + " " + ro.no, text: rtxt }).catch(function () {});
+      var rtxt = rcptText(ro), rtitle = T("rcTitle") + " " + ro.no;
+      if (window.__kasaShareText && typeof window.__kasaShareFile === "function") {
+        // v aplikaci jako prostý text: jde poslat zprávou, ne jako příloha
+        window.__kasaShareFile({ mode: "text", text: rtxt, subject: rtitle, title: rtitle })
+          .then(function () {}, function () { showToast(T("pdfFail")); });
+      } else if (navigator.share && typeof window.__kasaShareFile !== "function") {
+        navigator.share({ title: rtitle, text: rtxt }).catch(function () {});
       } else {
-        rfShareFile(new Blob([rtxt], { type: "text/plain" }), "uctenka-" + ro.no + ".txt", "text/plain", T("rcTitle") + " " + ro.no);
+        rfShareFile(new Blob([rtxt], { type: "text/plain" }), "uctenka-" + ro.no + ".txt", "text/plain", rtitle);
       }
       return;
     }

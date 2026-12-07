@@ -356,7 +356,11 @@ platby a poznámku o EET, když byla tržba odeslána.
   tisk a nic neukládá. Texty z odkazu jdou do stránky jen jako prostý
   text, stránka má přísnou Content-Security-Policy (žádná síť) a říká, že
   obsah účtenky neověřuje: do odkazu si může kdokoli napsat cokoli. Odkaz delší než `RCPT_QR_MAX` kód nedostane a nabídne se sdílení.
-- **Sdílet** pošle účtenku jako text.
+- **Sdílet** pošle účtenku jako text. V prohlížeči přes Web Share, v nativní
+  aplikaci přes `DocShare` s `mode: "text"` (prostý text bez souboru, ať jde
+  poslat zprávou; `window.__kasaShareText` říká, že to obal umí). Tabulka
+  pro účetní jde ven jako soubor `.csv`: do 1.4.0 uměl `DocShare` jen `.pdf`
+  a `.json` a jiným názvům příponu `.pdf` přidal.
 - Zákon o EET účtenku ani potvrzovací kód na ní nevyžaduje, proto účtenka
   nese jen větu, že je tržba evidována.
 - Testy (značky `RCPT:CORE` v aplikaci, `RCPT:PAGE` a `RCPT:L10N` na

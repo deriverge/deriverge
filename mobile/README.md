@@ -15,7 +15,7 @@ mobile/
 ├── www-bridge.md          jak hooky webu mapují na Capacitor, čti při změnách mostu
 ├── ios-plugin/            zdroj pravdy pro nativní iOS kód
 │   ├── PeerLinkPlugin.swift        Multipeer + úložiště kasa.json a kasa-archive.json
-│   ├── DocSharePlugin.swift        PDF e-mailem, sdílením a do souborů
+│   ├── DocSharePlugin.swift        PDF, CSV a text e-mailem, sdílením a do souborů
 │   ├── RateAppPlugin.swift         systémová žádost o hodnocení
 │   ├── AuthPlugin.swift            účet: Sign in with Apple a přihlášení v prohlížeči
 │   └── TapkasaViewController.swift registrace pluginů, boot skript, vzhled webview
@@ -26,7 +26,7 @@ mobile/
         ├── MainActivity.java       registrace pluginů, tlačítko Zpět
         ├── PeerLinkPlugin.java     Nearby Connections + úložiště kasa.json a kasa-archive.json
         ├── SpeakPlugin.java        čtení nahlas přes systémové TextToSpeech
-        ├── DocSharePlugin.java     PDF e-mailem, sdílením a do souborů
+        ├── DocSharePlugin.java     PDF, CSV a text e-mailem, sdílením a do souborů
         ├── RateAppPlugin.java      žádost o hodnocení přes Play In-App Review
         └── AuthPlugin.java         účet: přihlášení v prohlížeči, návrat přes com.deriverge.tapkasa://auth
 ```

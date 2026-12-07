@@ -51,6 +51,26 @@ public class DocSharePlugin extends Plugin {
         String title = call.getString("title", "");
         String mode = call.getString("mode", "share");
 
+        // Prostý text bez souboru (účtenka pro zákazníka): jde poslat jako
+        // zpráva, ne jako příloha.
+        if ("text".equals(mode)) {
+            if (text.isEmpty()) {
+                call.reject("empty text");
+                return;
+            }
+            Intent plain = new Intent(Intent.ACTION_SEND);
+            plain.setType("text/plain");
+            plain.putExtra(Intent.EXTRA_TEXT, text);
+            if (!subject.isEmpty()) { plain.putExtra(Intent.EXTRA_SUBJECT, subject); }
+            try {
+                getActivity().startActivity(Intent.createChooser(plain, title.isEmpty() ? null : title));
+                call.resolve(result("share"));
+            } catch (ActivityNotFoundException e) {
+                call.reject("no app to share with");
+            }
+            return;
+        }
+
         byte[] bytes;
         try {
             bytes = Base64.decode(data, Base64.DEFAULT);
@@ -185,7 +205,8 @@ public class DocSharePlugin extends Plugin {
         String n = name == null ? "" : name.replaceAll("[^A-Za-z0-9._-]", "-");
         if (n.isEmpty() || n.startsWith(".")) { n = "doklad" + n; }
         String low = n.toLowerCase();
-        if (!low.endsWith(".pdf") && !low.endsWith(".json")) { n = n + ".pdf"; }
+        // tabulka pro účetní (.csv) a text (.txt) od 1.5.0; cokoli jiného je PDF
+        if (!low.endsWith(".pdf") && !low.endsWith(".json") && !low.endsWith(".csv") && !low.endsWith(".txt")) { n = n + ".pdf"; }
         return n;
     }
 }
