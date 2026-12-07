@@ -77,6 +77,19 @@ instalace úvod nikdy neuvidí.
    zákazníka, Tapkasa není fiskální pokladna. Tržba je zboží včetně daně;
    připočtená daň a spropitné (mimo tržbu, hotově a kartou zvlášť) mají
    v přehledu, textu souhrnu, PDF i v uzavřené akci vlastní řádek.
+   **Doklady** (od 1.6.0, jen kasa) ukážou všechny účtenky na jednom místě,
+   z otevřených akcí i ze všech uzavřených dnů a akcí, od nejnovější po 50
+   kusech; hledá se číslem, částkou, zbožím nebo odběratelem a dá se vybrat
+   den. Uzávěrky ze starších verzí bez uložených účtenek tam nejsou (jedna
+   věta to řekne). List účtenky má tlačítka QR kód, Poslat, Uložit jako PDF
+   (jedna stránka A4, dlouhá pokračuje) a Na firmu: odběratel (jméno, IČO,
+   DIČ, adresa; u koruny načtení z ARES, posledních osm na jedno ťuknutí).
+   Odběratel se drží v `state.buyers` podle id účtenky (strop 5 000), ne
+   v účtence samotné; na účet jde jako kolekce `b`, se zálohou jde celý.
+   Česká účtenka v korunách s odběratelem má nadpis „Faktura“ (plátce s DIČ
+   „Faktura, daňový doklad“ s datem uskutečnění plnění); v ostatních
+   jazycích zůstává účtenkou s blokem Odběratel. Jádro: `DOCS:CORE`, test
+   `store/test/docs.test.mjs`.
 5. **Menu**: na kase nejdřív název akce a položky (ceny podle měny, nová
    položka dostane první volnou ze 14 barev, nebo vlastní barva z kolečka;
    Enter vede z názvu na cenu a na další řádek), pak fronta, údaje prodejce,
