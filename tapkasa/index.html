@@ -827,6 +827,24 @@
   .sheet .sub.eet-ok{color:var(--cash);font-weight:600}
   .eet-file{display:block;text-align:center;cursor:pointer}
   .seg.eet-seg{margin:0;grid-template-columns:1fr 1fr 1fr}
+  /* denní provoz: přepínač období a listování v Přehledu */
+  .seg.per-seg{grid-template-columns:repeat(4,1fr);margin:14px 16px 0}
+  .seg.per-seg button{padding:11px 4px;font-size:14px}
+  .per-nav{display:flex;align-items:center;gap:8px;margin:12px 16px 0}
+  .per-nav .per-lbl{flex:1;min-width:0;text-align:center;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+  .per-ar{flex:0 0 auto;width:44px;height:44px;border:1px solid var(--rule);border-radius:var(--r-btn);background:var(--surface);
+    display:grid;place-items:center;color:var(--ink)}
+  .per-ar svg{width:19px;height:19px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .per-ar.nx svg{transform:rotate(180deg)}
+  .per-ar:disabled{opacity:.3}
+  .vatw{margin:16px 16px 0}
+  .vatw .r{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--ink)}
+  .vatw .r .nm{flex:1;min-width:0;font-weight:600}
+  .vatw .r .a{font-family:var(--mono);font-weight:700;white-space:nowrap}
+  .vatw .track{height:6px;margin:8px 0 10px;background:var(--track);border-radius:3px;overflow:hidden}
+  .vatw .fill{height:100%;background:var(--ink);border-radius:3px}
+  .vatw .fill.near{background:#B36B00}
+  .vatw .fill.over{background:var(--accent)}
   .eetl{margin-top:16px}
   .eetr{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13px}
   .eetr .n{flex:0 0 auto;min-width:2.6em;font-family:var(--mono);font-weight:700}
@@ -8768,6 +8786,78 @@
   });
   Object.keys(RF_EN_US).forEach(function (k) { EN_US[k] = RF_EN_US[k]; });
 
+  // Denní provoz (1.5.0): texty stejným způsobem jako tombola.
+  var DAY_I18N = {
+    cs: {
+      revenueToday: "Dnešní tržba",
+      perDay: "Dnes", perWeek: "Týden", perMonth: "Měsíc", perYear: "Rok",
+      perPeriod: "Období", perPrev: "Předchozí období", perNext: "Další období",
+      perAvg: "Průměr na den {0}",
+      perBest: "nejlepší den {0}: {1}",
+      perDaysHead: "Po dnech", perMonthsHead: "Po měsících",
+      perPdfBtn: "Tržby po dnech (PDF)",
+      perCsvBtn: "Tabulka pro účetní (CSV)",
+      perExportHint: "Tabulka má řádek za každý den: počet účtů, hotovost, karty a tržby podle sazeb DPH. Otevře ji Excel i Tabulky Google.",
+      csvFile: "trzby", csvDate: "Datum", csvBills: "Účtů", csvTotal: "Tržba celkem",
+      csvGross: "Tržby {0} % včetně DPH", csvTax: "Připočtená daň", csvEet: "Odesláno do EET", csvVatGross: "Včetně DPH",
+      dayTitle: "Tržby po dnech",
+      toastDayClosed: "Uzavřen den {0}: {1}",
+      toastDaysClosed: "Uzavřeno dní: {0}",
+      toastDayDone: "Den uzavřen, kasa je vynulovaná.",
+      toastDailyOn: "Denní provoz je zapnutý.",
+      dailyNudge: "Prodáváte každý den? Zapněte denní provoz: Tapkasa každý den uzavře sama a Přehled ukáže i týden, měsíc a rok.",
+      dailyNudgeOn: "Zapnout", dailyNudgeNo: "Teď ne",
+      dailyHead: "Denní provoz",
+      dailyOn: "Denní provoz zapnutý", dailyOff: "Denní provoz vypnutý",
+      dailyHint: "Pro stálý stánek, kavárnu nebo bistro. Tapkasa každý den uzavře sama: ráno začínáte od nuly a čísla objednávek od jedničky. Přehled ukáže i týden, měsíc a rok a připraví tabulku pro účetní.",
+      closedDaysHead: "Uzavřené dny", closeDay: "Uzavřít den",
+      confirmCloseDay: ["Uzavřít den", "Dnešní účtenky se uloží mezi uzavřené dny a prodej začne od nuly. Jinak to Tapkasa udělá sama další den ráno.", "Uzavřít den"],
+      moreArch: "Zobrazit starší ({0})",
+      vatwHead: "Hranice pro DPH v roce {0}",
+      vatwText: "Tržby v Tapkase: {0} z {1}. Kdo za kalendářní rok překročí obrat {1}, stává se plátcem DPH od 1. ledna dalšího roku, nad {2} hned následující den. Počítá se celý obrat firmy, i tržby mimo Tapkasu.",
+      vatwOver: "Tržby v Tapkase ({0}) překročily hranici {1}. Od 1. ledna dalšího roku se stáváte plátcem DPH a přihlášku je potřeba podat včas. Nad {2} vzniká plátcovství hned následující den. Proberte to s účetní.",
+      vatwOverNow: "Tržby v Tapkase ({0}) překročily i hranici {2}. Plátcem DPH se stáváte hned následující den po překročení. Proberte to co nejdřív s účetní."
+    },
+    en: {
+      revenueToday: "Today's revenue",
+      perDay: "Today", perWeek: "Week", perMonth: "Month", perYear: "Year",
+      perPeriod: "Period", perPrev: "Previous period", perNext: "Next period",
+      perAvg: "Average per day {0}",
+      perBest: "best day {0}: {1}",
+      perDaysHead: "By day", perMonthsHead: "By month",
+      perPdfBtn: "Daily sales (PDF)",
+      perCsvBtn: "Spreadsheet for your accountant (CSV)",
+      perExportHint: "The spreadsheet has one row per day: number of sales, cash, cards and revenue by VAT rate. It opens in Excel and Google Sheets.",
+      csvFile: "sales", csvDate: "Date", csvBills: "Sales", csvTotal: "Total revenue",
+      csvGross: "Revenue at {0}% incl. VAT", csvTax: "Tax added", csvEet: "Sent to EET", csvVatGross: "Incl. VAT",
+      dayTitle: "Daily sales",
+      toastDayClosed: "Day {0} closed: {1}",
+      toastDaysClosed: "Days closed: {0}",
+      toastDayDone: "Day closed, the till is reset.",
+      toastDailyOn: "Daily operation is on.",
+      dailyNudge: "Selling every day? Turn on daily operation: Tapkasa closes each day by itself and Stats also show the week, month and year.",
+      dailyNudgeOn: "Turn on", dailyNudgeNo: "Not now",
+      dailyHead: "Daily operation",
+      dailyOn: "Daily operation on", dailyOff: "Daily operation off",
+      dailyHint: "For a permanent stall, café or bistro. Tapkasa closes each day by itself: every morning you start from zero and order numbers start from one. Stats also show the week, month and year and prepare a spreadsheet for your accountant.",
+      closedDaysHead: "Closed days", closeDay: "Close the day",
+      confirmCloseDay: ["Close the day", "Today's sales move to the closed days and selling starts from zero. Otherwise Tapkasa does this by itself the next morning.", "Close the day"],
+      moreArch: "Show older ({0})",
+      vatwHead: "VAT threshold in {0}",
+      vatwText: "Revenue in Tapkasa: {0} of {1}. A business whose turnover in a calendar year exceeds {1} becomes a Czech VAT payer from 1 January of the next year, above {2} from the following day. The whole turnover of the business counts, including sales outside Tapkasa.",
+      vatwOver: "Revenue in Tapkasa ({0}) has passed the {1} threshold. You become a Czech VAT payer from 1 January of the next year and must register in time. Above {2} it applies from the following day. Talk to your accountant.",
+      vatwOverNow: "Revenue in Tapkasa ({0}) has also passed the {2} threshold. You become a Czech VAT payer the day after it was exceeded. Talk to your accountant as soon as possible."
+    }
+  };
+  var DAY_EN_US = {
+    toastDayDone: "Day closed, the register is reset."
+  };
+  Object.keys(DAY_I18N).forEach(function (l) {
+    if (!I18N[l]) { I18N[l] = {}; }
+    Object.keys(DAY_I18N[l]).forEach(function (k) { I18N[l][k] = DAY_I18N[l][k]; });
+  });
+  Object.keys(DAY_EN_US).forEach(function (k) { EN_US[k] = DAY_EN_US[k]; });
+
   function T(key, a, b) {
     var lang = state && state.lang ? state.lang : "cs";
     var v = (lang === "en" && state.currency === "USD" && EN_US[key] !== undefined) ? EN_US[key]
@@ -10003,6 +10093,9 @@
       lang: detectLang(), currency: detectCurrency(),
       setup: false, license: "", payDay: "", payN: 0, biz: "", vat: false, tourDone: false,
       taxAdd: false, taxRate: "", tips: false, cashRound: true,
+      // denní provoz (1.5.0): včerejší účtenky se uzavřou samy; dailyNo =
+      // nabídku už odmítl, rollHold = den vrácený do kasy se dnes neuzavírá
+      daily: false, dailyNo: false, rollHold: "",
       resUsed: false, resDay: "", graceDay: "", nudgeDay: "",
       rateN: 0, rateAsked: 0,
       seller: {},
@@ -10198,6 +10291,10 @@
     d.tips = d.tips === true;
     // zaokrouhlení hotovosti na 5 centů u dolaru (1.2.0), výchozí zapnuté
     d.cashRound = d.cashRound !== false;
+    // denní provoz (1.5.0), výchozí vypnutý
+    d.daily = d.daily === true;
+    d.dailyNo = d.dailyNo === true;
+    d.rollHold = typeof d.rollHold === "string" && /^\d{4}-\d\d-\d\d$/.test(d.rollHold) ? d.rollHold : "";
     d.customVat = typeof d.customVat === "string" ? d.customVat : "";
     d.eet = normEet(d.eet);
     // QR platba převodem (1.3.0): účet prodejce, jak ho zadal (číslo účtu
@@ -10372,6 +10469,7 @@
   // formát částek, jazyk stránky, ohlášené objednávky a párování na nový kód.
   function afterReplace(prevPair) {
     moneyFmt = null; nfPlain = null;
+    perCache = null;
     rebuildMoneyFmt();
     state.sales.forEach(function (s) { announced[s.id] = true; });
     if (prevPair === undefined || prevPair !== state.pair) {
@@ -10384,6 +10482,7 @@
   // nejpozději za SAVE_DELAY. Časovač se neposouvá, takže ani rychlé
   // ťukání uložení neodkládá donekonečna.
   function save() {
+    perCache = null;   // souhrn období v Přehledu se spočítá znovu
     if (saveTimer) { return; }
     saveTimer = setTimeout(flushSave, SAVE_DELAY);
   }
@@ -10430,6 +10529,7 @@
 
   function flushSave() {
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+    perCache = null;
     if (!state) { return; }
     state.savedAt = Date.now();
     var sig = archIdList().join(",");
@@ -12592,6 +12692,8 @@
     if (okId(h.evId)) { a.evId = h.evId; }
     if (typeof h.nextNo === "number" && isFinite(h.nextNo) && h.nextNo >= 1) { a.nextNo = Math.floor(h.nextNo); }
     CK_ARCH_OPT.forEach(function (k) { if (typeof h[k] === "number" && isFinite(h[k])) { a[k] = h[k]; } });
+    // uzavřený den z denního provozu (1.5.0)
+    if (typeof h.day === "string" && /^\d{4}-\d\d-\d\d$/.test(h.day)) { a.day = h.day; }
     return a;
   }
 
@@ -14475,34 +14577,24 @@
   var rcLimit = RC_PAGE;
 
   function renderHistory() {
+    // Denní provoz: nahoře přepínač Dnes / Týden / Měsíc / Rok; období má
+    // vlastní pohled, „Dnes“ je dosavadní Přehled otevřené akce.
+    var daily = !!state.daily && state.mode === "kasa";
+    if (daily && perView.kind !== "d") { return perSeg() + renderPeriod(); }
     var s = stats();
-    var h = '<section class="hero"><span class="eyebrow">' + esc(T("revenueTotal")) + "</span>" +
+    var h = (daily ? perSeg() : "") +
+            '<section class="hero"><span class="eyebrow">' + esc(T(daily ? "revenueToday" : "revenueTotal")) + "</span>" +
             '<div class="sum num">' + czk(s.total) + "</div>" +
             '<p class="meta">' + s.count + " " + tp("billsN", s.count) + " · " +
             s.pieces + " " + tp("piecesN", s.pieces) + "</p>";
 
-    if (s.total > 0) {
-      // vrácení hotově může hotovost stáhnout pod nulu, pruh to nesmí rozbít
-      var cashPos = Math.max(0, s.cash), cardPos = Math.max(0, s.card), qrPos = Math.max(0, s.qr);
-      var all = (cashPos + cardPos + qrPos) || 1;
-      h += '<div class="split" role="img" aria-label="' +
-           esc(s.qrOn ? T("splitAriaQr", czk(s.cash), czk(s.card)).split("{2}").join(czk(s.qr)) : T("splitAria", czk(s.cash), czk(s.card))) + '">';
-      if (cashPos > 0) { h += '<i class="sp-cash" style="width:' + Math.round(cashPos / all * 100) + '%"></i>'; }
-      if (cardPos > 0) { h += '<i class="sp-card" style="' + (qrPos > 0 ? "width:" + Math.round(cardPos / all * 100) + "%" : "flex:1") + '"></i>'; }
-      if (qrPos > 0) { h += '<i class="sp-qr" style="flex:1"></i>'; }
-      h += "</div>";
-    }
-    h += '<div class="legend">' +
-           '<span class="lg"><i class="sp-cash"></i><span class="k">' + esc(T("cash")) + '</span><span class="v">' + czk(s.cash) + "</span></span>" +
-           '<span class="lg"><i class="sp-card"></i><span class="k">' + esc(T("card")) + '</span><span class="v">' + czk(s.card) + "</span></span>" +
-           (s.qrOn ? '<span class="lg"><i class="sp-qr"></i><span class="k">' + esc(T("qrPay")) + '</span><span class="v">' + czk(s.qr) + "</span></span>" : "") +
-         "</div>" +
+    h += paySplit(s) +
          (s.depIn || s.depOut ? '<p class="meta dep">' + esc(depLines(s.depIn, s.depOut).join(" · ")) + "</p>" : "") +
          (s.taxOn ? '<p class="meta dep">' + esc(T("taxInclSum", czk(s.tax))) + "</p>" : "") +
          (s.tip ? '<p class="meta dep">' + esc(tipsLine(s.tip, s.tipCash, s.tipCard, s.tipQr)) + "</p>" : "") +
          (s.rnd ? '<p class="meta dep">' + esc(T("rndLine", rndTxt(s.rnd))) + "</p>" : "") +
          eetHistLine() +
-         "</section>";
+         "</section>" + dailyNudge();
 
     // v Co se prodalo jen zboží; zálohy a vrácení mají vlastní řádek nahoře
     var goods = s.items.filter(function (i) { return i.price > 0 && !i.dep; });
@@ -14555,12 +14647,16 @@
     }
 
     if (state.archives.length) {
-      h += '<section class="sec"><h2>' + esc(T("closedHead")) + "</h2>";
-      state.archives.slice().reverse().forEach(function (a) {
+      h += '<section class="sec"><h2>' + esc(T(daily ? "closedDaysHead" : "closedHead")) + "</h2>";
+      // Stánek s denním provozem má za rok stovky uzavřených dnů: na stránku
+      // jen ty poslední, starší na vyžádání (souhrny jsou v týdnu až roce).
+      var arAll = state.archives.length, arShow = Math.min(arAll, archLimit);
+      state.archives.slice(arAll - arShow).reverse().forEach(function (a) {
         // archiv může přijít z účtu nebo ze zálohy: do stránky jen čísla a text
         var an = nz(a.count);
-        h += '<div class="arch"><div class="mid"><div>' + esc(a.event) + "</div>" +
-             '<div class="s">' + esc(new Date(nz(a.closedAt)).toLocaleDateString(langInfo().loc)) + " · " +
+        var isDay = typeof a.day === "string" && /^\d{4}-\d\d-\d\d$/.test(a.day);
+        h += '<div class="arch"><div class="mid"><div>' + esc(isDay && daily ? perDayLabel(a.day) + " " + dayDate(a.day).getFullYear() : a.event) + "</div>" +
+             '<div class="s">' + (isDay && daily ? "" : esc(archDate(a)) + " · ") +
              an + " " + esc(tp("billsN", an)) + " · " + esc(T("cashLower")) + " " + czk(nz(a.cash)) +
              ", " + esc(T("cardLower")) + " " + czk(nz(a.card)) +
              (typeof a.qr === "number" ? ", " + esc(T("qrLower")) + " " + czk(nz(a.qr)) : "") +
@@ -14575,12 +14671,16 @@
              '<button class="ab del" data-archdel="' + esc(a.id || "") + '" aria-label="' +
              esc(T("archDelAria", a.event)) + '" title="' + esc(T("archDelete")) + '">' + SVG.close + "</button></div>";
       });
+      if (arAll > arShow) {
+        h += '<div class="acts" style="padding:12px 0 0"><button class="act" data-morearch="1">' +
+             esc(T("moreArch", arAll - arShow)) + "</button></div>";
+      }
       h += "</section>";
     }
 
     return h + '<div class="acts"><button class="act" data-copy="1">' + esc(T("showSummary")) + "</button>" +
            '<button class="act" data-docask="1">' + esc(T("docBtn")) + "</button>" +
-           (state.sales.length ? '<button class="act danger" data-close="1">' + esc(T("closeEvent")) + "</button>" : "") + "</div>";
+           (state.sales.length ? '<button class="act danger" data-close="1">' + esc(T(daily ? "closeDay" : "closeEvent")) + "</button>" : "") + "</div>";
   }
 
   // ---------- souhrnný daňový doklad ----------
@@ -14676,7 +14776,10 @@
     // Staré archivy bez účtenek zůstávají podle data uzavření.
     state.archives.forEach(function (a) {
       if (onlyName && (a.event || T("noName")) !== onlyName) { return; }
-      var aName = (a.event || T("noName")) + " (" + new Date(a.closedAt).toLocaleDateString(langInfo().loc) + ")";
+      // uzavřené dny denního provozu by řádek „Zahrnuté akce“ zaplnily
+      // stovkou dat: stačí název
+      var aName = typeof a.day === "string" ? (a.event || T("noName"))
+        : (a.event || T("noName")) + " (" + new Date(a.closedAt).toLocaleDateString(langInfo().loc) + ")";
       if (Array.isArray(a.sales) && a.sales.length) {
         // bez sazby na řádku platí sazba uložená v archivu při uzávěrce,
         // ne dnešní menu
@@ -15444,7 +15547,7 @@
            '<button class="act" data-xmas="1">' + esc(T("xmasMenu")) + "</button>" +
            '<button class="act danger" data-reset="1">' + esc(T("resetMenu")) + "</button></div>" +
            '<p class="hint">' + esc(T("pricesHint")) + " " + esc(T("negHint")) + "</p>" + (state.raffle ? "" : rfMenuBlock()) +
-           (state.pair ? "" : queueBlock()) + bizBlock() + eetBlock() + qrBlock() + tipsBlock() + rndBlock() + roleBlock(true) + appBlock() + acctBlock() + renderBackupBlock();
+           (state.pair ? "" : queueBlock()) + dailyBlock() + bizBlock() + eetBlock() + qrBlock() + tipsBlock() + rndBlock() + roleBlock(true) + appBlock() + acctBlock() + renderBackupBlock();
   }
 
   // ---------- párování (s tarifní bránou) ----------
@@ -17615,6 +17718,692 @@
   })();
 
 
+  // ==================== Denní provoz (1.5.0) ====================
+  // Stálý stánek nebo kavárna prodává každý den, ne od akce k akci. Se
+  // zapnutým denním provozem (state.daily) se včerejší účtenky uzavřou samy
+  // (dayRoll) a Přehled umí vedle dneška i týden, měsíc a rok. Jádro níže je
+  // čisté (bez stavu aplikace), testuje ho store/test/daily.test.mjs.
+  //
+  // Dva různé „dny“: výkazy se dělí podle kalendářního data účtenky
+  // (dayKeyOf), protože tak se tržby počítají do měsíce a roku. Samotná
+  // uzávěrka ale čeká do čtyř do rána (bizDayOf), ať bar, který prodává přes
+  // půlnoc, nezačne nový den uprostřed večera.
+
+  // DAY:CORE:START
+  var DAY_CUT_H = 4;
+  function dayPad(n) { return (n < 10 ? "0" : "") + n; }
+  function dayKeyOf(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + "-" + dayPad(d.getMonth() + 1) + "-" + dayPad(d.getDate());
+  }
+  function bizDayOf(ts) { return dayKeyOf(ts - DAY_CUT_H * 3600000); }
+  function dayDate(key) {
+    var p = String(key).split("-");
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+
+  // Účtenky dnešního obchodního dne zůstávají, starší se rozdělí po dnech.
+  function daySplit(sales, now) {
+    var cur = bizDayOf(now), keep = [], past = {}, keys = [];
+    sales.forEach(function (s) {
+      var k = bizDayOf(s && typeof s.ts === "number" ? s.ts : 0);
+      if (k >= cur) { keep.push(s); return; }
+      if (!past[k]) { past[k] = []; keys.push(k); }
+      past[k].push(s);
+    });
+    keys.sort();
+    return { keep: keep, past: past, keys: keys };
+  }
+
+  // Období Přehledu: kind "w" týden, "m" měsíc, "y" rok; off 0 je to
+  // současné, -1 předchozí. weekStart 1 = pondělí, 0 = neděle.
+  function perRange(kind, off, now, weekStart) {
+    var d = new Date(now), y = d.getFullYear(), m = d.getMonth(), from, to;
+    off = off || 0;
+    if (kind === "y") {
+      from = new Date(y + off, 0, 1); to = new Date(y + off + 1, 0, 1);
+    } else if (kind === "m") {
+      from = new Date(y, m + off, 1); to = new Date(y, m + off + 1, 1);
+    } else {
+      var dow = (d.getDay() - (weekStart === 0 ? 0 : 1) + 7) % 7;
+      from = new Date(y, m, d.getDate() - dow + off * 7);
+      to = new Date(y, m, d.getDate() - dow + off * 7 + 7);
+    }
+    return { kind: kind, from: from.getTime(), to: to.getTime() - 1 };
+  }
+
+  function perRateKey(v) {
+    var n = parseFloat(String(v === undefined || v === null ? "" : v).replace(",", "."));
+    return isFinite(n) && n >= 0 ? String(n) : "";
+  }
+
+  // Sazba řádku; starší účtenky ji nenesou, pak platí menu, ke kterému patří.
+  function perVat(name, rec, menu) {
+    var k = perRateKey(rec);
+    if (k !== "" || !Array.isArray(menu)) { return k; }
+    for (var i = 0; i < menu.length; i++) {
+      if (menu[i] && menu[i].name === name) { return perRateKey(menu[i].vat); }
+    }
+    return "";
+  }
+
+  // Souhrn za období po kalendářních dnech. srcs: [{ sales, items }] pro
+  // otevřené akce a uzavřené s účtenkami, [{ arch }] pro staré uzávěrky bez
+  // účtenek (ty se počítají dnem uzavření). vatOn = plátce s cenami včetně
+  // daně; rd zaokrouhluje peníze, vrd daň.
+  function perStats(srcs, from, to, vatOn, rd, vrd) {
+    rd = rd || function (n) { return Math.round(n * 100) / 100; };
+    vrd = vrd || rd;
+    var o = { from: from, to: to, total: 0, cash: 0, card: 0, qr: 0, qrOn: false, bills: 0, pieces: 0,
+              tip: 0, tipCash: 0, tipCard: 0, tipQr: 0, rnd: 0, depIn: 0, depOut: 0, eet: 0,
+              days: [], items: [], vatRows: [], vatBase: 0, vatTax: 0 };
+    var dayMap = {}, itemMap = {}, gross = {}, added = {}, addedAny = false;
+    function dayOf(ts) {
+      var k = dayKeyOf(ts);
+      if (!dayMap[k]) {
+        dayMap[k] = { key: k, total: 0, cash: 0, card: 0, qr: 0, bills: 0, tip: 0, rnd: 0, eet: 0, gross: {}, tax: 0 };
+      }
+      return dayMap[k];
+    }
+    function pay(day, method, amt) {
+      o.total += amt; day.total += amt;
+      if (method === "cash") { o.cash += amt; day.cash += amt; }
+      else if (method === "qr") { o.qr += amt; day.qr += amt; o.qrOn = true; }
+      else { o.card += amt; day.card += amt; }
+    }
+    function item(name, price, qty, sum, v, dep) {
+      var k = name + "|" + price + "|" + v;
+      if (!itemMap[k]) { itemMap[k] = { name: name, price: price, vat: v, qty: 0, sum: 0 }; }
+      if (dep) { itemMap[k].dep = 1; }
+      itemMap[k].qty += qty; itemMap[k].sum += sum;
+      if (price < 0) { o.depOut -= sum; } else if (dep) { o.depIn += sum; } else { o.pieces += qty; }
+    }
+    function grossAdd(day, v, sum) {
+      var k = vatOn ? v : "";
+      gross[k] = (gross[k] || 0) + sum;
+      day.gross[k] = (day.gross[k] || 0) + sum;
+    }
+    (srcs || []).forEach(function (src) {
+      if (!src) { return; }
+      var a = src.arch;
+      if (a) {
+        var at = typeof a.closedAt === "number" ? a.closedAt : 0;
+        if (at < from || at > to) { return; }
+        var ad = dayOf(at), num = function (x) { return typeof x === "number" && isFinite(x) ? x : 0; };
+        var n = num(a.count);
+        o.bills += n; ad.bills += n;
+        // stará uzávěrka nese jen součty
+        o.total += num(a.total); ad.total += num(a.total);
+        o.cash += num(a.cash); ad.cash += num(a.cash);
+        o.card += num(a.card); ad.card += num(a.card);
+        if (typeof a.qr === "number" && isFinite(a.qr)) { o.qr += a.qr; ad.qr += a.qr; o.qrOn = true; }
+        (Array.isArray(a.items) ? a.items : []).forEach(function (i) {
+          if (!i || typeof i !== "object") { return; }
+          var v = perVat(String(i.name || ""), i.vat, src.items);
+          item(String(i.name || ""), num(i.price), num(i.qty), num(i.sum), v, i.dep);
+          grossAdd(ad, v, num(i.sum));
+        });
+        return;
+      }
+      (Array.isArray(src.sales) ? src.sales : []).forEach(function (s) {
+        if (!s || !Array.isArray(s.lines) || !(s.ts >= from && s.ts <= to)) { return; }
+        var day = dayOf(s.ts);
+        o.bills += 1; day.bills += 1;
+        pay(day, s.method, s.total || 0);
+        if (s.tip > 0) {
+          o.tip += s.tip; day.tip += s.tip;
+          if (s.method === "cash") { o.tipCash += s.tip; } else if (s.method === "qr") { o.tipQr += s.tip; } else { o.tipCard += s.tip; }
+        }
+        if (s.rnd) { o.rnd += s.rnd; day.rnd += s.rnd; }
+        if (s.eet) { o.eet += 1; day.eet += 1; }
+        var isAdded = typeof s.taxRate === "number", lineSum = 0;
+        s.lines.forEach(function (l) {
+          var sum = l.qty * l.price;
+          lineSum += sum;
+          var v = isAdded ? "" : perVat(l.name, l.vat, src.items);
+          item(l.name, l.price, l.qty, sum, v, l.dep);
+          if (!isAdded) { grossAdd(day, v, sum); }
+        });
+        if (isAdded) {
+          addedAny = true;
+          var base = typeof s.taxBase === "number" ? s.taxBase : lineSum, rk = String(s.taxRate);
+          if (!added[rk]) { added[rk] = { base: 0, tax: 0 }; }
+          added[rk].base += base; added[rk].tax += s.tax || 0;
+          if (!added[""]) { added[""] = { base: 0, tax: 0 }; }
+          added[""].base += lineSum - base;
+          day.tax += s.tax || 0;
+        }
+      });
+    });
+
+    // Rozpis daně stejně jako v souhrnu tržeb: z cen včetně daně se základ
+    // počítá zpětně z úhrnu za období, položky bez sazby jdou do základu celé.
+    var rows = {};
+    function put(key, base, tax, incl, grossSum) {
+      if (!rows[key]) { rows[key] = { rate: key === "" ? null : parseFloat(key), base: 0, tax: 0, gross: 0 }; }
+      if (incl) { rows[key].incl = true; }
+      rows[key].base = vrd(rows[key].base + base);
+      rows[key].tax = vrd(rows[key].tax + tax);
+      rows[key].gross = vrd(rows[key].gross + grossSum);
+    }
+    var inclAny = !!vatOn && Object.keys(gross).some(function (k) { return k !== ""; });
+    if (inclAny || addedAny) {
+      Object.keys(gross).forEach(function (key) {
+        var g = gross[key], r = inclAny && key !== "" ? parseFloat(key) : null;
+        var base = r === null ? vrd(g) : vrd(g / (1 + r / 100));
+        put(r === null ? "" : key, base, vrd(g - base), true, g);
+      });
+      Object.keys(added).forEach(function (key) { put(key, added[key].base, added[key].tax, false, added[key].base + added[key].tax); });
+    }
+    Object.keys(rows).sort(function (x, y) { return (parseFloat(x) || 0) - (parseFloat(y) || 0); }).forEach(function (key) {
+      var row = rows[key];
+      if (!row.base && !row.tax && !row.incl) { return; }
+      o.vatRows.push({ rate: row.rate, base: row.base, tax: row.tax, gross: row.gross });
+      o.vatBase = vrd(o.vatBase + row.base);
+      o.vatTax = vrd(o.vatTax + row.tax);
+    });
+    o.rates = Object.keys(gross).filter(function (k) { return k !== ""; }).sort(function (x, y) { return parseFloat(y) - parseFloat(x); });
+    o.noRate = Object.prototype.hasOwnProperty.call(gross, "");
+    o.addedTax = addedAny;
+
+    ["total", "cash", "card", "qr", "tip", "tipCash", "tipCard", "tipQr", "rnd", "depIn", "depOut"].forEach(function (k) { o[k] = rd(o[k]); });
+    Object.keys(dayMap).sort().forEach(function (k) {
+      var d = dayMap[k];
+      ["total", "cash", "card", "qr", "tip", "rnd", "tax"].forEach(function (f) { d[f] = rd(d[f]); });
+      Object.keys(d.gross).forEach(function (r) { d.gross[r] = rd(d.gross[r]); });
+      o.days.push(d);
+    });
+    Object.keys(itemMap).forEach(function (k) { o.items.push(itemMap[k]); });
+    o.items.sort(function (x, y) { return y.sum - x.sum || y.qty - x.qty; });
+    return o;
+  }
+
+  // Dny sečtené po měsících (pro roční přehled).
+  function perMonths(days) {
+    var map = {}, out = [];
+    days.forEach(function (d) {
+      var k = d.key.slice(0, 7);
+      if (!map[k]) { map[k] = { key: k, total: 0, bills: 0, days: 0 }; out.push(map[k]); }
+      map[k].total += d.total; map[k].bills += d.bills; map[k].days += 1;
+    });
+    out.sort(function (x, y) { return x.key < y.key ? -1 : 1; });
+    return out;
+  }
+
+  // Tabulka pro účetní jako CSV: řádek za den, sloupce podle toho, co se
+  // v období opravdu vyskytlo. sep ";" a desetinná čárka pro Excel
+  // v jazycích s čárkou, jinak "," a tečka. L nese popisky sloupců.
+  function perCsv(st, L, sep, comma) {
+    function num(n) {
+      var t = (Math.round(n * 100) / 100).toFixed(2);
+      return comma ? t.replace(".", ",") : t;
+    }
+    function cell(t) {
+      t = String(t);
+      return t.indexOf(sep) >= 0 || /["\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+    }
+    var head = [L.date, L.bills, L.total, L.cash, L.card];
+    if (st.qrOn) { head.push(L.qr); }
+    if (st.tip) { head.push(L.tip); }
+    if (st.rnd) { head.push(L.rnd); }
+    var rates = st.rates || [];
+    rates.forEach(function (r) { head.push(L.gross.split("{0}").join(comma ? r.replace(".", ",") : r)); });
+    if (rates.length && st.noRate) { head.push(L.noVat); }
+    if (st.addedTax) { head.push(L.tax); }
+    if (st.eet) { head.push(L.eet); }
+    var lines = [head.map(cell).join(sep)];
+    function row(label, d, bills, eet) {
+      var c = [label, String(bills), num(d.total), num(d.cash), num(d.card)];
+      if (st.qrOn) { c.push(num(d.qr)); }
+      if (st.tip) { c.push(num(d.tip)); }
+      if (st.rnd) { c.push(num(d.rnd)); }
+      rates.forEach(function (r) { c.push(num((d.gross && d.gross[r]) || 0)); });
+      if (rates.length && st.noRate) { c.push(num((d.gross && d.gross[""]) || 0)); }
+      if (st.addedTax) { c.push(num(d.tax || 0)); }
+      if (st.eet) { c.push(String(eet)); }
+      lines.push(c.map(cell).join(sep));
+    }
+    var sumGross = {}, sumTax = 0;
+    st.days.forEach(function (d) {
+      row(d.key, d, d.bills, d.eet);
+      Object.keys(d.gross).forEach(function (r) { sumGross[r] = (sumGross[r] || 0) + d.gross[r]; });
+      sumTax += d.tax || 0;
+    });
+    row(L.sum, { total: st.total, cash: st.cash, card: st.card, qr: st.qr, tip: st.tip, rnd: st.rnd, gross: sumGross, tax: sumTax },
+        st.bills, st.eet);
+    if (st.vatRows.length) {
+      lines.push("");
+      lines.push([L.vatHead, L.vatGross, L.vatBase, L.vatTax].map(cell).join(sep));
+      st.vatRows.forEach(function (v) {
+        var name = v.rate === null ? L.noVat : String(v.rate).replace(".", comma ? "," : ".") + " %";
+        lines.push([name, num(v.gross), num(v.base), num(v.tax)].map(cell).join(sep));
+      });
+    }
+    return lines.join("\r\n") + "\r\n";
+  }
+  // DAY:CORE:END
+
+  var perView = { kind: "d", off: 0 };   // co ukazuje Přehled v denním provozu
+  var perCache = null;                   // souhrn období, dokud se stav nezmění
+  var ARCH_PAGE = 14, archLimit = ARCH_PAGE;
+
+  // Spojené státy a Kanada začínají týden nedělí, ostatní pondělím.
+  function weekStartDay() { return state.currency === "USD" || state.currency === "CAD" ? 0 : 1; }
+
+  // Uloží účtenky jako uzavřenou akci (v denním provozu uzavřený den)
+  // a vrátí jejich souhrn. Účtenky si archiv nese s sebou, jinak by nešlo
+  // akci vrátit zpět do kasy a doúčtovat ji.
+  function archiveSales(list, opt) {
+    var s = ckSalesStats(list, state.items), maxNo = 0;
+    list.forEach(function (x) { if (typeof x.no === "number" && x.no > maxNo) { maxNo = x.no; } });
+    var arch = {
+      id: uid(), closedAt: Date.now(), event: state.event || T("noName"), evId: state.evId,
+      total: s.total, cash: s.cash, card: s.card, count: s.count, pieces: s.pieces, items: s.items,
+      sales: list.slice(), nextNo: opt && opt.nextNo ? opt.nextNo : maxNo + 1
+    };
+    // připočtená daň a spropitné jen tam, kde nějaké byly
+    if (s.taxOn) { arch.tax = s.tax; }
+    if (s.tip) { arch.tip = s.tip; arch.tipCash = s.tipCash; arch.tipCard = s.tipCard; }
+    // QR převodem jen tam, kde nějaký byl; starší verze pole přeskočí
+    if (s.qrOn) { arch.qr = s.qr; if (s.tipQr) { arch.tipQr = s.tipQr; } }
+    if (s.rnd) { arch.rnd = s.rnd; }
+    if (opt && opt.day) { arch.day = opt.day; }
+    state.archives.push(arch);
+    return s;
+  }
+
+  // Datum uzavřené akce k zobrazení: uzavřený den nese svůj den, jinak
+  // den uzavření.
+  function archDate(a) {
+    var d = typeof a.day === "string" && /^\d{4}-\d\d-\d\d$/.test(a.day) ? dayDate(a.day) : new Date(nz(a.closedAt));
+    try { return d.toLocaleDateString(langInfo().loc); } catch (e) { return ""; }
+  }
+
+  // Denní provoz: účtenky z předchozích dnů se uzavřou samy, každý den
+  // zvlášť. Rozpracovaný účet a otevřené okno (placení) se neruší, zkusí se
+  // to znovu při dalším ťuknutí nebo návratu do aplikace. Den vrácený ručně
+  // zpět do kasy (rollHold) se ten den znovu neuzavírá.
+  function dayRoll() {
+    if (!state || !state.daily || state.mode !== "kasa" || sheet || state.order.length || !state.sales.length) { return false; }
+    // dokud se nepřečetla kopie z IndexedDB, může se stav ještě vyměnit
+    if (!dbSettled || archReading) { return false; }
+    var now = Date.now();
+    if (state.rollHold) {
+      if (state.rollHold === bizDayOf(now)) { return false; }
+      state.rollHold = "";
+    }
+    var sp = daySplit(state.sales, now);
+    if (!sp.keys.length) { return false; }
+    var last = null;
+    sp.keys.forEach(function (k) { last = { day: k, s: archiveSales(sp.past[k], { day: k }) }; });
+    state.sales = sp.keep;
+    if (!sp.keep.length) { state.nextNo = 1; }
+    perCache = null;
+    saveNow();
+    pushClear(state.evId);
+    // po uzávěrce výdej frontu smaže: co zůstalo otevřené, dostane znovu
+    if (sp.keep.length || state.parked.length) { pushEverything(); }
+    var dl = "";
+    try { dl = dayDate(last.day).toLocaleDateString(langInfo().loc, { day: "numeric", month: "numeric" }); } catch (e) { dl = last.day; }
+    showToast(sp.keys.length === 1 ? T("toastDayClosed", dl, czk(last.s.total)) : T("toastDaysClosed", sp.keys.length));
+    return true;
+  }
+
+  function perSources() {
+    var out = [];
+    eachOpenEvent(function (ev) { out.push({ sales: ev.sales, items: ev.items }); });
+    state.archives.forEach(function (a) {
+      if (Array.isArray(a.sales) && a.sales.length) {
+        out.push({ sales: a.sales, items: Array.isArray(a.items) && a.items.length ? a.items : state.items });
+      } else {
+        out.push({ arch: a, items: state.items });
+      }
+    });
+    return out;
+  }
+
+  function perGet(r) {
+    if (perCache && perCache.from === r.from && perCache.to === r.to && perCache.vat === vatIncl()) { return perCache.st; }
+    var st = perStats(perSources(), r.from, r.to, vatIncl(), mr, vr);
+    perCache = { from: r.from, to: r.to, vat: vatIncl(), st: st };
+    return st;
+  }
+
+  function perNow() { return perRange(perView.kind, perView.off, Date.now(), weekStartDay()); }
+
+  function perLabel(r) {
+    var loc = langInfo().loc, a = new Date(r.from), b = new Date(r.to);
+    try {
+      if (r.kind === "y") { return String(a.getFullYear()); }
+      if (r.kind === "m") { return a.toLocaleDateString(loc, { month: "long", year: "numeric" }); }
+      return a.toLocaleDateString(loc, { day: "numeric", month: "numeric" }) + " – " +
+             b.toLocaleDateString(loc, { day: "numeric", month: "numeric", year: "numeric" });
+    } catch (e) { return docDate(a) + " – " + docDate(b); }
+  }
+
+  function perDayLabel(key) {
+    try { return dayDate(key).toLocaleDateString(langInfo().loc, { weekday: "short", day: "numeric", month: "numeric" }); }
+    catch (e) { return key; }
+  }
+
+  function perMonthLabel(key) {
+    try { return dayDate(key + "-01").toLocaleDateString(langInfo().loc, { month: "long" }); } catch (e) { return key; }
+  }
+
+  // Přepínač období nahoře v Přehledu (jen v denním provozu).
+  function perSeg() {
+    var h = '<div class="seg per-seg" role="group" aria-label="' + esc(T("perPeriod")) + '">';
+    [["d", "perDay"], ["w", "perWeek"], ["m", "perMonth"], ["y", "perYear"]].forEach(function (p) {
+      var on = perView.kind === p[0];
+      h += '<button class="' + (on ? "on" : "") + '" data-per="' + p[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(T(p[1])) + "</button>";
+    });
+    return h + "</div>";
+  }
+
+  // Rozpad hotově / kartou / QR: pruh a legenda, stejné pro den i období.
+  function paySplit(s) {
+    var h = "";
+    if (s.total > 0) {
+      // vrácení hotově může hotovost stáhnout pod nulu, pruh to nesmí rozbít
+      var cashPos = Math.max(0, s.cash), cardPos = Math.max(0, s.card), qrPos = Math.max(0, s.qr);
+      var all = (cashPos + cardPos + qrPos) || 1;
+      h += '<div class="split" role="img" aria-label="' +
+           esc(s.qrOn ? T("splitAriaQr", czk(s.cash), czk(s.card)).split("{2}").join(czk(s.qr)) : T("splitAria", czk(s.cash), czk(s.card))) + '">';
+      if (cashPos > 0) { h += '<i class="sp-cash" style="width:' + Math.round(cashPos / all * 100) + '%"></i>'; }
+      if (cardPos > 0) { h += '<i class="sp-card" style="' + (qrPos > 0 ? "width:" + Math.round(cardPos / all * 100) + "%" : "flex:1") + '"></i>'; }
+      if (qrPos > 0) { h += '<i class="sp-qr" style="flex:1"></i>'; }
+      h += "</div>";
+    }
+    return h + '<div class="legend">' +
+           '<span class="lg"><i class="sp-cash"></i><span class="k">' + esc(T("cash")) + '</span><span class="v">' + czk(s.cash) + "</span></span>" +
+           '<span class="lg"><i class="sp-card"></i><span class="k">' + esc(T("card")) + '</span><span class="v">' + czk(s.card) + "</span></span>" +
+           (s.qrOn ? '<span class="lg"><i class="sp-qr"></i><span class="k">' + esc(T("qrPay")) + '</span><span class="v">' + czk(s.qr) + "</span></span>" : "") +
+         "</div>";
+  }
+
+  // Přehled za týden, měsíc nebo rok.
+  function renderPeriod() {
+    var r = perNow(), st = perGet(r);
+    var h = '<div class="per-nav"><button class="per-ar" data-peroff="-1" aria-label="' + esc(T("perPrev")) + '">' + SVG.back + "</button>" +
+            '<strong class="per-lbl">' + esc(perLabel(r)) + "</strong>" +
+            '<button class="per-ar nx" data-peroff="1" aria-label="' + esc(T("perNext")) + '"' + (perView.off >= 0 ? " disabled" : "") + ">" + SVG.back + "</button></div>";
+    h += '<section class="hero"><span class="eyebrow">' + esc(T("revenueTotal")) + "</span>" +
+         '<div class="sum num">' + czk(st.total) + "</div>" +
+         '<p class="meta">' + st.bills + " " + tp("billsN", st.bills) + " · " + st.pieces + " " + tp("piecesN", st.pieces) + "</p>" +
+         paySplit(st) +
+         (st.depIn || st.depOut ? '<p class="meta dep">' + esc(depLines(st.depIn, st.depOut).join(" · ")) + "</p>" : "") +
+         (st.tip ? '<p class="meta dep">' + esc(tipsLine(st.tip, st.tipCash, st.tipCard, st.tipQr)) + "</p>" : "") +
+         (st.rnd ? '<p class="meta dep">' + esc(T("rndLine", rndTxt(st.rnd))) + "</p>" : "");
+    if (st.days.length > 1) {
+      var best = st.days[0];
+      st.days.forEach(function (d) { if (d.total > best.total) { best = d; } });
+      h += '<p class="meta dep">' + esc(T("perAvg", czk(st.total / st.days.length))) + " · " +
+           esc(T("perBest", perDayLabel(best.key), czk(best.total))) + "</p>";
+    }
+    h += "</section>";
+    if (!st.bills) {
+      return h + '<p class="hint" style="padding-top:28px">' + esc(T("docEmpty")) + "</p>";
+    }
+
+    h += vatWatch(r);
+
+    var rows = r.kind === "y" ? perMonths(st.days).map(function (m) { return { label: perMonthLabel(m.key), total: m.total, bills: m.bills }; })
+      : st.days.map(function (d) { return { label: perDayLabel(d.key), total: d.total, bills: d.bills }; });
+    var max = 1;
+    rows.forEach(function (x) { if (x.total > max) { max = x.total; } });
+    h += '<section class="sec"><h2>' + esc(T(r.kind === "y" ? "perMonthsHead" : "perDaysHead")) + '</h2><div class="items">';
+    rows.forEach(function (x) {
+      h += '<div class="it"><div class="r"><span class="nm">' + esc(x.label) + "</span>" +
+           '<span class="q">' + x.bills + " " + esc(tp("billsN", x.bills)) + "</span>" +
+           '<span class="a">' + czk(x.total) + "</span></div>" +
+           '<div class="track"><div class="fill" style="width:' + Math.max(2, Math.max(0, x.total) / max * 100) + '%"></div></div></div>';
+    });
+    h += "</div></section>";
+
+    var goods = st.items.filter(function (i) { return i.price > 0 && !i.dep; }).slice(0, 12);
+    if (goods.length) {
+      var gmax = goods[0].sum || 1;
+      h += '<section class="sec"><h2>' + esc(T("soldHead")) + '</h2><div class="items">';
+      goods.forEach(function (i) {
+        h += '<div class="it"><div class="r"><span class="nm">' + esc(i.name) + "</span>" +
+             '<span class="q">' + i.qty + "×</span>" +
+             '<span class="a">' + czk(i.sum) + "</span></div>" +
+             '<div class="track"><div class="fill" style="width:' + Math.max(2, (i.sum / gmax) * 100) + '%"></div></div></div>';
+      });
+      h += "</div></section>";
+    }
+    return h + '<div class="acts"><button class="act" data-perdoc="1">' + esc(T("docBtn")) + "</button>" +
+           '<button class="act" data-perpdf="1">' + esc(T("perPdfBtn")) + "</button>" +
+           '<button class="act" data-percsv="1">' + esc(T("perCsvBtn")) + "</button></div>" +
+           '<p class="hint">' + esc(T("perExportHint")) + "</p>";
+  }
+
+  // Hranice obratu pro registraci k DPH (jen koruna a neplátce, roční
+  // pohled). § 6 zákona o DPH: obrat za kalendářní rok nad 2 000 000 Kč
+  // znamená plátcovství od 1. ledna dalšího roku, nad 2 536 500 Kč hned
+  // následující den. Tapkasa vidí jen tržby, které jí prošly, proto je to
+  // orientační údaj, ne výpočet obratu.
+  var VAT_LIMIT_CZK = 2000000, VAT_LIMIT_NOW_CZK = 2536500;
+  function vatWatch(r) {
+    if (r.kind !== "y" || state.currency !== "CZK" || state.vat || state.taxAdd) { return ""; }
+    var st = perGet(r), sum = Math.max(0, st.total - st.depIn + st.depOut);
+    var share = sum / VAT_LIMIT_CZK;
+    var cls = sum > VAT_LIMIT_CZK ? " over" : share >= 0.8 ? " near" : "";
+    return '<div class="eet-info vatw"><div class="r"><span class="nm">' + esc(T("vatwHead", String(new Date(r.from).getFullYear()))) + "</span>" +
+           '<span class="a">' + Math.round(share * 100) + " %</span></div>" +
+           '<div class="track"><div class="fill' + cls + '" style="width:' + Math.max(2, Math.min(100, share * 100)) + '%"></div></div>' +
+           esc(T(sum > VAT_LIMIT_NOW_CZK ? "vatwOverNow" : sum > VAT_LIMIT_CZK ? "vatwOver" : "vatwText", czk(sum), czk(VAT_LIMIT_CZK)).split("{2}").join(czk(VAT_LIMIT_NOW_CZK))) +
+           "</div>";
+  }
+
+  function csvComma() {
+    try { return new Intl.NumberFormat(langInfo().loc).format(1.5).charAt(1) === ","; } catch (e) { return false; }
+  }
+
+  function perFileName(r, ext) {
+    return (T("csvFile") + "-" + docDate(new Date(r.from)) + "-" + docDate(new Date(r.to)) + "." + ext).replace(/[^A-Za-z0-9._-]/g, "-");
+  }
+
+  // Tabulka tržeb po dnech pro účetní. BOM kvůli Excelu, který by jinak
+  // češtinu přečetl jako západoevropské kódování.
+  function perExportCsv() {
+    var r = perNow(), st = perGet(r);
+    if (!st.bills) { showToast(T("docEmpty")); return; }
+    var L = { date: T("csvDate"), bills: T("csvBills"), total: T("csvTotal"), cash: T("cash"), card: T("card"), qr: T("qrPay"),
+              tip: T("docTips"), rnd: T("rndHead"), gross: T("csvGross"), noVat: T("docVatNone"), tax: T("csvTax"), eet: T("csvEet"),
+              sum: T("docTotal"), vatHead: T("docVatHead"), vatGross: T("csvVatGross"), vatBase: T("docVatBase"), vatTax: T("docVatTax") };
+    var comma = csvComma();
+    var csv = "﻿" + perCsv(st, L, comma ? ";" : ",", comma);
+    rfShareFile(new Blob([csv], { type: "text/csv" }), perFileName(r, "csv"), "text/csv", T("perCsvBtn"));
+  }
+
+  // ---------- Tržby po dnech jako PDF ----------
+  // Kniha denních tržeb k vytištění: řádek za den, pod tabulkou součet
+  // a rozpis daně. Kreslí se na plátno stejně jako souhrn tržeb.
+  function dayPdfBlob(r, st) {
+    var M = 42, rowH = 17, S = PDF_SCALE;
+    var seller = sellerLines();
+    var INK = "#15120E", INK2 = "#5F5749", INK3 = "#9A9184", ACC = "#D6402A", LINE = "#E4DFD6";
+    var loc = langInfo().loc;
+    var cols = [{ k: "bills", t: T("csvBills") }, { k: "cash", t: T("cash") }, { k: "card", t: T("card") }];
+    if (st.qrOn) { cols.push({ k: "qr", t: T("qrPay") }); }
+    cols.push({ k: "total", t: T("docTotal") });
+    var val = function (d, k) { return k === "bills" ? String(d.bills) : czk(d[k] || 0); };
+    var sumRow = { bills: st.bills, cash: st.cash, card: st.card, qr: st.qr, total: st.total };
+
+    var mg = document.createElement("canvas").getContext("2d");
+    var headH = 0;
+    (function () {
+      var y = 0, half = (PDF_W - 2 * M) / 2 - 8;
+      if (seller.length) {
+        seller.forEach(function (ln, i) {
+          mg.font = (i === 0 ? 700 : 400) + " " + (i === 0 ? 11.5 : 10) + "px " + PDF_SANS;
+          pdfWrap(mg, ln, half, 3).forEach(function (part, j) { y += (i === 0 && j === 0) ? 16 : 13; });
+        });
+      } else { y += 13; }
+      headH = Math.max(y, 28) + 15;
+    })();
+    var V = st.vatRows.length;
+    var sumH = 30 + (V ? 34 + (V + 1) * rowH : 0);
+    var firstTop = M + 40 + 26 + headH + 20 + 29, nextTop = M + 40 + 26 + 29;
+    var LAST = PDF_H - M - 14 - 10;
+    var capOf = function (top) { return Math.max(1, Math.floor((LAST - top) / rowH) + 1); };
+    var pages = [], rest = st.days.slice();
+    pages.push(rest.splice(0, capOf(firstTop)));
+    while (rest.length) { pages.push(rest.splice(0, capOf(nextTop))); }
+    var li = pages.length - 1;
+    if ((li === 0 ? firstTop : nextTop) + pages[li].length * rowH + sumH > PDF_H - M - 22) { pages.push([]); }
+
+    var jpegs = [];
+    pages.forEach(function (rows, pageIx) {
+      var cv = document.createElement("canvas");
+      cv.width = PDF_W * S; cv.height = PDF_H * S;
+      var g = cv.getContext("2d");
+      g.scale(S, S);
+      g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, PDF_W, PDF_H);
+      g.textBaseline = "alphabetic";
+      var font = function (size, weight) { g.font = (weight || 400) + " " + size + "px " + PDF_SANS; };
+      var ink = function (c) { g.fillStyle = c; };
+      var right = function (t, x, y) { g.textAlign = "right"; g.fillText(t, x, y); g.textAlign = "left"; };
+      var rule = function (y, c, w) {
+        g.strokeStyle = c || LINE; g.lineWidth = w || 0.7;
+        g.beginPath(); g.moveTo(M, y + 0.5); g.lineTo(PDF_W - M, y + 0.5); g.stroke();
+      };
+      var label = function (t, x, y, alignRight) {
+        font(8, 700); ink(INK3);
+        g.save(); g.letterSpacing = "0.08em";
+        if (alignRight) { right(t.toUpperCase(), x, y); } else { g.fillText(t.toUpperCase(), x, y); }
+        g.restore();
+      };
+      var xR = PDF_W - M, half = (PDF_W - 2 * M) / 2 - 8, y;
+
+      drawMark(g, M, M, 26);
+      font(17, 700); ink(INK);
+      g.fillText("Tapkasa", M + 34, M + 20);
+      font(12, 700);
+      right(T("dayTitle"), xR, M + 12);
+      font(9.5, 400); ink(INK2);
+      right(perLabel(r), xR, M + 26);
+      y = M + 40;
+      rule(y, ACC, 1.6);
+      y += 26;
+
+      if (pageIx === 0) {
+        var yl = y, yr = y;
+        label(T("sellerHead"), M, yl); yl += 15;
+        if (seller.length) {
+          seller.forEach(function (ln, i) {
+            font(i === 0 ? 11.5 : 10, i === 0 ? 700 : 400);
+            ink(i === 0 ? INK : INK2);
+            pdfWrap(g, ln, half, 3).forEach(function (part, j) { g.fillText(part, M, yl); yl += (i === 0 && j === 0) ? 16 : 13; });
+          });
+        } else {
+          font(10, 400); ink("#C4BDB2");
+          g.fillText(T("sellerEmpty"), M, yl); yl += 13;
+        }
+        label(T("perPeriod"), xR, yr, true); yr += 15;
+        font(10, 400); ink(INK2);
+        right(pdfClip(g, T("docPeriod") + " " + new Date(r.from).toLocaleDateString(loc) + " – " + new Date(r.to).toLocaleDateString(loc), half), xR, yr); yr += 14;
+        right(pdfClip(g, T("docIssued") + " " + new Date().toLocaleDateString(loc) + " " + clock(Date.now()), half), xR, yr);
+        y += headH + 20;
+      }
+
+      // sloupce zprava, šířka podle obsahu
+      var GAP = 14, x = xR, pos = {};
+      cols.slice().reverse().forEach(function (c) {
+        font(8, 700);
+        var w = g.measureText(c.t.toUpperCase()).width;
+        font(10.5, 600);
+        st.days.concat([sumRow]).forEach(function (d) { w = Math.max(w, g.measureText(val(d, c.k)).width); });
+        pos[c.k] = x; x -= w + GAP;
+      });
+
+      rule(y); y += 5;
+      label(T("csvDate"), M, y + 9);
+      cols.forEach(function (c) { label(c.t, pos[c.k], y + 9, true); });
+      y += 14;
+      rule(y); y += 15;
+
+      rows.forEach(function (d, ix) {
+        if (ix % 2 === 1) { g.fillStyle = "#FAF8F4"; g.fillRect(M - 4, y - 11, PDF_W - 2 * M + 8, rowH); }
+        font(10.5, 500); ink(INK);
+        g.fillText(perDayLabel(d.key) + " " + dayDate(d.key).getFullYear(), M, y);
+        cols.forEach(function (c) {
+          font(10.5, c.k === "total" ? 600 : 400); ink(c.k === "total" ? INK : INK2);
+          right(val(d, c.k), pos[c.k], y);
+        });
+        y += rowH;
+      });
+
+      if (pageIx === pages.length - 1) {
+        y += 2; rule(y, INK2, 1); y += 18;
+        font(10.5, 700); ink(INK);
+        g.fillText(T("docTotal"), M, y);
+        cols.forEach(function (c) { right(val(sumRow, c.k), pos[c.k], y); });
+        y += 12;
+        if (V) {
+          y += 22;
+          label(T("docVatHead"), M, y); y += 16;
+          st.vatRows.forEach(function (v) {
+            font(10.5, 400); ink(INK2);
+            g.fillText(v.rate === null ? T("docVatNone") : T("docVatRate") + " " + rateTxt(v.rate) + " %", M, y);
+            right(T("docVatBase") + " " + vatMoney(v.base), xR - 150, y);
+            right(T("docVatTax") + " " + vatMoney(v.tax), xR, y);
+            y += rowH;
+          });
+          font(10.5, 700); ink(INK);
+          right(T("docVatTotalBase") + " " + vatMoney(st.vatBase), xR - 150, y);
+          right(T("docVatTotalTax") + " " + vatMoney(st.vatTax), xR, y);
+        }
+      }
+
+      rule(PDF_H - M - 14);
+      font(8.5, 400); ink(INK3);
+      g.fillText(T("docFooter"), M, PDF_H - M);
+      if (pages.length > 1) { right(T("docPageOf", pageIx + 1, pages.length), xR, PDF_H - M); }
+
+      var url = cv.toDataURL("image/jpeg", 0.94);
+      var bin = atob(url.slice(url.indexOf(",") + 1));
+      var bytes = new Uint8Array(bin.length);
+      for (var b = 0; b < bin.length; b++) { bytes[b] = bin.charCodeAt(b); }
+      jpegs.push({ w: cv.width, h: cv.height, bytes: bytes });
+    });
+    return buildPdf(jpegs);
+  }
+
+  function perExportPdf() {
+    var r = perNow(), st = perGet(r);
+    if (!st.bills) { showToast(T("docEmpty")); return; }
+    var blob;
+    try { blob = dayPdfBlob(r, st); } catch (e) { showToast(T("pdfFail")); return; }
+    rfShareFile(blob, perFileName(r, "pdf"), "application/pdf", T("dayTitle"));
+  }
+
+  // Kdo má v otevřené akci účtenky aspoň ze tří dnů, prodává nejspíš
+  // denně: jednou mu denní provoz nabídneme.
+  function dailyNudge() {
+    if (state.daily || state.dailyNo || state.mode !== "kasa" || state.sales.length < 3) { return ""; }
+    var seen = {}, n = 0;
+    for (var i = 0; i < state.sales.length && n < 3; i++) {
+      var k = dayKeyOf(state.sales[i].ts || 0);
+      if (!seen[k]) { seen[k] = true; n += 1; }
+    }
+    if (n < 3) { return ""; }
+    return '<div class="eet-info" style="margin-top:14px">' + esc(T("dailyNudge")) +
+           '<div class="acts" style="padding:10px 0 0"><button class="act on" data-daily="on">' + esc(T("dailyNudgeOn")) + "</button>" +
+           '<button class="act" data-dailyno="1">' + esc(T("dailyNudgeNo")) + "</button></div></div>";
+  }
+
+  // Denní provoz v Menu.
+  function dailyBlock() {
+    var on = !!state.daily;
+    return '<div class="sec"><h2>' + esc(T("dailyHead")) + "</h2></div>" +
+      '<div class="acts" style="padding-bottom:6px"><button class="act' + (on ? " on" : "") +
+        '" data-daily="' + (on ? "off" : "on") + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? SVG.check : "") +
+        esc(T(on ? "dailyOn" : "dailyOff")) + "</button></div>" +
+      '<p class="hint">' + esc(T("dailyHint")) + "</p>";
+  }
+
   // ==================== EET 2.0: evidence tržeb ====================
   // Jen pro korunu a jen na kase. Každý zaplacený účet (hotově, kartou,
   // vrácení zálohy jako záporná tržba) dostane záznam ve frontě state.eet.q:
@@ -19408,7 +20197,7 @@
             "[data-tourskip],[data-tourstart],[data-offlinehelp],[data-country],[data-docmail],[data-docshare],[data-docsave],[data-sellersheet],[data-archopen],[data-archdel],[data-vatmode],[data-langsheet],[data-cursheet],[data-setlang],[data-setcur],[data-paywall],[data-buy]," +
             "[data-restorebuy],[data-oblang],[data-obcur],[data-obnext],[data-obback],[data-obdemo],[data-obempty]," +
             "[data-evsheet],[data-evswitch],[data-evnew],[data-evcreate],[data-evdel],[data-cvat],[data-backupfile]," +
-            "[data-diag],[data-shortok],[data-rescue],[data-nudgehide],[data-sign],[data-adddep],[data-queuemode],[data-serveall],[data-morerc],[data-firstitem]," +
+            "[data-diag],[data-shortok],[data-rescue],[data-nudgehide],[data-sign],[data-adddep],[data-queuemode],[data-serveall],[data-morerc],[data-firstitem],[data-per],[data-peroff],[data-perdoc],[data-perpdf],[data-percsv],[data-daily],[data-dailyno],[data-morearch]," +
             "[data-tip],[data-tipother],[data-tipset],[data-taxmode],[data-itx],[data-tipsmode],[data-obtax],[data-obxmas],[data-xmas]," +
             "[data-eetsetup],[data-eetnotme],[data-eetundecide],[data-eetwho],[data-eettmo],[data-eetload],[data-eetenable],[data-eetrm]," +
             "[data-eetoff],[data-eetsend],[data-eettest],[data-eetstat],[data-eetpill],[data-eetrc],[data-eetunlockask],[data-eetunlock]," +
@@ -19446,6 +20235,8 @@
 
     if (d.add) {
       var it = findItem(d.add);
+      // první položka nového účtu: včerejšek se uzavře dřív, než dostane číslo
+      if (it && !state.order.length) { dayRoll(); }
       if (it) { addToOrder(it); }
       return;
     }
@@ -19679,35 +20470,32 @@
     }
 
     if (d.close) {
-      var cx = T("confirmClose");
+      var cx = T(state.daily ? "confirmCloseDay" : "confirmClose");
       // tombola uzávěrkou nekončí (čísla a výherci jsou v ní, ne v účtenkách)
       var cxRf = state.raffle && state.raffle.ev === state.evId && rfPendingN(state.raffle) ? " " + T("rfCloseNote") : "";
       ask(cx[0], cx[1] + cxRf, cx[2], function () {
-        var s = stats();
-        // účtenky si archiv nese s sebou, jinak by nešlo akci vrátit zpět
-        // do kasy a doúčtovat ji
-        var arch = {
-          id: uid(), closedAt: Date.now(), event: state.event || T("noName"), evId: state.evId,
-          total: s.total, cash: s.cash, card: s.card, count: s.count, pieces: s.pieces, items: s.items,
-          sales: state.sales.slice(), nextNo: state.nextNo
-        };
-        // připočtená daň a spropitné jen tam, kde nějaké byly
-        if (s.taxOn) { arch.tax = s.tax; }
-        if (s.tip) { arch.tip = s.tip; arch.tipCash = s.tipCash; arch.tipCard = s.tipCard; }
-        // QR převodem jen tam, kde nějaký byl; starší verze pole přeskočí
-        if (s.qrOn) { arch.qr = s.qr; if (s.tipQr) { arch.tipQr = s.tipQr; } }
-        if (s.rnd) { arch.rnd = s.rnd; }
-        state.archives.push(arch);
+        // V denním provozu patří ruční uzávěrka dnešnímu dni; starší
+        // účtenky, které tu ještě jsou, si uzavře každý den zvlášť.
+        var s = null;
+        if (state.daily) {
+          var sp = daySplit(state.sales, Date.now());
+          sp.keys.forEach(function (k) { archiveSales(sp.past[k], { day: k }); });
+          if (sp.keep.length) { s = archiveSales(sp.keep, { day: bizDayOf(Date.now()), nextNo: state.nextNo }); }
+          else { s = { count: state.sales.length }; }
+        } else {
+          s = archiveSales(state.sales, { nextNo: state.nextNo });
+        }
         // Akce zůstává otevřená (název, menu), jen začíná znovu od nuly:
         // denní uzávěrka kavárny tak nevyžaduje zakládat akci každý den.
         state.sales = [];
         state.nextNo = 1;
+        state.rollHold = "";
         state.rateN += 1;
         saveNow(); pushClear(state.evId);
         // starší verze výdeje po uzávěrce smaže frontu celou, i objednávky
         // jiných otevřených akcí; ty mu hned pošleme znovu
         if (state.parked.length) { pushEverything(); }
-        showToast(T("toastClosed"));
+        showToast(T(state.daily ? "toastDayDone" : "toastClosed"));
         maybeAskReview(s.count);
       });
       return;
@@ -19771,6 +20559,9 @@
           });
           swapInEvent({ id: rid, event: ao.event, items: ritems, sales: rsales, nextNo: rnext, createdAt: Date.now() });
         }
+        // denní provoz: vrácený den se dnes sám znovu neuzavře, jinak by
+        // zmizel dřív, než ho prodejce stihne opravit
+        if (state.daily) { state.rollHold = bizDayOf(Date.now()); }
         saveNow(); pushEverything(); render();
         showToast(T("toastArchOpen", ao.event));
       });
@@ -19898,6 +20689,36 @@
     }
 
     if (d.morerc) { rcLimit += 400; render(); return; }
+    if (d.morearch) { archLimit += 60; render(); return; }
+
+    // ---------- denní provoz a Přehled za období ----------
+    if (d.daily) {
+      state.daily = d.daily === "on";
+      state.dailyNo = true;   // nabídka už není potřeba
+      state.rollHold = "";
+      perView = { kind: "d", off: 0 };
+      saveNow();
+      // účtenky z dřívějších dnů se hned rozdělí po dnech
+      if (state.daily && !dayRoll()) { showToast(T("toastDailyOn")); }
+      render(); return;
+    }
+    if (d.dailyno) { state.dailyNo = true; save(); render(); return; }
+    if (d.per) {
+      if (d.per === "d" || d.per === "w" || d.per === "m" || d.per === "y") { perView = { kind: d.per, off: 0 }; }
+      render(); return;
+    }
+    if (d.peroff) {
+      var po = perView.off + (d.peroff === "1" ? 1 : -1);
+      if (po <= 0 && po >= -600) { perView.off = po; }
+      render(); return;
+    }
+    if (d.perdoc) {
+      var pr = perNow();
+      sheet = { step: "doc", from: docDate(new Date(pr.from)), to: docDate(new Date(Math.min(pr.to, Date.now()))) };
+      render(); return;
+    }
+    if (d.perpdf) { perExportPdf(); return; }
+    if (d.percsv) { perExportCsv(); return; }
 
     if (d.serve) {
       var srv = findSale(d.serve);
@@ -20578,6 +21399,8 @@
     cloudKick(300);
     // na pozadí časovače stojí: po návratu hned zkusit, co čeká na EET
     eetRetryNow();
+    // ráno po otevření aplikace: včerejšek uzavřít
+    if (dayRoll()) { render(); }
   });
   // Odložené uložení nesmí zůstat viset, když systém aplikaci uspí nebo zavře.
   window.addEventListener("pagehide", function () { saveNow(); });
@@ -20610,6 +21433,8 @@
   // pas na akci: zbývající čas v hlavičce a konec pasu
   passTick();
   setInterval(passTick, 60000);
+  // denní provoz: aplikace otevřená přes noc uzavře včerejšek sama
+  setInterval(function () { if (dayRoll()) { render(); } }, 300000);
 
   document.addEventListener("change", function (ev) {
     var el = ev.target;
@@ -20693,6 +21518,8 @@
           if (more) { render(); }
           keepLegacy();
           saveNow();
+          // stav je úplný: denní provoz může uzavřít včerejšek
+          if (dayRoll()) { render(); }
           cloudKick(300);
         };
         if (!archMissing.length) { finish(); return; }
