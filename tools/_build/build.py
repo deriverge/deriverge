@@ -2074,7 +2074,7 @@ def feed_plan(cc):
 # The billing Worker starts a feed only when its key is in feed-plans.json AND passes findFeed (gateway/src/billing/
 # feeds.ts). Category keys ("country:US:software", "remote:design") pass from the Worker commit that widens findFeed;
 # until that commit is deployed the pages offer these feeds by email. Set to True after the deploy and rebuild.
-CATEGORY_FEEDS_LIVE = False
+CATEGORY_FEEDS_LIVE = True
 CAT_FEED_MIN_JOBS, CAT_FEED_MIN_PER_DAY = 100, 2
 
 
