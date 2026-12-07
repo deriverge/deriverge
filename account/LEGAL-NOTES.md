@@ -32,6 +32,7 @@ K rozhodnutí:
 
 K rozhodnutí:
 - **Contact Info → Phone Number / Physical Address**: údaje prodejce (adresa, telefon, e-mail) se synchronizují.
+- **Od Tapkasy 1.6.0 (odběratel na účtence):** prodejce může k účtence zapsat odběratele (název nebo jméno, IČO, DIČ, adresa). S účtem se tyto údaje synchronizují stejně jako účtenky; patří pod User Content (Other User Content), u Googlu pod Other user-generated content. Jde o údaje třetích osob, které zadal uživatel, ne o údaje uživatele samotného. Zásady soukromí (`tapkasa/privacy.html`, bod 2 a seznam „Co se synchronizuje“) to od 7. 12. popisují v devíti jazycích, včetně dotazu do ARES (jen u koruny, posílá se jen zadané IČO).
 - **Financial Info → Other Financial Info**: číslo účtu pro QR platby; tržby v účtenkách.
 - **Purchases → Purchase History**: totéž jako u Fixbill, s účtem „linked“ (stejné sdílené ID účtu jako ve Fixbill).
 
