@@ -164,6 +164,15 @@ prostředí, ostrý do produkčního.
 - **Storno**: vrácení účtu k úpravě, smazání účtenky nebo objednávky
   a smazání účtu z druhého zařízení pošle zápornou tržbu s časem vrácení.
   Účet nese značku `eet` (pořadové číslo); párovací zprávy ji nenesou.
+- **Více míst prodeje (od 1.5.1)**: každé místo má v DIS+ vlastní evidenční
+  jednotku. Akce může mít vlastní číslo provozovny (`state.eet.units`,
+  mapa id akce → číslo; Menu → EET → Provozovna této akce, tlačítko je
+  vidět, jakmile existuje druhá otevřená akce). Akce bez vlastního čísla
+  posílá pod společným (`state.eet.unit`). Storno jde pod číslem původní
+  tržby, i když akce mezitím dostala jiné. Mapa patří zařízení jako zbytek
+  nastavení EET: nejde do párování ani do synchronizace s účtem, záloha dat
+  ji nese. Jádro mezi `EETU:CORE:START/END`, test
+  `store/test/eet-units.test.mjs`.
 - **Dvě zařízení**: výdej nic neodesílá, nastavení EET se nekopíruje.
   Obnova zálohy na telefonu s EET nechá jeho nastavení a převezme
   neodeslané tržby; na telefonu bez EET převezme nastavení a chce znovu

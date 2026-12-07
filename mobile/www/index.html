@@ -9170,6 +9170,113 @@
   });
   Object.keys(DAY_EN_US).forEach(function (k) { EN_US[k] = DAY_EN_US[k]; });
 
+  // Vlastní číslo provozovny pro akci (1.5.1), viz EETU:CORE.
+  var EETU_I18N = {
+    cs: {
+      eetEvBtn: "Provozovna této akce",
+      eetEvHead: "Provozovna této akce",
+      eetEvIntro: "Prodáváte na více místech, třeba ve skladu a na stánku? Každé místo má v DIS+ vlastní evidenční jednotku. Založte pro něj v Tapkase akci a sem napište jeho číslo: tržby z akce {0} pak půjdou do EET pod ním. Prázdné pole znamená společné číslo {1}.",
+      eetEvLbl: "Číslo evidenční jednotky pro tuto akci",
+      eetEvClear: "Použít společné číslo",
+      eetEvToast: "Akce {0} posílá tržby pod provozovnou {1}.",
+      eetEvCleared: "Akce {0} posílá tržby pod společnou provozovnou {1}.",
+      eetEvOwn: "Akce {0} má vlastní číslo provozovny.",
+      eetRecUnit: "provozovna {0}"
+    },
+    en: {
+      eetEvBtn: "Premises for this event",
+      eetEvHead: "Premises for this event",
+      eetEvIntro: "Do you sell in more than one place, for example a warehouse and a stall? Each place has its own registration unit in DIS+. Create an event for it in Tapkasa and enter its number here: sales from the event {0} are then sent to EET under it. An empty field means the shared number {1}.",
+      eetEvLbl: "Registration unit number for this event",
+      eetEvClear: "Use the shared number",
+      eetEvToast: "Event {0} sends sales under premises {1}.",
+      eetEvCleared: "Event {0} sends sales under the shared premises {1}.",
+      eetEvOwn: "Event {0} has its own premises number.",
+      eetRecUnit: "premises {0}"
+    },
+    sk: {
+      eetEvBtn: "Prevádzka tejto akcie",
+      eetEvHead: "Prevádzka tejto akcie",
+      eetEvIntro: "Predávate na viacerých miestach, napríklad v sklade a na stánku? Každé miesto má v DIS+ vlastnú evidenčnú jednotku. Založte preň v Tapkase akciu a sem napíšte jeho číslo: tržby z akcie {0} potom pôjdu do EET pod ním. Prázdne pole znamená spoločné číslo {1}.",
+      eetEvLbl: "Číslo evidenčnej jednotky pre túto akciu",
+      eetEvClear: "Použiť spoločné číslo",
+      eetEvToast: "Akcia {0} posiela tržby pod prevádzkou {1}.",
+      eetEvCleared: "Akcia {0} posiela tržby pod spoločnou prevádzkou {1}.",
+      eetEvOwn: "Akcia {0} má vlastné číslo prevádzky.",
+      eetRecUnit: "prevádzka {0}"
+    },
+    de: {
+      eetEvBtn: "Betriebsstätte dieses Events",
+      eetEvHead: "Betriebsstätte dieses Events",
+      eetEvIntro: "Verkaufen Sie an mehreren Orten, zum Beispiel im Lager und am Stand? Jeder Ort hat in DIS+ eine eigene Meldeeinheit. Legen Sie dafür in Tapkasa ein Event an und tragen Sie hier seine Nummer ein: Umsätze aus dem Event {0} gehen dann unter dieser Nummer an EET. Ein leeres Feld bedeutet die gemeinsame Nummer {1}.",
+      eetEvLbl: "Nummer der Meldeeinheit für dieses Event",
+      eetEvClear: "Gemeinsame Nummer verwenden",
+      eetEvToast: "Event {0} sendet Umsätze unter der Betriebsstätte {1}.",
+      eetEvCleared: "Event {0} sendet Umsätze unter der gemeinsamen Betriebsstätte {1}.",
+      eetEvOwn: "Event {0} hat eine eigene Betriebsstättennummer.",
+      eetRecUnit: "Betriebsstätte {0}"
+    },
+    fr: {
+      eetEvBtn: "Établissement de cet événement",
+      eetEvHead: "Établissement de cet événement",
+      eetEvIntro: "Vous vendez à plusieurs endroits, par exemple dans un entrepôt et sur un stand ? Chaque lieu a sa propre unité dans DIS+. Créez pour lui un événement dans Tapkasa et saisissez ici son numéro : les ventes de l’événement {0} seront alors envoyées à EET sous ce numéro. Un champ vide signifie le numéro commun {1}.",
+      eetEvLbl: "Numéro d’unité pour cet événement",
+      eetEvClear: "Utiliser le numéro commun",
+      eetEvToast: "L’événement {0} envoie les ventes sous l’établissement {1}.",
+      eetEvCleared: "L’événement {0} envoie les ventes sous l’établissement commun {1}.",
+      eetEvOwn: "L’événement {0} a son propre numéro d’établissement.",
+      eetRecUnit: "établissement {0}"
+    },
+    es: {
+      eetEvBtn: "Establecimiento de este evento",
+      eetEvHead: "Establecimiento de este evento",
+      eetEvIntro: "¿Vende en varios lugares, por ejemplo en un almacén y en un puesto? Cada lugar tiene su propia unidad en DIS+. Cree para él un evento en Tapkasa y escriba aquí su número: las ventas del evento {0} se enviarán a EET con ese número. El campo vacío significa el número común {1}.",
+      eetEvLbl: "Número de unidad para este evento",
+      eetEvClear: "Usar el número común",
+      eetEvToast: "El evento {0} envía las ventas con el establecimiento {1}.",
+      eetEvCleared: "El evento {0} envía las ventas con el establecimiento común {1}.",
+      eetEvOwn: "El evento {0} tiene su propio número de establecimiento.",
+      eetRecUnit: "establecimiento {0}"
+    },
+    it: {
+      eetEvBtn: "Esercizio di questo evento",
+      eetEvHead: "Esercizio di questo evento",
+      eetEvIntro: "Vendete in più luoghi, per esempio in magazzino e in un chiosco? Ogni luogo ha la propria unità in DIS+. Create per esso un evento in Tapkasa e inserite qui il suo numero: le vendite dell’evento {0} saranno inviate a EET con quel numero. Il campo vuoto indica il numero comune {1}.",
+      eetEvLbl: "Numero dell’unità per questo evento",
+      eetEvClear: "Usare il numero comune",
+      eetEvToast: "L’evento {0} invia le vendite con l’esercizio {1}.",
+      eetEvCleared: "L’evento {0} invia le vendite con l’esercizio comune {1}.",
+      eetEvOwn: "L’evento {0} ha un proprio numero di esercizio.",
+      eetRecUnit: "esercizio {0}"
+    },
+    pl: {
+      eetEvBtn: "Placówka tej imprezy",
+      eetEvHead: "Placówka tej imprezy",
+      eetEvIntro: "Sprzedaż odbywa się w kilku miejscach, na przykład w magazynie i na stoisku? Każde miejsce ma w DIS+ własną jednostkę ewidencyjną. Proszę utworzyć dla niego imprezę w Tapkasie i wpisać tutaj jego numer: sprzedaż z imprezy {0} będzie wtedy wysyłana do EET pod tym numerem. Puste pole oznacza wspólny numer {1}.",
+      eetEvLbl: "Numer jednostki ewidencyjnej dla tej imprezy",
+      eetEvClear: "Użyć wspólnego numeru",
+      eetEvToast: "Impreza {0} wysyła sprzedaż pod placówką {1}.",
+      eetEvCleared: "Impreza {0} wysyła sprzedaż pod wspólną placówką {1}.",
+      eetEvOwn: "Impreza {0} ma własny numer placówki.",
+      eetRecUnit: "placówka {0}"
+    },
+    pt: {
+      eetEvBtn: "Estabelecimento deste evento",
+      eetEvHead: "Estabelecimento deste evento",
+      eetEvIntro: "Vende em vários locais, por exemplo num armazém e numa banca? Cada local tem a sua própria unidade no DIS+. Crie para ele um evento na Tapkasa e escreva aqui o seu número: as vendas do evento {0} passam a ser enviadas para o EET com esse número. O campo vazio significa o número comum {1}.",
+      eetEvLbl: "Número da unidade para este evento",
+      eetEvClear: "Usar o número comum",
+      eetEvToast: "O evento {0} envia as vendas com o estabelecimento {1}.",
+      eetEvCleared: "O evento {0} envia as vendas com o estabelecimento comum {1}.",
+      eetEvOwn: "O evento {0} tem o seu próprio número de estabelecimento.",
+      eetRecUnit: "estabelecimento {0}"
+    }
+  };
+  Object.keys(EETU_I18N).forEach(function (l) {
+    if (!I18N[l]) { I18N[l] = {}; }
+    Object.keys(EETU_I18N[l]).forEach(function (k) { I18N[l][k] = EETU_I18N[l][k]; });
+  });
+
   function T(key, a, b) {
     var lang = state && state.lang ? state.lang : "cs";
     var v = (lang === "en" && state.currency === "USD" && EN_US[key] !== undefined) ? EN_US[key]
@@ -19013,9 +19120,41 @@
   var eetWorking = false;     // běží ověření, nahrání certifikátu nebo obnova
 
   function eetFresh() {
-    return { on: 0, eic: "", unit: "", pokl: "", seq: 0, tmo: 5, cert: null, q: [], log: [], sent: 0,
+    return { on: 0, eic: "", unit: "", units: {}, pokl: "", seq: 0, tmo: 5, cert: null, q: [], log: [], sent: 0,
              hideDay: "", renew: "", renewAt: 0 };
   }
+
+  // EETU:CORE:START
+  // Vlastní číslo provozovny pro akci (1.5.1). Kdo prodává na více místech
+  // (sklad a stánek), má v DIS+ pro každé vlastní evidenční jednotku a tržba
+  // musí nést číslo té, kde vznikla. Mapa id akce → číslo patří zařízení
+  // stejně jako zbytek nastavení EET; akce bez záznamu posílá pod společným
+  // číslem (state.eet.unit).
+  var EET_UNIT_RE = /^[1-9][0-9]{0,8}$/;
+  var EET_UNITS_MAX = 200;
+  function eetUnitsNorm(m) {
+    var o = {};
+    if (!m || typeof m !== "object" || Array.isArray(m)) { return o; }
+    // přes strop zůstávají naposledy přidané akce, ne ty nejstarší
+    Object.keys(m).filter(function (k) {
+      return /^[A-Za-z0-9_-]{1,64}$/.test(k) && typeof m[k] === "string" && EET_UNIT_RE.test(m[k]);
+    }).slice(-EET_UNITS_MAX).forEach(function (k) { o[k] = m[k]; });
+    return o;
+  }
+  function eetUnitPick(units, def, evId) {
+    var u = units && typeof evId === "string" && Object.prototype.hasOwnProperty.call(units, evId) ? units[evId] : "";
+    return (typeof u === "string" && EET_UNIT_RE.test(u) ? u : "") || def || "";
+  }
+  // Storno patří pod provozovnu původní tržby, i kdyby akce mezitím dostala
+  // jiné číslo. Hledá se od nejnovějšího záznamu účtu.
+  function eetUnitOfSale(recs, sid) {
+    if (!sid) { return ""; }
+    for (var i = recs.length - 1; i >= 0; i--) {
+      if (recs[i].sid === sid && recs[i].k === "s") { return recs[i].u; }
+    }
+    return "";
+  }
+  // EETU:CORE:END
 
   // Záznam z uloženého stavu nebo zálohy: jen hodnoty, které projdou maskami
   // XSD, ať poškozená záloha nevyrobí zprávu, kterou EET odmítne.
@@ -19044,6 +19183,7 @@
     if (!isObj(e)) { return o; }
     o.on = e.on === 1 || e.on === -1 ? e.on : 0;
     o.unit = typeof e.unit === "string" && /^[1-9][0-9]{0,8}$/.test(e.unit) ? e.unit : "";
+    o.units = eetUnitsNorm(e.units);
     o.pokl = typeof e.pokl === "string" && EET_POKL_RE.test(e.pokl) ? e.pokl : "";
     o.seq = Math.max(0, Math.floor(finNum(e.seq, 0)));
     o.tmo = EET_TMO.indexOf(e.tmo) >= 0 ? e.tmo : 5;
@@ -19216,11 +19356,14 @@
   // ---------- záznamy ----------
   function eetOn() { var e = state.eet; return e.on === 1 && !!e.cert && !!e.unit && !!e.pokl; }
 
-  function eetNewRec(sid, kind, amt, ts) {
+  // Číslo provozovny, pod kterým teď účtuje aktivní akce.
+  function eetUnitNow() { return eetUnitPick(state.eet.units, state.eet.unit, state.evId); }
+
+  function eetNewRec(sid, kind, amt, ts, unit) {
     var e = state.eet, a = EETX.amount(amt);
     if (a === null || !e.cert || !e.unit || !e.pokl) { return null; }
     e.seq += 1;
-    var r = { id: uid(), sid: sid || "", k: kind, eic: e.cert.cn, u: e.unit, p: e.pokl, n: String(e.seq),
+    var r = { id: uid(), sid: sid || "", k: kind, eic: e.cert.cn, u: unit || eetUnitNow(), p: e.pokl, n: String(e.seq),
               d: EETX.stamp(ts), a: a, t: ts, env: e.cert.test ? "test" : "prod", tries: 0, last: 0, st: "q" };
     e.q.push(r);
     return r;
@@ -19252,7 +19395,12 @@
   function eetStorno(sale) {
     if (!sale || !sale.eet || !state.eet.cert) { return false; }
     var amt = mr(-(sale.total + (sale.tip || 0)));
-    return !!amt && !!eetNewRec(sale.id, "x", amt, Date.now());
+    // pod stejnou provozovnou jako původní tržba; když už záznam není
+    // (protokol drží posledních 400), podle akce, ve které účet leží
+    var e = state.eet, loc = locateSale(sale.id);
+    var u = eetUnitOfSale(e.q, sale.id) || eetUnitOfSale(e.log, sale.id) ||
+            (loc ? eetUnitPick(e.units, e.unit, loc.evId) : "");
+    return !!amt && !!eetNewRec(sale.id, "x", amt, Date.now(), u);
   }
 
   // ---------- odesílání ----------
@@ -19386,7 +19534,7 @@
     eetWorking = true; eetNote = ""; render();
     var now = Date.now();
     var hl = { uuid_zpravy: EETX.uuid4(), dat_odesl: EETX.stamp(now), prvni_zaslani: "true", overeni: "true" };
-    var data = { eic_popl: e.cert.cn, id_jednotky: e.unit, id_pokl: e.pokl, porad_cis: "TEST", dat_trzby: EETX.stamp(now), celk_trzba: "1.00" };
+    var data = { eic_popl: e.cert.cn, id_jednotky: eetUnitNow(), id_pokl: e.pokl, porad_cis: "TEST", dat_trzby: EETX.stamp(now), celk_trzba: "1.00" };
     eetPost(hl, data).then(function (res) {
       eetWorking = false;
       eetNote = res.kod === 0 ? T("eetTestOk") : T("eetTestFail", eetErrText(res.kod, res.msg || res.fault));
@@ -19568,8 +19716,10 @@
     h += '<div class="link' + (good ? " on" : "") + '" role="status"><i></i>' + esc(T("eetOnState")) + " · " +
          esc(T(c && c.test ? "eetEnvTest" : "eetEnvProd")) + "</div>";
     var rows = [];
-    rows.push(esc(T("eetIdsLine", "\u0001" + (c ? c.cn : "") + "\u0002", "\u0001" + e.unit + "\u0002").split("{2}").join("\u0001" + e.pokl + "\u0002"))
+    var evOwn = !!eetUnitPick(e.units, "", state.evId);
+    rows.push(esc(T("eetIdsLine", "\u0001" + (c ? c.cn : "") + "\u0002", "\u0001" + eetUnitNow() + "\u0002").split("{2}").join("\u0001" + e.pokl + "\u0002"))
       .replace(/\u0001/g, '<span class="nw">').replace(/\u0002/g, "</span>"));
+    if (evOwn) { rows.push(esc(T("eetEvOwn", evLabel(activeEvent())))); }
     if (c) {
       rows.push(esc(T("eetCertTo", eetDate(c.to))) +
         (s.days !== null && s.days <= 30 && s.days >= 0 ? ' <span class="w">' + esc(T("eetCertSoon", eetDaysText(s.days))) + "</span>" : ""));
@@ -19586,6 +19736,7 @@
          '<button class="act" data-eettest="1"' + (eetWorking ? " disabled" : "") + ">" + esc(eetWorking ? T("eetWorking") : T("eetTest")) + "</button>" +
          '<button class="act" data-eetstat="1">' + esc(T("eetLogBtn")) + "</button>" +
          '<button class="act" data-eetsetup="1">' + esc(T("eetSettings")) + "</button>" +
+         (evOwn || state.parked.length ? '<button class="act" data-eetev="1">' + esc(T("eetEvBtn")) + "</button>" : "") +
          (c && !c.test && s.days !== null && s.days <= 30 ? '<button class="act" data-eetrenew="1"' + (eetWorking ? " disabled" : "") + ">" + esc(T("eetRenewBtn")) + "</button>" : "") +
          '<button class="act danger" data-eetoff="1">' + esc(T("eetDisable")) + "</button></div>" +
          '<p class="hint" style="text-align:left;padding-top:0">' + esc(T("eetOnHint")) + "</p>";
@@ -19627,7 +19778,8 @@
     var st = r.st === "ok" ? "" : r.st === "bad" ? T("eetRcBad") : T("eetRcWait");
     return '<div class="eetr"><span class="n">#' + esc(r.n) + "</span>" +
       '<span class="m">' + esc(whenStr(r.t)) + (r.k === "x" ? " · " + esc(T("eetStorno")) : "") +
-        (r.env === "test" ? " · test" : "") + (st ? " · " + esc(st) : "") +
+        (r.env === "test" ? " · test" : "") + (r.u !== state.eet.unit ? " · " + esc(T("eetRecUnit", r.u)) : "") +
+        (st ? " · " + esc(st) : "") +
         (r.pok ? '<span class="k">POK ' + esc(full ? r.pok : r.pok.slice(0, 13) + "…" + r.pok.slice(-3)) + "</span>" : "") +
         (r.w && r.w.length ? '<span class="k">' + esc(r.w.map(function (x) { return T("eetWarnN", x); }).join(", ")) + "</span>" : "") +
         (r.st !== "ok" && r.kod !== undefined ? '<span class="e">' + esc(eetErrText(r.kod, r.msg)) + "</span>" : "") +
@@ -19675,6 +19827,19 @@
         (!can ? '<p class="sub">' + esc(T("eetNeed")) + "</p>" : "") +
         '<button class="btn-done" data-eetenable="1"' + (can ? "" : " disabled") + ">" + esc(T(e.on === 1 ? "eetSave" : "eetEnable")) + "</button>" +
         (c ? '<button class="btn-ghost" style="color:var(--accent)" data-eetrm="1">' + esc(T("eetRemoveCert")) + "</button>" : "") +
+        '<button class="btn-ghost" data-cancel="1">' + esc(T("back")) + "</button>";
+    }
+    if (sheet.step === "eetev") {
+      var evU = eetUnitPick(e.units, "", state.evId);
+      var evV = sheet.unit !== undefined ? sheet.unit : evU;
+      h += "<h2>" + esc(T("eetEvHead")) + "</h2>" +
+        '<p class="sub">' + esc(T("eetEvIntro", evLabel(activeEvent()), e.unit)) + "</p>" +
+        '<label class="sf eet-f"><span>' + esc(T("eetEvLbl")) + "</span>" +
+          '<input class="inp" id="eetEvUnit" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="' + esc(e.unit) +
+          '" value="' + esc(evV) + '"></label>' +
+        '<p class="sub' + (sheet.unitErr ? " eet-err" : "") + '">' + esc(T(sheet.unitErr ? "eetUnitBad" : "eetUnitHint")) + "</p>" +
+        '<button class="btn-done" data-eetevsave="1">' + esc(T("eetSave")) + "</button>" +
+        (evU ? '<button class="btn-ghost" data-eetevclear="1">' + esc(T("eetEvClear")) + "</button>" : "") +
         '<button class="btn-ghost" data-cancel="1">' + esc(T("back")) + "</button>";
     }
     if (sheet.step === "eetpw") {
@@ -20775,7 +20940,7 @@
             "[data-tip],[data-tipother],[data-tipset],[data-taxmode],[data-itx],[data-tipsmode],[data-obtax],[data-obxmas],[data-xmas]," +
             "[data-eetsetup],[data-eetnotme],[data-eetundecide],[data-eetwho],[data-eettmo],[data-eetload],[data-eetenable],[data-eetrm]," +
             "[data-eetoff],[data-eetsend],[data-eettest],[data-eetstat],[data-eetpill],[data-eetrc],[data-eetunlockask],[data-eetunlock]," +
-            "[data-eetrenew],[data-eethide],[data-eetgo],[data-rndmode]," +
+            "[data-eetrenew],[data-eethide],[data-eetgo],[data-eetev],[data-eetevsave],[data-eetevclear],[data-rndmode]," +
             "[data-qrset],[data-qrfmt],[data-qrclear],[data-buypass],[data-passauto],[data-passstart],[data-passsheet],[data-ac]," +
             "[data-rfon],[data-rfopen],[data-rfend],[data-rfmove],[data-rfmode],[data-rfauto],[data-rfdraw],[data-rfdo],[data-rfpick]," +
             "[data-rfrepick],[data-rfskip],[data-rfbig],[data-rfcheck],[data-rfchk],[data-rfgive],[data-rfassign],[data-rfreassign]," +
@@ -21631,6 +21796,24 @@
       state.eet.q.forEach(function (r) { if (r.st === "q") { r.last = 0; } });
       eetFlush(true);
       showToast(T("eetSending"));
+      return;
+    }
+    if (d.eetev) {
+      if (state.mode !== "kasa" || state.eet.on !== 1) { return; }
+      sheet = { step: "eetev" }; render(); return;
+    }
+    if (d.eetevsave || d.eetevclear) {
+      if (!sheet || sheet.step !== "eetev") { return; }
+      var evIn = document.getElementById("eetEvUnit");
+      var evVal = d.eetevclear ? "" : String(evIn ? evIn.value : sheet.unit || "").trim();
+      if (evVal && !EET_UNIT_RE.test(evVal)) { sheet.unit = evVal; sheet.unitErr = true; render(); return; }
+      // stejné číslo jako společné není vlastní číslo: zápis by jen mátl
+      if (!state.eet.units) { state.eet.units = {}; }
+      if (evVal && evVal !== state.eet.unit) { state.eet.units[state.evId] = evVal; }
+      else { delete state.eet.units[state.evId]; evVal = ""; }
+      sheet = null; eetNote = "";
+      saveNow(); render();
+      showToast(T(evVal ? "eetEvToast" : "eetEvCleared", evLabel(activeEvent()), eetUnitNow()));
       return;
     }
     if (d.eettest) { eetTest(); return; }
