@@ -526,7 +526,7 @@ test('RPO: supplier filled with the register entry, only the IČO sent', async (
   await settle();
   assert.equal(g3.field('s_extra').value, 'Zapísaný v ŽR OÚ Žilina, č. 580-1');
 });
-test('RPO: buyer, not found, busy server retried once, down, wrong IČO', async () => {
+test('RPO: buyer, not found, busy server retried twice, down, wrong IČO', async () => {
   const b = page('sk/faktura-vzor/', { fetch: ok(RPO_FO) });
   b.set({ b_ico: '99999994' });
   b.click('ares-btn-b');
@@ -550,7 +550,10 @@ test('RPO: buyer, not found, busy server retried once, down, wrong IČO', async 
   busy2.set({ b_ico: '35757442' });
   busy2.click('ares-btn-b');
   await new Promise((r) => setTimeout(r, 2200)); await settle();
-  assert.equal(busy2.calls.length, 2, 'only one retry');
+  assert.equal(busy2.calls.length, 2, 'the first retry after two seconds');
+  assert.equal(busy2.ids['ares-btn-b'].disabled, true, 'still asking');
+  await new Promise((r) => setTimeout(r, 4200)); await settle();
+  assert.equal(busy2.calls.length, 3, 'the second retry after four more seconds, then no more');
   assert.equal(busy2.ids['ares-msg-b'].textContent, busy2.cfg.sk.msg.fail);
   const down = page('sk/faktura-online/');
   down.set({ b_ico: '35757442' });

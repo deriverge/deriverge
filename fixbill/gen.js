@@ -786,8 +786,9 @@
 
   // ---- Slovak register RPO (Slovak invoice pages): fills name, address and IČO, for the supplier also the register
   // entry. The Statistical Office answers with CORS for any site; the answer goes only through FixbillEU.rpo and into
-  // form fields as plain values. Only the typed IČO is sent, only when the visitor clicks. A busy server (503, 429)
-  // gets one more try after two seconds.
+  // form fields as plain values. Only the typed IČO is sent, only when the visitor clicks. The register limits how
+  // often one address may ask and answers 503 or 429 when busy (measured 8. 12. 2026: two of eight calls five
+  // seconds apart, a slow call took 9 s): two more tries, after two and after four seconds, 15 s for each call.
   var RPO_URL = 'https://api.statistics.sk/rpo/v1/search?onlyActive=true&identifier=';
   function rpoLookup(p) {
     var btn = document.getElementById('ares-btn-' + p), msg = document.getElementById('ares-msg-' + p);
@@ -824,18 +825,18 @@
       tries++;
       var ctl = null, tmo = null;
       try { ctl = typeof AbortController === 'function' ? new AbortController() : null; } catch (e) { ctl = null; }
-      if (ctl) tmo = setTimeout(function () { try { ctl.abort(); } catch (e) { /* ignore */ } }, 10000);
+      if (ctl) tmo = setTimeout(function () { try { ctl.abort(); } catch (e) { /* ignore */ } }, 15000);
       var opt = { headers: { Accept: 'application/json' }, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' };
       if (ctl) opt.signal = ctl.signal;
       function stop() { if (tmo) clearTimeout(tmo); }
       try {
         window.fetch(RPO_URL + ico, opt).then(function (r) {
           stop();
-          if ((r.status === 503 || r.status === 429) && tries < 2) return 'again';
+          if ((r.status === 503 || r.status === 429) && tries < 3) return 'again';
           if (!r.ok) throw new Error('rpo ' + r.status);
           return r.json();
         }).then(function (j) {
-          if (j === 'again') { setTimeout(go, 2000); return; }
+          if (j === 'again') { setTimeout(go, 2000 * tries); return; }
           var a = EU.rpo(j, ico);
           if (a) done(M.ok.replace('{name}', a.name), 'ok', a);
           else done(M.none.replace('{ico}', ico), 'bad');
