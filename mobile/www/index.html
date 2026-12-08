@@ -848,6 +848,26 @@
   .rcp .rl .num{font-family:var(--mono);font-weight:600;white-space:nowrap}
   .rcp .rl.tot{margin-top:6px;padding-top:9px;border-top:1px solid #15120E;font-weight:700;font-size:16px}
   .rcp .rl.tot .num{font-weight:700}
+  /* Doklady a odběratel (1.6.0) */
+  .rcp .rs.rb{padding-top:10px}
+  .rcp .rs .rbl{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#736B5C}
+  .btn-ghost.rc-big{padding:15px;font-size:16px;color:var(--ink)}
+  .act.strong{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .acts.docs-acts{padding:0 0 12px}
+  .docs-q{margin-top:12px}
+  .docs-q .inp{font-size:16px}
+  .docs-rk,.bpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .docs-rk .sug,.bpick .sug{padding:9px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)}
+  .docs-rk .sug.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .docs-day{margin-top:10px}
+  .docs-n{margin:14px 0 2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .docs-list{text-align:left}
+  .docs-row{cursor:pointer}
+  .docs-row:active{background:var(--sunk)}
+  .docs-b{font-weight:600;color:var(--ink-2)}
+  .docs-hint{padding:18px 0 4px;text-align:left}
+  .bhead{margin:12px 0 0;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);text-align:left}
+  .bmsg{margin-top:10px;font-weight:600;color:var(--ink-2)}
   .toast button.rc{color:#fff}
   .vatw{margin:16px 16px 0}
   .vatw .r{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--ink)}
@@ -1677,11 +1697,11 @@
     confirmEetRemove: ["Odebrat certifikát", "Klíč i soubor certifikátu se z telefonu smažou. Bez certifikátu nejde do EET nic poslat.", "Odebrat"],
     eetWizHead: "Nastavení EET",
     eetWizIntro: "Číslo provozovny a certifikát získáte zdarma v Daňové informační schránce (DIS+) na portálu MOJE daně:",
-    eetStep1: "Přihlaste se do DIS+ (třeba bankovní identitou) a aktivujte evidenci tržeb.",
+    eetStep1: "Přihlaste se do portálu MOJE daně (DIS+), třeba bankovní identitou, a otevřete Evidenci tržeb.",
     eetDisLink: "Otevřít MOJE daně",
     eetStep2: "V části Správa evidenčních jednotek založte provozovnu. Stánek bez pevného základu je Mobilní provozovna. Číslo, které dostane, opište níže.",
-    eetStep3: "V části Pokladní certifikáty vytvořte certifikát, stáhněte soubor .p12 do tohoto telefonu a poznamenejte si heslo.",
-    eetStep4: "Tady vyplňte číslo provozovny a nahrajte certifikát s heslem.",
+    eetStep3: "V části Pokladní certifikáty vytvořte certifikát a stáhněte soubor .p12 do tohoto telefonu. Heslo portál ukáže jen jednou: hned si ho opište, později ho už nezjistíte. Certifikát platí rok.",
+    eetStep4: "Tady vyplňte číslo provozovny a nahrajte certifikát s heslem. Soubor neotvírejte ani neinstalujte v nastavení telefonu, tam ho Tapkasa nevidí. Vyberte ho tlačítkem níže.",
     eetUnitLbl: "Číslo evidenční jednotky (provozovny)",
     eetUnitHint: "Jen číslice, jak je přidělila DIS+.",
     eetUnitBad: "Vyplňte číslo z DIS+: jen číslice, nejvýš devět, nezačíná nulou.",
@@ -2403,11 +2423,11 @@
     confirmEetRemove: ["Remove certificate", "The key and the certificate file are deleted from this phone. Without a certificate nothing can be sent to EET.", "Remove"],
     eetWizHead: "EET settings",
     eetWizIntro: "You get the premises number and the certificate free of charge in the tax information box (DIS+) on the MOJE daně portal:",
-    eetStep1: "Sign in to DIS+ (for example with your bank identity) and activate sales reporting.",
+    eetStep1: "Sign in to the MOJE daně portal (DIS+), for example with your bank identity, and open Evidence tržeb.",
     eetDisLink: "Open MOJE daně",
     eetStep2: "Under Správa evidenčních jednotek, create your premises. A stall without a fixed base is a Mobilní provozovna. Copy the number it gets below.",
-    eetStep3: "Under Pokladní certifikáty, create a certificate, download the .p12 file to this phone and note the password.",
-    eetStep4: "Enter the premises number here and load the certificate with its password.",
+    eetStep3: "Under Pokladní certifikáty, create a certificate and download the .p12 file to this phone. The portal shows the password only once: write it down right away, it cannot be looked up later. The certificate is valid for one year.",
+    eetStep4: "Enter the premises number here and load the certificate with its password. Do not open or install the file in the phone's settings, Tapkasa cannot see it there. Choose it with the button below.",
     eetUnitLbl: "Registration unit (premises) number",
     eetUnitHint: "Digits only, as assigned in DIS+.",
     eetUnitBad: "Enter the number from DIS+: digits only, at most nine, not starting with zero.",
@@ -3130,11 +3150,11 @@
     confirmEetRemove: ["Odstrániť certifikát", "Kľúč aj súbor certifikátu sa z telefónu zmažú. Bez certifikátu nejde do EET nič poslať.", "Odstrániť"],
     eetWizHead: "Nastavenie EET",
     eetWizIntro: "Číslo prevádzky a certifikát získate zadarmo v Daňovej informačnej schránke (DIS+) na portáli MOJE daně:",
-    eetStep1: "Prihláste sa do DIS+ (napríklad bankovou identitou) a aktivujte evidenciu tržieb.",
+    eetStep1: "Prihláste sa do portálu MOJE daně (DIS+), napríklad bankovou identitou, a otvorte Evidenci tržeb.",
     eetDisLink: "Otvoriť MOJE daně",
     eetStep2: "V časti Správa evidenčních jednotek založte prevádzku. Stánok bez pevného základu je Mobilní provozovna. Číslo, ktoré dostane, odpíšte nižšie.",
-    eetStep3: "V časti Pokladní certifikáty vytvorte certifikát, stiahnite súbor .p12 do tohto telefónu a poznačte si heslo.",
-    eetStep4: "Tu vyplňte číslo prevádzky a nahrajte certifikát s heslom.",
+    eetStep3: "V časti Pokladní certifikáty vytvorte certifikát a stiahnite súbor .p12 do tohto telefónu. Heslo portál ukáže len raz: hneď si ho odpíšte, neskôr ho už nezistíte. Certifikát platí rok.",
+    eetStep4: "Tu vyplňte číslo prevádzky a nahrajte certifikát s heslom. Súbor neotvárajte ani neinštalujte v nastaveniach telefónu, tam ho Tapkasa nevidí. Vyberte ho tlačidlom nižšie.",
     eetUnitLbl: "Číslo evidenčnej jednotky (prevádzky)",
     eetUnitHint: "Iba číslice, ako ich pridelila DIS+.",
     eetUnitBad: "Vyplňte číslo z DIS+: iba číslice, najviac deväť, nezačína nulou.",
@@ -3856,11 +3876,11 @@
     confirmEetRemove: ["Zertifikat entfernen", "Schlüssel und Zertifikatsdatei werden vom Handy gelöscht. Ohne Zertifikat kann nichts an EET gesendet werden.", "Entfernen"],
     eetWizHead: "EET-Einstellungen",
     eetWizIntro: "Die Nummer der Betriebsstätte und das Zertifikat erhalten Sie kostenlos im Steuerinformationspostfach (DIS+) im Portal MOJE daně:",
-    eetStep1: "Melden Sie sich bei DIS+ an (zum Beispiel mit Ihrer Bankidentität) und aktivieren Sie die Umsatzmeldung.",
+    eetStep1: "Melden Sie sich im Portal MOJE daně (DIS+) an, zum Beispiel mit Ihrer Bankidentität, und öffnen Sie Evidence tržeb.",
     eetDisLink: "MOJE daně öffnen",
     eetStep2: "Legen Sie unter Správa evidenčních jednotek Ihre Betriebsstätte an. Ein Stand ohne feste Grundlage ist eine Mobilní provozovna. Übertragen Sie die vergebene Nummer unten.",
-    eetStep3: "Erstellen Sie unter Pokladní certifikáty ein Zertifikat, laden Sie die .p12-Datei auf dieses Handy und notieren Sie das Passwort.",
-    eetStep4: "Tragen Sie hier die Nummer der Betriebsstätte ein und laden Sie das Zertifikat mit Passwort.",
+    eetStep3: "Erstellen Sie unter Pokladní certifikáty ein Zertifikat und laden Sie die .p12-Datei auf dieses Handy. Das Portal zeigt das Passwort nur einmal: Notieren Sie es sofort, später lässt es sich nicht mehr abrufen. Das Zertifikat gilt ein Jahr.",
+    eetStep4: "Tragen Sie hier die Nummer der Betriebsstätte ein und laden Sie das Zertifikat mit Passwort. Öffnen oder installieren Sie die Datei nicht in den Einstellungen des Telefons, dort sieht Tapkasa sie nicht. Wählen Sie sie mit der Schaltfläche unten.",
     eetUnitLbl: "Nummer der Meldeeinheit (Betriebsstätte)",
     eetUnitHint: "Nur Ziffern, wie in DIS+ vergeben.",
     eetUnitBad: "Bitte die Nummer aus DIS+ eingeben: nur Ziffern, höchstens neun, nicht mit Null beginnend.",
@@ -4582,11 +4602,11 @@
     confirmEetRemove: ["Retirer le certificat", "La clé et le fichier du certificat sont supprimés du téléphone. Sans certificat, rien ne peut être envoyé à l’EET.", "Retirer"],
     eetWizHead: "Réglages EET",
     eetWizIntro: "Le numéro d’établissement et le certificat s’obtiennent gratuitement dans la boîte d’information fiscale (DIS+) du portail MOJE daně :",
-    eetStep1: "Connectez-vous à DIS+ (par exemple avec votre identité bancaire) et activez la déclaration des ventes.",
+    eetStep1: "Connectez-vous au portail MOJE daně (DIS+), par exemple avec votre identité bancaire, et ouvrez Evidence tržeb.",
     eetDisLink: "Ouvrir MOJE daně",
     eetStep2: "Dans Správa evidenčních jednotek, créez votre établissement. Un stand sans base fixe est une Mobilní provozovna. Recopiez ci-dessous le numéro attribué.",
-    eetStep3: "Dans Pokladní certifikáty, créez un certificat, téléchargez le fichier .p12 sur ce téléphone et notez le mot de passe.",
-    eetStep4: "Saisissez ici le numéro d’établissement et chargez le certificat avec son mot de passe.",
+    eetStep3: "Dans Pokladní certifikáty, créez un certificat et téléchargez le fichier .p12 sur ce téléphone. Le portail n’affiche le mot de passe qu’une seule fois : notez-le tout de suite, il ne peut plus être retrouvé ensuite. Le certificat est valable un an.",
+    eetStep4: "Saisissez ici le numéro d’établissement et chargez le certificat avec son mot de passe. N’ouvrez pas et n’installez pas le fichier dans les réglages du téléphone, Tapkasa ne l’y voit pas. Choisissez-le avec le bouton ci-dessous.",
     eetUnitLbl: "Numéro d’unité (établissement)",
     eetUnitHint: "Chiffres uniquement, tels qu’attribués dans DIS+.",
     eetUnitBad: "Saisissez le numéro de DIS+ : chiffres uniquement, neuf au plus, sans zéro au début.",
@@ -5308,11 +5328,11 @@
     confirmEetRemove: ["Quitar el certificado", "La clave y el archivo del certificado se borran del teléfono. Sin certificado no se puede enviar nada a EET.", "Quitar"],
     eetWizHead: "Ajustes de EET",
     eetWizIntro: "El número de establecimiento y el certificado se obtienen gratis en el buzón de información tributaria (DIS+) del portal MOJE daně:",
-    eetStep1: "Inicie sesión en DIS+ (por ejemplo, con su identidad bancaria) y active el registro de ventas.",
+    eetStep1: "Inicie sesión en el portal MOJE daně (DIS+), por ejemplo con su identidad bancaria, y abra Evidence tržeb.",
     eetDisLink: "Abrir MOJE daně",
     eetStep2: "En Správa evidenčních jednotek, cree su establecimiento. Un puesto sin base fija es una Mobilní provozovna. Copie abajo el número que le asignen.",
-    eetStep3: "En Pokladní certifikáty, cree un certificado, descargue el archivo .p12 en este teléfono y anote la contraseña.",
-    eetStep4: "Escriba aquí el número de establecimiento y cargue el certificado con su contraseña.",
+    eetStep3: "En Pokladní certifikáty, cree un certificado y descargue el archivo .p12 en este teléfono. El portal muestra la contraseña una sola vez: anótela enseguida, después ya no se puede consultar. El certificado es válido durante un año.",
+    eetStep4: "Escriba aquí el número de establecimiento y cargue el certificado con su contraseña. No abra ni instale el archivo en los ajustes del teléfono, Tapkasa no lo ve allí. Elíjalo con el botón de abajo.",
     eetUnitLbl: "Número de unidad (establecimiento)",
     eetUnitHint: "Solo cifras, tal como lo asignó DIS+.",
     eetUnitBad: "Escriba el número de DIS+: solo cifras, nueve como máximo, sin cero inicial.",
@@ -6034,11 +6054,11 @@
     confirmEetRemove: ["Togliere il certificato", "La chiave e il file del certificato vengono cancellati dal telefono. Senza certificato non si può inviare nulla all’EET.", "Togliere"],
     eetWizHead: "Impostazioni EET",
     eetWizIntro: "Il numero dell’esercizio e il certificato si ottengono gratis nella casella informativa fiscale (DIS+) del portale MOJE daně:",
-    eetStep1: "Accedete a DIS+ (ad esempio con l’identità bancaria) e attivate la registrazione delle vendite.",
+    eetStep1: "Accedete al portale MOJE daně (DIS+), ad esempio con l’identità bancaria, e aprite Evidence tržeb.",
     eetDisLink: "Aprire MOJE daně",
     eetStep2: "In Správa evidenčních jednotek create il vostro esercizio. Un banco senza base fissa è una Mobilní provozovna. Ricopiate qui sotto il numero assegnato.",
-    eetStep3: "In Pokladní certifikáty create un certificato, scaricate il file .p12 su questo telefono e annotate la password.",
-    eetStep4: "Inserite qui il numero dell’esercizio e caricate il certificato con la password.",
+    eetStep3: "In Pokladní certifikáty create un certificato e scaricate il file .p12 su questo telefono. Il portale mostra la password una sola volta: annotatela subito, in seguito non si può più recuperare. Il certificato vale un anno.",
+    eetStep4: "Inserite qui il numero dell’esercizio e caricate il certificato con la password. Non aprite e non installate il file nelle impostazioni del telefono, lì Tapkasa non lo vede. Sceglietelo con il pulsante qui sotto.",
     eetUnitLbl: "Numero dell’unità (esercizio)",
     eetUnitHint: "Solo cifre, come assegnato da DIS+.",
     eetUnitBad: "Inserite il numero di DIS+: solo cifre, al massimo nove, senza zero iniziale.",
@@ -6760,11 +6780,11 @@
     confirmEetRemove: ["Usunięcie certyfikatu", "Klucz i plik certyfikatu zostaną usunięte z telefonu. Bez certyfikatu nie da się nic wysłać do EET.", "Usunąć"],
     eetWizHead: "Ustawienia EET",
     eetWizIntro: "Numer placówki i certyfikat można bezpłatnie uzyskać w skrzynce informacji podatkowej (DIS+) na portalu MOJE daně:",
-    eetStep1: "Należy zalogować się do DIS+ (np. tożsamością bankową) i aktywować ewidencję sprzedaży.",
+    eetStep1: "Należy zalogować się do portalu MOJE daně (DIS+), np. tożsamością bankową, i otworzyć Evidence tržeb.",
     eetDisLink: "Otworzyć MOJE daně",
     eetStep2: "W części Správa evidenčních jednotek należy założyć placówkę. Stoisko bez stałej podstawy to Mobilní provozovna. Przydzielony numer trzeba przepisać poniżej.",
-    eetStep3: "W części Pokladní certifikáty należy utworzyć certyfikat, pobrać plik .p12 na ten telefon i zanotować hasło.",
-    eetStep4: "Tutaj wystarczy wpisać numer placówki i wczytać certyfikat z hasłem.",
+    eetStep3: "W części Pokladní certifikáty należy utworzyć certyfikat i pobrać plik .p12 na ten telefon. Portal pokazuje hasło tylko raz: należy je od razu zapisać, później nie da się go odczytać. Certyfikat jest ważny rok.",
+    eetStep4: "Tutaj wystarczy wpisać numer placówki i wczytać certyfikat z hasłem. Pliku nie należy otwierać ani instalować w ustawieniach telefonu, tam Tapkasa go nie widzi. Proszę wybrać go przyciskiem poniżej.",
     eetUnitLbl: "Numer jednostki ewidencyjnej (placówki)",
     eetUnitHint: "Tylko cyfry, tak jak przydzielił DIS+.",
     eetUnitBad: "Proszę wpisać numer z DIS+: tylko cyfry, najwyżej dziewięć, bez zera na początku.",
@@ -7486,11 +7506,11 @@
     confirmEetRemove: ["Remover o certificado", "A chave e o ficheiro do certificado são apagados do telemóvel. Sem certificado não é possível enviar nada para o EET.", "Remover"],
     eetWizHead: "Definições do EET",
     eetWizIntro: "O número do estabelecimento e o certificado obtêm-se gratuitamente na caixa de informação fiscal (DIS+) do portal MOJE daně:",
-    eetStep1: "Inicie sessão no DIS+ (por exemplo com a identidade bancária) e ative o registo de vendas.",
+    eetStep1: "Inicie sessão no portal MOJE daně (DIS+), por exemplo com a identidade bancária, e abra Evidence tržeb.",
     eetDisLink: "Abrir MOJE daně",
     eetStep2: "Em Správa evidenčních jednotek, crie o estabelecimento. Uma banca sem base fixa é uma Mobilní provozovna. Copie abaixo o número atribuído.",
-    eetStep3: "Em Pokladní certifikáty, crie um certificado, descarregue o ficheiro .p12 para este telemóvel e anote a palavra-passe.",
-    eetStep4: "Escreva aqui o número do estabelecimento e carregue o certificado com a palavra-passe.",
+    eetStep3: "Em Pokladní certifikáty, crie um certificado e descarregue o ficheiro .p12 para este telemóvel. O portal mostra a palavra-passe uma única vez: anote-a de imediato, depois já não é possível consultá-la. O certificado é válido durante um ano.",
+    eetStep4: "Escreva aqui o número do estabelecimento e carregue o certificado com a palavra-passe. Não abra nem instale o ficheiro nas definições do telemóvel, a Tapkasa não o vê aí. Escolha-o com o botão abaixo.",
     eetUnitLbl: "Número da unidade (estabelecimento)",
     eetUnitHint: "Só algarismos, tal como atribuído no DIS+.",
     eetUnitBad: "Escreva o número do DIS+: só algarismos, no máximo nove, sem zero inicial.",
@@ -9170,6 +9190,339 @@
   });
   Object.keys(DAY_EN_US).forEach(function (k) { EN_US[k] = DAY_EN_US[k]; });
 
+  // Vlastní číslo provozovny pro akci (1.5.1), viz EETU:CORE.
+  var EETU_I18N = {
+    cs: {
+      eetEvBtn: "Provozovna této akce",
+      eetEvHead: "Provozovna této akce",
+      eetEvIntro: "Prodáváte na více místech, třeba ve skladu a na stánku? Každé místo má v DIS+ vlastní evidenční jednotku. Založte pro něj v Tapkase akci a sem napište jeho číslo: tržby z akce {0} pak půjdou do EET pod ním. Prázdné pole znamená společné číslo {1}.",
+      eetEvLbl: "Číslo evidenční jednotky pro tuto akci",
+      eetEvClear: "Použít společné číslo",
+      eetEvToast: "Akce {0} posílá tržby pod provozovnou {1}.",
+      eetEvCleared: "Akce {0} posílá tržby pod společnou provozovnou {1}.",
+      eetEvOwn: "Akce {0} má vlastní číslo provozovny.",
+      eetRecUnit: "provozovna {0}"
+    },
+    en: {
+      eetEvBtn: "Premises for this event",
+      eetEvHead: "Premises for this event",
+      eetEvIntro: "Do you sell in more than one place, for example a warehouse and a stall? Each place has its own registration unit in DIS+. Create an event for it in Tapkasa and enter its number here: sales from the event {0} are then sent to EET under it. An empty field means the shared number {1}.",
+      eetEvLbl: "Registration unit number for this event",
+      eetEvClear: "Use the shared number",
+      eetEvToast: "Event {0} sends sales under premises {1}.",
+      eetEvCleared: "Event {0} sends sales under the shared premises {1}.",
+      eetEvOwn: "Event {0} has its own premises number.",
+      eetRecUnit: "premises {0}"
+    },
+    sk: {
+      eetEvBtn: "Prevádzka tejto akcie",
+      eetEvHead: "Prevádzka tejto akcie",
+      eetEvIntro: "Predávate na viacerých miestach, napríklad v sklade a na stánku? Každé miesto má v DIS+ vlastnú evidenčnú jednotku. Založte preň v Tapkase akciu a sem napíšte jeho číslo: tržby z akcie {0} potom pôjdu do EET pod ním. Prázdne pole znamená spoločné číslo {1}.",
+      eetEvLbl: "Číslo evidenčnej jednotky pre túto akciu",
+      eetEvClear: "Použiť spoločné číslo",
+      eetEvToast: "Akcia {0} posiela tržby pod prevádzkou {1}.",
+      eetEvCleared: "Akcia {0} posiela tržby pod spoločnou prevádzkou {1}.",
+      eetEvOwn: "Akcia {0} má vlastné číslo prevádzky.",
+      eetRecUnit: "prevádzka {0}"
+    },
+    de: {
+      eetEvBtn: "Betriebsstätte dieses Events",
+      eetEvHead: "Betriebsstätte dieses Events",
+      eetEvIntro: "Verkaufen Sie an mehreren Orten, zum Beispiel im Lager und am Stand? Jeder Ort hat in DIS+ eine eigene Meldeeinheit. Legen Sie dafür in Tapkasa ein Event an und tragen Sie hier seine Nummer ein: Umsätze aus dem Event {0} gehen dann unter dieser Nummer an EET. Ein leeres Feld bedeutet die gemeinsame Nummer {1}.",
+      eetEvLbl: "Nummer der Meldeeinheit für dieses Event",
+      eetEvClear: "Gemeinsame Nummer verwenden",
+      eetEvToast: "Event {0} sendet Umsätze unter der Betriebsstätte {1}.",
+      eetEvCleared: "Event {0} sendet Umsätze unter der gemeinsamen Betriebsstätte {1}.",
+      eetEvOwn: "Event {0} hat eine eigene Betriebsstättennummer.",
+      eetRecUnit: "Betriebsstätte {0}"
+    },
+    fr: {
+      eetEvBtn: "Établissement de cet événement",
+      eetEvHead: "Établissement de cet événement",
+      eetEvIntro: "Vous vendez à plusieurs endroits, par exemple dans un entrepôt et sur un stand ? Chaque lieu a sa propre unité dans DIS+. Créez pour lui un événement dans Tapkasa et saisissez ici son numéro : les ventes de l’événement {0} seront alors envoyées à EET sous ce numéro. Un champ vide signifie le numéro commun {1}.",
+      eetEvLbl: "Numéro d’unité pour cet événement",
+      eetEvClear: "Utiliser le numéro commun",
+      eetEvToast: "L’événement {0} envoie les ventes sous l’établissement {1}.",
+      eetEvCleared: "L’événement {0} envoie les ventes sous l’établissement commun {1}.",
+      eetEvOwn: "L’événement {0} a son propre numéro d’établissement.",
+      eetRecUnit: "établissement {0}"
+    },
+    es: {
+      eetEvBtn: "Establecimiento de este evento",
+      eetEvHead: "Establecimiento de este evento",
+      eetEvIntro: "¿Vende en varios lugares, por ejemplo en un almacén y en un puesto? Cada lugar tiene su propia unidad en DIS+. Cree para él un evento en Tapkasa y escriba aquí su número: las ventas del evento {0} se enviarán a EET con ese número. El campo vacío significa el número común {1}.",
+      eetEvLbl: "Número de unidad para este evento",
+      eetEvClear: "Usar el número común",
+      eetEvToast: "El evento {0} envía las ventas con el establecimiento {1}.",
+      eetEvCleared: "El evento {0} envía las ventas con el establecimiento común {1}.",
+      eetEvOwn: "El evento {0} tiene su propio número de establecimiento.",
+      eetRecUnit: "establecimiento {0}"
+    },
+    it: {
+      eetEvBtn: "Esercizio di questo evento",
+      eetEvHead: "Esercizio di questo evento",
+      eetEvIntro: "Vendete in più luoghi, per esempio in magazzino e in un chiosco? Ogni luogo ha la propria unità in DIS+. Create per esso un evento in Tapkasa e inserite qui il suo numero: le vendite dell’evento {0} saranno inviate a EET con quel numero. Il campo vuoto indica il numero comune {1}.",
+      eetEvLbl: "Numero dell’unità per questo evento",
+      eetEvClear: "Usare il numero comune",
+      eetEvToast: "L’evento {0} invia le vendite con l’esercizio {1}.",
+      eetEvCleared: "L’evento {0} invia le vendite con l’esercizio comune {1}.",
+      eetEvOwn: "L’evento {0} ha un proprio numero di esercizio.",
+      eetRecUnit: "esercizio {0}"
+    },
+    pl: {
+      eetEvBtn: "Placówka tej imprezy",
+      eetEvHead: "Placówka tej imprezy",
+      eetEvIntro: "Sprzedaż odbywa się w kilku miejscach, na przykład w magazynie i na stoisku? Każde miejsce ma w DIS+ własną jednostkę ewidencyjną. Proszę utworzyć dla niego imprezę w Tapkasie i wpisać tutaj jego numer: sprzedaż z imprezy {0} będzie wtedy wysyłana do EET pod tym numerem. Puste pole oznacza wspólny numer {1}.",
+      eetEvLbl: "Numer jednostki ewidencyjnej dla tej imprezy",
+      eetEvClear: "Użyć wspólnego numeru",
+      eetEvToast: "Impreza {0} wysyła sprzedaż pod placówką {1}.",
+      eetEvCleared: "Impreza {0} wysyła sprzedaż pod wspólną placówką {1}.",
+      eetEvOwn: "Impreza {0} ma własny numer placówki.",
+      eetRecUnit: "placówka {0}"
+    },
+    pt: {
+      eetEvBtn: "Estabelecimento deste evento",
+      eetEvHead: "Estabelecimento deste evento",
+      eetEvIntro: "Vende em vários locais, por exemplo num armazém e numa banca? Cada local tem a sua própria unidade no DIS+. Crie para ele um evento na Tapkasa e escreva aqui o seu número: as vendas do evento {0} passam a ser enviadas para o EET com esse número. O campo vazio significa o número comum {1}.",
+      eetEvLbl: "Número da unidade para este evento",
+      eetEvClear: "Usar o número comum",
+      eetEvToast: "O evento {0} envia as vendas com o estabelecimento {1}.",
+      eetEvCleared: "O evento {0} envia as vendas com o estabelecimento comum {1}.",
+      eetEvOwn: "O evento {0} tem o seu próprio número de estabelecimento.",
+      eetRecUnit: "estabelecimento {0}"
+    }
+  };
+  Object.keys(EETU_I18N).forEach(function (l) {
+    if (!I18N[l]) { I18N[l] = {}; }
+    Object.keys(EETU_I18N[l]).forEach(function (k) { I18N[l][k] = EETU_I18N[l][k]; });
+  });
+
+  // Začátek evidence 1. 1. 2027 (1.6.0), viz EETS:CORE.
+  var EETS_I18N = {
+    cs: {
+      eetWaitsStart: "Připraveno. Evidence začíná 1. 1. 2027; do té doby Tapkasa do EET nic neposílá.",
+      eetNotYet: "Ostré spojení zatím ověřit nejde: server finanční správy začne přijímat až 1. 1. 2027. Certifikát je nahraný a evidence se ten den spustí sama."
+    },
+    en: {
+      eetWaitsStart: "Ready. Reporting starts on 1 January 2027; until then Tapkasa sends nothing to EET.",
+      eetNotYet: "The live connection cannot be checked yet: the tax office’s server starts accepting on 1 January 2027. The certificate is loaded and reporting will start by itself that day."
+    },
+    sk: {
+      eetWaitsStart: "Pripravené. Evidencia sa začína 1. 1. 2027; dovtedy Tapkasa do EET nič neposiela.",
+      eetNotYet: "Ostré spojenie sa zatiaľ overiť nedá: server finančnej správy začne prijímať až 1. 1. 2027. Certifikát je nahraný a evidencia sa v ten deň spustí sama."
+    },
+    de: {
+      eetWaitsStart: "Bereit. Die Meldung beginnt am 1. 1. 2027; bis dahin sendet Tapkasa nichts an EET.",
+      eetNotYet: "Die Live-Verbindung lässt sich noch nicht prüfen: Der Server der Finanzverwaltung nimmt erst ab dem 1. 1. 2027 an. Das Zertifikat ist geladen, die Meldung startet an diesem Tag von selbst."
+    },
+    fr: {
+      eetWaitsStart: "Prêt. La déclaration commence le 1er janvier 2027 ; d’ici là, Tapkasa n’envoie rien à l’EET.",
+      eetNotYet: "La connexion réelle ne peut pas encore être vérifiée : le serveur de l’administration fiscale n’accepte les envois qu’à partir du 1er janvier 2027. Le certificat est chargé et la déclaration démarrera d’elle-même ce jour-là."
+    },
+    es: {
+      eetWaitsStart: "Listo. El registro empieza el 1 de enero de 2027; hasta entonces Tapkasa no envía nada a EET.",
+      eetNotYet: "La conexión real aún no se puede comprobar: el servidor de la administración tributaria empieza a aceptar el 1 de enero de 2027. El certificado está cargado y el registro empezará solo ese día."
+    },
+    it: {
+      eetWaitsStart: "Pronto. La registrazione inizia il 1º gennaio 2027; fino ad allora Tapkasa non invia nulla all’EET.",
+      eetNotYet: "La connessione reale non si può ancora verificare: il server dell’amministrazione finanziaria inizia ad accettare il 1º gennaio 2027. Il certificato è caricato e la registrazione partirà da sola quel giorno."
+    },
+    pl: {
+      eetWaitsStart: "Gotowe. Ewidencja zaczyna się 1 stycznia 2027 r.; do tego czasu Tapkasa niczego nie wysyła do EET.",
+      eetNotYet: "Połączenia produkcyjnego nie da się jeszcze sprawdzić: serwer administracji skarbowej zacznie przyjmować dane 1 stycznia 2027 r. Certyfikat jest wczytany, a ewidencja uruchomi się tego dnia sama."
+    },
+    pt: {
+      eetWaitsStart: "Pronto. O registo começa a 1 de janeiro de 2027; até lá a Tapkasa não envia nada para o EET.",
+      eetNotYet: "A ligação real ainda não pode ser verificada: o servidor da administração fiscal só começa a aceitar a 1 de janeiro de 2027. O certificado está carregado e o registo arranca sozinho nesse dia."
+    }
+  };
+  Object.keys(EETS_I18N).forEach(function (l) {
+    if (!I18N[l]) { I18N[l] = {}; }
+    Object.keys(EETS_I18N[l]).forEach(function (k) { I18N[l][k] = EETS_I18N[l][k]; });
+  });
+
+  // Doklady a odběratel na účtence (1.6.0), viz DOCS:CORE. Slovo „faktura“
+  // tu schválně není v žádném jazyce: jen česká účtenka v korunách s
+  // odběratelem má nadpis z RCPT_CZ_INV (jinde platí pro faktury povinnosti,
+  // které aplikace nesplňuje).
+  var DOCS_I18N = {
+    cs: {
+      docsBtn: "Doklady", docsHead: "Doklady",
+      docsSearchPh: "Číslo, částka, zboží nebo odběratel", docsDayLbl: "Den",
+      docsRkToday: "Dnes", docsRkYest: "Včera", docsRkWeek: "Tento týden", docsRkMonth: "Tento měsíc", docsRkAll: "Vše",
+      docsFound: "Účtenek: {0}", docsMore: "Další (zbývá {0})",
+      docsNoMatch: "Hledání ani zvolenému období neodpovídá žádná účtenka.",
+      docsEmpty: "Zatím tu nejsou žádné účtenky. Objeví se tu po prvním prodeji a zůstanou i po uzavření dne nebo akce.",
+      docsOld: "Uzavřené dny a akce ze starších verzí aplikace (počet: {0}) nemají uložené jednotlivé účtenky, proto je tu nenajdete. Jejich součty jsou dál v Přehledu.",
+      rcSend: "Poslat", rcPdfBtn: "Uložit jako PDF", rcBuyerBtn: "Na firmu", rcBuyerIs: "Odběratel: {0}",
+      buyerHead: "Odběratel", buyerName: "Název nebo jméno (povinné)",
+      buyerHint: "Pro koho je účtenka: firma nebo člověk. Údaje se uloží jen k této účtence a objeví se na ní, v PDF i v QR kódu.",
+      buyerRecent: "Poslední odběratelé", buyerAres: "Načíst z ARES", buyerAresBusy: "Hledám v ARES…",
+      buyerAresOk: "Údaje z ARES jsou vyplněné. Zkontrolujte je a uložte.",
+      buyerAresNo: "IČO {0} v ARES není. Vyplňte údaje ručně.",
+      buyerAresFail: "ARES teď neodpovídá. Vyplňte údaje ručně, nebo to zkuste později.",
+      buyerSave: "Uložit", buyerRemove: "Odebrat odběratele", buyerNeedName: "Vyplňte název nebo jméno odběratele.",
+      buyerSaved: "Odběratel je uložený u účtenky.", buyerRemoved: "Odběratel je z účtenky odebraný.",
+      docsColNet: "Bez daně za kus", rcPdfFoot: "Vytvořeno v pokladně Tapkasa.", rcPdfSaved: "Soubor PDF je uložený.", rcPdfFail: "PDF se nepodařilo vytvořit."
+    },
+    en: {
+      docsBtn: "All receipts", docsHead: "All receipts",
+      docsSearchPh: "Number, amount, item or customer", docsDayLbl: "Day",
+      docsRkToday: "Today", docsRkYest: "Yesterday", docsRkWeek: "This week", docsRkMonth: "This month", docsRkAll: "All",
+      docsFound: "Receipts: {0}", docsMore: "More ({0} left)",
+      docsNoMatch: "No receipt matches the search or the chosen period.",
+      docsEmpty: "There are no receipts yet. They appear here after the first sale and stay here after the day or event is closed.",
+      docsOld: "Closed days and events from older versions of the app ({0}) do not have their individual receipts saved, so they are not listed here. Their totals are still in Stats.",
+      rcSend: "Send", rcPdfBtn: "Save as PDF", rcBuyerBtn: "For a business", rcBuyerIs: "Customer: {0}",
+      buyerHead: "Customer", buyerName: "Business or personal name (required)",
+      buyerHint: "Who the receipt is for: a business or a person. The details are saved only with this receipt and appear on it, in the PDF and in the QR code.",
+      buyerRecent: "Recent customers", buyerAres: "Load from ARES", buyerAresBusy: "Searching ARES…",
+      buyerAresOk: "Details filled in from ARES. Check them and save.",
+      buyerAresNo: "Company number {0} is not in ARES. Fill in the details by hand.",
+      buyerAresFail: "ARES is not responding. Fill in the details by hand or try again later.",
+      buyerSave: "Save", buyerRemove: "Remove customer", buyerNeedName: "Enter the customer's name.",
+      buyerSaved: "Customer saved with the receipt.", buyerRemoved: "Customer removed from the receipt.",
+      docsColNet: "Unit price excl. tax", rcPdfFoot: "Created with Tapkasa point of sale.", rcPdfSaved: "PDF saved.", rcPdfFail: "The PDF could not be created."
+    },
+    sk: {
+      docsBtn: "Doklady", docsHead: "Doklady",
+      docsSearchPh: "Číslo, suma, tovar alebo odberateľ", docsDayLbl: "Deň",
+      docsRkToday: "Dnes", docsRkYest: "Včera", docsRkWeek: "Tento týždeň", docsRkMonth: "Tento mesiac", docsRkAll: "Všetko",
+      docsFound: "Účteniek: {0}", docsMore: "Ďalšie (zostáva {0})",
+      docsNoMatch: "Hľadaniu ani zvolenému obdobiu nezodpovedá žiadna účtenka.",
+      docsEmpty: "Zatiaľ tu nie sú žiadne účtenky. Objavia sa tu po prvom predaji a zostanú aj po uzavretí dňa alebo akcie.",
+      docsOld: "Uzavreté dni a akcie zo starších verzií aplikácie (počet: {0}) nemajú uložené jednotlivé účtenky, preto ich tu nenájdete. Ich súčty sú ďalej v Prehľade.",
+      rcSend: "Poslať", rcPdfBtn: "Uložiť ako PDF", rcBuyerBtn: "Na firmu", rcBuyerIs: "Odberateľ: {0}",
+      buyerHead: "Odberateľ", buyerName: "Názov alebo meno (povinné)",
+      buyerHint: "Pre koho je účtenka: firma alebo človek. Údaje sa uložia len k tejto účtenke a objavia sa na nej, v PDF aj v QR kóde.",
+      buyerRecent: "Poslední odberatelia", buyerAres: "Načítať z ARES", buyerAresBusy: "Hľadám v ARES…",
+      buyerAresOk: "Údaje z ARES sú vyplnené. Skontrolujte ich a uložte.",
+      buyerAresNo: "IČO {0} v ARES nie je. Vyplňte údaje ručne.",
+      buyerAresFail: "ARES teraz neodpovedá. Vyplňte údaje ručne alebo to skúste neskôr.",
+      buyerSave: "Uložiť", buyerRemove: "Odobrať odberateľa", buyerNeedName: "Vyplňte názov alebo meno odberateľa.",
+      buyerSaved: "Odberateľ je uložený pri účtenke.", buyerRemoved: "Odberateľ je z účtenky odobraný.",
+      docsColNet: "Bez dane za kus", rcPdfFoot: "Vytvorené v pokladni Tapkasa.", rcPdfSaved: "PDF je uložené.", rcPdfFail: "PDF sa nepodarilo vytvoriť."
+    },
+    de: {
+      docsBtn: "Alle Belege", docsHead: "Alle Belege",
+      docsSearchPh: "Nummer, Betrag, Artikel oder Kunde", docsDayLbl: "Tag",
+      docsRkToday: "Heute", docsRkYest: "Gestern", docsRkWeek: "Diese Woche", docsRkMonth: "Dieser Monat", docsRkAll: "Alle",
+      docsFound: "Belege: {0}", docsMore: "Weitere ({0} übrig)",
+      docsNoMatch: "Kein Beleg passt zur Suche oder zum gewählten Zeitraum.",
+      docsEmpty: "Noch keine Belege. Sie erscheinen hier nach dem ersten Verkauf und bleiben auch nach dem Abschluss des Tages oder Events.",
+      docsOld: "Abgeschlossene Tage und Events aus älteren App-Versionen ({0}) haben keine einzelnen Belege gespeichert und fehlen deshalb hier. Ihre Summen stehen weiter in der Übersicht.",
+      rcSend: "Senden", rcPdfBtn: "Als PDF speichern", rcBuyerBtn: "Für eine Firma", rcBuyerIs: "Kunde: {0}",
+      buyerHead: "Kunde", buyerName: "Firmen- oder Personenname (Pflicht)",
+      buyerHint: "Für wen der Beleg ist: eine Firma oder eine Person. Die Angaben werden nur bei diesem Beleg gespeichert und erscheinen darauf, im PDF und im QR-Code.",
+      buyerRecent: "Letzte Kunden", buyerAres: "Aus ARES laden", buyerAresBusy: "Suche in ARES…",
+      buyerAresOk: "Angaben aus ARES eingetragen. Bitte prüfen und speichern.",
+      buyerAresNo: "Die Nummer {0} ist nicht in ARES. Bitte die Angaben von Hand eintragen.",
+      buyerAresFail: "ARES antwortet gerade nicht. Bitte die Angaben von Hand eintragen oder es später versuchen.",
+      buyerSave: "Speichern", buyerRemove: "Kunde entfernen", buyerNeedName: "Bitte den Namen des Kunden eintragen.",
+      buyerSaved: "Kunde beim Beleg gespeichert.", buyerRemoved: "Kunde vom Beleg entfernt.",
+      docsColNet: "Stückpreis netto", rcPdfFoot: "Erstellt mit der Kasse Tapkasa.", rcPdfSaved: "PDF gespeichert.", rcPdfFail: "Das PDF konnte nicht erstellt werden."
+    },
+    fr: {
+      docsBtn: "Tous les tickets", docsHead: "Tous les tickets",
+      docsSearchPh: "Numéro, montant, article ou client", docsDayLbl: "Jour",
+      docsRkToday: "Aujourd’hui", docsRkYest: "Hier", docsRkWeek: "Cette semaine", docsRkMonth: "Ce mois-ci", docsRkAll: "Tout",
+      docsFound: "Tickets : {0}", docsMore: "Suivants ({0} restants)",
+      docsNoMatch: "Aucun ticket ne correspond à la recherche ou à la période choisie.",
+      docsEmpty: "Aucun ticket pour l’instant. Ils apparaissent ici après la première vente et y restent après la clôture de la journée ou de l’événement.",
+      docsOld: "Les journées et événements clôturés avec une ancienne version de l’app ({0}) n’ont pas leurs tickets enregistrés un par un, ils ne figurent donc pas ici. Leurs totaux restent dans le Bilan.",
+      rcSend: "Envoyer", rcPdfBtn: "Enregistrer en PDF", rcBuyerBtn: "Pour une entreprise", rcBuyerIs: "Client : {0}",
+      buyerHead: "Client", buyerName: "Raison sociale ou nom (obligatoire)",
+      buyerHint: "Pour qui est le ticket : une entreprise ou une personne. Les données sont enregistrées uniquement avec ce ticket et figurent dessus, dans le PDF et dans le code QR.",
+      buyerRecent: "Clients récents", buyerAres: "Charger depuis ARES", buyerAresBusy: "Recherche dans ARES…",
+      buyerAresOk: "Données remplies depuis ARES. Vérifiez-les et enregistrez.",
+      buyerAresNo: "Le numéro {0} n’est pas dans ARES. Remplissez les données à la main.",
+      buyerAresFail: "ARES ne répond pas. Remplissez les données à la main ou réessayez plus tard.",
+      buyerSave: "Enregistrer", buyerRemove: "Retirer le client", buyerNeedName: "Indiquez le nom du client.",
+      buyerSaved: "Client enregistré avec le ticket.", buyerRemoved: "Client retiré du ticket.",
+      docsColNet: "Prix unitaire HT", rcPdfFoot: "Créé avec la caisse Tapkasa.", rcPdfSaved: "PDF enregistré.", rcPdfFail: "Le PDF n’a pas pu être créé."
+    },
+    es: {
+      docsBtn: "Todos los tickets", docsHead: "Todos los tickets",
+      docsSearchPh: "Número, importe, artículo o cliente", docsDayLbl: "Día",
+      docsRkToday: "Hoy", docsRkYest: "Ayer", docsRkWeek: "Esta semana", docsRkMonth: "Este mes", docsRkAll: "Todo",
+      docsFound: "Tickets: {0}", docsMore: "Más (quedan {0})",
+      docsNoMatch: "Ningún ticket coincide con la búsqueda o el periodo elegido.",
+      docsEmpty: "Todavía no hay tickets. Aparecen aquí tras la primera venta y siguen aquí después de cerrar el día o el evento.",
+      docsOld: "Los días y eventos cerrados con versiones antiguas de la app ({0}) no tienen guardados los tickets uno a uno, por eso no aparecen aquí. Sus totales siguen en el Resumen.",
+      rcSend: "Enviar", rcPdfBtn: "Guardar como PDF", rcBuyerBtn: "Para una empresa", rcBuyerIs: "Cliente: {0}",
+      buyerHead: "Cliente", buyerName: "Razón social o nombre (obligatorio)",
+      buyerHint: "Para quién es el ticket: una empresa o una persona. Los datos se guardan solo con este ticket y aparecen en él, en el PDF y en el código QR.",
+      buyerRecent: "Clientes recientes", buyerAres: "Cargar desde ARES", buyerAresBusy: "Buscando en ARES…",
+      buyerAresOk: "Datos completados desde ARES. Revíselos y guarde.",
+      buyerAresNo: "El número {0} no está en ARES. Complete los datos a mano.",
+      buyerAresFail: "ARES no responde. Complete los datos a mano o inténtelo más tarde.",
+      buyerSave: "Guardar", buyerRemove: "Quitar cliente", buyerNeedName: "Escriba el nombre del cliente.",
+      buyerSaved: "Cliente guardado con el ticket.", buyerRemoved: "Cliente quitado del ticket.",
+      docsColNet: "Precio unitario sin impuesto", rcPdfFoot: "Creado con la caja Tapkasa.", rcPdfSaved: "PDF guardado.", rcPdfFail: "No se pudo crear el PDF."
+    },
+    it: {
+      docsBtn: "Tutte le ricevute", docsHead: "Tutte le ricevute",
+      docsSearchPh: "Numero, importo, articolo o cliente", docsDayLbl: "Giorno",
+      docsRkToday: "Oggi", docsRkYest: "Ieri", docsRkWeek: "Questa settimana", docsRkMonth: "Questo mese", docsRkAll: "Tutte",
+      docsFound: "Ricevute: {0}", docsMore: "Altre (ne restano {0})",
+      docsNoMatch: "Nessuna ricevuta corrisponde alla ricerca o al periodo scelto.",
+      docsEmpty: "Non ci sono ancora ricevute. Compaiono qui dopo la prima vendita e restano anche dopo la chiusura della giornata o dell’evento.",
+      docsOld: "Le giornate e gli eventi chiusi con versioni precedenti dell’app ({0}) non hanno le singole ricevute salvate, per questo non compaiono qui. I loro totali restano negli Incassi.",
+      rcSend: "Inviare", rcPdfBtn: "Salvare come PDF", rcBuyerBtn: "Per un’azienda", rcBuyerIs: "Cliente: {0}",
+      buyerHead: "Cliente", buyerName: "Ragione sociale o nome (obbligatorio)",
+      buyerHint: "Per chi è la ricevuta: un’azienda o una persona. I dati vengono salvati solo con questa ricevuta e compaiono su di essa, nel PDF e nel codice QR.",
+      buyerRecent: "Clienti recenti", buyerAres: "Caricare da ARES", buyerAresBusy: "Ricerca in ARES…",
+      buyerAresOk: "Dati compilati da ARES. Controllateli e salvate.",
+      buyerAresNo: "Il numero {0} non è in ARES. Compilate i dati a mano.",
+      buyerAresFail: "ARES non risponde. Compilate i dati a mano o riprovate più tardi.",
+      buyerSave: "Salvare", buyerRemove: "Togliere il cliente", buyerNeedName: "Inserite il nome del cliente.",
+      buyerSaved: "Cliente salvato con la ricevuta.", buyerRemoved: "Cliente tolto dalla ricevuta.",
+      docsColNet: "Prezzo unitario senza imposta", rcPdfFoot: "Creato con la cassa Tapkasa.", rcPdfSaved: "PDF salvato.", rcPdfFail: "Non è stato possibile creare il PDF."
+    },
+    pl: {
+      docsBtn: "Wszystkie paragony", docsHead: "Wszystkie paragony",
+      docsSearchPh: "Numer, kwota, towar lub nabywca", docsDayLbl: "Dzień",
+      docsRkToday: "Dzisiaj", docsRkYest: "Wczoraj", docsRkWeek: "Ten tydzień", docsRkMonth: "Ten miesiąc", docsRkAll: "Wszystkie",
+      docsFound: "Paragonów: {0}", docsMore: "Więcej (zostało {0})",
+      docsNoMatch: "Żaden paragon nie pasuje do wyszukiwania ani wybranego okresu.",
+      docsEmpty: "Nie ma jeszcze paragonów. Pojawią się tutaj po pierwszej sprzedaży i zostaną także po zamknięciu dnia lub imprezy.",
+      docsOld: "Zamknięte dni i imprezy ze starszych wersji aplikacji ({0}) nie mają zapisanych pojedynczych paragonów, dlatego ich tu nie ma. Ich sumy są nadal w zakładce Utarg.",
+      rcSend: "Wysłać", rcPdfBtn: "Zapisać jako PDF", rcBuyerBtn: "Na firmę", rcBuyerIs: "Nabywca: {0}",
+      buyerHead: "Nabywca", buyerName: "Nazwa firmy lub imię i nazwisko (wymagane)",
+      buyerHint: "Dla kogo jest paragon: firma lub osoba. Dane zapisują się tylko przy tym paragonie i pojawiają się na nim, w PDF i w kodzie QR.",
+      buyerRecent: "Ostatni nabywcy", buyerAres: "Wczytać z ARES", buyerAresBusy: "Szukam w ARES…",
+      buyerAresOk: "Dane z ARES są uzupełnione. Proszę je sprawdzić i zapisać.",
+      buyerAresNo: "Numeru {0} nie ma w ARES. Proszę uzupełnić dane ręcznie.",
+      buyerAresFail: "ARES nie odpowiada. Proszę uzupełnić dane ręcznie lub spróbować później.",
+      buyerSave: "Zapisać", buyerRemove: "Usunąć nabywcę", buyerNeedName: "Proszę wpisać nazwę nabywcy.",
+      buyerSaved: "Nabywca zapisany przy paragonie.", buyerRemoved: "Nabywca usunięty z paragonu.",
+      docsColNet: "Cena jedn. netto", rcPdfFoot: "Utworzono w kasie Tapkasa.", rcPdfSaved: "PDF zapisany.", rcPdfFail: "Nie udało się utworzyć PDF."
+    },
+    pt: {
+      docsBtn: "Todos os talões", docsHead: "Todos os talões",
+      docsSearchPh: "Número, valor, artigo ou cliente", docsDayLbl: "Dia",
+      docsRkToday: "Hoje", docsRkYest: "Ontem", docsRkWeek: "Esta semana", docsRkMonth: "Este mês", docsRkAll: "Tudo",
+      docsFound: "Talões: {0}", docsMore: "Mais ({0} restantes)",
+      docsNoMatch: "Nenhum talão corresponde à pesquisa ou ao período escolhido.",
+      docsEmpty: "Ainda não há talões. Aparecem aqui depois da primeira venda e continuam aqui depois de fechar o dia ou o evento.",
+      docsOld: "Os dias e eventos fechados em versões antigas da app ({0}) não têm os talões guardados um a um, por isso não aparecem aqui. Os seus totais continuam no Resumo.",
+      rcSend: "Enviar", rcPdfBtn: "Guardar como PDF", rcBuyerBtn: "Para uma empresa", rcBuyerIs: "Cliente: {0}",
+      buyerHead: "Cliente", buyerName: "Nome da empresa ou pessoal (obrigatório)",
+      buyerHint: "Para quem é o talão: uma empresa ou uma pessoa. Os dados ficam guardados só com este talão e aparecem nele, no PDF e no código QR.",
+      buyerRecent: "Clientes recentes", buyerAres: "Carregar do ARES", buyerAresBusy: "A procurar no ARES…",
+      buyerAresOk: "Dados preenchidos a partir do ARES. Confirme-os e guarde.",
+      buyerAresNo: "O número {0} não está no ARES. Preencha os dados à mão.",
+      buyerAresFail: "O ARES não responde. Preencha os dados à mão ou tente mais tarde.",
+      buyerSave: "Guardar", buyerRemove: "Remover cliente", buyerNeedName: "Escreva o nome do cliente.",
+      buyerSaved: "Cliente guardado com o talão.", buyerRemoved: "Cliente removido do talão.",
+      docsColNet: "Preço unitário sem imposto", rcPdfFoot: "Criado na caixa Tapkasa.", rcPdfSaved: "PDF guardado.", rcPdfFail: "Não foi possível criar o PDF."
+    }
+  };
+  Object.keys(DOCS_I18N).forEach(function (l) {
+    if (!I18N[l]) { I18N[l] = {}; }
+    Object.keys(DOCS_I18N[l]).forEach(function (k) { I18N[l][k] = DOCS_I18N[l][k]; });
+  });
+
   function T(key, a, b) {
     var lang = state && state.lang ? state.lang : "cs";
     var v = (lang === "en" && state.currency === "USD" && EN_US[key] !== undefined) ? EN_US[key]
@@ -9433,7 +9786,7 @@
   // instalaci se pustí rezerva RESERVE plateb navíc na ten den.
   var NUDGE_AT = 7;
   var RESERVE = 10;
-  var APP_VERSION = "1.5.0";
+  var APP_VERSION = "1.6.0";
   var SUPPORT_MAIL = "info@deriverge.com";
 
   // Pro se získá jedině nákupem v obchodě. Výjimkou jsou instalace z doby
@@ -10422,7 +10775,9 @@
       qr: { acc: "", name: "", bic: "", fmt: "" },
       pass: normPass(null),
       // tombola (1.4.0), jen na tomto zařízení; null = vypnutá
-      raffle: null
+      raffle: null,
+      // odběratelé u účtenek (1.6.0): id účtenky → údaje, viz DOCS:CORE
+      buyers: {}
     };
   }
 
@@ -10608,6 +10963,11 @@
     d.dailyNo = d.dailyNo === true;
     d.rollHold = typeof d.rollHold === "string" && /^\d{4}-\d\d-\d\d$/.test(d.rollHold) ? d.rollHold : "";
     d.customVat = typeof d.customVat === "string" ? d.customVat : "";
+    // předčasné záznamy pro ostré prostředí (EETS:CORE) i značky na účtech pryč
+    if (isObj(d.eet)) {
+      eetUnmarkEarly(d.eet.q, [d.sales].concat(d.parked.map(function (pk) { return pk.sales; }),
+        d.archives.map(function (a) { return a && a.sales; })));
+    }
     d.eet = normEet(d.eet);
     // QR platba převodem (1.3.0): účet prodejce, jak ho zadal (číslo účtu
     // nebo IBAN), jméno příjemce, BIC a u eura formát kódu
@@ -10618,6 +10978,8 @@
     d.pass = normPass(d.pass);
     // tombola (1.4.0): stav z 1.3.1 a starších ji nemá (null = vypnutá)
     d.raffle = rfNorm(d.raffle);
+    // odběratelé u účtenek (1.6.0): starší stav je nemá, záloha je nese
+    d.buyers = buyersNorm(d.buyers, BUYERS_MAX);
     // počítadlo uzavřených akcí pro žádost o hodnocení; starší instalace
     // dostanou započtené akce, které už v archivu mají
     d.rateN = typeof d.rateN === "number" ? d.rateN : d.archives.length;
@@ -10737,6 +11099,7 @@
     if (found) {
       state.archives.sort(function (a, b) { return (a.closedAt || 0) - (b.closedAt || 0); });
       perCache = null;   // přehled období počítal bez nich
+      docsCache = null;
       // dřívější zápis mohl doplněné akce vynechat: zapsat všude znovu
       archSig = null;
       archToNative = true;
@@ -10782,7 +11145,7 @@
   // formát částek, jazyk stránky, ohlášené objednávky a párování na nový kód.
   function afterReplace(prevPair) {
     moneyFmt = null; nfPlain = null;
-    perCache = null;
+    perCache = null; docsCache = null;
     rebuildMoneyFmt();
     state.sales.forEach(function (s) { announced[s.id] = true; });
     if (prevPair === undefined || prevPair !== state.pair) {
@@ -10796,6 +11159,7 @@
   // ťukání uložení neodkládá donekonečna.
   function save() {
     perCache = null;   // souhrn období v Přehledu se spočítá znovu
+    docsCache = null;  // seznam Dokladů taky
     if (saveTimer) { return; }
     saveTimer = setTimeout(flushSave, SAVE_DELAY);
   }
@@ -10842,7 +11206,7 @@
 
   function flushSave() {
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-    perCache = null;
+    perCache = null; docsCache = null;
     if (!state) { return; }
     state.savedAt = Date.now();
     var sig = archIdList().join(",");
@@ -11244,6 +11608,7 @@
     if (i < 0) { return; }
     var sale = state.sales.splice(i, 1)[0];
     rfVoidSale(sale.id);
+    buyerDrop([sale.id]);
     // účet už je v EET: vrácení k úpravě je storno, opravený účet půjde znovu
     var storno = eetStorno(sale);
     state.order = sale.lines.map(function (l) {
@@ -12742,6 +13107,9 @@
   //                hodnotu {x: id archivu}, smazaná je náhrobek (d: 1).
   //   ah/<id>      hlavička uzavřené akce (souhrn, počet kusů n, verze k)
   //   ac/<id>:<i>  kus účtenek uzavřené akce (do CK_CHUNK znaků)
+  //   b/<id>       odběratel u účtenky <id> (1.6.0); u = čas uložení (at),
+  //                novější vyhrává, odebrání je náhrobek. Starší verze
+  //                kolekci neznají a nechají ji být.
   // Zařízení zůstává: licence, počítadla, role, párování, EET, průvodce,
   // hodnocení, rozpracovaný účet a odložená fronta výdeje (held).
   //
@@ -12956,6 +13324,8 @@
     put("seller", "main", S.seller || {});
     put("qr", "main", S.qr);
     put("pass", "main", ckPassVal(S.pass));
+    var bm = S.buyers && typeof S.buyers === "object" ? S.buyers : {};
+    Object.keys(bm).forEach(function (id) { if (bm[id] && okId(id)) { put("b", id, bm[id]); } });
     ckEvents(S).forEach(function (ev) {
       put("ev", ev.id, ckEvVal(ev));
       ev.sales.forEach(function (s) { var v = ckSaleVal(s); put("s", s.id, v, ckSaleHash(v)); });
@@ -13049,7 +13419,7 @@
   // Vrací { push: [záznamy], odd: počet nevysvětleně chybějících }.
   function ckDiff(S, M, now, missing) {
     var loc = ckLocal(S), ack = M.ack;
-    var g = { cfg: [], adel: [], ac: [], ah: [], s: [], sx: [], late: [] };
+    var g = { cfg: [], adel: [], ac: [], ah: [], s: [], sx: [], b: [], late: [] };
     var odd = 0;
     var archBy = {}, inArch = {}, gone = {};
     S.archives.forEach(function (a) {
@@ -13075,6 +13445,11 @@
         // čeká na archiv z jiného zařízení: nechat být, než dorazí
         if (M.wait[r.id]) { return; }
         g.s.push({ c: "s", id: r.id, u: after(k, r.v.updatedAt || 0), d: 0, v: r.v, h: r.h });
+        return;
+      }
+      if (r.c === "b") {
+        // odběratel nese vlastní čas uložení, ten rozhoduje
+        g.b.push({ c: "b", id: r.id, u: after(k, r.v.at || now), d: 0, v: r.v, h: r.h });
         return;
       }
       if (M.dt[k] === undefined) { M.dt[k] = now; }
@@ -13103,6 +13478,10 @@
       } else if (c === "ac") {
         var aid = id.slice(0, id.lastIndexOf(":"));
         if (!archBy[aid] && (M.x[ckKey("ah", aid)] || M.x[k])) { g.late.push({ c: "ac", id: id, u: after(k, now), d: 1, h: "-" }); }
+      } else if (c === "b") {
+        // odběratel odebraný ručně nebo se smazanou účtenkou; jinak (stav
+        // ze zálohy) se nic nemaže a stáhne se znovu
+        if (M.x[k] || gone[id]) { g.b.push({ c: "b", id: id, u: after(k, now), d: 1, h: "-" }); } else { odd++; }
       } else { odd++; }
     });
 
@@ -13123,7 +13502,7 @@
       });
     });
 
-    return { push: g.cfg.concat(g.adel, g.ac, g.ah, g.s, g.sx, g.late), odd: odd };
+    return { push: g.cfg.concat(g.adel, g.ac, g.ah, g.s, g.sx, g.b, g.late), odd: odd };
   }
 
   // Dávky pro server: nejvýš CK_BATCH_N záznamů a CK_BATCH_CH znaků.
@@ -13207,6 +13586,7 @@
       if (!r) { return au; }
       if (a && a[1] === r.h) { return 0; }
       if (r.c === "s") { return Math.min(cap, Math.max(r.v.updatedAt || 0, au)); }
+      if (r.c === "b") { return Math.min(cap, Math.max(r.v.at || 0, au)); }
       return Math.min(cap, Math.max(M.dt[k] !== undefined ? M.dt[k] : now, a ? au + 1 : 0));
     }
     function take(c) {
@@ -13259,6 +13639,28 @@
       S.pass.tx = m.tx; S.pass.until = m.until;
       if (ckCanon(ckPassVal(S.pass)) !== before) { R.changed = true; R.pass = true; }
       setAck(r, ckHash(ckCanon(ckPassVal(inc))));
+    });
+
+    // odběratelé u účtenek (1.6.0): novější čas uložení vyhrává
+    if (!S.buyers || typeof S.buyers !== "object" || Array.isArray(S.buyers)) { S.buyers = {}; }
+    take("b").forEach(function (r) {
+      if (!okId(r.id) || r.id === "__proto__") { return; }
+      var k = ckKey("b", r.id), ka = M.ack[k];
+      var have = Object.prototype.hasOwnProperty.call(S.buyers, r.id);
+      if (r.d) {
+        if (have && newer(r)) { delete S.buyers[r.id]; R.changed = true; R.buyers = true; }
+        if (!have || newer(r)) { delete M.ack[k]; delete M.x[k]; }
+        return;
+      }
+      var nb = buyerNorm(r.v);
+      if (!nb) { return; }
+      if (!have && M.x[k] && r.u <= (ka ? ka[0] : 0)) { return; }   // tady odebraný, odebrání se teprve odešle
+      if (!newer(r)) { return; }
+      var before = have ? ckCanon(S.buyers[r.id]) : "";
+      S.buyers[r.id] = nb;
+      delete M.x[k];
+      if (ckCanon(nb) !== before) { R.changed = true; R.buyers = true; }
+      setAck(r, ckHash(ckCanon(nb)));
     });
 
     // otevřené akce: název a menu (novější vyhrává), nová akce přibude
@@ -13553,7 +13955,7 @@
     var loc = ckLocal(S);
     Object.keys(loc).forEach(function (k) {
       var r = loc[k];
-      if (r.c === "s") { return; }
+      if (r.c === "s" || r.c === "b") { return; }
       if (ckEmpty(r)) { M.ack[k] = [0, r.h]; return; }
       M.dt[k] = localWins ? now : 0;
     });
@@ -13663,7 +14065,7 @@
   function ckBlank(S, F) {
     CK_DEVICE_KEYS.forEach(function (k) { if (S[k] !== undefined) { F[k] = S[k]; } });
     F.items = []; F.sales = []; F.parked = []; F.archives = []; F.order = []; F.gone = [];
-    F.seller = {}; F.qr = { acc: "", name: "", bic: "", fmt: "" }; F.event = ""; F.nextNo = 1;
+    F.seller = {}; F.qr = { acc: "", name: "", bic: "", fmt: "" }; F.event = ""; F.nextNo = 1; F.buyers = {};
     return F;
   }
   // CLOUD:CORE:END
@@ -14982,6 +15384,10 @@
 
     if (state.archives.length) {
       h += '<section class="sec"><h2>' + esc(T(daily ? "closedDaysHead" : "closedHead")) + "</h2>";
+      // účtenky uzavřených dnů a akcí najdete v Dokladech
+      if (state.mode === "kasa") {
+        h += '<div class="acts docs-acts"><button class="act" data-docs="1">' + esc(T("docsBtn")) + "</button></div>";
+      }
       // Stánek s denním provozem má za rok stovky uzavřených dnů: na stránku
       // jen ty poslední, starší na vyžádání (souhrny jsou v týdnu až roce).
       var arAll = state.archives.length, arShow = Math.min(arAll, archLimit);
@@ -15014,6 +15420,7 @@
 
     return h + '<div class="acts"><button class="act" data-copy="1">' + esc(T("showSummary")) + "</button>" +
            '<button class="act" data-docask="1">' + esc(T("docBtn")) + "</button>" +
+           (state.mode === "kasa" ? '<button class="act strong" data-docs="1">' + esc(T("docsBtn")) + "</button>" : "") +
            (state.sales.length ? '<button class="act danger" data-close="1">' + esc(T(daily ? "closeDay" : "closeEvent")) + "</button>" : "") + "</div>";
   }
 
@@ -16611,6 +17018,8 @@
     }
 
     if (sheet.step === "rcpt") { h += rcptSheet(); }
+    if (sheet.step === "docs") { h += docsSheet(); }
+    if (sheet.step === "buyer") { h += buyerSheet(); }
 
     if (sheet.step === "text") {
       h += "<h2>" + esc(sheet.title) + "</h2>" +
@@ -18541,6 +18950,7 @@
       h += "</div></section>";
     }
     return h + '<div class="acts"><button class="act" data-perdoc="1">' + esc(T("docBtn")) + "</button>" +
+           '<button class="act strong" data-docs="1">' + esc(T("docsBtn")) + "</button>" +
            '<button class="act" data-perpdf="1">' + esc(T("perPdfBtn")) + "</button>" +
            '<button class="act" data-percsv="1">' + esc(T("perCsvBtn")) + "</button></div>" +
            '<p class="hint">' + esc(T("perExportHint")) + "</p>";
@@ -18829,21 +19239,32 @@
   }
 
   // Účtenka jako prostý objekt: z něj vzniká obrazovka, text i odkaz.
-  function rcptMake(sale, seller, cur, lang, vatRows, eet) {
+  // buyer = odběratel (1.6.0) nebo nic; kind = nadpis české účtenky
+  // s odběratelem (0 účtenka, 1 a 2 podle RCPT_CZ_INV, viz docsKind).
+  function rcptMake(sale, seller, cur, lang, vatRows, eet, buyer, kind) {
+    var b = buyer && buyer.name ? buyer : null;
     return {
       seller: (seller || []).slice(0, 12), no: rcptNo(sale.ts), ord: sale.no || 0, ts: sale.ts,
       method: sale.method === "cash" ? "cash" : sale.method === "qr" ? "qr" : "card",
       total: sale.total || 0, tip: sale.tip > 0 ? sale.tip : 0, rnd: sale.rnd || 0, cur: cur, lang: lang,
       lines: sale.lines.map(function (l) { return { n: l.name, p: l.price, q: l.qty }; }),
-      vat: vatRows || [], added: typeof sale.taxRate === "number", eet: !!eet
+      vat: vatRows || [], added: typeof sale.taxRate === "number", eet: !!eet,
+      buyer: b ? { name: b.name, regNo: b.regNo || "", vatId: b.vatId || "", street: b.street || "", zip: b.zip || "", city: b.city || "" } : null,
+      kind: b && (kind === 1 || kind === 2) ? kind : 0
     };
   }
 
+  // Odběratel jde na konec pole jako další prvek: starší stránka účtenky
+  // ho přeskočí a odkaz bez odběratele vypadá přesně jako dřív.
   function rcptPack(o) {
     var a = [1, o.seller, o.no, o.ord, Math.round(o.ts / 1000), o.method === "cash" ? 0 : o.method === "qr" ? 2 : 1,
              o.total, o.tip, o.rnd, o.cur, o.lang,
              o.lines.map(function (l) { return [l.n, l.p, l.q]; }),
              o.vat.map(function (v) { return [v.rate, v.base, v.tax]; }), o.added ? 1 : 0, o.eet ? 1 : 0];
+    if (o.buyer && o.buyer.name) {
+      var b = o.buyer;
+      a.push([b.name, b.regNo || "", b.vatId || "", b.street || "", b.zip || "", b.city || "", o.kind || 0]);
+    }
     return "1." + rcptB64(JSON.stringify(a));
   }
 
@@ -18872,11 +19293,215 @@
         }),
         added: a[13] === 1, eet: a[14] === 1
       };
+      // odběratel (1.6.0), ve starších odkazech není
+      var b = Array.isArray(a[15]) ? a[15] : [];
+      o.buyer = txt(b[0], 160) ? { name: txt(b[0], 160), regNo: txt(b[1], 20), vatId: txt(b[2], 20), street: txt(b[3], 160),
+                                    zip: txt(b[4], 16), city: txt(b[5], 100) } : null;
+      // nadpis „Faktura“ jen u české účtenky v korunách
+      o.kind = o.buyer && o.lang === "cs" && o.cur === "CZK" && (b[6] === 1 || b[6] === 2) ? b[6] : 0;
       if (!o.lines.length || !o.ts) { return null; }
       return o;
     } catch (e) { return null; }
   }
   // RCPT:CORE:END
+
+  // ==================== Doklady a odběratel (1.6.0) ====================
+  // Doklady: všechny účtenky na jednom místě, z otevřených akcí i ze všech
+  // uzavřených dnů a akcí, s hledáním a výběrem dne. Odběratel („Na firmu“):
+  // jméno, IČO, DIČ a adresa ke konkrétní účtence. Neukládá se do účtenky
+  // samotné (starší verze by neznámé pole při synchronizaci zahodily
+  // a přepsaly), ale do mapy state.buyers podle id účtenky; na účet jde
+  // jako vlastní kolekce „b“, kterou starší verze nečtou. Jádro testuje
+  // store/test/docs.test.mjs.
+
+  // DOCS:CORE:START
+  // Nadpis české účtenky v korunách s odběratelem (docsKind 1 a 2). Jen
+  // česky: v ostatních zemích má faktura povinnosti, které Tapkasa neplní.
+  var RCPT_CZ_INV = ["Faktura", "Faktura, daňový doklad"];
+  var RCPT_CZ_INV_NO = "Faktura č. {0}";
+  // daňový doklad nese datum uskutečnění plnění, u prodeje je to jeho den
+  var RCPT_CZ_DUZP = "Datum uskutečnění plnění: {0}";
+  var BUYER_FIELDS = ["name", "regNo", "vatId", "street", "zip", "city"];
+  var BUYERS_MAX = 5000;      // odběratelů v mapě; přes strop odpadají nejstarší
+  var DOCS_PAGE = 50;         // řádků Dokladů na stránku
+
+  // Odběratel z formuláře, uloženého stavu, zálohy nebo ze serveru: jen
+  // texty s omezenou délkou, bez jména žádný odběratel.
+  function buyerNorm(b) {
+    if (!b || typeof b !== "object" || Array.isArray(b)) { return null; }
+    var t = function (x, n) { return typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, n) : ""; };
+    var o = { name: t(b.name, 160), regNo: t(b.regNo, 20), vatId: t(b.vatId, 20), street: t(b.street, 160),
+              zip: t(b.zip, 16), city: t(b.city, 100),
+              at: typeof b.at === "number" && isFinite(b.at) && b.at > 0 ? Math.floor(b.at) : 0 };
+    return o.name ? o : null;
+  }
+
+  // Mapa id účtenky → odběratel. Klíč jako id účtenky, přes strop zůstávají
+  // naposledy uložení.
+  function buyersNorm(m, max) {
+    var o = {}, cap = typeof max === "number" && max > 0 ? max : 5000, list = [];
+    if (!m || typeof m !== "object" || Array.isArray(m)) { return o; }
+    Object.keys(m).forEach(function (k) {
+      if (k === "__proto__" || !/^[A-Za-z0-9_-]{1,64}$/.test(k)) { return; }
+      var b = buyerNorm(m[k]);
+      if (b) { list.push({ k: k, b: b }); }
+    });
+    if (list.length > cap) {
+      list.sort(function (x, y) { return y.b.at - x.b.at; });
+      list = list.slice(0, cap);
+    }
+    list.forEach(function (x) { o[x.k] = x.b; });
+    return o;
+  }
+
+  // Poslední odběratelé pro rychlou volbu: od nejnovějšího, každý jednou
+  // (podle IČO, bez něj podle jména).
+  function buyersRecent(m, n) {
+    var seen = {}, out = [];
+    Object.keys(m || {}).map(function (k) { return m[k]; }).filter(function (b) { return b && b.name; })
+      .sort(function (x, y) { return (y.at || 0) - (x.at || 0); })
+      .forEach(function (b) {
+        var key = b.regNo ? "r:" + b.regNo.replace(/\s/g, "") : "n:" + docsFold(b.name);
+        if (seen[key] || out.length >= n) { return; }
+        seen[key] = true;
+        out.push(b);
+      });
+    return out;
+  }
+
+  // hledání bez ohledu na velikost písmen a diakritiku
+  function docsFold(t) {
+    var v = String(t || "").toLowerCase();
+    try { v = v.normalize("NFD").replace(/[̀-ͯ]/g, ""); } catch (e) {}
+    return v;
+  }
+
+  // Všechny účtenky od nejnovější. openEvents = otevřené akce ({sales}),
+  // archives = uzavřené dny a akce. Archiv bez uložených účtenek (starší
+  // verze) se nepočítá, jen sečte do old.
+  function docsCollect(openEvents, archives) {
+    var out = [], seen = {}, old = 0;
+    function add(s) {
+      if (!s || typeof s !== "object" || typeof s.id !== "string" || !s.id || !Array.isArray(s.lines) || !s.lines.length ||
+          typeof s.ts !== "number" || !isFinite(s.ts)) { return; }
+      if (Object.prototype.hasOwnProperty.call(seen, s.id)) { return; }
+      seen[s.id] = true;
+      out.push({ id: s.id, ts: s.ts, sale: s, h: "" });
+    }
+    (openEvents || []).forEach(function (ev) { if (ev && Array.isArray(ev.sales)) { ev.sales.forEach(add); } });
+    (archives || []).forEach(function (a) {
+      if (!a || typeof a !== "object") { return; }
+      if (!Array.isArray(a.sales) || (!a.sales.length && typeof a.count === "number" && a.count > 0)) { old++; return; }
+      a.sales.forEach(add);
+    });
+    out.sort(function (x, y) { return y.ts - x.ts; });
+    return { list: out, old: old };
+  }
+
+  // Rozsah dnů pro rychlé volby (today, yest, week, month, all) nebo jeden
+  // den ve tvaru RRRR-MM-DD. Místní čas, týden od pondělí.
+  function docsRange(kind, nowTs) {
+    var d = new Date(nowTs), y = d.getFullYear(), m = d.getMonth(), dd = d.getDate();
+    var at = function (yy, mm, dx) { return new Date(yy, mm, dx).getTime(); };
+    var one = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(kind || ""));
+    if (one) {
+      var f = at(+one[1], +one[2] - 1, +one[3]);
+      return isNaN(f) ? { from: 0, to: 8.64e15 } : { from: f, to: at(+one[1], +one[2] - 1, +one[3] + 1) - 1 };
+    }
+    if (kind === "today") { return { from: at(y, m, dd), to: at(y, m, dd + 1) - 1 }; }
+    if (kind === "yest") { return { from: at(y, m, dd - 1), to: at(y, m, dd) - 1 }; }
+    if (kind === "week") {
+      var wd = (d.getDay() + 6) % 7;
+      return { from: at(y, m, dd - wd), to: at(y, m, dd - wd + 7) - 1 };
+    }
+    if (kind === "month") { return { from: at(y, m, 1), to: at(y, m + 1, 1) - 1 }; }
+    return { from: 0, to: 8.64e15 };
+  }
+
+  // text, ve kterém se hledá: číslo účtenky (i bez pomlčky), číslo
+  // objednávky a názvy zboží; počítá se jednou a drží u záznamu
+  function docsHay(s) {
+    var no = rcptNo(s.ts);
+    return docsFold(no + " " + no.replace("-", "") + " #" + (s.no || "") + " " +
+      s.lines.map(function (l) { return l && typeof l.name === "string" ? l.name : ""; }).join(" | "));
+  }
+
+  // částka: celkem, zaplaceno (se spropitným a zaokrouhlením) nebo řádek
+  function docsAmt(s, n) {
+    var near = function (x) { return typeof x === "number" && Math.abs(x - n) < 0.005; };
+    if (near(s.total) || near((s.total || 0) + (s.tip > 0 ? s.tip : 0) + (s.rnd || 0))) { return true; }
+    return s.lines.some(function (l) { return l && (near(l.price) || near(l.price * l.qty)); });
+  }
+
+  // Filtr: všechna slova hledání musí sedět (text, odběratel nebo částka)
+  // a čas prodeje musí být v rozsahu. Vrací záznamy ve stejném pořadí.
+  function docsFilter(list, query, fromTs, toTs, buyers) {
+    // „1 250“ je jedna částka, ne dvě slova
+    var q = String(query || "").replace(/(\d)[\s ](?=\d{3}(\D|$))/g, "$1");
+    var toks = docsFold(q).split(/\s+/).filter(Boolean).slice(0, 8);
+    var nums = toks.map(function (t) { return /^-?\d+([.,]\d{1,2})?$/.test(t) ? parseFloat(t.replace(",", ".")) : null; });
+    var bm = buyers && typeof buyers === "object" ? buyers : {};
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (e.ts < fromTs || e.ts > toTs) { continue; }
+      if (toks.length) {
+        if (!e.h) { e.h = docsHay(e.sale); }
+        var b = Object.prototype.hasOwnProperty.call(bm, e.id) ? bm[e.id] : null;
+        var bh = b ? docsFold([b.name, b.regNo, b.vatId, b.city].join(" ")) : "";
+        var all = true;
+        for (var j = 0; j < toks.length && all; j++) {
+          if (e.h.indexOf(toks[j]) >= 0 || (bh && bh.indexOf(toks[j]) >= 0)) { continue; }
+          if (nums[j] !== null && docsAmt(e.sale, nums[j])) { continue; }
+          all = false;
+        }
+        if (!all) { continue; }
+      }
+      out.push(e);
+    }
+    return out;
+  }
+
+  // Co se prodalo, zkráceně pro řádek seznamu.
+  function docsWhat(s, max) {
+    var t = s.lines.map(function (l) { return l.qty + "× " + l.name; }).join(", ");
+    return t.length > max ? t.slice(0, max - 1).replace(/[\s,]+$/, "") + "…" : t;
+  }
+
+  // Nadpis účtenky s odběratelem: 0 = účtenka (rcTitle), 1 = „Faktura“,
+  // 2 = „Faktura, daňový doklad“ (plátce s cenami včetně DPH a s DIČ).
+  function docsKind(lang, cur, hasBuyer, vatOn, sellerVatId) {
+    if (!hasBuyer || lang !== "cs" || cur !== "CZK") { return 0; }
+    return vatOn && String(sellerVatId || "").trim() ? 2 : 1;
+  }
+
+  // Odpověď ARES (ekonomicke-subjekty/<ico>) na odběratele. Cizí data: jen
+  // řetězce a čísla na známých místech, délky ořeže buyerNorm.
+  function aresBuyer(j) {
+    if (!j || typeof j !== "object" || Array.isArray(j)) { return null; }
+    var str = function (x) { return typeof x === "string" ? x : typeof x === "number" && isFinite(x) ? String(x) : ""; };
+    var sd = j.sidlo && typeof j.sidlo === "object" && !Array.isArray(j.sidlo) ? j.sidlo : {};
+    var cd = str(sd.cisloDomovni), co = str(sd.cisloOrientacni) + str(sd.cisloOrientacniPismeno);
+    var num = cd && co ? cd + "/" + co : cd || co;
+    var street = "";
+    if (str(sd.nazevUlice)) { street = str(sd.nazevUlice) + (num ? " " + num : ""); }
+    else if (num) { street = (str(sd.nazevCastiObce) || str(sd.nazevObce)) + " " + num; }
+    else if (str(sd.textovaAdresa)) { street = str(sd.textovaAdresa).split(",")[0]; }
+    var psc = str(sd.psc).replace(/\s/g, "");
+    var city = str(sd.nazevObce), part = str(sd.nazevMestskeCastiObvodu);
+    if (part && city && part.indexOf(city) === 0) { city = part; }
+    var b = buyerNorm({ name: str(j.obchodniJmeno), regNo: str(j.ico), vatId: str(j.dic), street: street,
+                        zip: /^\d{5}$/.test(psc) ? psc.slice(0, 3) + " " + psc.slice(3) : psc, city: city });
+    if (!b) { return null; }
+    delete b.at;
+    return b;
+  }
+
+  function docsFileName(no, kind, lang) {
+    var pre = kind ? "faktura" : lang === "cs" ? "uctenka" : "receipt";
+    return (pre + "-" + no + ".pdf").replace(/[^A-Za-z0-9._-]/g, "-");
+  }
+  // DOCS:CORE:END
 
   // Účtenka kdekoli: v otevřených akcích i v uzavřených dnech.
   function rcptFind(id) {
@@ -18896,15 +19521,50 @@
     return hit;
   }
 
+  function rcptBuyerOf(id) {
+    var m = state.buyers;
+    return m && Object.prototype.hasOwnProperty.call(m, id) ? m[id] : null;
+  }
+
   function rcptOf(id) {
     var f = rcptFind(id);
     if (!f || !Array.isArray(f.sale.lines)) { return null; }
     var sent = !!f.sale.eet && (eetBySale()[f.sale.id] || "ok") === "ok";
-    return rcptMake(f.sale, sellerLines(), state.currency, state.lang, rcptVat(f.sale, vatIncl(), f.items, vr), sent);
+    var b = rcptBuyerOf(f.sale.id);
+    return rcptMake(f.sale, sellerLines(), state.currency, state.lang, rcptVat(f.sale, vatIncl(), f.items, vr), sent,
+                    b, docsKind(state.lang, state.currency, !!b, vatIncl(), sellerVal("vatId")));
+  }
+
+  // Nadpis a řádek s číslem: česká účtenka v korunách s odběratelem je
+  // faktura (docsKind), jinak účtenka v jazyce aplikace.
+  function rcptTitle(o) { return o.kind ? RCPT_CZ_INV[o.kind - 1] : T("rcTitle"); }
+  function rcptNoLine(o) { return o.kind ? RCPT_CZ_INV_NO.split("{0}").join(o.no) : T("rcNo", o.no); }
+
+  // Odběratel jako řádky: jméno, IČO, DIČ, adresa.
+  function buyerLines(b) {
+    var out = [b.name];
+    if (b.regNo) { out.push(T("sfRegNo") + ": " + b.regNo); }
+    if (b.vatId) { out.push(T("sfVatId") + ": " + b.vatId); }
+    var town = [b.zip, b.city].filter(Boolean).join(" ");
+    var addr = [b.street, town].filter(Boolean).join(", ");
+    if (addr) { out.push(addr); }
+    return out;
   }
 
   function rcptWhen(ts) {
     try { return new Date(ts).toLocaleDateString(langInfo().loc) + " " + clock(ts); } catch (e) { return rcptNo(ts); }
+  }
+
+  // řádek pod číslem: čas prodeje, objednávka, u daňového dokladu i datum
+  // uskutečnění plnění (je to den prodeje)
+  function rcptMeta(o) {
+    var out = [rcptWhen(o.ts) + (o.ord ? " · " + T("rcOrder", o.ord) : "")];
+    if (o.kind === 2) {
+      var dz = "";
+      try { dz = new Date(o.ts).toLocaleDateString(langInfo().loc); } catch (e) { dz = rcptNo(o.ts).slice(0, 8); }
+      out.push(RCPT_CZ_DUZP.split("{0}").join(dz));
+    }
+    return out;
   }
 
   function rcptVatLine(v) {
@@ -18923,10 +19583,16 @@
   // Účtenka jako text ke sdílení (zpráva, e-mail).
   function rcptText(o) {
     var out = [];
+    if (o.kind) { out.push(rcptTitle(o)); out.push(""); }
     o.seller.forEach(function (ln) { out.push(ln); });
     if (o.seller.length) { out.push(""); }
-    out.push(T("rcNo", o.no));
-    out.push(rcptWhen(o.ts) + (o.ord ? " · " + T("rcOrder", o.ord) : ""));
+    if (o.buyer) {
+      out.push(T("buyerHead") + ":");
+      buyerLines(o.buyer).forEach(function (ln) { out.push(ln); });
+      out.push("");
+    }
+    out.push(rcptNoLine(o));
+    rcptMeta(o).forEach(function (ln) { out.push(ln); });
     out.push("");
     o.lines.forEach(function (l) { out.push(l.q + "× " + l.n + "  " + czk(l.q * l.p)); });
     out.push("");
@@ -18946,7 +19612,11 @@
     } else {
       h += '<div class="rs warn">' + esc(T("rcNoSeller")) + "</div>";
     }
-    h += '<div class="rm">' + esc(T("rcNo", o.no)) + "<br>" + esc(rcptWhen(o.ts)) + (o.ord ? " · " + esc(T("rcOrder", o.ord)) : "") + "</div>";
+    if (o.buyer) {
+      h += '<div class="rs rb"><span class="rbl">' + esc(T("buyerHead")) + "</span>" +
+           buyerLines(o.buyer).map(function (ln, i) { return i === 0 ? "<strong>" + esc(ln) + "</strong>" : esc(ln); }).join("<br>") + "</div>";
+    }
+    h += '<div class="rm">' + esc(rcptNoLine(o)) + "<br>" + rcptMeta(o).map(esc).join("<br>") + "</div>";
     o.lines.forEach(function (l) {
       h += '<div class="rl"><span>' + esc(String(l.q)) + "× " + esc(l.n) + '</span><span class="num">' + czk(l.q * l.p) + "</span></div>";
     });
@@ -18960,10 +19630,13 @@
     return h + '<div class="rm">' + foot.map(esc).join("<br>") + "</div></div>";
   }
 
+  // List účtenky: velká tlačítka pod sebou, celá slova. Otevřený z Dokladů
+  // (sheet.back) se tlačítkem Zpět vrací do nich, hledání zůstane.
   function rcptSheet() {
     var o = rcptOf(sheet.id);
-    if (!o) { return "<h2>" + esc(T("rcTitle")) + '</h2><p class="sub">' + esc(T("docEmpty")) + '</p><button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>"; }
-    var h = "<h2>" + esc(T("rcTitle")) + "</h2>";
+    var closeBtn = '<button class="btn-ghost" data-cancel="1">' + esc(T(sheet.back ? "back" : "close")) + "</button>";
+    if (!o) { return "<h2>" + esc(T("rcTitle")) + '</h2><p class="sub">' + esc(T("docEmpty")) + "</p>" + closeBtn; }
+    var h = "<h2>" + esc(rcptTitle(o)) + "</h2>";
     if (sheet.qr) {
       var url = RCPT_URL + "#" + rcptPack(o);
       var svg = url.length <= RCPT_QR_MAX ? qrSvg(url, T("rcQrAria")) : "";
@@ -18973,9 +19646,334 @@
              '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
     }
     return h + rcptHtml(o) +
+           (o.seller.length ? "" : '<button class="btn-ghost rc-big strong" data-rcptseller="1">' + esc(T("sellerEmpty")) + "</button>") +
            '<button class="btn-done" data-rcptqr="1">' + esc(T("rcQrBtn")) + "</button>" +
-           '<button class="btn-ghost" data-rcptshare="1">' + esc(T("docShare")) + "</button>" +
-           '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
+           '<button class="btn-ghost rc-big" data-rcptshare="1">' + esc(T("rcSend")) + "</button>" +
+           '<button class="btn-ghost rc-big" data-rcptpdf="1">' + esc(T("rcPdfBtn")) + "</button>" +
+           '<button class="btn-ghost rc-big" data-rcptbuyer="1">' + esc(o.buyer ? T("rcBuyerIs", o.buyer.name) : T("rcBuyerBtn")) + "</button>" +
+           closeBtn;
+  }
+
+  // ---------- odběratel („Na firmu“) ----------
+  var ARES_URL = "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/";
+
+  function buyerOpen() {
+    if (!sheet || sheet.step !== "rcpt" || !rcptFind(sheet.id)) { return; }
+    var b = rcptBuyerOf(sheet.id) || {};
+    var f = {};
+    BUYER_FIELDS.forEach(function (k) { f[k] = typeof b[k] === "string" ? b[k] : ""; });
+    sheet = { step: "buyer", id: sheet.id, f: f, msg: "", busy: false, back: sheet };
+    render();
+  }
+
+  function buyerSheet() {
+    var f = sheet.f, cz = state.currency === "CZK";
+    var row = function (k, lbl, extra) {
+      return '<label class="sf"><span>' + esc(lbl) + '</span><input class="inp" type="text" id="bf_' + k + '" data-bf="' + k +
+             '" autocomplete="off" value="' + esc(f[k] || "") + '"' + (extra || "") + "></label>";
+    };
+    var rec = buyersRecent(state.buyers, 8);
+    var h = "<h2>" + esc(T("buyerHead")) + '</h2><p class="sub">' + esc(T("buyerHint")) + "</p>";
+    if (rec.length) {
+      h += '<p class="bhead">' + esc(T("buyerRecent")) + '</p><div class="bpick">' + rec.map(function (b, i) {
+        return '<button type="button" class="sug" data-bpick="' + i + '">' + esc(b.name) + (b.regNo ? " · " + esc(b.regNo) : "") + "</button>";
+      }).join("") + "</div>";
+    }
+    h += '<div class="sf-grid">' +
+           row("name", T("buyerName"), ' maxlength="160"') +
+           row("regNo", T("sfRegNo"), ' maxlength="20"' + (cz ? ' inputmode="numeric"' : "")) +
+           row("vatId", T("sfVatId"), ' maxlength="20"') +
+           row("street", T("sfStreet"), ' maxlength="160"') +
+           row("zip", T("sfZip"), ' maxlength="16"') +
+           row("city", T("sfCity"), ' maxlength="100"') +
+         "</div>";
+    // ARES jen u koruny a jen s osmimístným IČO (tlačítko ukazuje psaní)
+    if (cz) {
+      h += '<button class="btn-ghost" id="bfAres" data-bares="1"' + (buyerIco(f.regNo) ? "" : " hidden") + (sheet.busy ? " disabled" : "") + ">" +
+           esc(T(sheet.busy ? "buyerAresBusy" : "buyerAres")) + "</button>";
+    }
+    if (sheet.msg) { h += '<p class="sub bmsg" role="status">' + esc(sheet.msg) + "</p>"; }
+    h += '<button class="btn-done" data-bsave="1">' + esc(T("buyerSave")) + "</button>";
+    if (rcptBuyerOf(sheet.id)) { h += '<button class="btn-ghost" data-bdel="1">' + esc(T("buyerRemove")) + "</button>"; }
+    return h + '<button class="btn-ghost" data-cancel="1">' + esc(T("back")) + "</button>";
+  }
+
+  function buyerIco(v) {
+    var t = String(v || "").replace(/\s/g, "");
+    return /^\d{8}$/.test(t) ? t : "";
+  }
+
+  function buyerSave() {
+    if (!sheet || sheet.step !== "buyer") { return; }
+    var prev = rcptBuyerOf(sheet.id);
+    var raw = {};
+    BUYER_FIELDS.forEach(function (k) { raw[k] = sheet.f[k]; });
+    raw.at = Math.max(Date.now(), prev && prev.at ? prev.at + 1 : 0);
+    var nb = buyerNorm(raw);
+    if (!nb) { sheet.msg = T("buyerNeedName"); render(); return; }
+    if (!rcptFind(sheet.id)) { sheet = null; render(); return; }
+    if (!state.buyers) { state.buyers = {}; }
+    state.buyers[sheet.id] = nb;
+    docsCache = null;
+    sheet = sheet.back;
+    save(); render();
+    showToast(T("buyerSaved"));
+  }
+
+  // Odebrání odběratele (ručně nebo se smazanou účtenkou) jde i na účet.
+  function buyerDrop(ids) {
+    if (!state.buyers) { return 0; }
+    var out = [];
+    ids.forEach(function (id) {
+      if (Object.prototype.hasOwnProperty.call(state.buyers, id)) { delete state.buyers[id]; out.push(id); }
+    });
+    if (out.length) { cloudGone("b", out); docsCache = null; }
+    return out.length;
+  }
+
+  // Načtení z ARES: odpověď je cizí text, jde jen přes aresBuyer (řetězce,
+  // ořezané délky) a do stránky přes esc. Chyba nebo bez signálu = krátká
+  // hláška, pole zůstanou k ručnímu vyplnění.
+  function buyerAres() {
+    if (!sheet || sheet.step !== "buyer" || sheet.busy || state.currency !== "CZK") { return; }
+    var ico = buyerIco(sheet.f.regNo);
+    if (!ico) { return; }
+    var my = sheet;
+    my.busy = true; my.msg = ""; render();
+    var ctl = null;
+    try { ctl = typeof AbortController === "function" ? new AbortController() : null; } catch (e) { ctl = null; }
+    var tmo = setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } }, 10000);
+    var done = function (msg, data) {
+      clearTimeout(tmo);
+      my.busy = false;
+      if (data) {
+        BUYER_FIELDS.forEach(function (k) { if (data[k]) { my.f[k] = data[k]; } });
+        my.f.regNo = ico;
+      }
+      my.msg = msg;
+      if (sheet === my) { render(); }
+    };
+    var opt = { headers: { Accept: "application/json" }, cache: "no-store", credentials: "omit" };
+    if (ctl) { opt.signal = ctl.signal; }
+    try {
+      fetch(ARES_URL + ico, opt).then(function (r) {
+        if (r.status === 404 || r.status === 400) { return null; }
+        if (!r.ok) { throw new Error("ares " + r.status); }
+        return r.json();
+      }).then(function (j) {
+        var a = j ? aresBuyer(j) : null;
+        if (a) { done(T("buyerAresOk"), a); } else { done(T("buyerAresNo", ico), null); }
+      }, function () { done(T("buyerAresFail"), null); });
+    } catch (e) { done(T("buyerAresFail"), null); }
+  }
+
+  // ---------- PDF jedné účtenky ----------
+  // Stránka A4 na výšku stejnou cestou jako souhrn tržeb (plátno, JPEG,
+  // buildPdf). Dlouhá účtenka pokračuje na další stránce, hlavička tabulky
+  // se zopakuje. net = cena za kus bez daně (plátce, účtenka s odběratelem).
+  function rcptPdfBlob(o, net) {
+    var M = 42, S = PDF_SCALE, rowH = 17, GAP = 16;
+    var INK = "#15120E", INK2 = "#5F5749", INK3 = "#9A9184", ACC = "#D6402A", LINE = "#E4DFD6";
+    var LAST = PDF_H - M - 14 - 12;
+    var xR = PDF_W - M, halfW = (PDF_W - 2 * M) / 2 - 8;
+    var pages = [], g = null, y = 0, title = rcptTitle(o);
+    var font = function (size, weight) { g.font = (weight || 400) + " " + size + "px " + PDF_SANS; };
+    var ink = function (c) { g.fillStyle = c; };
+    var right = function (t, x, yy) { g.textAlign = "right"; g.fillText(t, x, yy); g.textAlign = "left"; };
+    var rule = function (yy, c, w) {
+      g.strokeStyle = c || LINE; g.lineWidth = w || 0.7;
+      g.beginPath(); g.moveTo(M, yy + 0.5); g.lineTo(xR, yy + 0.5); g.stroke();
+    };
+    var label = function (t, x, yy, alignRight) {
+      font(8, 700); ink(INK3);
+      g.save(); g.letterSpacing = "0.08em";
+      if (alignRight) { right(t.toUpperCase(), x, yy); } else { g.fillText(t.toUpperCase(), x, yy); }
+      g.restore();
+    };
+    function page() {
+      var cv = document.createElement("canvas");
+      cv.width = PDF_W * S; cv.height = PDF_H * S;
+      g = cv.getContext("2d");
+      g.scale(S, S);
+      g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, PDF_W, PDF_H);
+      g.textBaseline = "alphabetic";
+      pages.push({ cv: cv, g: g });
+      drawMark(g, M, M, 26);
+      font(17, 700); ink(INK); g.fillText("Tapkasa", M + 34, M + 20);
+      font(12, 700); ink(INK); right(pdfClip(g, title, halfW), xR, M + 12);
+      font(9.5, 400); ink(INK2); right(pdfClip(g, rcptNoLine(o), halfW), xR, M + 26);
+      y = M + 40; rule(y, ACC, 1.6); y += 26;
+    }
+    page();
+
+    // sloupce podle skutečného obsahu, jako u souhrnu tržeb
+    var colW = function (head, vals) {
+      font(8, 700);
+      var w = g.measureText(head.toUpperCase()).width;
+      font(10.5, 600);
+      vals.forEach(function (v) { w = Math.max(w, g.measureText(v).width); });
+      return w;
+    };
+    var hasNet = !!net;
+    var netTxt = o.lines.map(function (l, i) { return hasNet && typeof net[i] === "number" ? vatMoney(net[i]) : ""; });
+    var wSum = colW(T("docColSum"), o.lines.map(function (l) { return czk(l.q * l.p); }));
+    var wNet = hasNet ? colW(T("docsColNet"), netTxt) : 0;
+    var wUnit = colW(T("docColUnit"), o.lines.map(function (l) { return czk(l.p); }));
+    var wQty = colW(T("docColQty"), o.lines.map(function (l) { return String(l.q); }));
+    var xSum = xR, xNet = xSum - wSum - GAP, xUnit = hasNet ? xNet - wNet - GAP : xSum - wSum - GAP;
+    var xQty = xUnit - wUnit - GAP, wName = Math.max(60, xQty - wQty - GAP - M);
+
+    // prodejce vlevo, odběratel vpravo
+    var colX2 = M + halfW + 16, yl = y, yr = y;
+    if (o.seller.length) {
+      label(T("sellerHead"), M, yl); yl += 15;
+      o.seller.forEach(function (ln, i) {
+        font(i === 0 ? 11.5 : 10, i === 0 ? 700 : 400); ink(i === 0 ? INK : INK2);
+        pdfWrap(g, ln, halfW, 3).forEach(function (part, j) { g.fillText(part, M, yl); yl += (i === 0 && j === 0) ? 16 : 13; });
+      });
+    }
+    if (o.buyer) {
+      label(T("buyerHead"), colX2, yr); yr += 15;
+      buyerLines(o.buyer).forEach(function (ln, i) {
+        font(i === 0 ? 11.5 : 10, i === 0 ? 700 : 400); ink(i === 0 ? INK : INK2);
+        pdfWrap(g, ln, halfW, 3).forEach(function (part, j) { g.fillText(part, colX2, yr); yr += (i === 0 && j === 0) ? 16 : 13; });
+      });
+    }
+    y = Math.max(yl, yr) + 12;
+    font(10, 400); ink(INK2);
+    rcptMeta(o).forEach(function (ln) { g.fillText(pdfClip(g, ln, PDF_W - 2 * M), M, y); y += 14; });
+    y += 12;
+
+    var head = function () {
+      label(T("docItemsHead"), M, y); y += 10;
+      rule(y); y += 5;
+      label(T("docColItem"), M, y + 9);
+      label(T("docColQty"), xQty, y + 9, true);
+      label(T("docColUnit"), xUnit, y + 9, true);
+      if (hasNet) { label(T("docsColNet"), xNet, y + 9, true); }
+      label(T("docColSum"), xSum, y + 9, true);
+      y += 14; rule(y); y += 15;
+    };
+    head();
+    o.lines.forEach(function (l, ix) {
+      if (y > LAST) { page(); head(); }
+      if (ix % 2 === 1) { g.fillStyle = "#FAF8F4"; g.fillRect(M - 4, y - 11, PDF_W - 2 * M + 8, rowH); }
+      font(10.5, 500); ink(INK); g.fillText(pdfClip(g, l.n, wName), M, y);
+      font(10.5, 400); ink(INK2);
+      right(String(l.q), xQty, y);
+      right(czk(l.p), xUnit, y);
+      if (hasNet) { right(netTxt[ix], xNet, y); }
+      font(10.5, 600); ink(INK); right(czk(l.q * l.p), xSum, y);
+      y += rowH;
+    });
+
+    // souhrn: celkem, daň, spropitné, zaokrouhlení, platba, EET
+    var foot = [];
+    o.vat.forEach(function (v) { foot.push(rcptVatLine(v)); });
+    if (o.tip) { foot.push(T("rcTip", czk(o.tip))); }
+    if (o.rnd) { foot.push(T("rndLine", rndTxt(o.rnd))); }
+    foot.push(rcptPaid(o));
+    if (o.eet) { foot.push(T("rcEet")); }
+    if (y + 2 + 30 + foot.length * 15 > LAST + 10) { page(); }
+    y += 2; rule(y, INK, 1); y += 22;
+    font(13, 700); ink(INK); g.fillText(T("docTotal"), M, y);
+    font(16, 700); ink(ACC); right(czk(o.total), xSum, y);
+    y += 22;
+    font(10, 400); ink(INK2);
+    foot.forEach(function (ln) { g.fillText(pdfClip(g, ln, PDF_W - 2 * M), M, y); y += 15; });
+
+    // patičky se znají až s počtem stránek
+    var jpegs = pages.map(function (p, pi) {
+      g = p.g;
+      rule(PDF_H - M - 14);
+      font(8.5, 400); ink(INK3);
+      g.fillText(pdfClip(g, T("rcPdfFoot"), halfW + 60), M, PDF_H - M);
+      if (pages.length > 1) { right(T("docPageOf", pi + 1, pages.length), xR, PDF_H - M); }
+      var url = p.cv.toDataURL("image/jpeg", 0.94), bin = atob(url.slice(url.indexOf(",") + 1));
+      var bytes = new Uint8Array(bin.length);
+      for (var b = 0; b < bin.length; b++) { bytes[b] = bin.charCodeAt(b); }
+      return { w: p.cv.width, h: p.cv.height, bytes: bytes };
+    });
+    return buildPdf(jpegs);
+  }
+
+  function rcptPdfOut() {
+    var id = sheet && sheet.step === "rcpt" ? sheet.id : "";
+    var f = id ? rcptFind(id) : null, o = id ? rcptOf(id) : null;
+    if (!f || !o) { return; }
+    // plátce s cenami včetně DPH: u účtenky s odběratelem i cena za kus bez daně
+    var net = null;
+    if (o.buyer && vatIncl() && !o.added) {
+      net = f.sale.lines.map(function (l) {
+        var k = perVat(l.name, l.vat, f.items);
+        return k === "" ? null : vr(l.price / (1 + parseFloat(k) / 100));
+      });
+      if (!net.some(function (x) { return x !== null; })) { net = null; }
+    }
+    var blob;
+    try { blob = rcptPdfBlob(o, net); } catch (e) { showToast(T("rcPdfFail")); return; }
+    rfShareFile(blob, docsFileName(o.no, o.kind, state.lang), "application/pdf", rcptTitle(o) + " " + o.no,
+                { ok: T("rcPdfSaved"), fail: T("rcPdfFail") });
+  }
+
+  // ---------- Doklady ----------
+  var docsCache = null;     // docsCollect nad celým stavem, do další změny
+  var docsLast = null;      // poslední filtr: {src, key, list}
+  var docsTimer = null;     // hledání se spouští se zpožděním, ne po každé klávese
+  var DOCS_RK = [["today", "docsRkToday"], ["yest", "docsRkYest"], ["week", "docsRkWeek"], ["month", "docsRkMonth"], ["all", "docsRkAll"]];
+
+  function docsData() {
+    if (!docsCache) { docsCache = docsCollect(openEventList(), state.archives); }
+    return docsCache;
+  }
+
+  function docsResult() {
+    var data = docsData(), rk = sheet.rk || "all", key = (sheet.q || "") + "\u0000" + rk + "\u0000" + todayKey();
+    if (docsLast && docsLast.src === data && docsLast.key === key) { return docsLast.list; }
+    var r = docsRange(rk, Date.now());
+    var list = docsFilter(data.list, sheet.q || "", r.from, r.to, state.buyers);
+    docsLast = { src: data, key: key, list: list };
+    return list;
+  }
+
+  function docsOpen() {
+    hideToast();
+    sheet = { step: "docs", q: "", rk: "all", n: DOCS_PAGE };
+    render();
+  }
+
+  function docsSheet() {
+    var data = docsData(), res = docsResult(), rk = sheet.rk || "all";
+    var isDay = /^\d{4}-\d\d-\d\d$/.test(rk);
+    var h = "<h2>" + esc(T("docsHead")) + "</h2>" +
+      '<div class="docs-q"><input class="inp" type="search" id="docsQ" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="' +
+        esc(T("docsSearchPh")) + '" aria-label="' + esc(T("docsSearchPh")) + '" value="' + esc(sheet.q || "") + '"></div>' +
+      '<div class="docs-rk">' + DOCS_RK.map(function (x) {
+        var on = rk === x[0];
+        return '<button type="button" class="sug' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-docsrk="' + x[0] + '">' + esc(T(x[1])) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="doc-range docs-day"><label><span>' + esc(T("docsDayLbl")) + '</span><input class="inp" type="date" id="docsDay" value="' +
+        (isDay ? esc(rk) : "") + '"></label></div>';
+    if (!data.list.length) {
+      h += '<p class="hint docs-hint">' + esc(T("docsEmpty")) + "</p>";
+    } else if (!res.length) {
+      h += '<p class="hint docs-hint">' + esc(T("docsNoMatch")) + "</p>";
+    } else {
+      var n = Math.min(res.length, sheet.n || DOCS_PAGE), eetMap = eetBySale();
+      h += '<p class="docs-n">' + esc(T("docsFound", res.length)) + '</p><div class="docs-list">';
+      for (var i = 0; i < n; i++) {
+        var t = res[i].sale, b = rcptBuyerOf(t.id);
+        h += '<div class="tx docs-row" role="button" tabindex="0" data-docsopen="' + esc(t.id) + '"><i class="dot ' + methodDot(t.method) + '"></i>' +
+             '<div class="mid"><div class="w">' + esc(docsWhat(t, 80)) + "</div>" +
+             '<div class="s">' + esc(rcptWhen(t.ts)) + " · " + esc(methodLower(t.method)) + eetRcMark(t, eetMap) +
+               (b ? ' · <span class="docs-b">' + esc(b.name) + "</span>" : "") + "</div></div>" +
+             '<span class="a">' + czk(t.total) + "</span></div>";
+      }
+      h += "</div>";
+      if (res.length > n) { h += '<button class="btn-ghost" data-docsmore="1">' + esc(T("docsMore", res.length - n)) + "</button>"; }
+    }
+    if (data.old) { h += '<p class="hint docs-hint">' + esc(T("docsOld", data.old)) + "</p>"; }
+    return h + '<button class="btn-ghost" data-cancel="1">' + esc(T("close")) + "</button>";
   }
 
   // ==================== EET 2.0: evidence tržeb ====================
@@ -19013,9 +20011,74 @@
   var eetWorking = false;     // běží ověření, nahrání certifikátu nebo obnova
 
   function eetFresh() {
-    return { on: 0, eic: "", unit: "", pokl: "", seq: 0, tmo: 5, cert: null, q: [], log: [], sent: 0,
+    return { on: 0, eic: "", unit: "", units: {}, pokl: "", seq: 0, tmo: 5, cert: null, q: [], log: [], sent: 0,
              hideDay: "", renew: "", renewAt: 0 };
   }
+
+  // EETU:CORE:START
+  // Vlastní číslo provozovny pro akci (1.5.1). Kdo prodává na více místech
+  // (sklad a stánek), má v DIS+ pro každé vlastní evidenční jednotku a tržba
+  // musí nést číslo té, kde vznikla. Mapa id akce → číslo patří zařízení
+  // stejně jako zbytek nastavení EET; akce bez záznamu posílá pod společným
+  // číslem (state.eet.unit).
+  var EET_UNIT_RE = /^[1-9][0-9]{0,8}$/;
+  var EET_UNITS_MAX = 200;
+  function eetUnitsNorm(m) {
+    var o = {};
+    if (!m || typeof m !== "object" || Array.isArray(m)) { return o; }
+    // přes strop zůstávají naposledy přidané akce, ne ty nejstarší
+    Object.keys(m).filter(function (k) {
+      return /^[A-Za-z0-9_-]{1,64}$/.test(k) && typeof m[k] === "string" && EET_UNIT_RE.test(m[k]);
+    }).slice(-EET_UNITS_MAX).forEach(function (k) { o[k] = m[k]; });
+    return o;
+  }
+  function eetUnitPick(units, def, evId) {
+    var u = units && typeof evId === "string" && Object.prototype.hasOwnProperty.call(units, evId) ? units[evId] : "";
+    return (typeof u === "string" && EET_UNIT_RE.test(u) ? u : "") || def || "";
+  }
+  // Storno patří pod provozovnu původní tržby, i kdyby akce mezitím dostala
+  // jiné číslo. Hledá se od nejnovějšího záznamu účtu.
+  function eetUnitOfSale(recs, sid) {
+    if (!sid) { return ""; }
+    for (var i = recs.length - 1; i >= 0; i--) {
+      if (recs[i].sid === sid && recs[i].k === "s") { return recs[i].u; }
+    }
+    return "";
+  }
+  // EETU:CORE:END
+
+  // EETS:CORE:START
+  // Evidence tržeb začíná 1. 1. 2027 v 0:00 pražského času (zimní čas,
+  // UTC+1). Ostré prostředí do té doby spojení nepřijímá: tržba zapsaná
+  // dřív by čekala ve frontě a v lednu by odešla s prosincovým datem.
+  // S ostrým certifikátem proto před tímto okamžikem žádný záznam nevzniká;
+  // zkušební certifikát (Playground) eviduje hned.
+  var EET_START = Date.UTC(2026, 11, 31, 23, 0, 0);
+  function eetLive(test, ts) { return test === true || (typeof ts === "number" && ts >= EET_START); }
+  // Záznam pro ostré prostředí s časem tržby před začátkem evidence. Mohl
+  // vzniknout jen ve verzi 1.5.0, která pojistku neměla.
+  function eetEarly(r) {
+    if (!r || r.env !== "prod" || typeof r.d !== "string") { return false; }
+    var t = Date.parse(r.d);
+    return isFinite(t) && t < EET_START;
+  }
+  // Účty, jejichž záznam se jako předčasný zahazuje, ztrácejí i značku
+  // „evidováno v EET“. lists: pole seznamů účtů (otevřená akce, odložené
+  // akce, archivy). Vrací počet odznačených účtů.
+  function eetUnmarkEarly(q, lists) {
+    var early = {}, any = false, n = 0;
+    (Array.isArray(q) ? q : []).forEach(function (r) {
+      if (eetEarly(r) && typeof r.sid === "string" && r.sid) { early[r.sid] = 1; any = true; }
+    });
+    if (!any) { return 0; }
+    (Array.isArray(lists) ? lists : []).forEach(function (l) {
+      (Array.isArray(l) ? l : []).forEach(function (x) {
+        if (x && typeof x.id === "string" && Object.prototype.hasOwnProperty.call(early, x.id) && x.eet !== undefined) { delete x.eet; n++; }
+      });
+    });
+    return n;
+  }
+  // EETS:CORE:END
 
   // Záznam z uloženého stavu nebo zálohy: jen hodnoty, které projdou maskami
   // XSD, ať poškozená záloha nevyrobí zprávu, kterou EET odmítne.
@@ -19044,6 +20107,7 @@
     if (!isObj(e)) { return o; }
     o.on = e.on === 1 || e.on === -1 ? e.on : 0;
     o.unit = typeof e.unit === "string" && /^[1-9][0-9]{0,8}$/.test(e.unit) ? e.unit : "";
+    o.units = eetUnitsNorm(e.units);
     o.pokl = typeof e.pokl === "string" && EET_POKL_RE.test(e.pokl) ? e.pokl : "";
     o.seq = Math.max(0, Math.floor(finNum(e.seq, 0)));
     o.tmo = EET_TMO.indexOf(e.tmo) >= 0 ? e.tmo : 5;
@@ -19058,7 +20122,7 @@
                  from: finNum(c.from, 0), to: finNum(c.to, 0), test: c.test === true };
       o.eic = c.cn;
     }
-    o.q = (Array.isArray(e.q) ? e.q : []).filter(eetRecOk).map(eetRecNorm).slice(-5000);
+    o.q = (Array.isArray(e.q) ? e.q : []).filter(eetRecOk).filter(function (r) { return !eetEarly(r); }).map(eetRecNorm).slice(-5000);
     o.q.forEach(function (r) { if (r.st === "ok") { r.st = "q"; } });
     o.log = (Array.isArray(e.log) ? e.log : []).filter(eetRecOk).map(eetRecNorm).slice(-EET_LOG_MAX);
     // pořadová čísla nesmí jít znovu: řada pokračuje i za čísly ze záznamů
@@ -19216,11 +20280,14 @@
   // ---------- záznamy ----------
   function eetOn() { var e = state.eet; return e.on === 1 && !!e.cert && !!e.unit && !!e.pokl; }
 
-  function eetNewRec(sid, kind, amt, ts) {
+  // Číslo provozovny, pod kterým teď účtuje aktivní akce.
+  function eetUnitNow() { return eetUnitPick(state.eet.units, state.eet.unit, state.evId); }
+
+  function eetNewRec(sid, kind, amt, ts, unit) {
     var e = state.eet, a = EETX.amount(amt);
     if (a === null || !e.cert || !e.unit || !e.pokl) { return null; }
     e.seq += 1;
-    var r = { id: uid(), sid: sid || "", k: kind, eic: e.cert.cn, u: e.unit, p: e.pokl, n: String(e.seq),
+    var r = { id: uid(), sid: sid || "", k: kind, eic: e.cert.cn, u: unit || eetUnitNow(), p: e.pokl, n: String(e.seq),
               d: EETX.stamp(ts), a: a, t: ts, env: e.cert.test ? "test" : "prod", tries: 0, last: 0, st: "q" };
     e.q.push(r);
     return r;
@@ -19233,6 +20300,8 @@
   // GFŘ jako dvě zprávy (kladná a záporná).
   function eetSale(sale) {
     if (!eetOn() || state.currency !== "CZK" || state.mode !== "kasa") { return; }
+    // s ostrým certifikátem se před začátkem evidence nic nezapisuje
+    if (!eetLive(state.eet.cert.test, sale.ts)) { return; }
     var amt = mr(sale.total + (sale.tip || 0)), parts = [];
     if (amt !== 0) {
       parts = [amt];
@@ -19252,7 +20321,12 @@
   function eetStorno(sale) {
     if (!sale || !sale.eet || !state.eet.cert) { return false; }
     var amt = mr(-(sale.total + (sale.tip || 0)));
-    return !!amt && !!eetNewRec(sale.id, "x", amt, Date.now());
+    // pod stejnou provozovnou jako původní tržba; když už záznam není
+    // (protokol drží posledních 400), podle akce, ve které účet leží
+    var e = state.eet, loc = locateSale(sale.id);
+    var u = eetUnitOfSale(e.q, sale.id) || eetUnitOfSale(e.log, sale.id) ||
+            (loc ? eetUnitPick(e.units, e.unit, loc.evId) : "");
+    return !!amt && !!eetNewRec(sale.id, "x", amt, Date.now(), u);
   }
 
   // ---------- odesílání ----------
@@ -19383,10 +20457,13 @@
   function eetTest() {
     var e = state.eet;
     if (!e.cert || eetKeyState !== "ready" || !e.unit || !e.pokl) { eetNote = T("eetNeed"); render(); return; }
+    // ostré prostředí před začátkem evidence spojení nepřijímá: říct to
+    // rovnou, ne jako chybu sítě
+    if (!eetLive(e.cert.test, Date.now())) { eetNote = T("eetNotYet"); render(); return; }
     eetWorking = true; eetNote = ""; render();
     var now = Date.now();
     var hl = { uuid_zpravy: EETX.uuid4(), dat_odesl: EETX.stamp(now), prvni_zaslani: "true", overeni: "true" };
-    var data = { eic_popl: e.cert.cn, id_jednotky: e.unit, id_pokl: e.pokl, porad_cis: "TEST", dat_trzby: EETX.stamp(now), celk_trzba: "1.00" };
+    var data = { eic_popl: e.cert.cn, id_jednotky: eetUnitNow(), id_pokl: e.pokl, porad_cis: "TEST", dat_trzby: EETX.stamp(now), celk_trzba: "1.00" };
     eetPost(hl, data).then(function (res) {
       eetWorking = false;
       eetNote = res.kod === 0 ? T("eetTestOk") : T("eetTestFail", eetErrText(res.kod, res.msg || res.fault));
@@ -19568,8 +20645,10 @@
     h += '<div class="link' + (good ? " on" : "") + '" role="status"><i></i>' + esc(T("eetOnState")) + " · " +
          esc(T(c && c.test ? "eetEnvTest" : "eetEnvProd")) + "</div>";
     var rows = [];
-    rows.push(esc(T("eetIdsLine", "\u0001" + (c ? c.cn : "") + "\u0002", "\u0001" + e.unit + "\u0002").split("{2}").join("\u0001" + e.pokl + "\u0002"))
+    var evOwn = !!eetUnitPick(e.units, "", state.evId);
+    rows.push(esc(T("eetIdsLine", "\u0001" + (c ? c.cn : "") + "\u0002", "\u0001" + eetUnitNow() + "\u0002").split("{2}").join("\u0001" + e.pokl + "\u0002"))
       .replace(/\u0001/g, '<span class="nw">').replace(/\u0002/g, "</span>"));
+    if (evOwn) { rows.push(esc(T("eetEvOwn", evLabel(activeEvent())))); }
     if (c) {
       rows.push(esc(T("eetCertTo", eetDate(c.to))) +
         (s.days !== null && s.days <= 30 && s.days >= 0 ? ' <span class="w">' + esc(T("eetCertSoon", eetDaysText(s.days))) + "</span>" : ""));
@@ -19577,6 +20656,8 @@
     rows.push(esc(T("eetCounts", e.sent, s.wait)));
     if (s.wait) { rows.push(esc(T("eetOldest", whenStr(s.oldest)))); }
     if (c && c.test) { rows.push('<span class="w">' + esc(T("eetTestNote")) + "</span>"); }
+    var live = !c || eetLive(c.test, Date.now());
+    if (!live) { rows.push('<span class="w">' + esc(T("eetWaitsStart")) + "</span>"); }
     if (al) { rows.push('<span class="w">' + esc(al.k === "eetCertSoon" ? "" : al.k === "eetSlow" ? eetWaitText(s.wait) : T(al.k)) + "</span>"); }
     h += '<div class="eet-info">' + rows.filter(function (x) { return x && x !== '<span class="w"></span>'; }).join("<br>") + "</div>";
     if (eetNote) { h += '<p class="hint" role="status" style="text-align:left;padding:8px 16px 0;font-weight:600;color:var(--ink-2)">' + esc(eetNote) + "</p>"; }
@@ -19586,9 +20667,10 @@
          '<button class="act" data-eettest="1"' + (eetWorking ? " disabled" : "") + ">" + esc(eetWorking ? T("eetWorking") : T("eetTest")) + "</button>" +
          '<button class="act" data-eetstat="1">' + esc(T("eetLogBtn")) + "</button>" +
          '<button class="act" data-eetsetup="1">' + esc(T("eetSettings")) + "</button>" +
+         (evOwn || state.parked.length ? '<button class="act" data-eetev="1">' + esc(T("eetEvBtn")) + "</button>" : "") +
          (c && !c.test && s.days !== null && s.days <= 30 ? '<button class="act" data-eetrenew="1"' + (eetWorking ? " disabled" : "") + ">" + esc(T("eetRenewBtn")) + "</button>" : "") +
          '<button class="act danger" data-eetoff="1">' + esc(T("eetDisable")) + "</button></div>" +
-         '<p class="hint" style="text-align:left;padding-top:0">' + esc(T("eetOnHint")) + "</p>";
+         (live ? '<p class="hint" style="text-align:left;padding-top:0">' + esc(T("eetOnHint")) + "</p>" : "");
     return h;
   }
   // EET vypnuté, ale něco ještě čeká na odeslání
@@ -19627,7 +20709,8 @@
     var st = r.st === "ok" ? "" : r.st === "bad" ? T("eetRcBad") : T("eetRcWait");
     return '<div class="eetr"><span class="n">#' + esc(r.n) + "</span>" +
       '<span class="m">' + esc(whenStr(r.t)) + (r.k === "x" ? " · " + esc(T("eetStorno")) : "") +
-        (r.env === "test" ? " · test" : "") + (st ? " · " + esc(st) : "") +
+        (r.env === "test" ? " · test" : "") + (r.u !== state.eet.unit ? " · " + esc(T("eetRecUnit", r.u)) : "") +
+        (st ? " · " + esc(st) : "") +
         (r.pok ? '<span class="k">POK ' + esc(full ? r.pok : r.pok.slice(0, 13) + "…" + r.pok.slice(-3)) + "</span>" : "") +
         (r.w && r.w.length ? '<span class="k">' + esc(r.w.map(function (x) { return T("eetWarnN", x); }).join(", ")) + "</span>" : "") +
         (r.st !== "ok" && r.kod !== undefined ? '<span class="e">' + esc(eetErrText(r.kod, r.msg)) + "</span>" : "") +
@@ -19675,6 +20758,19 @@
         (!can ? '<p class="sub">' + esc(T("eetNeed")) + "</p>" : "") +
         '<button class="btn-done" data-eetenable="1"' + (can ? "" : " disabled") + ">" + esc(T(e.on === 1 ? "eetSave" : "eetEnable")) + "</button>" +
         (c ? '<button class="btn-ghost" style="color:var(--accent)" data-eetrm="1">' + esc(T("eetRemoveCert")) + "</button>" : "") +
+        '<button class="btn-ghost" data-cancel="1">' + esc(T("back")) + "</button>";
+    }
+    if (sheet.step === "eetev") {
+      var evU = eetUnitPick(e.units, "", state.evId);
+      var evV = sheet.unit !== undefined ? sheet.unit : evU;
+      h += "<h2>" + esc(T("eetEvHead")) + "</h2>" +
+        '<p class="sub">' + esc(T("eetEvIntro", evLabel(activeEvent()), e.unit)) + "</p>" +
+        '<label class="sf eet-f"><span>' + esc(T("eetEvLbl")) + "</span>" +
+          '<input class="inp" id="eetEvUnit" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="' + esc(e.unit) +
+          '" value="' + esc(evV) + '"></label>' +
+        '<p class="sub' + (sheet.unitErr ? " eet-err" : "") + '">' + esc(T(sheet.unitErr ? "eetUnitBad" : "eetUnitHint")) + "</p>" +
+        '<button class="btn-done" data-eetevsave="1">' + esc(T("eetSave")) + "</button>" +
+        (evU ? '<button class="btn-ghost" data-eetevclear="1">' + esc(T("eetEvClear")) + "</button>" : "") +
         '<button class="btn-ghost" data-cancel="1">' + esc(T("back")) + "</button>";
     }
     if (sheet.step === "eetpw") {
@@ -20258,12 +21354,14 @@
 
   // Soubor ven: v aplikaci nativní sdílení (DocShare), v prohlížeči Web
   // Share se souborem, jinak stažení. Stejná cesta jako u souhrnu tržeb.
-  function rfShareFile(blob, name, mime, title) {
+  // msg = vlastní hlášky {ok, fail} (účtenka); bez nich hlášky souhrnu.
+  function rfShareFile(blob, name, mime, title, msg) {
+    var fail = msg && msg.fail ? msg.fail : T("pdfFail"), okMsg = msg && msg.ok ? msg.ok : T("pdfSaved");
     if (typeof window.__kasaShareFile === "function") {
       blobToBase64(blob, function (b64) {
-        if (!b64) { showToast(T("pdfFail")); return; }
+        if (!b64) { showToast(fail); return; }
         window.__kasaShareFile({ data: b64, name: name, mime: mime, mode: "share", subject: title, text: "", title: title })
-          .then(function () {}, function () { showToast(T("pdfFail")); });
+          .then(function (r) { if (msg && r && r.result === "saved") { showToast(okMsg); } }, function () { showToast(fail); });
       });
       return;
     }
@@ -20277,7 +21375,7 @@
     a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
-    showToast(T("pdfSaved"));
+    showToast(okMsg);
   }
 
   function rfFileName(ext) { return (T("rfFile") + "-" + docDate(new Date()) + "." + ext).replace(/[^A-Za-z0-9._-]/g, "-"); }
@@ -20772,10 +21870,11 @@
             "[data-restorebuy],[data-oblang],[data-obcur],[data-obnext],[data-obback],[data-obdemo],[data-obempty]," +
             "[data-evsheet],[data-evswitch],[data-evnew],[data-evcreate],[data-evdel],[data-cvat],[data-backupfile]," +
             "[data-diag],[data-shortok],[data-rescue],[data-nudgehide],[data-sign],[data-adddep],[data-queuemode],[data-serveall],[data-morerc],[data-firstitem],[data-per],[data-peroff],[data-perdoc],[data-perpdf],[data-percsv],[data-daily],[data-dailyno],[data-morearch],[data-rcpt],[data-rcptqr],[data-rcptshare]," +
+            "[data-docs],[data-docsrk],[data-docsmore],[data-docsopen],[data-rcptpdf],[data-rcptbuyer],[data-rcptseller],[data-bpick],[data-bares],[data-bsave],[data-bdel]," +
             "[data-tip],[data-tipother],[data-tipset],[data-taxmode],[data-itx],[data-tipsmode],[data-obtax],[data-obxmas],[data-xmas]," +
             "[data-eetsetup],[data-eetnotme],[data-eetundecide],[data-eetwho],[data-eettmo],[data-eetload],[data-eetenable],[data-eetrm]," +
             "[data-eetoff],[data-eetsend],[data-eettest],[data-eetstat],[data-eetpill],[data-eetrc],[data-eetunlockask],[data-eetunlock]," +
-            "[data-eetrenew],[data-eethide],[data-eetgo],[data-rndmode]," +
+            "[data-eetrenew],[data-eethide],[data-eetgo],[data-eetev],[data-eetevsave],[data-eetevclear],[data-rndmode]," +
             "[data-qrset],[data-qrfmt],[data-qrclear],[data-buypass],[data-passauto],[data-passstart],[data-passsheet],[data-ac]," +
             "[data-rfon],[data-rfopen],[data-rfend],[data-rfmove],[data-rfmode],[data-rfauto],[data-rfdraw],[data-rfdo],[data-rfpick]," +
             "[data-rfrepick],[data-rfskip],[data-rfbig],[data-rfcheck],[data-rfchk],[data-rfgive],[data-rfassign],[data-rfreassign]," +
@@ -20934,6 +22033,7 @@
         var dst = eetStorno(dsale);
         state.sales = state.sales.filter(function (s) { return s.id !== id; });
         rfVoidSale(id);
+        buyerDrop([id]);
         saveNow(); pushDelete([id]);
         if (dst) { eetFlush(); }
       });
@@ -21174,6 +22274,8 @@
         state.archives = state.archives.filter(function (x) { return x.id !== ad.id; });
         delete archStore[ad.id]; delete archPool[ad.id];
         cloudGone("ah", [ad.id]);
+        // smazané účtenky berou s sebou i své odběratele
+        buyerDrop((Array.isArray(ad.sales) ? ad.sales : []).map(function (x) { return x && x.id; }).filter(Boolean));
         saveNow(); render();
         showToast(T("toastArchDel"));
       });
@@ -21334,10 +22436,45 @@
       render(); return;
     }
     if (d.rcptqr) { if (sheet && sheet.step === "rcpt") { sheet.qr = d.rcptqr === "1"; render(); } return; }
+    // ---------- Doklady a odběratel (1.6.0) ----------
+    if (d.docs) { docsOpen(); return; }
+    if (d.docsrk) {
+      if (sheet && sheet.step === "docs") { sheet.rk = d.docsrk; sheet.n = DOCS_PAGE; render(); }
+      return;
+    }
+    if (d.docsmore) { if (sheet && sheet.step === "docs") { sheet.n = (sheet.n || DOCS_PAGE) + DOCS_PAGE; render(); } return; }
+    if (d.docsopen) {
+      if (!sheet || sheet.step !== "docs" || !rcptFind(d.docsopen)) { return; }
+      if (docsTimer) { clearTimeout(docsTimer); docsTimer = null; }
+      sheet = { step: "rcpt", id: d.docsopen, qr: false, back: sheet };
+      render(); return;
+    }
+    if (d.rcptpdf) { rcptPdfOut(); return; }
+    if (d.rcptbuyer) { buyerOpen(); return; }
+    if (d.rcptseller) {
+      if (sheet && sheet.step === "rcpt") { sheet = { step: "seller", back: sheet }; render(); }
+      return;
+    }
+    if (d.bpick) {
+      if (!sheet || sheet.step !== "buyer") { return; }
+      var bp = buyersRecent(state.buyers, 8)[parseInt(d.bpick, 10)];
+      if (bp) { BUYER_FIELDS.forEach(function (k) { sheet.f[k] = bp[k] || ""; }); sheet.msg = ""; render(); }
+      return;
+    }
+    if (d.bares) { buyerAres(); return; }
+    if (d.bsave) { buyerSave(); return; }
+    if (d.bdel) {
+      if (!sheet || sheet.step !== "buyer") { return; }
+      buyerDrop([sheet.id]);
+      sheet = sheet.back;
+      save(); render();
+      showToast(T("buyerRemoved"));
+      return;
+    }
     if (d.rcptshare) {
       var ro = sheet && sheet.step === "rcpt" ? rcptOf(sheet.id) : null;
       if (!ro) { return; }
-      var rtxt = rcptText(ro), rtitle = T("rcTitle") + " " + ro.no;
+      var rtxt = rcptText(ro), rtitle = (ro.kind ? RCPT_CZ_INV[0] : T("rcTitle")) + " " + ro.no;
       if (window.__kasaShareText && typeof window.__kasaShareFile === "function") {
         // v aplikaci jako prostý text: jde poslat zprávou, ne jako příloha
         window.__kasaShareFile({ mode: "text", text: rtxt, subject: rtitle, title: rtitle })
@@ -21633,6 +22770,24 @@
       showToast(T("eetSending"));
       return;
     }
+    if (d.eetev) {
+      if (state.mode !== "kasa" || state.eet.on !== 1) { return; }
+      sheet = { step: "eetev" }; render(); return;
+    }
+    if (d.eetevsave || d.eetevclear) {
+      if (!sheet || sheet.step !== "eetev") { return; }
+      var evIn = document.getElementById("eetEvUnit");
+      var evVal = d.eetevclear ? "" : String(evIn ? evIn.value : sheet.unit || "").trim();
+      if (evVal && !EET_UNIT_RE.test(evVal)) { sheet.unit = evVal; sheet.unitErr = true; render(); return; }
+      // stejné číslo jako společné není vlastní číslo: zápis by jen mátl
+      if (!state.eet.units) { state.eet.units = {}; }
+      if (evVal && evVal !== state.eet.unit) { state.eet.units[state.evId] = evVal; }
+      else { delete state.eet.units[state.evId]; evVal = ""; }
+      sheet = null; eetNote = "";
+      saveNow(); render();
+      showToast(T(evVal ? "eetEvToast" : "eetEvCleared", evLabel(activeEvent()), eetUnitNow()));
+      return;
+    }
     if (d.eettest) { eetTest(); return; }
     if (d.eetstat) { sheet = { step: "eetstat" }; render(); return; }
     if (d.eetpill) { sheet = { step: eetKeyState === "locked" ? "eetpw" : "eetstat" }; render(); return; }
@@ -21884,6 +23039,15 @@
       return;
     }
     if (el.id === "eetUnit" || el.id === "eetPokl") { el.blur(); return; }
+    if (el.id === "docsQ") {
+      ev.preventDefault();
+      if (docsTimer) { clearTimeout(docsTimer); docsTimer = null; }
+      if (sheet && sheet.step === "docs") { sheet.q = String(el.value).slice(0, 120); sheet.n = DOCS_PAGE; }
+      el.blur(); render();
+      return;
+    }
+    if (el.dataset && el.dataset.bf) { ev.preventDefault(); el.blur(); return; }
+    if (el.dataset && el.dataset.docsopen) { ev.preventDefault(); el.click(); return; }
     if (el.id === "evName" || el.id === "taxRate") { el.blur(); return; }
     if (el.id === "pairCode") {
       var jb = document.querySelector("[data-pairjoin]");
@@ -21934,6 +23098,34 @@
     if (el.id === "acMail" || el.id === "acCode") {
       if (sheet && sheet.step === "acct") {
         if (el.id === "acMail") { sheet.mail = el.value; } else { sheet.code = el.value; }
+      }
+      return;
+    }
+
+    // Doklady: hledání se spustí až chvíli po posledním stisku klávesy
+    if (el.id === "docsQ") {
+      if (sheet && sheet.step === "docs") {
+        sheet.q = String(el.value).slice(0, 120);
+        if (docsTimer) { clearTimeout(docsTimer); }
+        docsTimer = setTimeout(function () {
+          docsTimer = null;
+          if (sheet && sheet.step === "docs") { sheet.n = DOCS_PAGE; render(); }
+        }, 250);
+      }
+      return;
+    }
+    if (el.id === "docsDay") {
+      if (sheet && sheet.step === "docs") { sheet.rk = /^\d{4}-\d\d-\d\d$/.test(el.value) ? el.value : "all"; sheet.n = DOCS_PAGE; render(); }
+      return;
+    }
+    // odběratel: rovnou do panelu, bez překreslení (klávesnice zůstane)
+    if (el.dataset.bf) {
+      if (sheet && sheet.step === "buyer" && BUYER_FIELDS.indexOf(el.dataset.bf) >= 0) {
+        sheet.f[el.dataset.bf] = String(el.value).slice(0, 200);
+        if (el.dataset.bf === "regNo") {
+          var ab = document.getElementById("bfAres");
+          if (ab) { ab.hidden = !buyerIco(el.value); }
+        }
       }
       return;
     }
