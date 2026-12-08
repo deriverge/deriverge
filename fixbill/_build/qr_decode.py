@@ -28,6 +28,9 @@ def svg_bitmap(text):
 
 def main():
     det = cv2.QRCodeDetector()
+    # the classic detector misses some dense codes (version 13 with long uniform runs); the ArUco based detector of
+    # the same OpenCV reads them, it is tried when the first one returns nothing
+    det2 = cv2.QRCodeDetectorAruco() if hasattr(cv2, 'QRCodeDetectorAruco') else None
     out = {}
     for f in sys.argv[1:]:
         if f.endswith('.svg'):
@@ -35,6 +38,8 @@ def main():
         else:
             img = cv2.imread(f, cv2.IMREAD_GRAYSCALE)
         text, _, _ = det.detectAndDecode(img)
+        if not text and det2 is not None:
+            text, _, _ = det2.detectAndDecode(img)
         out[f] = text or None
     print(json.dumps(out, ensure_ascii=False))
 

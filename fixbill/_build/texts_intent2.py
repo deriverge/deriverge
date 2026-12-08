@@ -12,7 +12,7 @@ def derive(base, **over):
     """A new generator config from a page in the same language: keeps labels, replaces what differs."""
     g = dict(base['gen'])
     # invoice-only parts of the Czech invoice (ARES, QR Platba, shared draft, "Další faktura") stay there
-    for k in ('cz', 'store'):
+    for k in ('cz', 'store', 'payqr', 'sk'):
         g.pop(k, None)
     g['ui'] = {k: v for k, v in g['ui'].items() if k not in ('next', 'nextAsk')}
     for k in ('doc', 'ui'):
@@ -158,20 +158,30 @@ _SK_APP = dict(
 SK_FAKTURA = dict(
     id='sk-faktura-vzor', lang='sk', html_lang='sk', path='sk/faktura-vzor/', phrase='faktúra vzor',
     title='Faktúra vzor 2026 zadarmo: vyplnenie online, PDF | Fixbill',
-    desc='Vzor faktúry zadarmo na vyplnenie priamo v prehliadači, pre neplatiteľov aj platiteľov DPH, s povinnými '
-         'údajmi podľa slovenských predpisov. Uložte ako PDF, nič sa nikam neodosiela.',
+    desc='Vzor faktúry zadarmo na vyplnenie v prehliadači, pre neplatiteľov aj platiteľov DPH, s povinnými údajmi, '
+         'firmou z registra podľa IČO a PAY by square. Uložte ako PDF.',
     h1='Vzor faktúry zadarmo na vyplnenie online',
     lede='Vyplňte údaje, skontrolujte náhľad a faktúru si vytlačte alebo uložte ako PDF. Vzor počíta s údajmi pre '
-         'neplatiteľov aj platiteľov DPH. Všetko sa deje len vo vašom prehliadači, nič neodosielame.',
+         'neplatiteľov aj platiteľov DPH. Údaje zostávajú vo vašom prehliadači, len tlačidlo Načítať z registra sa '
+         'opýta registra právnických osôb na zadané IČO.',
     jump='Vyplniť faktúru', crumb='Fixbill',
     card='Faktúra vzor', card_text='Vzor faktúry pre neplatiteľov aj platiteľov DPH. Vyplníte online a uložíte ako '
                                    'PDF.',
     gen=dict(
         kind='invoice', locale='sk-SK', currency='EUR', currencies=['EUR', 'CZK'], decComma=True, refFromNumber=True,
+        store='sk-faktura-vzor',  # faktura-online shares this draft: the supplier is ready on both pages
         dates=['issue', 'supply', 'due'], pay=['account', 'ref', 'method'], sign=None,
-        made='Vytvorené vo Fixbill · deriverge.com/fixbill', doc=_SK_DOC, ui=_SK_UI,
+        made='Vytvorené vo Fixbill · deriverge.com/fixbill', doc=_SK_DOC,
+        ui=dict(_SK_UI,
+                next='Ďalšia faktúra',
+                nextAsk='Máte túto faktúru uloženú? Ďalšia faktúra ponechá vaše údaje a platbu, vymaže odberateľa a '
+                        'položky a zvýši číslo faktúry o jedna.',
+                privacy='Údaje zostávajú len vo vašom prehliadači (uložia sa pre ďalšiu návštevu na tomto zariadení). '
+                        'Len keď kliknete na Načítať z registra, stránka sa opýta registra právnických osôb '
+                        'Štatistického úradu SR na zadané IČO. PDF uložíte v dialógu tlače voľbou „Uložiť ako PDF“.'),
         groups=[
             ('Dodávateľ (vy)', [
+                ('s_ico', 'IČO', 'ico', '8 číslic', '', None),
                 ('s_name', 'Meno alebo obchodné meno', 'text', 'Ján Novák', '', None),
                 ('s_addr', 'Sídlo alebo miesto podnikania', 'area', 'Ulica a číslo\nPSČ a obec', '', None),
                 ('s_ids', 'IČO, DIČ, prípadne IČ DPH', 'area', 'IČO: 12345678\nDIČ: 1234567890', '', None),
@@ -180,6 +190,7 @@ SK_FAKTURA = dict(
                 ('s_contact', 'E-mail alebo telefón', 'text', 'name@example.com', '', None),
             ]),
             ('Odberateľ', [
+                ('b_ico', 'IČO', 'ico', '8 číslic', '', None),
                 ('b_name', 'Meno alebo obchodné meno', 'text', 'Odberateľ s.r.o.', '', None),
                 ('b_addr', 'Adresa', 'area', 'Ulica a číslo\nPSČ a obec', '', None),
                 ('b_ids', 'IČO, DIČ, IČ DPH', 'area', 'IČO: 87654321', '', None),
@@ -208,6 +219,36 @@ SK_FAKTURA = dict(
               'Prenesenie daňovej povinnosti.', '')],
         items=[['Obklad stien', '12', 'm²', '30'], ['Lepidlo a škárovacia hmota', '1', 'ks', '64,50'],
                ['Práca', '6', 'h', '28']],
+        # PAY by square on the invoice (fixbill/eupay.js); the texts go to the page config for gen.js
+        payqr=dict(
+            kind='bysquare', qrAlt='QR kód PAY by square na platbu prevodom', qrCap='PAY by square',
+            msg=dict(
+                empty='Vyplňte IBAN a na faktúre bude aj QR kód PAY by square.',
+                format='Číslo účtu zadajte ako IBAN: začína sa SK a má 24 znakov.',
+                iban='IBAN nesedí, nevychádzajú kontrolné číslice. Skontrolujte ho. QR kód na faktúru zatiaľ nedáme.',
+                foreign='QR kód PAY by square dáme len k IBAN z krajín SEPA.',
+                cur='QR kód PAY by square dávame len na faktúry v eurách.',
+                amount='QR kód PAY by square sa objaví, keď bude na faktúre suma na úhradu.',
+                name='Vyplňte meno alebo obchodné meno dodávateľa: banková aplikácia ho ukáže ako príjemcu platby.',
+                big='Suma je na QR kód príliš vysoká. Faktúru môžete vystaviť aj bez neho.',
+                ok='Na faktúre je QR kód PAY by square na účet {iban} so sumou a variabilným symbolom.',
+                okNoVs='Na faktúre je QR kód PAY by square na účet {iban} so sumou, ale bez variabilného symbolu: ten '
+                       'môže mať najviac 10 číslic.',
+            ),
+        ),
+        # IČO lookup in the register of legal persons RPO of the Statistical Office (fixbill/eupay.js, gen.js)
+        sk=dict(
+            icoL='IČO:', aresBtn='Načítať z registra', regNo='číslo zápisu',
+            msg=dict(
+                empty='Zadajte IČO a kliknite na Načítať z registra.',
+                bad='IČO má 8 číslic. Skontrolujte ho.',
+                busy='Hľadám v registri právnických osôb…',
+                ok='Vyplnené z registra ({name}). Údaje skontrolujte a doplňte DIČ, prípadne IČ DPH: register ich '
+                   'neuvádza.',
+                none='IČO {ico} sme medzi aktívnymi subjektmi v registri nenašli. Vyplňte údaje ručne.',
+                fail='Register teraz neodpovedá. Vyplňte údaje ručne alebo to skúste o chvíľu.',
+            ),
+        ),
     ),
     body='''
 <h2>Povinné údaje na faktúre neplatiteľa DPH</h2>
@@ -247,7 +288,9 @@ SK_FAKTURA = dict(
 <li><strong>Variabilný symbol</strong> je najčastejšie číslo faktúry. Vzor ho z čísla doplní sám, keď pole necháte prázdne.</li>
 <li><strong>Splatnosť</strong> 14 dní je bežná. Napíšte ju ako konkrétny dátum.</li>
 <li><strong>Číslovanie</strong> držte v jednom rade bez medzier, napríklad 2026001, 2026002.</li>
+<li><strong>PAY by square</strong> ušetrí zákazníkovi prepisovanie IBAN. Keď vo vzore vyplníte IBAN, QR kód so sumou a variabilným symbolom sa na faktúru pridá sám.</li>
 </ul>
+<p>Chcete len rýchlo vystaviť faktúru bez čítania? Skúste <a href="/fixbill/sk/faktura-online/">faktúru online bez registrácie</a>: rovnaký formulár s načítaním firmy z registra, QR kódom PAY by square a tlačidlom Ďalšia faktúra.</p>
 ''',
     fine='Vzor je všeobecná pomôcka, nie právne ani daňové poradenstvo. Stav k novembru 2026. V sporných prípadoch sa '
          'obráťte na účtovníčku alebo daňového poradcu.',
@@ -263,7 +306,7 @@ SK_FAKTURA = dict(
          'Áno, ak s tým odberateľ súhlasí, čo je dnes bežné. Od roku 2027 však pre platiteľov DPH pri tuzemských '
          'faktúrach medzi podnikateľmi platí povinná elektronická faktúra, ktorú tento vzor nevytvára.'),
         ('Je vzor naozaj zadarmo?',
-         'Áno. Vzor na tejto stránke je zadarmo bez obmedzenia a údaje neopúšťajú váš prehliadač. V aplikácii Fixbill '
+         'Áno. Vzor na tejto stránke je zadarmo bez obmedzenia a na náš server nič neposielame. V aplikácii Fixbill '
          'je zadarmo 5 dokladov mesačne.'),
     ],
 )
@@ -462,7 +505,9 @@ DE_RECHNUNG = dict(
 <li><strong>Arbeitszeit und Material getrennt:</strong> Privatkunden können 20 Prozent der Arbeitskosten für Handwerkerleistungen im Haushalt von der Steuer abziehen, höchstens 1.200 Euro im Jahr (§ 35a EStG). Dafür brauchen sie eine Rechnung und müssen überweisen, Barzahlung zählt nicht.</li>
 <li><strong>Aufbewahren:</strong> Ihre Rechnungen bewahren Sie acht Jahre auf (§ 14b UStG).</li>
 <li><strong>Zahlungsziel:</strong> Nennen Sie ein konkretes Datum statt „14 Tage“.</li>
+<li><strong>GiroCode:</strong> Steht in der Bankverbindung Ihre IBAN, setzt die Vorlage einen GiroCode (EPC-QR-Code) mit Betrag und Verwendungszweck auf die Rechnung. In Banking-Apps, die GiroCode lesen, muss Ihr Kunde nichts abtippen.</li>
 </ul>
+<p>Sie wollen nur schnell eine Rechnung schreiben, ohne viel zu lesen? Nehmen Sie <a href="/fixbill/de/rechnung-online-erstellen/">Rechnung online erstellen</a>: dasselbe Formular mit GiroCode und der Schaltfläche „Nächste Rechnung“, ohne Anmeldung.</p>
 ''',
     fine='Diese Vorlage ist eine allgemeine Hilfe und keine Rechts- oder Steuerberatung. Stand November 2026. Im '
          'Zweifel fragen Sie Ihren Steuerberater.',
@@ -487,6 +532,32 @@ DE_RECHNUNG = dict(
          'In der App Fixbill sind 5 Dokumente pro Monat kostenlos.'),
     ],
 )
+
+# GiroCode, shared draft and "Nächste Rechnung" (8 December 2026): rechnung-online-erstellen shares this draft.
+DE_RECHNUNG['gen'].update(
+    store='de-rechnung-kleinunternehmer',
+    # GiroCode (EPC069-12) on the invoice (fixbill/eupay.js); the texts go to the page config for gen.js
+    payqr=dict(
+        kind='epc', qrAlt='GiroCode (EPC-QR-Code) für die Überweisung', qrCap='GiroCode',
+        msg=dict(
+            empty='Tragen Sie Ihre IBAN ein, dann steht auf der Rechnung auch ein GiroCode.',
+            format='Für den GiroCode brauchen wir Ihre IBAN, zum Beispiel in einer Zeile „IBAN DE…“.',
+            iban='Die IBAN stimmt nicht, die Prüfziffern passen nicht. Bitte prüfen Sie sie. Einen GiroCode setzen wir '
+                 'erst dann auf die Rechnung.',
+            foreign='Einen GiroCode gibt es nur für eine IBAN aus dem SEPA-Raum.',
+            cur='Einen GiroCode setzen wir nur auf Rechnungen in Euro.',
+            amount='Der GiroCode erscheint, sobald die Rechnung einen Betrag hat.',
+            name='Tragen Sie Ihren Namen oder Ihre Firma ein: Die Banking-App zeigt ihn als Empfänger an.',
+            big='Für einen GiroCode ist der Betrag zu hoch oder der Text zu lang. Die Rechnung geht auch ohne.',
+            ok='Auf der Rechnung steht ein GiroCode: Überweisung an {name}, IBAN {iban}, mit Betrag und '
+               'Verwendungszweck.',
+        ),
+    ),
+)
+DE_RECHNUNG['gen']['ui'] = dict(
+    DE_RECHNUNG['gen']['ui'], next='Nächste Rechnung',
+    nextAsk='Haben Sie diese Rechnung gespeichert? „Nächste Rechnung“ behält Ihre Angaben und die Bankverbindung, '
+            'leert Kunde, Verwendungszweck und Positionen und erhöht die Rechnungsnummer um eins.')
 
 # ------------------------------------------------------------------------------------------------ UK quote
 

@@ -177,7 +177,7 @@ PRO_PRICES = {
 # Template section on the Slovak and Portuguese language pages (they had no template until now).
 TPL_HEAD = {
     'sk': ('Vzory zadarmo na vyplnenie online',
-           'Bez aplikácie: vyplníte formulár, skontrolujete náhľad a uložíte PDF. Nič sa nikam neodosiela.'),
+           'Bez aplikácie: vyplníte formulár, skontrolujete náhľad a uložíte PDF. Na náš server nič neposielame.'),
     'pt': ('Modelos grátis para preencher online',
            'Sem aplicativo: preencha o formulário, confira a prévia e salve o PDF. Nada é enviado.'),
 }

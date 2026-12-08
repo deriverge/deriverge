@@ -1,7 +1,9 @@
 /* Fixbill template generator: fills a quote, invoice, job report, handover protocol, delivery note or payment
    receipt in the browser and prints it (Save as PDF). Nothing is sent anywhere, with one exception: on the Czech
    invoice pages (C.cz) the button "Načíst z ARES" asks the public ARES register for the typed IČO, only when the
-   visitor clicks it. The same pages put a QR Platba code on the invoice (fixbill/czpay.js). The form is rendered by
+   visitor clicks it. The same pages put a QR Platba code on the invoice (fixbill/czpay.js). The German invoice pages
+   (C.payqr) put a GiroCode on it, the Slovak ones PAY by square, and their button "Načítať z registra" (C.sk) asks the
+   Slovak register RPO for the typed IČO, only on a click (fixbill/eupay.js). The form is rendered by
    fixbill/_build/build.py, the page config sits in #gen-cfg. Job reports (C.kind == 'report') have three line lists,
    an optional price switch and signature pads; handover protocols (C.kind == 'handover') have a result choice, a
    defects list, a list of handed-over items and the same pads. Delivery notes (C.kind == 'delivery') have one list
@@ -25,6 +27,11 @@
   var LINES = REPORT || HANDOVER || DELIVERY || RECEIPT;  // lists of lines that may be empty, signature pads
   var KEY = 'fixbill-gen:' + (C.store || C.id);
   var CZ = C.cz && window.FixbillCZ ? window.FixbillCZ : null;  // ARES and QR Platba (Czech invoice pages)
+  // German and Slovak invoice pages: GiroCode or PAY by square (C.payqr), the Slovak register RPO (C.sk).
+  // fixbill/eupay.js builds the payloads, fixbill/czpay.js draws the QR code.
+  var EU = (C.payqr || C.sk) && window.FixbillEU && window.FixbillCZ ? window.FixbillEU : null;
+  var PQ = EU && C.payqr ? C.payqr : null;
+  var SK = EU && C.sk ? C.sk : null;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function isoDay(off) {
@@ -291,6 +298,10 @@
           s.appendChild(el('p', 'pre', C.cz.icoL + ' ' + CZ.icoOk(val(prefix + 'ico'))));
           return;
         }
+        if (!t && k === 'ids' && SK && EU.icoSk(val(prefix + 'ico'))) {
+          s.appendChild(el('p', 'pre', SK.icoL + ' ' + EU.icoSk(val(prefix + 'ico'))));
+          return;
+        }
         if (t || k === 'addr') s.appendChild(v('p', 'pre', prefix + k));
       }
     });
@@ -408,18 +419,18 @@
       w.appendChild(el('dd', null, k === 'due' ? date(k) : t));
       pay.appendChild(w);
     });
-    var qr = CZ ? qrInfo(grand(net, tax)) : null;
+    var qr = CZ ? qrInfo(grand(net, tax)) : PQ ? euQrInfo(grand(net, tax)) : null;
     if (qr && qr.text) {
       // pay details and the QR code side by side; without a code the document stays as before
       var row = el('div', 'd-payrow');
       if (any) row.appendChild(pay);
       var fig = el('figure', 'd-qr');
       var img = el('img');
-      img.src = CZ.qrDataUrl(qr.text);
-      img.alt = C.cz.qrAlt;
+      img.src = window.FixbillCZ.qrDataUrl(qr.text);
+      img.alt = (CZ ? C.cz : PQ).qrAlt;
       img.width = img.height = 112;
       fig.appendChild(img);
-      fig.appendChild(el('figcaption', null, C.cz.qrCap));
+      fig.appendChild(el('figcaption', null, (CZ ? C.cz : PQ).qrCap));
       row.appendChild(fig);
       paper.appendChild(row);
     } else if (any) paper.appendChild(pay);
@@ -449,6 +460,30 @@
     if (!text) return { text: '', msg: M.big, bad: true };
     var vsOk = !ref || !!CZ.vs(ref);
     return { text: text, msg: (vsOk ? M.ok : M.okNoVs).replace('{iban}', CZ.ibanShow(acc.iban)) };
+  }
+
+  // GiroCode (German pages) or PAY by square (Slovak pages): only with a valid SEPA IBAN, in euros, with an amount
+  // and the supplier's name (the beneficiary name the bank app shows). Same {text, msg, bad} as qrInfo.
+  function euQrInfo(total) {
+    var M = PQ.msg, acc = EU.findIban(val('account'));
+    if (acc.err === 'empty') return { text: '', msg: M.empty };
+    if (acc.err) return { text: '', msg: M[acc.err], bad: true };
+    if ((val('cur') || C.currency) !== 'EUR') return { text: '', msg: M.cur };
+    if (!(total > 0)) return { text: '', msg: M.amount };
+    var name = val('s_name'), no = val('number'), text, vsOk = true;
+    if (!name) return { text: '', msg: M.name };
+    if (PQ.kind === 'epc') {
+      // Verwendungszweck: what the visitor typed, otherwise "Rechnung <number>"
+      text = EU.epc({ name: name, iban: acc.iban, amount: total, text: val('ref') || (D.title + ' ' + no).trim() });
+    } else {
+      // variable symbol: typed or the digits of the invoice number, at most 10 digits (as on the Czech pages)
+      var ref = val('ref') || (C.refFromNumber ? no : ''), vs = ref.replace(/\D/g, '');
+      vsOk = !ref || /^\d{1,10}$/.test(vs);
+      text = EU.bysquare({ iban: acc.iban, amount: total, vs: vsOk ? vs : '', due: val('due').replace(/-/g, ''),
+        note: (D.title + ' ' + no).trim(), name: name });
+    }
+    if (!text) return { text: '', msg: M.big, bad: true };
+    return { text: text, msg: (vsOk ? M.ok : M.okNoVs).replace('{iban}', EU.ibanShow(acc.iban)).replace('{name}', name) };
   }
 
   // Job report: what was done, who worked how long, what was used; prices only when switched on.
@@ -650,10 +685,10 @@
       ['ok', 'defects', 'refused'].forEach(function (r) { form.classList.toggle('res-' + r, r === res); });
       if (byName.reason) byName.reason.closest('label').hidden = res !== 'refused';
     }
-    if (CZ) {
+    if (CZ || PQ) {
       var am = document.getElementById('acc-msg');
       if (am) {
-        var qi = qrInfo(grand(invoiceNet(), taxInfo()));
+        var qi = (CZ ? qrInfo : euQrInfo)(grand(invoiceNet(), taxInfo()));
         am.textContent = qi.msg;
         am.className = 'gen-hint acc-msg' + (qi.bad ? ' bad' : qi.text ? ' ok' : '');
       }
@@ -745,6 +780,77 @@
       var f = byName[p + '_ico'];
       if (f) f.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); aresLookup(p); }
+      });
+    });
+  }
+
+  // ---- Slovak register RPO (Slovak invoice pages): fills name, address and IČO, for the supplier also the register
+  // entry. The Statistical Office answers with CORS for any site; the answer goes only through FixbillEU.rpo and into
+  // form fields as plain values. Only the typed IČO is sent, only when the visitor clicks. A busy server (503, 429)
+  // gets one more try after two seconds.
+  var RPO_URL = 'https://api.statistics.sk/rpo/v1/search?onlyActive=true&identifier=';
+  function rpoLookup(p) {
+    var btn = document.getElementById('ares-btn-' + p), msg = document.getElementById('ares-msg-' + p);
+    var M = SK.msg;
+    function say(t, cls) { if (msg) { msg.textContent = t; msg.className = 'ares-msg' + (cls ? ' ' + cls : ''); } }
+    var raw = val(p + '_ico').replace(/\s/g, '');
+    var ico = EU.icoSk(raw);
+    if (!ico) { say(raw ? M.bad : M.empty, 'bad'); return; }
+    if (btn && btn.disabled) return;
+    if (btn) btn.disabled = true;
+    say(M.busy, 'busy');
+    function done(text, cls, a) {
+      if (btn) btn.disabled = false;
+      if (a) {
+        var put = function (n, x) { if (byName[n]) setV(byName[n], x); };
+        put(p + '_name', a.name);
+        put(p + '_addr', [a.street, (a.zip + ' ' + a.city).trim(), a.country].filter(Boolean).join('\n'));
+        put(p + '_ids', SK.icoL + ' ' + a.ico);
+        put(p + '_ico', a.ico);
+        if (p === 's' && byName.s_extra) {
+          // the register entry (§ 3a Obchodného zákonníka) replaces an empty field or one filled from the register
+          var ex = val('s_extra');
+          // "Živnostenský register, Okresný úrad Košice, číslo zápisu 820-63526"
+          var reg = a.reg.name && a.reg.no ?
+            [a.reg.name, a.reg.office, SK.regNo + ' ' + a.reg.no].filter(Boolean).join(', ') : '';
+          if (reg && (!ex || ex.indexOf(', ' + SK.regNo + ' ') >= 0)) put('s_extra', reg);
+        }
+        update();
+      }
+      say(text, cls);
+    }
+    var tries = 0;
+    function go() {
+      tries++;
+      var ctl = null, tmo = null;
+      try { ctl = typeof AbortController === 'function' ? new AbortController() : null; } catch (e) { ctl = null; }
+      if (ctl) tmo = setTimeout(function () { try { ctl.abort(); } catch (e) { /* ignore */ } }, 10000);
+      var opt = { headers: { Accept: 'application/json' }, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' };
+      if (ctl) opt.signal = ctl.signal;
+      function stop() { if (tmo) clearTimeout(tmo); }
+      try {
+        window.fetch(RPO_URL + ico, opt).then(function (r) {
+          stop();
+          if ((r.status === 503 || r.status === 429) && tries < 2) return 'again';
+          if (!r.ok) throw new Error('rpo ' + r.status);
+          return r.json();
+        }).then(function (j) {
+          if (j === 'again') { setTimeout(go, 2000); return; }
+          var a = EU.rpo(j, ico);
+          if (a) done(M.ok.replace('{name}', a.name), 'ok', a);
+          else done(M.none.replace('{ico}', ico), 'bad');
+        }, function () { stop(); done(M.fail, 'bad'); });
+      } catch (e) { stop(); done(M.fail, 'bad'); }
+    }
+    go();
+  }
+  if (SK) {
+    ['s', 'b'].forEach(function (p) {
+      var b = document.getElementById('ares-btn-' + p);
+      if (b) b.addEventListener('click', function () { rpoLookup(p); });
+      var f = byName[p + '_ico'];
+      if (f) f.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); rpoLookup(p); }
       });
     });
   }
