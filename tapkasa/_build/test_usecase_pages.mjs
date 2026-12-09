@@ -207,9 +207,15 @@ for (const p of pages) {
   }
 }
 
-test('build.py: RAFFLE_IN_STORES left as it was', () => {
+test('build.py: RAFFLE_IN_STORES stays on (1.4.0 with the raffle is live in both stores)', () => {
   const b = fs.readFileSync(path.join(here, 'build.py'), 'utf8');
-  assert.match(b, /^RAFFLE_IN_STORES = False$/m);
+  assert.match(b, /^RAFFLE_IN_STORES = True$/m);
+});
+
+test('sitemap: the app page (noindex) is not listed', () => {
+  assert.ok(!tapLocs.includes('https://deriverge.com/tapkasa/'), 'the noindex app page is in the sitemap');
+  const app = fs.readFileSync(path.join(ROOT, 'tapkasa', 'index.html'), 'utf8');
+  assert.match(app, /<meta name="robots" content="noindex">/);
 });
 
 console.log(`${passed} passed, ${failed} failed`);

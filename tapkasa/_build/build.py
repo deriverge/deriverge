@@ -613,7 +613,8 @@ def update_sitemap(today):
     for c in have:
         blocks.append(f'  <url>\n    <loc>{url(LANGS[c]["tickets"]["path"])}</loc>\n    <lastmod>{today}</lastmod>\n'
                       f'    <priority>0.7</priority>{alt}\n  </url>\n')
-    blocks.append(f'  <url><loc>{BASE}</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>\n')
+    # The app itself (/tapkasa/) carries meta robots noindex, so it stays out of the sitemap: the landing pages
+    # above are what search engines should show.
     for name, prio in (('support', '0.5'), ('privacy', '0.3'), ('terms', '0.3')):
         blocks.append(f'  <url><loc>{BASE}{name}.html</loc><lastmod>{LEGAL_DATE}</lastmod>'
                       f'<priority>{prio}</priority></url>\n')
