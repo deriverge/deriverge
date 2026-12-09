@@ -84,7 +84,7 @@ from texts_intent2 import CS_NABIDKA, SK_PONUKA
 from texts_lang import NL_APP
 from texts_report import REPORT_IN_APP
 
-DOCS_IN_APP = False  # True once the released app makes delivery notes and payment receipts (Fixbill 1.5.0)
+DOCS_IN_APP = True  # True once the released app makes delivery notes and payment receipts (Fixbill 1.5.0)
 
 
 def _app(base, app):
