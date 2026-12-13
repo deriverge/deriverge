@@ -2,8 +2,8 @@
 
 „Pokladna do kapsy.“ Tenhle adresář balí webovou pokladnu `tapkasa/index.html`
 do nativních aplikací pro App Store a Google Play pomocí
-[Capacitoru](https://capacitorjs.com) 8. Aktuální verze: **1.5.0**
-(Android versionCode 19).
+[Capacitoru](https://capacitorjs.com) 8. Aktuální verze: **1.6.0**
+(Android versionCode 20).
 
 ```
 mobile/

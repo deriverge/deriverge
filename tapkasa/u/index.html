@@ -39,6 +39,11 @@
   .card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:22px 20px}
   .seller{padding-bottom:14px;border-bottom:1px dashed #C9C2B6;font-size:14px;overflow-wrap:anywhere}
   .seller strong{display:block;font-size:18px;line-height:1.3;margin-bottom:2px}
+  .seller.buyer{padding-top:12px}
+  .seller.buyer strong{font-size:16px}
+  .seller .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+  .kind{margin:14px 0 0;font-size:20px;font-weight:700;line-height:1.25}
+  .kind + h1{margin-top:2px}
   h1{margin:16px 0 0;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
   .meta{margin:4px 0 14px;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
   .row{display:flex;gap:14px;align-items:baseline;padding:5px 0}
@@ -101,6 +106,12 @@
         }),
         added: a[13] === 1, eet: a[14] === 1
       };
+      // odběratel (1.6.0), ve starších odkazech není
+      var b = Array.isArray(a[15]) ? a[15] : [];
+      o.buyer = txt(b[0], 160) ? { name: txt(b[0], 160), regNo: txt(b[1], 20), vatId: txt(b[2], 20), street: txt(b[3], 160),
+                                    zip: txt(b[4], 16), city: txt(b[5], 100) } : null;
+      // nadpis „Faktura“ jen u české účtenky v korunách
+      o.kind = o.buyer && o.lang === "cs" && o.cur === "CZK" && (b[6] === 1 || b[6] === 2) ? b[6] : 0;
       if (!o.lines.length || !o.ts) { return null; }
       return o;
     } catch (e) { return null; }
@@ -112,68 +123,73 @@
     cs: { loc: "cs-CZ", title: "Účtenka", no: "Účtenka č. {0}", order: "objednávka {0}", each: "{0} za kus", total: "Celkem",
           vatNone: "bez DPH", vatRate: "Sazba", vatBase: "základ", vatTax: "DPH", taxAdded: "Daň", tip: "Spropitné", rnd: "Zaokrouhlení hotovosti",
           paidCash: "Zaplaceno hotově", paidCard: "Zaplaceno kartou", paidQr: "Zaplaceno QR převodem",
-          eet: "Tržba je evidována v EET.", print: "Vytisknout nebo uložit jako PDF",
+          eet: "Tržba je evidována v EET.", buyer: "Odběratel", regNo: "IČO", vatId: "DIČ", print: "Vytisknout nebo uložit jako PDF",
           note: "Účtenku vystavil prodejce uvedený nahoře. Je celá uložená v odkazu, který jste otevřeli; stránka ji jen zobrazuje a nikam neposílá. Tapkasa obsah účtenky neověřuje.",
           made: "Pokladna Tapkasa", home: "../pokladna.html",
           bad: "Odkaz na účtenku je neúplný nebo poškozený. Požádejte prodejce, ať vám ukáže kód znovu." },
     en: { loc: "en-GB", title: "Receipt", no: "Receipt no. {0}", order: "order {0}", each: "{0} each", total: "Total",
           vatNone: "no VAT", vatRate: "Rate", vatBase: "net", vatTax: "VAT", taxAdded: "Tax", tip: "Tip", rnd: "Cash rounding",
           paidCash: "Paid in cash", paidCard: "Paid by card", paidQr: "Paid by QR transfer",
-          eet: "The sale is recorded in EET.", print: "Print or save as PDF",
+          eet: "The sale is recorded in EET.", buyer: "Customer", regNo: "Company number", vatId: "VAT ID", print: "Print or save as PDF",
           note: "This receipt was issued by the seller named above. All of it is stored in the link you opened; this page only displays it and sends nothing anywhere. Tapkasa does not verify what it says.",
           made: "Tapkasa point of sale", home: "../pos.html",
           bad: "The receipt link is incomplete or damaged. Ask the seller to show you the code again." },
     sk: { loc: "sk-SK", title: "Účtenka", no: "Účtenka č. {0}", order: "objednávka {0}", each: "{0} za kus", total: "Spolu",
           vatNone: "bez DPH", vatRate: "Sadzba", vatBase: "základ", vatTax: "DPH", taxAdded: "Daň", tip: "Prepitné", rnd: "Zaokrúhlenie hotovosti",
           paidCash: "Zaplatené v hotovosti", paidCard: "Zaplatené kartou", paidQr: "Zaplatené QR prevodom",
-          eet: "Tržba je evidovaná v EET.", print: "Vytlačiť alebo uložiť ako PDF",
+          eet: "Tržba je evidovaná v EET.", buyer: "Odberateľ", regNo: "IČO", vatId: "IČ DPH", print: "Vytlačiť alebo uložiť ako PDF",
           note: "Účtenku vystavil predajca uvedený hore. Je celá uložená v odkaze, ktorý ste otvorili; stránka ju len zobrazuje a nikam ju neposiela. Tapkasa obsah účtenky neoveruje.",
           made: "Pokladňa Tapkasa", home: "../sk/",
           bad: "Odkaz na účtenku je neúplný alebo poškodený. Požiadajte predajcu, aby vám kód ukázal znova." },
     de: { loc: "de-DE", title: "Beleg", no: "Beleg Nr. {0}", order: "Bestellung {0}", each: "{0} pro Stück", total: "Gesamt",
           vatNone: "ohne USt", vatRate: "Satz", vatBase: "Netto", vatTax: "USt", taxAdded: "Steuer", tip: "Trinkgeld", rnd: "Bargeldrundung",
           paidCash: "Bar bezahlt", paidCard: "Mit Karte bezahlt", paidQr: "Per QR-Überweisung bezahlt",
-          eet: "Der Umsatz ist in der EET erfasst.", print: "Drucken oder als PDF speichern",
+          eet: "Der Umsatz ist in der EET erfasst.", buyer: "Kunde", regNo: "Steuernummer", vatId: "USt-IdNr.", print: "Drucken oder als PDF speichern",
           note: "Diesen Beleg hat der oben genannte Verkäufer ausgestellt. Er ist vollständig in dem Link gespeichert, den Sie geöffnet haben; diese Seite zeigt ihn nur an und sendet nichts weiter. Tapkasa prüft den Inhalt nicht.",
           made: "Kasse Tapkasa", home: "../de/",
           bad: "Der Link zum Beleg ist unvollständig oder beschädigt. Bitten Sie den Verkäufer, Ihnen den Code noch einmal zu zeigen." },
     fr: { loc: "fr-FR", title: "Ticket", no: "Ticket n° {0}", order: "commande {0}", each: "{0} l’unité", total: "Total",
           vatNone: "sans TVA", vatRate: "Taux", vatBase: "HT", vatTax: "TVA", taxAdded: "Taxe", tip: "Pourboire", rnd: "Arrondi des espèces",
           paidCash: "Payé en espèces", paidCard: "Payé par carte", paidQr: "Payé par virement QR",
-          eet: "La vente est enregistrée dans l’EET.", print: "Imprimer ou enregistrer en PDF",
+          eet: "La vente est enregistrée dans l’EET.", buyer: "Client", regNo: "SIRET", vatId: "Numéro de TVA", print: "Imprimer ou enregistrer en PDF",
           note: "Ce ticket a été émis par le vendeur indiqué ci-dessus. Il est entièrement contenu dans le lien que vous avez ouvert ; cette page ne fait que l’afficher et n’envoie rien nulle part. Tapkasa n’en vérifie pas le contenu.",
           made: "Caisse Tapkasa", home: "../fr/",
           bad: "Le lien du ticket est incomplet ou endommagé. Demandez au vendeur de vous montrer à nouveau le code." },
     es: { loc: "es-ES", title: "Ticket", no: "Ticket n.º {0}", order: "pedido {0}", each: "{0} por unidad", total: "Total",
           vatNone: "sin IVA", vatRate: "Tipo", vatBase: "base", vatTax: "IVA", taxAdded: "Impuesto", tip: "Propina", rnd: "Redondeo en efectivo",
           paidCash: "Pagado en efectivo", paidCard: "Pagado con tarjeta", paidQr: "Pagado por transferencia QR",
-          eet: "La venta está registrada en EET.", print: "Imprimir o guardar como PDF",
+          eet: "La venta está registrada en EET.", buyer: "Cliente", regNo: "NIF", vatId: "Número de IVA", print: "Imprimir o guardar como PDF",
           note: "Este ticket lo ha emitido el vendedor indicado arriba. Está guardado por completo en el enlace que ha abierto; esta página solo lo muestra y no lo envía a ninguna parte. Tapkasa no verifica su contenido.",
           made: "Caja Tapkasa", home: "../es/",
           bad: "El enlace del ticket está incompleto o dañado. Pida al vendedor que le vuelva a mostrar el código." },
     it: { loc: "it-IT", title: "Ricevuta non fiscale", no: "Ricevuta non fiscale n. {0}", order: "ordine {0}", each: "{0} cad.", total: "Totale",
           vatNone: "senza IVA", vatRate: "Aliquota", vatBase: "imponibile", vatTax: "IVA", taxAdded: "Imposta", tip: "Mancia", rnd: "Arrotondamento contanti",
           paidCash: "Pagato in contanti", paidCard: "Pagato con carta", paidQr: "Pagato con bonifico QR",
-          eet: "La vendita è registrata nell’EET.", print: "Stampare o salvare come PDF",
+          eet: "La vendita è registrata nell’EET.", buyer: "Cliente", regNo: "Codice fiscale", vatId: "Partita IVA", print: "Stampare o salvare come PDF",
           note: "Questa ricevuta è stata emessa dal venditore indicato sopra. È interamente contenuta nel link che avete aperto; questa pagina si limita a mostrarla e non la invia da nessuna parte. Tapkasa non ne verifica il contenuto.",
           made: "Cassa Tapkasa", home: "../it/",
           bad: "Il link della ricevuta è incompleto o danneggiato. Chiedete al venditore di mostrarvi di nuovo il codice." },
     pl: { loc: "pl-PL", title: "Paragon niefiskalny", no: "Paragon niefiskalny nr {0}", order: "zamówienie {0}", each: "{0} za sztukę", total: "Razem",
           vatNone: "bez VAT", vatRate: "Stawka", vatBase: "netto", vatTax: "VAT", taxAdded: "Podatek", tip: "Napiwek", rnd: "Zaokrąglenie gotówki",
           paidCash: "Zapłacono gotówką", paidCard: "Zapłacono kartą", paidQr: "Zapłacono przelewem QR",
-          eet: "Sprzedaż jest zarejestrowana w EET.", print: "Wydrukować lub zapisać jako PDF",
+          eet: "Sprzedaż jest zarejestrowana w EET.", buyer: "Nabywca", regNo: "REGON", vatId: "NIP", print: "Wydrukować lub zapisać jako PDF",
           note: "Paragon wystawił sprzedawca podany powyżej. Jest w całości zapisany w otwartym linku; ta strona tylko go wyświetla i nigdzie nie wysyła. Tapkasa nie sprawdza jego treści.",
           made: "Kasa Tapkasa", home: "../pl/",
           bad: "Link do paragonu jest niepełny lub uszkodzony. Proszę poprosić sprzedawcę o ponowne pokazanie kodu." },
     pt: { loc: "pt-PT", title: "Talão", no: "Talão n.º {0}", order: "pedido {0}", each: "{0} cada", total: "Total",
           vatNone: "sem IVA", vatRate: "Taxa", vatBase: "base", vatTax: "IVA", taxAdded: "Imposto", tip: "Gorjeta", rnd: "Arredondamento em dinheiro",
           paidCash: "Pago em dinheiro", paidCard: "Pago com cartão", paidQr: "Pago por transferência QR",
-          eet: "A venda está registada na EET.", print: "Imprimir ou guardar como PDF",
+          eet: "A venda está registada na EET.", buyer: "Cliente", regNo: "NIPC", vatId: "Número de IVA", print: "Imprimir ou guardar como PDF",
           note: "Este talão foi emitido pelo vendedor indicado acima. Está guardado na íntegra na ligação que abriu; esta página apenas o mostra e não o envia para lado nenhum. A Tapkasa não verifica o seu conteúdo.",
           made: "Caixa Tapkasa", home: "../pt/",
           bad: "A ligação do talão está incompleta ou danificada. Peça ao vendedor que lhe mostre o código novamente." }
   };
   // RCPT:L10N:END
+
+  // Česká účtenka v korunách s odběratelem má nadpis faktury (kind 1 a 2,
+  // stejně jako RCPT_CZ_INV v aplikaci). Jen česky, proto mimo L10N.
+  var CZ_INV = ["Faktura", "Faktura, daňový doklad"], CZ_INV_NO = "Faktura č. {0}", CZ_DUZP = "Datum uskutečnění plnění: {0}";
+  var CZ_INV_NOTE = "Doklad vystavil prodejce uvedený nahoře. Je celý uložený v odkazu, který jste otevřeli; stránka ho jen zobrazuje a nikam neposílá. Tapkasa obsah dokladu neověřuje.";
 
   var app = document.getElementById("app");
   function el(tag, cls, text) {
@@ -195,7 +211,8 @@
     var lang = pickLang(o ? o.lang : "");
     var T = L10N[lang];
     document.documentElement.lang = lang;
-    document.title = T.title + " · Tapkasa";
+    var title = o && o.kind ? CZ_INV[o.kind - 1] : T.title;
+    document.title = title + " · Tapkasa";
 
     if (!o) {
       app.appendChild(el("p", "bad", T.bad));
@@ -231,8 +248,25 @@
       o.seller.forEach(function (ln, i) { s.appendChild(el(i === 0 ? "strong" : "div", "", ln)); });
       card.appendChild(s);
     }
-    card.appendChild(el("h1", "", T.no.replace("{0}", o.no)));
+    if (o.buyer) {
+      var bb = el("div", "seller buyer");
+      bb.appendChild(el("span", "lbl", T.buyer));
+      bb.appendChild(el("strong", "", o.buyer.name));
+      if (o.buyer.regNo) { bb.appendChild(el("div", "", T.regNo + ": " + o.buyer.regNo)); }
+      if (o.buyer.vatId) { bb.appendChild(el("div", "", T.vatId + ": " + o.buyer.vatId)); }
+      var town = [o.buyer.zip, o.buyer.city].filter(Boolean).join(" ");
+      var addr = [o.buyer.street, town].filter(Boolean).join(", ");
+      if (addr) { bb.appendChild(el("div", "", addr)); }
+      card.appendChild(bb);
+    }
+    if (o.kind) { card.appendChild(el("p", "kind", title)); }
+    card.appendChild(el("h1", "", o.kind ? CZ_INV_NO.replace("{0}", o.no) : T.no.replace("{0}", o.no)));
     card.appendChild(el("p", "meta", when(o.ts) + (o.ord > 0 ? " · " + T.order.replace("{0}", String(o.ord)) : "")));
+    if (o.kind === 2) {
+      var dz = "";
+      try { dz = new Date(o.ts).toLocaleDateString(loc, { day: "numeric", month: "numeric", year: "numeric" }); } catch (e) { dz = ""; }
+      if (dz) { card.appendChild(el("p", "meta", CZ_DUZP.replace("{0}", dz))); }
+    }
 
     o.lines.forEach(function (l) {
       var r = el("div", "row"), name = el("span", "", l.q + "× " + l.n);
@@ -269,7 +303,7 @@
     btn.addEventListener("click", function () { window.print(); });
     app.appendChild(btn);
 
-    var note = el("p", "note", T.note + " ");
+    var note = el("p", "note", (o.kind ? CZ_INV_NOTE : T.note) + " ");
     var a = el("a", "", T.made);
     a.href = /^\.\.\/[a-z./-]*$/.test(T.home) ? T.home : "../pos.html";
     a.rel = "noopener";

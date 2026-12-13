@@ -222,8 +222,12 @@ test('Dutch work report and handover pages: wording', () => {
     for (const m of h.matchAll(/mailto:([^"]+)/g)) assert.equal(m[1], 'info@deriverge.com');
     const appP = unesc(/<section class="app-box" id="app">[\s\S]*?<p>([\s\S]*?)<\/p>/.exec(h)[1]);
     const afterApp = appP.slice(appP.indexOf('Fixbill'));
-    if (p === 'nl/werkbon-maken/') assert.equal(/werkbon/i.test(afterApp), REPORT_IN_APP, 'app sentence vs REPORT_IN_APP: ' + appP);
-    else assert.doesNotMatch(afterApp, /oplever/i, 'the app does not make handover forms');
+    if (p === 'nl/werkbon-maken/') {
+      // flag on: the sentence says the app makes werkbonnen (Dutch word order puts the word before the app name);
+      // flag off: nothing after the app name may mention them
+      if (REPORT_IN_APP) assert.match(appP, /werkbon[\s\S]*app Fixbill/i, 'app sentence vs REPORT_IN_APP: ' + appP);
+      else assert.doesNotMatch(afterApp, /werkbon/i, 'app sentence vs REPORT_IN_APP: ' + appP);
+    } else assert.doesNotMatch(afterApp, /oplever/i, 'the app does not make handover forms');
     const prose = /<article class="prose">[\s\S]*?<\/article>/.exec(h)[0] + /<section class="faq">[\s\S]*?<\/section>/.exec(h)[0];
     assert.ok(!/Fixbill/.test(visible(prose)), 'the explanation or FAQ mentions the app');
     assert.match(h, /"@type": "FAQPage"/);

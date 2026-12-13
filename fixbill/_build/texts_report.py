@@ -24,7 +24,7 @@ from texts_intent import CS, DE, EN, ES, FR, GB, IT, PL
 from texts_intent2 import CS_NABIDKA, PT_ORCAMENTO, SK_PONUKA
 from texts_lang import NL_APP
 
-REPORT_IN_APP = False  # True once the app can create job reports: switches the one app sentence on every page
+REPORT_IN_APP = True  # True once the app can create job reports: switches the one app sentence on every page
 
 
 def report(*, base, t, ex, tax=None, taxrate=None, in_app, app_h2, faq, **page):

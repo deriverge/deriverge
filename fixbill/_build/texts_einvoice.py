@@ -59,7 +59,7 @@
 from texts_intent2 import DE_RECHNUNG, EN_INVOICE, FR_FACTURE
 from texts_lang import NL_APP
 
-EINVOICE_IN_APP = False  # True once the released app creates or opens e-invoices: switches the app sentence
+EINVOICE_IN_APP = True  # True once the released app creates or opens e-invoices: switches the app sentence
 
 
 def viewer(*, base, ui, js, in_app, note, app_h2, faq, locale, **page):

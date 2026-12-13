@@ -12,14 +12,16 @@ CS = dict(
     id='cs-faktura-vzor', lang='cs', html_lang='cs', path='cs/faktura-vzor/', phrase='faktura vzor',
     title='Faktura vzor 2026 zdarma: vyplnění online a uložení do PDF | Fixbill',
     desc='Vzor faktury zdarma k vyplnění přímo v prohlížeči, pro neplátce i plátce DPH, s povinnými údaji podle '
-         'českých předpisů. Uložte jako PDF nebo vytiskněte, nic se nikam neodesílá.',
+         'českých předpisů, firmou z ARES a QR Platbou. Uložte jako PDF nebo vytiskněte.',
     h1='Vzor faktury zdarma k vyplnění online',
     lede='Vyplňte údaje, zkontrolujte náhled a fakturu si vytiskněte nebo uložte jako PDF. Vzor počítá s povinnými '
-         'údaji pro neplátce i plátce DPH. Všechno se děje jen ve vašem prohlížeči, nic neodesíláme.',
+         'údaji pro neplátce i plátce DPH. Údaje zůstávají ve vašem prohlížeči, jen tlačítko Načíst z ARES se zeptá '
+         'veřejného registru na zadané IČO.',
     jump='Vyplnit fakturu', crumb='Fixbill',
     card='Faktura vzor', card_text='Vzor faktury pro neplátce i plátce DPH. Vyplníte online a uložíte jako PDF.',
     gen=dict(
         kind='invoice', locale='cs-CZ', currency='CZK', currencies=['CZK', 'EUR'], decComma=True, refFromNumber=True,
+        store='cs-faktura-vzor',  # faktura-online shares this draft: the supplier is ready on both pages
         dates=['issue', 'supply', 'due'], pay=['account', 'ref', 'method'],
         sign=None, made='Vytvořeno ve Fixbill · deriverge.com/fixbill',
         doc=dict(title='Faktura', no='č.', seller='Dodavatel', buyer='Odběratel', desc='Popis', qty='Množství',
@@ -28,12 +30,17 @@ CS = dict(
         ui=dict(items='Položky', add='Přidat položku', remove='Odebrat položku', desc='Popis práce nebo zboží',
                 qty='Množství', unit='Jednotka', price='Cena za jednotku', print='Vytisknout nebo uložit PDF',
                 reset='Začít znovu', resetAsk='Smazat vyplněné údaje a vrátit ukázku?',
+                next='Další faktura',
+                nextAsk='Máte tuto fakturu uloženou? Další faktura ponechá vaše údaje a platbu, vymaže odběratele a '
+                        'položky a zvýší číslo faktury o jedna.',
                 preview='Náhled faktury',
                 privacy='Údaje zůstávají jen ve vašem prohlížeči (uloží se pro příští návštěvu na tomto zařízení). '
-                        'PDF uložíte v dialogu tisku volbou „Uložit jako PDF“.',
+                        'Jen když klepnete na Načíst z ARES, stránka se zeptá veřejného registru ARES Ministerstva '
+                        'financí na zadané IČO. PDF uložíte v dialogu tisku volbou „Uložit jako PDF“.',
                 noscript='Generátor potřebuje zapnutý JavaScript. Povinné údaje faktury najdete níže.'),
         groups=[
             ('Dodavatel (vy)', [
+                ('s_ico', 'IČO', 'ico', '8 číslic', '', None),
                 ('s_name', 'Jméno nebo firma', 'text', 'Jan Novák', '', None),
                 ('s_addr', 'Adresa sídla nebo místa podnikání', 'area', 'Ulice a číslo\nPSČ a obec', '', None),
                 ('s_ids', 'IČO, případně DIČ', 'area', 'IČO: 12345678', '', None),
@@ -41,6 +48,7 @@ CS = dict(
                 ('s_contact', 'E-mail nebo telefon', 'text', 'name@example.com', '', None),
             ]),
             ('Odběratel', [
+                ('b_ico', 'IČO', 'ico', '8 číslic', '', None),
                 ('b_name', 'Jméno nebo firma', 'text', 'Odběratel s.r.o.', '', None),
                 ('b_addr', 'Adresa', 'area', 'Ulice a číslo\nPSČ a obec', '', None),
                 ('b_ids', 'IČO, DIČ', 'area', 'IČO: 87654321', '', None),
@@ -57,7 +65,7 @@ CS = dict(
                 ('tax', 'Režim DPH', 'tax', '', '', None),
             ]),
             ('Platba', [
-                ('account', 'Číslo účtu', 'text', '123456789/0100', '', None),
+                ('account', 'Číslo účtu', 'text', '123456789/0100 nebo IBAN', '', None),
                 ('ref', 'Variabilní symbol', 'text', 'doplní se z čísla faktury', '', None),
                 ('method', 'Způsob úhrady', 'text', '', 'Převodem na účet', None),
                 ('notes', 'Poznámka na faktuře', 'area', 'Například: Děkujeme za zakázku.', '', None),
@@ -67,6 +75,33 @@ CS = dict(
              ('12', 'Plátce DPH, sazba 12 %', '', '')],
         items=[['Obklad stěn', '12', 'm²', '950'], ['Lepidlo a spárovací hmota', '1', 'ks', '2100'],
                ['Práce', '6', 'h', '650']],
+        # ARES lookup and QR Platba (fixbill/czpay.js); the texts go to the page config for gen.js
+        cz=dict(
+            icoL='IČO:', dicL='DIČ:', fo='Fyzická osoba zapsaná v živnostenském rejstříku.',
+            aresBtn='Načíst z ARES', qrAlt='QR kód pro platbu převodem', qrCap='QR Platba',
+            msg=dict(
+                empty='Vyplňte číslo účtu a na faktuře bude i QR Platba.',
+                format='Číslo účtu zadejte ve tvaru číslo/kód banky, s předčíslím jako předčíslí-číslo/kód banky, '
+                       'nebo jako IBAN.',
+                acc='Číslo účtu nesedí, nevychází kontrolní součet. Zkontrolujte předčíslí a číslo. QR Platbu na '
+                    'fakturu zatím nedáme.',
+                iban='IBAN nesedí, nevycházejí kontrolní číslice. Zkontrolujte ho. QR Platbu na fakturu zatím nedáme.',
+                foreign='QR Platba funguje jen s českým účtem. Zadejte české číslo účtu nebo IBAN začínající CZ.',
+                cur='QR Platbu dáváme jen na faktury v korunách.',
+                amount='QR Platba se objeví, až bude na faktuře částka k úhradě.',
+                big='Částka je na QR Platbu příliš vysoká. Fakturu můžete vystavit i bez ní.',
+                ok='Na faktuře je QR Platba na účet {iban} s částkou a variabilním symbolem.',
+                okNoVs='Na faktuře je QR Platba na účet {iban} s částkou, ale bez variabilního symbolu: ten může mít '
+                       'nejvýš 10 číslic.',
+                aresEmpty='Zadejte IČO (8 číslic) a klepněte na Načíst z ARES.',
+                aresBad='Tohle IČO nevypadá správně: má 8 číslic a poslední z nich je kontrolní.',
+                aresBusy='Hledám v ARES…',
+                aresOk='Vyplněno z ARES ({name}). Údaje prosím zkontrolujte.',
+                aresNo='IČO {ico} v ARES není. Vyplňte údaje ručně.',
+                aresFail='ARES teď neodpovídá. Vyplňte údaje ručně, nebo to zkuste za chvíli.',
+                aresReg='U firmy doplňte do pole Zápis v rejstříku soud a spisovou značku.',
+            ),
+        ),
     ),
     body='''
 <h2>Povinné údaje na faktuře neplátce DPH</h2>
@@ -100,8 +135,9 @@ CS = dict(
 <li><strong>Variabilní symbol</strong> je nejčastěji číslo faktury. Vzor ho z čísla doplní sám, když pole necháte prázdné.</li>
 <li><strong>Splatnost</strong> 14 dní je běžná. Mezi podnikateli platí, že lhůta delší než 60 dní musí být výslovně sjednaná a nesmí být vůči věřiteli hrubě nespravedlivá (§ 1963 občanského zákoníku).</li>
 <li><strong>Číslování</strong> držte v jedné řadě bez mezer, například 2026001, 2026002.</li>
-<li><strong>QR Platba</strong> zákazníkovi ušetří přepisování čísla účtu. V aplikaci Fixbill se na fakturu přidá sama, i s variabilním symbolem a částkou.</li>
+<li><strong>QR Platba</strong> zákazníkovi ušetří přepisování čísla účtu. Když ve vzoru vyplníte číslo účtu, QR kód s částkou a variabilním symbolem se na fakturu přidá sám. V aplikaci Fixbill je na každé faktuře také.</li>
 </ul>
+<p>Chcete jen rychle vystavit fakturu bez čtení? Zkuste <a href="/fixbill/cs/faktura-online/">fakturu online bez registrace</a>: stejný formulář s načtením firmy z ARES, QR Platbou a tlačítkem Další faktura.</p>
 ''',
     fine='Vzor je obecná pomůcka, ne právní ani daňová rada. Stav k listopadu 2026. Ve sporných případech se obraťte na '
          'účetní nebo daňového poradce.',

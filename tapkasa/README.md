@@ -77,6 +77,19 @@ instalace úvod nikdy neuvidí.
    zákazníka, Tapkasa není fiskální pokladna. Tržba je zboží včetně daně;
    připočtená daň a spropitné (mimo tržbu, hotově a kartou zvlášť) mají
    v přehledu, textu souhrnu, PDF i v uzavřené akci vlastní řádek.
+   **Doklady** (od 1.6.0, jen kasa) ukážou všechny účtenky na jednom místě,
+   z otevřených akcí i ze všech uzavřených dnů a akcí, od nejnovější po 50
+   kusech; hledá se číslem, částkou, zbožím nebo odběratelem a dá se vybrat
+   den. Uzávěrky ze starších verzí bez uložených účtenek tam nejsou (jedna
+   věta to řekne). List účtenky má tlačítka QR kód, Poslat, Uložit jako PDF
+   (jedna stránka A4, dlouhá pokračuje) a Na firmu: odběratel (jméno, IČO,
+   DIČ, adresa; u koruny načtení z ARES, posledních osm na jedno ťuknutí).
+   Odběratel se drží v `state.buyers` podle id účtenky (strop 5 000), ne
+   v účtence samotné; na účet jde jako kolekce `b`, se zálohou jde celý.
+   Česká účtenka v korunách s odběratelem má nadpis „Faktura“ (plátce s DIČ
+   „Faktura, daňový doklad“ s datem uskutečnění plnění); v ostatních
+   jazycích zůstává účtenkou s blokem Odběratel. Jádro: `DOCS:CORE`, test
+   `store/test/docs.test.mjs`.
 5. **Menu**: na kase nejdřív název akce a položky (ceny podle měny, nová
    položka dostane první volnou ze 14 barev, nebo vlastní barva z kolečka;
    Enter vede z názvu na cenu a na další řádek), pak fronta, údaje prodejce,
@@ -164,6 +177,23 @@ prostředí, ostrý do produkčního.
 - **Storno**: vrácení účtu k úpravě, smazání účtenky nebo objednávky
   a smazání účtu z druhého zařízení pošle zápornou tržbu s časem vrácení.
   Účet nese značku `eet` (pořadové číslo); párovací zprávy ji nenesou.
+- **Více míst prodeje (od 1.5.1)**: každé místo má v DIS+ vlastní evidenční
+  jednotku. Akce může mít vlastní číslo provozovny (`state.eet.units`,
+  mapa id akce → číslo; Menu → EET → Provozovna této akce, tlačítko je
+  vidět, jakmile existuje druhá otevřená akce). Akce bez vlastního čísla
+  posílá pod společným (`state.eet.unit`). Storno jde pod číslem původní
+  tržby, i když akce mezitím dostala jiné. Mapa patří zařízení jako zbytek
+  nastavení EET: nejde do párování ani do synchronizace s účtem, záloha dat
+  ji nese. Jádro mezi `EETU:CORE:START/END`, test
+  `store/test/eet-units.test.mjs`.
+- **Začátek evidence (od 1.6.0)**: ostré prostředí do 1. 1. 2027 spojení
+  nepřijímá. S ostrým certifikátem proto před 1. 1. 2027 0:00 pražského
+  času žádný záznam nevzniká (jinak by čekal ve frontě a v lednu odešel
+  s prosincovým datem); zkušební certifikát eviduje hned. Menu v té době
+  říká „Připraveno“, zkouška spojení vysvětlí, proč ještě nejde. Záznamy,
+  které stihla zapsat 1.5.0, se při načtení stavu zahodí i se značkou na
+  účtu. Jádro mezi `EETS:CORE:START/END`, test
+  `store/test/eet-start.test.mjs`.
 - **Dvě zařízení**: výdej nic neodesílá, nastavení EET se nekopíruje.
   Obnova zálohy na telefonu s EET nechá jeho nastavení a převezme
   neodeslané tržby; na telefonu bez EET převezme nastavení a chce znovu

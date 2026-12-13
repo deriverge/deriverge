@@ -16,7 +16,7 @@ function fnSrc(name) {
   const j = src.indexOf('\n  }\n', i);
   return src.slice(i, j + 4);
 }
-const deps = ['isObj', 'okId', 'uid', 'finNum', 'vatStr', 'vatNum', 'saleExtras', 'cleanSale', 'normItems', 'passTxOk', 'normPass']
+const deps = ['isObj', 'okId', 'uid', 'finNum', 'vatStr', 'vatNum', 'saleExtras', 'cleanSale', 'normItems', 'passTxOk', 'normPass', 'buyerNorm']
   .map(fnSrc).join('\n');
 const names = ['ckCanon', 'ckHash', 'ckLocal', 'ckSaleVal', 'ckSaleHash', 'ckArchRecs', 'ckAssemble', 'ckArchSig', 'ckPassMerge', 'ckNewMeta',
   'ckDiff', 'ckBatches', 'ckAck', 'ckApply', 'ckHasData', 'ckFirst', 'ckAdopt', 'ckKey', 'CK_CHUNK', 'CK_AHEAD',
@@ -770,6 +770,72 @@ function pair2() {
   const M = C.ckNewMeta(); M.ack['s:q'] = [100, 'h'];
   C.ckGoneMerge(M, { 'cl:q': [clock, 100] }, clock);
   eq('dvě karty: uzavření spárovanou kasou se taky vrátí', [M.cl.q, M.ack['s:q']], [100, undefined]);
+}
+
+// ---------- 22. odběratelé u účtenek (kolekce b, 1.6.0) ----------
+{
+  const setB = (D, id, name, extra = {}) => { D.S.buyers = D.S.buyers || {}; D.S.buyers[id] = Object.assign({ name, regNo: '', vatId: '', street: '', zip: '', city: '' }, extra, { at: tick(10) }); };
+  // jako buyerDrop v aplikaci: smazat a nahlásit (cloudGone)
+  const dropB = (D, id) => { delete D.S.buyers[id]; if (D.M.ack['b:' + id]) { D.M.x['b:' + id] = 1; } };
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh' }));
+  const B = new Device('B', srv, freshState({ items: menu(), event: 'Trh' }));
+  A.signIn(); const s1 = A.sell(); const s2 = A.sell(); A.sync();
+  B.signIn(); B.sync();
+  ok('odběratel: bez odběratelů žádný záznam b', !Object.keys(C.ckLocal(A.S)).some((k) => k.indexOf('b:') === 0));
+  setB(A, s1.id, 'Stavby Novák s.r.o.', { regNo: '12345678', city: 'Brno' });
+  eq('odběratel: záznam b s id účtenky', Object.keys(C.ckLocal(A.S)).filter((k) => k.indexOf('b:') === 0), ['b:' + s1.id]);
+  A.sync();
+  eq('odběratel: na serveru s časem uložení', [srv.get('b', s1.id).v.name, srv.get('b', s1.id).u], ['Stavby Novák s.r.o.', A.S.buyers[s1.id].at]);
+  B.sync();
+  eq('odběratel: druhé zařízení ho převezme', B.S.buyers[s1.id] && B.S.buyers[s1.id].regNo, '12345678');
+  ok('odběratel: převzetí nic neposílá zpátky', (B.sync(), B.pushed === 0));
+  // úprava na B, novější vyhrává
+  setB(B, s1.id, 'Stavby Novák a syn s.r.o.', { regNo: '12345678' });
+  B.sync(); A.sync();
+  eq('odběratel: novější úprava z druhého zařízení', A.S.buyers[s1.id].name, 'Stavby Novák a syn s.r.o.');
+  // souběh: obě zařízení upraví bez signálu, později uložený vyhraje všude
+  setB(A, s2.id, 'Starší');
+  setB(B, s2.id, 'Novější');
+  A.sync(); B.sync(); A.sync();
+  eq('odběratel: souběh, vyhraje později uložený', [A.S.buyers[s2.id].name, B.S.buyers[s2.id].name, srv.get('b', s2.id).v.name], ['Novější', 'Novější', 'Novější']);
+  // odebrání odběratele jde jako náhrobek
+  dropB(A, s2.id); A.sync(); B.sync();
+  eq('odběratel: odebrání na všech zařízeních', [srv.get('b', s2.id).d, !!A.S.buyers[s2.id], !!B.S.buyers[s2.id]], [1, false, false]);
+  ok('odběratel: ani úplné stažení ho nevrátí', (A.sync({ full: true }), !A.S.buyers[s2.id]));
+  // smazaná účtenka (gone) vezme odběratele s sebou i bez meta.x
+  setB(A, s2.id, 'Znovu'); A.sync(); B.sync();
+  delete A.S.buyers[s2.id]; A.del(s2.id); A.sync(); B.sync();
+  eq('odběratel: se smazanou účtenkou zmizí i na účtu', [srv.get('b', s2.id).d, !!B.S.buyers[s2.id], !!B.find(s2.id)], [1, false, false]);
+  // stav ze zálohy bez odběratele: nic se nemaže, stáhne se znovu
+  const keep = A.S.buyers[s1.id];
+  delete A.S.buyers[s1.id];
+  const d = C.ckDiff(A.S, A.M, clock, []);
+  ok('odběratel: nevysvětleně chybějící se nemaže, jen úplné stažení', d.odd > 0 && !d.push.some((r) => r.c === 'b'));
+  A.sync({ full: true });
+  eq('odběratel: úplné stažení ho vrátí', A.S.buyers[s1.id] && A.S.buyers[s1.id].name, keep.name);
+  // místní úprava novější než náhrobek ze serveru vyhrává
+  setB(B, s1.id, 'Upraveno na B');
+  dropB(A, s1.id); A.sync();
+  B.S.buyers[s1.id].at = tick(10); B.sync(); A.sync();
+  eq('odběratel: úprava po odebrání se vrátí všem', [A.S.buyers[s1.id] && A.S.buyers[s1.id].name, srv.get('b', s1.id).d], ['Upraveno na B', 0]);
+  // data ze serveru jen čistá
+  const evil = '<img src=x onerror=alert(1)>'.repeat(30);
+  B.apply([{ c: 'b', id: 'q1', u: tick(), d: 0, v: { name: evil, regNo: 5, vatId: { a: 1 }, street: ['x'], extra: 'pryč', at: 'zítra' } },
+           { c: 'b', id: 'q2', u: tick(), d: 0, v: { regNo: '1' } }, { c: 'b', id: 'q3', u: tick(), d: 0, v: 'text' },
+           { c: 'b', id: 'a b', u: tick(), d: 0, v: { name: 'Špatné id' } }, { c: 'b', id: '__proto__', u: tick(), d: 0, v: { name: 'x' } }]);
+  eq('odběratel: ze serveru jen známá pole, texty s délkou', B.S.buyers.q1, { name: evil.slice(0, 160), regNo: '', vatId: '', street: '', zip: '', city: '', at: 0 });
+  ok('odběratel: bez jména, s nesmyslnou hodnotou nebo špatným id se nepřijme', !B.S.buyers.q2 && !B.S.buyers.q3 && !B.S.buyers['a b'] &&
+    Object.getPrototypeOf(B.S.buyers) === Object.prototype && !Object.prototype.hasOwnProperty.call(B.S.buyers, '__proto__'));
+  // první přihlášení: místní odběratel jde na účet se svým časem
+  const srv2 = new Server();
+  const E = new Device('E', srv2, freshState({ items: menu(), event: 'Trh' }));
+  const se = E.sell(); setB(E, se.id, 'Firma E'); const atE = E.S.buyers[se.id].at;
+  E.signIn(); E.sync();
+  eq('odběratel: první přihlášení ho pošle s časem uložení', [srv2.get('b', se.id).v.name, srv2.get('b', se.id).u], ['Firma E', atE]);
+  // jiný účet bez dat: prázdná mapa
+  const F = C.ckBlank(E.S, freshState({ lang: 'cs' }));
+  eq('odběratel: jiný účet začíná bez odběratelů', F.buyers, {});
 }
 
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');

@@ -72,6 +72,7 @@ EN = dict(
            'stored with it at any time.',
     priv_link='Read the privacy policy',
     sync_h='On your phone, your tablet and in your browser',
+    sync_h_noweb='On your phone and your tablet',
     sync_p='Sign in, no password needed, and your estimates, invoices, clients and price list stay in sync on all your devices. A new phone has everything back as soon as you sign in. The account is optional and sync is free, on the free plan too.',
     sync_link='Open Fixbill in your browser',
     sync_checks=[
@@ -197,7 +198,8 @@ CS = dict(
          'faktury. Export pro účetní v PDF, ISDOC, XML pro POHODU a CSV. Firmy doplníte z ARES podle IČO.'),
     ],
     h_tpl='Vzory zdarma k vyplnění online',
-    tpl_sub='Bez aplikace: vyplníte formulář, zkontrolujete náhled a uložíte PDF. Nic se nikam neodesílá.',
+    tpl_sub='Bez aplikace: vyplníte formulář, zkontrolujete náhled a uložíte PDF. Údaje zůstávají ve vašem '
+            'prohlížeči, u faktury můžete firmu načíst z ARES podle IČO.',
     h_price='Férové ceny', price_sub='Žádné týdenní plány a žádné zdražování, dokud předplatné trvá.',
     plans=[
         ('Zdarma', '5 dokladů měsíčně', 'Nabídky a faktury zdarma každý měsíc. Na každém dokladu je malá patička '
@@ -215,6 +217,7 @@ CS = dict(
            'tam, kde starý skončil. Účet i všechno, co je s ním uložené, můžete kdykoli smazat.',
     priv_link='Přečtěte si zásady ochrany soukromí',
     sync_h='V telefonu, v tabletu i v prohlížeči',
+    sync_h_noweb='V telefonu i v tabletu',
     sync_p='Přihlaste se bez hesla a nabídky, faktury, klienti i ceník se vám srovnají na všech zařízeních. Nový telefon má po přihlášení všechno zpátky. Účet je dobrovolný a synchronizace je zdarma, i v bezplatné verzi.',
     sync_link='Otevřít Fixbill v prohlížeči',
     sync_checks=[
@@ -297,6 +300,7 @@ SK = dict(
            'nadviazal tam, kde starý skončil. Účet aj všetko, čo je s ním uložené, môžete kedykoľvek zmazať.',
     priv_link='Zásady ochrany súkromia (v angličtine)',
     sync_h='V telefóne, v tablete aj v prehliadači',
+    sync_h_noweb='V telefóne aj v tablete',
     sync_p='Prihláste sa bez hesla a ponuky, faktúry, klienti aj cenník sa vám zosynchronizujú na všetkých zariadeniach. Nový telefón má po prihlásení všetko späť. Účet je dobrovoľný a synchronizácia je zadarmo, aj v bezplatnej verzii.',
     sync_link='Otvoriť Fixbill v prehliadači',
     sync_checks=[
@@ -385,6 +389,7 @@ DE = dict(
            'und alles, was damit gespeichert ist, können Sie jederzeit löschen.',
     priv_link='Zur Datenschutzerklärung',
     sync_h='Auf dem Handy, dem Tablet und im Browser',
+    sync_h_noweb='Auf dem Handy und dem Tablet',
     sync_p='Melden Sie sich ohne Passwort an, und Angebote, Rechnungen, Kunden und Preisliste bleiben auf allen Ihren Geräten auf demselben Stand. Auf einem neuen Handy ist nach der Anmeldung alles wieder da. Das Konto ist freiwillig und die Synchronisierung kostenlos, auch in der Gratisversion.',
     sync_link='Fixbill im Browser öffnen',
     sync_checks=[
@@ -472,6 +477,7 @@ FR = dict(
            "arrêté. Vous pouvez supprimer le compte et tout ce qui y est enregistré à tout moment.",
     priv_link='Lire la politique de confidentialité',
     sync_h='Sur votre téléphone, votre tablette et dans votre navigateur',
+    sync_h_noweb='Sur votre téléphone et votre tablette',
     sync_p='Connectez-vous sans mot de passe : vos devis, factures, clients et tarifs restent synchronisés sur tous vos appareils. Sur un nouveau téléphone, tout revient dès la connexion. Le compte est facultatif et la synchronisation est gratuite, y compris dans la version gratuite.',
     sync_link='Ouvrir Fixbill dans le navigateur',
     sync_checks=[
@@ -560,6 +566,7 @@ ES = dict(
            'la cuenta y todo lo guardado en ella cuando quieras.',
     priv_link='Política de privacidad (en inglés)',
     sync_h='En el móvil, en la tableta y en el navegador',
+    sync_h_noweb='En el móvil y en la tableta',
     sync_p='Inicia sesión sin contraseña y tus presupuestos, facturas, clientes y lista de precios se mantienen sincronizados en todos tus dispositivos. En un móvil nuevo lo recuperas todo al iniciar sesión. La cuenta es opcional y la sincronización es gratis, también en la versión gratuita.',
     sync_link='Abrir Fixbill en el navegador',
     sync_checks=[
@@ -644,6 +651,7 @@ IT = dict(
            "in qualsiasi momento.",
     priv_link='Informativa sulla privacy (in inglese)',
     sync_h='Sul telefono, sul tablet e nel browser',
+    sync_h_noweb='Sul telefono e sul tablet',
     sync_p="Accedi senza password e preventivi, clienti e listino restano sincronizzati su tutti i tuoi dispositivi. Su un telefono nuovo ritrovi tutto appena accedi. L'account è facoltativo e la sincronizzazione è gratuita, anche nella versione gratuita.",
     sync_link='Apri Fixbill nel browser',
     sync_checks=[
@@ -727,6 +735,7 @@ PL = dict(
            'usunąć w każdej chwili.',
     priv_link='Polityka prywatności (po angielsku)',
     sync_h='W telefonie, na tablecie i w przeglądarce',
+    sync_h_noweb='W telefonie i na tablecie',
     sync_p='Zaloguj się bez hasła, a wyceny, kosztorysy, klienci i cennik będą zsynchronizowane na wszystkich Twoich urządzeniach. Na nowym telefonie po zalogowaniu wszystko wraca. Konto jest opcjonalne, a synchronizacja bezpłatna, także w wersji darmowej.',
     sync_link='Otwórz Fixbill w przeglądarce',
     sync_checks=[
@@ -809,6 +818,7 @@ PT = dict(
            'o que está guardado nela quando quiser.',
     priv_link='Política de privacidade (em inglês)',
     sync_h='No celular, no tablet e no navegador',
+    sync_h_noweb='No celular e no tablet',
     sync_p='Entre sem senha e seus orçamentos, clientes e tabela de preços ficam sincronizados em todos os seus aparelhos. Em um celular novo, tudo volta assim que você entra. A conta é opcional e a sincronização é gratuita, também na versão gratuita.',
     sync_link='Abrir o Fixbill no navegador',
     sync_checks=[
