@@ -71,8 +71,8 @@ RIFA
 • A Tapkasa é uma ajuda para rifas com bilhetes de papel no local: não vende bilhetes online nem paga nada.
 
 OS SEUS DADOS SÃO SEUS
-• Tudo fica no aparelho. Sem contas, sem análises, sem publicidade.
-• A cópia de segurança guarda-se gratuitamente num ficheiro e repõe-se quando quiser, também num telemóvel novo.
+• Sem conta, tudo fica no aparelho. Sem análises, sem publicidade.
+• Cópia de segurança gratuita num ficheiro, também para um telemóvel novo. Ou uma conta gratuita e opcional que sincroniza os seus aparelhos.
 • Se a rede falhar, continua a vender.
 
 GRÁTIS E PRO

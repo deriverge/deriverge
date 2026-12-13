@@ -68,8 +68,8 @@ TOMBOLA FÜR BALL UND VEREINSFEST
 • Tapkasa ist eine Hilfe für eine Tombola mit Papierlosen vor Ort. Die App verkauft keine Lose online und zahlt nichts aus.
 
 IHRE DATEN GEHÖREN IHNEN
-• Alles bleibt auf dem Gerät. Keine Konten, keine Analytik, keine Werbung.
-• Die Datensicherung speichern Sie kostenlos als Datei und stellen daraus die Kasse wieder her, auch auf einem neuen Handy.
+• Ohne Konto bleibt alles auf dem Gerät. Keine Analytik, keine Werbung.
+• Datensicherung kostenlos als Datei, auch für ein neues Handy. Oder Sie nutzen das optionale, kostenlose Konto, das Ihre Geräte synchronisiert.
 
 GRATIS UND PRO
 Gratis: die komplette Kasse auf einem Gerät, 10 bezahlte Bons pro Tag. Vor dem Limit weist die App rechtzeitig darauf hin. Haben Sie gerade kein Netz, schließen Sie den offenen Bon trotzdem ab und erhalten einmalig eine Reserve von 10 Zahlungen.

@@ -76,8 +76,8 @@ RAFFLE
 • Tapkasa is a helper for raffles with paper tickets on site. It sells no tickets online and pays nothing out.
 
 YOUR DATA STAYS WITH YOU
-• Everything stays on your device. No accounts, no analytics, no ads.
-• Save a backup to a file for free and restore it any time, also on a new phone.
+• Without an account, everything stays on your device. No analytics, no ads.
+• Free backup to a file for a new phone, or an optional free account that syncs your devices.
 • Losing signal never stops a sale.
 
 FREE AND PRO
@@ -156,8 +156,8 @@ RAFFLE, TOMBOLA OR PRIZE DRAW
 • Tapkasa is a helper for raffles with paper tickets on site. It sells no tickets online and pays nothing out.
 
 YOUR DATA STAYS WITH YOU
-• Everything stays on your device. No accounts, no analytics, no ads.
-• Save a backup to a file for free and restore it any time, also on a new phone.
+• Without an account, everything stays on your device. No analytics, no ads.
+• Free backup to a file for a new phone, or an optional free account that syncs your devices.
 • Losing signal never stops a sale.
 
 FREE AND PRO

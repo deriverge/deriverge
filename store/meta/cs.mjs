@@ -76,8 +76,8 @@ EET 2.0 OD 1. LEDNA 2027
 • Funguje i ve verzi zdarma. Výdej na druhém telefonu do EET nic neposílá.
 
 VAŠE DATA JSOU VAŠE
-• Všechno zůstává ve vašem zařízení. Žádné účty, žádná analytika, žádné reklamy. Se zapnutým EET jdou finanční správě jen údaje o tržbě.
-• Zálohu dat uložíte zdarma do souboru a kdykoli z ní pokladnu obnovíte, třeba na novém telefonu.
+• Bez účtu zůstává všechno ve vašem zařízení. Žádná analytika, žádné reklamy. Se zapnutým EET jdou finanční správě jen údaje o tržbě.
+• Zálohu uložíte zdarma do souboru, třeba pro nový telefon. Nebo si zapněte volitelný účet zdarma, který data synchronizuje mezi zařízeními.
 
 ZDARMA A PRO
 Zdarma: celá pokladna na jednom zařízení, 10 zaplacených účtů denně. Na blížící se limit aplikace upozorní předem.

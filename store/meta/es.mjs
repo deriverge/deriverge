@@ -71,8 +71,8 @@ RIFA
 • Tapkasa es una ayuda para rifas con papeletas de papel en persona: no vende papeletas por internet ni paga nada.
 
 SUS DATOS SON SUYOS
-• Todo se queda en el dispositivo. Sin cuentas, sin analítica, sin publicidad.
-• La copia de seguridad se guarda gratis en un archivo y se restaura cuando quiera, también en un móvil nuevo.
+• Sin cuenta, todo se queda en el dispositivo. Sin analítica, sin publicidad.
+• Copia de seguridad gratis en un archivo, o una cuenta gratuita opcional que sincroniza sus dispositivos.
 • Si se cae la cobertura, sigue vendiendo.
 
 GRATIS Y PRO

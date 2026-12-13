@@ -71,8 +71,8 @@ LOTTERIA
 • Tapkasa è un aiuto per lotterie con biglietti cartacei sul posto: non vende biglietti online e non paga nulla.
 
 I VOSTRI DATI SONO VOSTRI
-• Tutto resta sul dispositivo. Niente account, niente analytics, niente pubblicità.
-• Il backup si salva gratis in un file e si ripristina quando volete, anche su un telefono nuovo.
+• Senza account, tutto resta sul dispositivo. Niente analytics, niente pubblicità.
+• Backup gratuito in un file, oppure un account gratuito e facoltativo che sincronizza i vostri dispositivi.
 • Se cade la rete, continuate a vendere.
 
 GRATIS E PRO

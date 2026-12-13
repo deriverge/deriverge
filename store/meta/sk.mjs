@@ -71,8 +71,8 @@ TOMBOLA NA PLES A SPOLKOVÚ AKCIU
 • Tapkasa je pomôcka pre tombolu s papierovými žrebmi na mieste. Žreby nepredáva online a nič nevypláca.
 
 VAŠE DÁTA SÚ VAŠE
-• Všetko zostáva vo vašom zariadení. Žiadne účty, žiadna analytika, žiadne reklamy.
-• Zálohu dát uložíte zadarmo do súboru a kedykoľvek z nej pokladňu obnovíte, aj na novom telefóne.
+• Bez účtu zostáva všetko vo vašom zariadení. Žiadna analytika, žiadne reklamy.
+• Zálohu dát uložíte zadarmo do súboru a kedykoľvek z nej pokladňu obnovíte, aj na novom telefóne. Alebo si zapnite voliteľný účet zadarmo, ktorý dáta synchronizuje medzi zariadeniami.
 • Výpadok signálu predaj nezastaví.
 
 ZADARMO A PRO

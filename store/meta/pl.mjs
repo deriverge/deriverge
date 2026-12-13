@@ -70,8 +70,8 @@ LOTERIA FANTOWA
 • Tapkasa to pomoc przy loterii fantowej z papierowymi losami na miejscu: nie sprzedaje losów przez internet i niczego nie wypłaca.
 
 DANE ZOSTAJĄ U SPRZEDAWCY
-• Wszystko zostaje na urządzeniu. Bez kont, bez analityki, bez reklam.
-• Kopię zapasową zapisuje się za darmo do pliku i w każdej chwili można z niej odtworzyć kasę, także na nowym telefonie.
+• Bez konta wszystko zostaje na urządzeniu. Bez analityki, bez reklam.
+• Darmowa kopia zapasowa do pliku, także na nowy telefon. Albo opcjonalne bezpłatne konto, które synchronizuje urządzenia.
 
 ZA DARMO I PRO
 Za darmo: pełna kasa na jednym urządzeniu, 10 opłaconych rachunków dziennie. Aplikacja z wyprzedzeniem uprzedza o zbliżającym się limicie. Gdy akurat nie ma zasięgu, otwarty rachunek i tak można dokończyć, a jednorazowo dostaje się rezerwę 10 płatności.

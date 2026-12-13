@@ -68,8 +68,8 @@ TOMBOLA
 • Tapkasa est une aide pour les tombolas avec billets papier sur place : aucun billet vendu en ligne, rien n’est versé.
 
 VOS DONNÉES VOUS APPARTIENNENT
-• Tout reste sur l’appareil. Pas de compte, pas d’analytique, pas de publicité.
-• La sauvegarde s’enregistre gratuitement dans un fichier et se restaure à tout moment, y compris sur un nouveau téléphone.
+• Sans compte, tout reste sur l’appareil. Pas d’analytique, pas de publicité.
+• Sauvegarde gratuite dans un fichier, y compris pour un nouveau téléphone. Ou un compte gratuit et facultatif qui synchronise vos appareils.
 
 GRATUIT ET PRO
 Gratuit : la caisse complète sur un appareil, 10 additions payées par jour. L’application vous prévient avant d’atteindre la limite.
