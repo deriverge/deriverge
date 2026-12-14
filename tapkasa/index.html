@@ -13115,7 +13115,15 @@
   // vyhrává, server je rozhodčí při shodě.
   //
   // Co se synchronizuje (kolekce c a id):
-  //   cfg/main     jazyk, měna, DPH a daň, spropitné, zaokrouhlení, fronta, hlas
+  //   cfg/main     měna, DPH a daň, spropitné, zaokrouhlení, fronta, hlas.
+  //                Jazyk patří od 1.6.1 zařízení: neposílá se ani nebere.
+  //                1.6.0 ho v cfg ještě posílá; příchozí lang se ignoruje,
+  //                a protože se nepočítá do otisku, nic se kvůli němu
+  //                neodesílá zpátky (dvě zařízení s různým jazykem se
+  //                nepřetahují). 1.6.0 záznam bez lang přijme a jazyk nechá.
+  //   day/main     denní provoz {on} (1.6.1). Vlastní kolekce, ne pole v cfg:
+  //                1.6.0 cfg přepisuje jen svými poli a neznámé pole by
+  //                zahodila; neznámou kolekci nechá být.
   //   seller/main  údaje prodejce
   //   qr/main      účet pro QR platby
   //   pass/main    pas na akci (kredity a konec); slučuje se, delší pas vyhrává
@@ -13141,7 +13149,7 @@
   var CK_CHUNK = 150000;       // znaků JSON v jednom kusu archivu (server bere 200 000)
   var CK_BATCH_N = 150;        // záznamů v jednom požadavku (server bere 200)
   var CK_BATCH_CH = 4500000;   // znaků v jednom požadavku (server bere 6 MB)
-  var CK_CFG = ["lang", "currency", "vat", "taxAdd", "taxRate", "tips", "cashRound", "customVat", "noQueue", "voice", "thanks"];
+  var CK_CFG = ["currency", "vat", "taxAdd", "taxRate", "tips", "cashRound", "customVat", "noQueue", "voice", "thanks"];
   // Čas změny smí být nejvýš 9 minut před časem serveru (server řeže na
   // 10). Zařízení s hodinami napřed by jinak hodiny přebíjelo všechny ostatní.
   var CK_AHEAD = 540000;
@@ -13311,6 +13319,13 @@
     return ckHash(ckCanon(o));
   }
 
+  // Čas místní změny, kterou meta ještě nezná. Denní provoz, který zařízení
+  // nikdy neodeslalo (přechod z 1.6.0), je starý jako nic: má-li ho účet,
+  // vyhraje účet. Jinak by čerstvě aktualizované zařízení s vypnutým
+  // režimem vypnulo stánku denní provoz, který jiné zařízení už poslalo.
+  // Výslovné přepnutí v Menu zapíše skutečný čas (ckDayTouched).
+  function ckDtNew(k, a, now) { return k === "day:main" && !a ? 0 : now; }
+
   function ckCfgVal(S) {
     var o = {};
     CK_CFG.forEach(function (k) { o[k] = S[k]; });
@@ -13339,6 +13354,7 @@
     var out = {};
     function put(c, id, v, h) { out[ckKey(c, id)] = { c: c, id: id, v: v, h: h || ckHash(ckCanon(v)) }; }
     put("cfg", "main", ckCfgVal(S));
+    put("day", "main", { on: S.daily === true });
     put("seller", "main", S.seller || {});
     put("qr", "main", S.qr);
     put("pass", "main", ckPassVal(S.pass));
@@ -13470,7 +13486,7 @@
         g.b.push({ c: "b", id: r.id, u: after(k, r.v.at || now), d: 0, v: r.v, h: r.h });
         return;
       }
-      if (M.dt[k] === undefined) { M.dt[k] = now; }
+      if (M.dt[k] === undefined) { M.dt[k] = ckDtNew(k, a, now); }
       // dt 0 = čerstvá instalace při prvním přihlášení: účet nic takového
       // nemá, takže se pošle s dnešním časem
       g.cfg.push({ c: r.c, id: r.id, u: after(k, M.dt[k] || now), d: 0, v: r.v, h: r.h });
@@ -13591,7 +13607,7 @@
   // co zmizelo), aby šlo dál poslat na spárované zařízení a překreslit.
   // pend = rozpracované archivy {id: {h: {u, v}, p: {i: v}}}, mění se na místě.
   function ckApply(S, M, recs, pend, now) {
-    var R = { changed: false, cfg: false, add: [], upd: [], del: [], arch: [], archNew: 0, incomplete: false };
+    var R = { changed: false, cfg: false, daily: false, add: [], upd: [], del: [], arch: [], archNew: 0, incomplete: false };
     var last = ckLatest(recs);
     var loc = ckLocal(S);
     // Místní čas změny nejvýš now + CK_AHEAD, stejně jako při odeslání:
@@ -13605,7 +13621,7 @@
       if (a && a[1] === r.h) { return 0; }
       if (r.c === "s") { return Math.min(cap, Math.max(r.v.updatedAt || 0, au)); }
       if (r.c === "b") { return Math.min(cap, Math.max(r.v.at || 0, au)); }
-      return Math.min(cap, Math.max(M.dt[k] !== undefined ? M.dt[k] : now, a ? au + 1 : 0));
+      return Math.min(cap, Math.max(M.dt[k] !== undefined ? M.dt[k] : ckDtNew(k, a, now), a ? au + 1 : 0));
     }
     function take(c) {
       return Object.keys(last).filter(function (k) { return last[k].c === c; }).map(function (k) { return last[k]; });
@@ -13620,7 +13636,7 @@
     take("cfg").forEach(function (r) {
       if (r.d || !isObj(r.v) || !newer(r)) { return; }
       var v = r.v;
-      if (isLang(v.lang)) { S.lang = v.lang; }
+      // v.lang (1.6.0) se úmyslně nepoužije: jazyk patří zařízení
       if (typeof v.currency === "string" && CURRENCIES.some(function (c) { return c.c === v.currency; })) { S.currency = v.currency; }
       ["vat", "taxAdd", "tips", "cashRound", "noQueue", "voice", "thanks"].forEach(function (k) {
         if (typeof v[k] === "boolean") { S[k] = v[k]; }
@@ -13639,6 +13655,11 @@
       var hs = ckHash(ckCanon(sel));
       if (!loc["seller:main"] || hs !== loc["seller:main"].h) { R.changed = true; }
       setAck(r, hs);
+    });
+    take("day").forEach(function (r) {
+      if (r.d || !isObj(r.v) || typeof r.v.on !== "boolean" || !newer(r)) { return; }
+      if (S.daily !== r.v.on) { S.daily = r.v.on; R.daily = true; R.changed = true; }
+      setAck(r, ckHash(ckCanon({ on: S.daily === true })));
     });
     take("qr").forEach(function (r) {
       if (r.d || !isObj(r.v) || !newer(r)) { return; }
@@ -14076,7 +14097,7 @@
 
   // Zařízení přechází na jiný účet bez svých dat: nový stav (F) si od
   // starého nechá jen to, co patří zařízení (licence, počítadla, párování,
-  // EET, pas, jazyk a měna do příchodu nastavení účtu).
+  // EET, pas, jazyk (patří zařízení) a měna do příchodu nastavení účtu).
   var CK_DEVICE_KEYS = ["license", "payDay", "payN", "resUsed", "resDay", "graceDay", "nudgeDay", "pairProAt", "pairProCode",
     "pass", "eet", "mode", "pair", "pairV", "lang", "currency", "rateN", "rateAsked", "rateAskedAt", "ratePending", "rateBusyDay",
     "tourDone", "setup", "voice", "thanks", "held"];
@@ -14210,6 +14231,15 @@
   }
 
   function cloudOn() { return !!(cm && cm.tok); }
+
+  // Denní provoz přepnutý v Menu: platí od teď i proti účtu (ckDtNew).
+  function ckDayTouched() {
+    if (!cm) { return; }
+    cmLoad();
+    if (!cm.uid) { return; }
+    cm.dt["day:main"] = ckNow();
+    cmSave();
+  }
   // Čas serveru podle poslední odpovědi (každá nese now); bez účtu nebo
   // dřív, než server odpověděl, čas zařízení.
   function ckNow() { return Date.now() + (cm && typeof cm.skew === "number" ? cm.skew : 0); }
@@ -14319,6 +14349,14 @@
       archSig = null; archToNative = true;
     }
     if (R.cfg) { moneyFmt = null; nfPlain = null; rebuildMoneyFmt(); }
+    if (R.daily) {
+      // Denní provoz zapnutý na jiném zařízení: dnešek se neuzavírá hned
+      // (rozdělení vícedenní akce potvrdil člověk jen tam), poprvé až ráno.
+      state.dailyNo = true;
+      perView = { kind: "d", off: 0 };
+      perCache = null;
+      if (state.daily) { state.rollHold = bizDayOf(Date.now()); }
+    }
     R.add.forEach(function (s) { announced[s.id] = true; });
     var eetN = 0;
     R.del.forEach(function (s) { if (state.mode === "kasa" && eetStorno(s)) { eetN++; } });
@@ -22450,6 +22488,7 @@
       var dOn = d.daily === "on";
       var dSet = function () {
         state.daily = dOn;
+        ckDayTouched();
         state.dailyNo = true;   // nabídka už není potřeba
         state.rollHold = "";
         perView = { kind: "d", off: 0 };
