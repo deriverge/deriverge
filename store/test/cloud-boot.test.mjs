@@ -13,7 +13,8 @@ code = code.slice(0, tail) +
   'window.__T = { render: render, renderStats: renderHistory, ckStatus: ckStatus, acctBlock: acctBlock,' +
   ' acoutSheet: acoutSheet, acswitchSheet: acswitchSheet, cloudAction: cloudAction, docBody: docBody, cloudBase: cloudBase,' +
   ' st: function () { return state; }, setSheet: function (s) { sheet = s; }, getSheet: function () { return sheet; }, ckHoldFor: ckHoldFor, ckApply: ckApply, cm: function () { return cm; },' +
-  ' acctSheet: acctSheet, cloudMailAdded: cloudMailAdded, ckErrText: ckErrText, ckFail: ckFail };\n' +
+  ' acctSheet: acctSheet, cloudMailAdded: cloudMailAdded, ckErrText: ckErrText, ckFail: ckFail,' +
+  ' ckMeLoad: ckMeLoad, ckMeDue: ckMeDue, ck: function () { return ck; }, toast: function () { return toast; } };\n' +
   code.slice(tail);
 
 let fails = 0, oks = 0;
@@ -189,7 +190,12 @@ const signedIn = (user, extra) => {
   T.cloudAction('addmail');
   const sh = T.getSheet();
   ok('přidání e-mailu: krok s adresou', sh && sh.step === 'acct' && sh.add === true && /id="acMail"/.test(T.acctSheet()), JSON.stringify(sh));
-  ok('přidání e-mailu: obsazená adresa srozumitelně', /vlastní účet/.test(T.ckErrText({ code: 'email_taken', status: 409 })));
+  // od sloučení účtů (13. 12.) znamená email_taken jen „tuhle adresu přidat nejde“, přihlásit se s ní nepomůže
+  const tk = T.ckErrText({ code: 'email_taken', status: 409 });
+  ok('přidání e-mailu: obsazená adresa srozumitelně a bez rady přihlásit se s ní', /přidat nejde/.test(tk) && !/přihlas/i.test(tk), tk);
+  ok('429 s krátkým čekáním: minuty', /za 5 min/.test(T.ckErrText({ code: 'rate_limited', status: 429, data: { retry_after: 300 } })));
+  const lt = T.ckErrText({ code: 'rate_limited', status: 429, data: { retry_after: 50000 } });
+  ok('429 s dlouhým čekáním (sloučení, denní limit): jen později', /později/.test(lt) && !/min/.test(lt), lt);
   sh.mail = 'novy@example.com';
   T.cloudMailAdded({ user: { id: 'uAbc', email: 'novy@example.com', providers: ['apple', 'email', '<x>'] } });
   ok('přidání e-mailu: uživatel uložený s adresou a cestami', T.cm().user.email === 'novy@example.com' && T.cm().user.providers.join() === 'email,apple' && T.getSheet() === null,
@@ -201,6 +207,89 @@ const signedIn = (user, extra) => {
   ok('přidání e-mailu: odpověď pro jiného uživatele se nepoužije', bad && T.cm().user.email === 'novy@example.com');
   const b2 = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email', 'google'] });
   ok('účet s e-mailem: žádná nabídka', !/data-ac="addmail"/.test(b2.win.__T.acctBlock()));
+}
+{
+  // sloučení účtů: jiná hláška a hned synchronizace
+  const calls = [];
+  const fetch = (url, opt) => { calls.push(String(url)); return Promise.reject(new Error('síť v testu není')); };
+  const b = signedIn({ id: 'uAbc', email: 'x@privaterelay.appleid.com', providers: ['apple'] }, { fetch });
+  const T = b.win.__T;
+  T.cm().cfgc = { p: { email: true, apple: true, apple_web: false, google: false }, at: Date.now() };
+  T.setSheet({ step: 'acct', add: true, ph: 'code', mail: 'stary@example.com', code: '123456' });
+  T.ck().netAt = Date.now();
+  T.cloudMailAdded({ user: { id: 'uAbc', email: 'stary@example.com', providers: ['apple', 'email'] }, merged: true });
+  const tt = T.toast() && T.toast().text;
+  ok('sloučení: hláška o sloučení a stahování dat', /sloučené/.test(tt) && /stahují/.test(tt) && /stary@example.com/.test(tt), tt);
+  ok('sloučení: uživatel uložený, okno zavřené', T.cm().user.email === 'stary@example.com' && T.getSheet() === null);
+  ok('sloučení: synchronizace hned (ne až při dalším dotazu za minuty)', T.ck().netAt === 0 && (T.ck().busy || calls.some((u) => /\/v1\/sync\/tapkasa/.test(u)) || b.timers.length > 0), JSON.stringify(calls));
+  const b2 = signedIn({ id: 'uAbc', email: 'x@privaterelay.appleid.com', providers: ['apple'] });
+  b2.win.__T.setSheet({ step: 'acct', add: true, ph: 'code', mail: 'novy@example.com' });
+  b2.win.__T.ck().netAt = 12345;
+  b2.win.__T.cloudMailAdded({ user: { id: 'uAbc', email: 'novy@example.com', providers: ['apple', 'email'] } });
+  ok('bez sloučení: obvyklá hláška, žádná synchronizace navíc', /je přidaný/.test(b2.win.__T.toast().text) && b2.win.__T.ck().netAt === 12345, b2.win.__T.toast().text);
+}
+
+// občasné načtení uživatele (GET /v1/me): po spuštění, pak nejvýš jednou za 12 hodin
+const tick = () => new Promise((r) => setTimeout(r, 0));
+const meFetch = (calls, reply) => (url, opt) => {
+  calls.push(String(url));
+  if (/\/v1\/me$/.test(String(url))) { return reply(); }
+  return Promise.reject(new Error('síť v testu není'));
+};
+const okRes = (body, status) => Promise.resolve({ ok: (status || 200) < 300, status: status || 200, text: () => Promise.resolve(JSON.stringify(body)) });
+{
+  const calls = [];
+  const fresh = { user: { id: 'uAbc', email: 'novy@example.com', providers: ['apple', 'email'] } };
+  const b = signedIn({ id: 'uAbc', email: 'x@privaterelay.appleid.com', providers: ['apple'] }, { fetch: meFetch(calls, () => okRes(fresh)) });
+  const T = b.win.__T;
+  await tick(); await tick();
+  const n0 = calls.filter((u) => /\/v1\/me$/.test(u)).length;
+  ok('/v1/me: po spuštění se zeptá jednou', n0 === 1, JSON.stringify(calls));
+  ok('/v1/me: nová adresa a cesty přihlášení uložené', T.cm().user.email === 'novy@example.com' && T.cm().user.providers.join() === 'email,apple', JSON.stringify(T.cm().user));
+  T.cm().cfgc = { p: { email: true, apple: true, apple_web: false, google: false }, at: Date.now() };
+  const ab = T.acctBlock();
+  ok('/v1/me: Přidat e-mail se už nenabízí, vidět nová adresa', !/data-ac="addmail"/.test(ab) && /novy@example.com/.test(ab), ab);
+  T.ckMeLoad(); T.ckMeLoad(); await tick();
+  ok('/v1/me: v rámci 12 hodin znovu ne', calls.filter((u) => /\/v1\/me$/.test(u)).length === 1);
+  T.ck().meAt = Date.now() - 12 * 3600000 - 1000;
+  T.ckMeLoad(); await tick();
+  ok('/v1/me: po 12 hodinách znovu', calls.filter((u) => /\/v1\/me$/.test(u)).length === 2);
+  ok('ckMeDue: hodiny zařízení šly zpátky = zeptat se', T.ckMeDue(1000, 5000, 0) === true && T.ckMeDue(5000 + 3600000, 5000, 0) === false);
+}
+{
+  // bez spojení: nic se nezmění, odhlášení ne, další pokus až za 15 minut
+  const calls = [];
+  const b = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email'] }, { fetch: meFetch(calls, () => Promise.reject(new Error('offline'))) });
+  const T = b.win.__T;
+  await tick(); await tick();
+  T.ckMeLoad(); await tick();
+  ok('/v1/me bez spojení: přihlášení i uživatel zůstanou, hned znovu se nezkouší', T.cm().tok === 't' && T.cm().user.email === 'a@b.cz' &&
+    calls.filter((u) => /\/v1\/me$/.test(u)).length === 1, JSON.stringify(calls));
+  T.ck().meFail = Date.now() - 16 * 60000;
+  T.ckMeLoad(); await tick();
+  ok('/v1/me bez spojení: po 15 minutách další pokus', calls.filter((u) => /\/v1\/me$/.test(u)).length === 2);
+}
+{
+  // 401: relace skončila (třeba druhý účet sloučený do jiného), data zůstávají
+  const calls = [];
+  const b = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email'] }, { fetch: meFetch(calls, () => okRes({ error: 'unauthorized' }, 401)) });
+  const T = b.win.__T;
+  await tick(); await tick();
+  ok('/v1/me 401: odhlášeno jako jinde, data zůstala', !T.cm().tok && T.cm().expired === true && T.st().items.length === 1);
+}
+{
+  // jiný uživatel v odpovědi: nepoužít
+  const calls = [];
+  const b = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email'] }, { fetch: meFetch(calls, () => okRes({ user: { id: 'cizi', email: 'x@y.cz', providers: ['email'] } })) });
+  await tick(); await tick();
+  ok('/v1/me: odpověď pro jiného uživatele se nepoužije', b.win.__T.cm().user.email === 'a@b.cz');
+}
+{
+  // nepřihlášený se neptá
+  const calls = [];
+  boot(new Map(), LOC, { fetch: meFetch(calls, () => okRes({})) });
+  await tick();
+  ok('/v1/me: bez přihlášení se neptá', !calls.some((u) => /\/v1\/me$/.test(u)), JSON.stringify(calls));
 }
 {
   // limit odesílání po přihlášení: běžný stav, ne chyba
