@@ -1,4 +1,4 @@
-Version 1.6.1 is a maintenance update of the optional account and two small fixes. No account or login is needed; every feature works right after opening the app. The app follows the device language and you can pick English on the first screen.
+Version 1.6.1 is a maintenance update of the optional account and a few small fixes. No account or login is needed; every feature works right after opening the app. The app follows the device language and you can pick English on the first screen.
 
 OPTIONAL ACCOUNT (UNCHANGED IN PRINCIPLE, AVAILABLE SINCE 13 DECEMBER 2026)
 - Menu tab, section "Account and sync": signing in is optional (e-mail code, and Sign in with Apple on iPhone and iPad). With an account the seller's menu, settings and sales are also stored in our deriverge cloud in the EU and appear on the seller's other devices. Without an account all data stays on the device.
@@ -8,6 +8,10 @@ OPTIONAL ACCOUNT (UNCHANGED IN PRINCIPLE, AVAILABLE SINCE 13 DECEMBER 2026)
 CHANGED IN 1.6.1
 - "Add an e-mail for signing in" (shown to accounts without an e-mail, for example Sign in with Apple with a hidden address): if the address the seller confirms already has its own account, our server merges that account into the one the seller is signed in to. The app then says so and downloads the merged data at once. If an address cannot be added, the app now says exactly that, and "try again later" when the service asks to wait.
 - While signed in, the app asks our server for the account's current e-mail and sign-in methods after start and then at most once every 12 hours (GET /v1/me with the session token), so an e-mail added on another device is shown. Signed out, nothing is asked.
+- The app language now belongs to the device: signing in or syncing no longer switches it to the language of another device on the same account.
+- Daily operation (Menu, on or off) is now synced with the account, so every device of the account shows the same Today/Week view and day closing.
+- "Close day" now also says how many orders are still waiting in the queue and that closing removes them from the queue (the receipts stay).
+- "Merge and sign in" (when signing in to another account on a device that already has data) is shown as a normal main button; red stays only for deleting.
 - The guided tour no longer opens by itself for someone who has already made sales.
 - The help text for the seller details now says they appear on receipts as well as on the sales summary.
 
@@ -16,7 +20,7 @@ TRY IT IN TWO MINUTES (one device, English)
 2. Menu tab: scroll to "Account and sync". Sign in with the demo account from the App Review Information fields, or with Sign in with Apple. The status line shows when the data was last synced.
 
 UNCHANGED FROM EARLIER VERSIONS
-- All receipts, customer on a receipt and PDF of a receipt (1.6.0), daily operation (1.5.0) and the raffle helper (1.4.0) work as before.
+- All receipts, customer on a receipt and PDF of a receipt (1.6.0), daily operation (1.5.0, now also synced with the account) and the raffle helper (1.4.0) work as before.
 - The Pro subscription and the Event Pass (tapkasa.pass.event72, consumable, unlocks Pro on this device for 72 hours) can be tested with a sandbox account.
 - Pairing a second device (Counter role) needs two devices: on the first open Menu and create a pairing code as Pro, on the second set the device role to Counter, enter the code and tap Join.
 - EET 2.0 (Czech electronic sales records) is optional and only offered for the CZK currency; without the seller's own certificate nothing is sent, and with a production certificate nothing is recorded before 1 January 2027.

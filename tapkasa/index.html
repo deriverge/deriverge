@@ -14862,7 +14862,9 @@
     cm.user = ckUserIn(res.user);
     cmSave();
     ck.meAt = Date.now();
-    var mail = cm.user.email || String(sheet && sheet.mail || "").trim();
+    // hláška jmenuje přidanou adresu: hlavní adresa účtu se mění jen
+    // u účtu bez adresy nebo se skrytou adresou Apple (server)
+    var mail = String(sheet && sheet.mail || "").trim() || cm.user.email;
     sheet = null;
     showToast(T(res.merged === true ? "acMerged" : "acAddDone", mail));
     render();

@@ -226,6 +226,10 @@ const signedIn = (user, extra) => {
   b2.win.__T.setSheet({ step: 'acct', add: true, ph: 'code', mail: 'novy@example.com' });
   b2.win.__T.ck().netAt = 12345;
   b2.win.__T.cloudMailAdded({ user: { id: 'uAbc', email: 'novy@example.com', providers: ['apple', 'email'] } });
+  const b3 = signedIn({ id: 'uAbc', email: 'jana@icloud.com', providers: ['apple'] });
+  b3.win.__T.setSheet({ step: 'acct', add: true, ph: 'code', mail: 'stanek@example.com' });
+  b3.win.__T.cloudMailAdded({ user: { id: 'uAbc', email: 'jana@icloud.com', providers: ['apple', 'email'] }, merged: true });
+  ok('sloučení u Apple s vlastní adresou: hláška jmenuje přidanou adresu', /stanek@example.com/.test(b3.win.__T.toast().text) && !/icloud/.test(b3.win.__T.toast().text), b3.win.__T.toast().text);
   ok('bez sloučení: obvyklá hláška, žádná synchronizace navíc', /je přidaný/.test(b2.win.__T.toast().text) && b2.win.__T.ck().netAt === 12345, b2.win.__T.toast().text);
 }
 
