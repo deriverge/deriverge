@@ -14,7 +14,7 @@ code = code.slice(0, tail) +
   ' acoutSheet: acoutSheet, acswitchSheet: acswitchSheet, cloudAction: cloudAction, docBody: docBody, cloudBase: cloudBase,' +
   ' st: function () { return state; }, setSheet: function (s) { sheet = s; }, getSheet: function () { return sheet; }, ckHoldFor: ckHoldFor, ckApply: ckApply, cm: function () { return cm; },' +
   ' acctSheet: acctSheet, cloudMailAdded: cloudMailAdded, ckErrText: ckErrText, ckFail: ckFail,' +
-  ' ckMeLoad: ckMeLoad, ckMeDue: ckMeDue, ck: function () { return ck; }, toast: function () { return toast; }, tourWanted: tourWanted };\n' +
+  ' ckMeLoad: ckMeLoad, ckMeDue: ckMeDue, ck: function () { return ck; }, toast: function () { return toast; }, tourWanted: tourWanted, closeAsk: closeAsk, acswitchSheetHtml: acswitchSheet, textSheet: function (sh) { sheet = sh; return render(); }, lastHtml: function () { return document.body.innerHTML; } };\n' +
   code.slice(tail);
 
 let fails = 0, oks = 0;
@@ -330,6 +330,35 @@ const okRes = (body, status) => Promise.resolve({ ok: (status || 200) < 300, sta
   T.st().archives.length = 0;
   T.st().items.length = 0;
   ok('průvodce: s prázdným menu ne', T.tourWanted() === false);
+}
+
+{
+  // uzávěrka s nevydanými objednávkami: potvrzení řekne kolik jich z fronty zmizí
+  const mk = (st) => ({ id: 's' + Math.random().toString(36).slice(2, 8), no: 1, ts: Date.now(), updatedAt: Date.now(), method: 'cash', total: 50, status: st, ev: 'e1',
+    lines: [{ name: 'Káva', price: 50, qty: 1, color: 'cervena', vat: '', ready: st === 'served' ? 1 : 0 }] });
+  const store = new Map();
+  store.set('kavakasa.v1', JSON.stringify({ v: 3, event: 'Kavárna', evId: 'e1', items: [{ id: 'i1', name: 'Káva', price: 50, color: 'cervena' }],
+    sales: [mk('open'), mk('served'), mk('open')], archives: [], parked: [], setup: true, tourDone: true, lang: 'cs', currency: 'CZK', mode: 'kasa', daily: true, savedAt: 1 }));
+  const T = boot(store, LOC).win.__T;
+  const cx = T.closeAsk();
+  ok('uzávěrka dne: potvrzení řekne počet nevydaných objednávek', cx[0] === 'Uzavřít den' && /nevydané objednávky: 2\./.test(cx[1]) && /účtenky zůstanou/.test(cx[1]), cx[1]);
+  T.st().sales.forEach((x) => { x.status = 'served'; });
+  ok('uzávěrka bez nevydaných: bez věty o frontě', !/fronty/.test(T.closeAsk()[1]), T.closeAsk()[1]);
+  T.st().daily = false; T.st().sales[0].status = 'open'; T.st().lang = 'de';
+  const cd = T.closeAsk();
+  ok('uzávěrka akce, německy: věta o frontě i tady', /Warteschlange: 1\./.test(cd[1]), cd[1]);
+  // „Sloučit a přihlásit“ je hlavní tlačítko, ne nebezpečná akce
+  T.st().lang = 'cs';
+  T.setSheet({ step: 'acswitch', tok: 'x', user: { id: 'u2', email: 'a@b.cz' } });
+  const sw = T.acswitchSheetHtml();
+  ok('jiný účet: Sloučit a přihlásit bez varovné barvy', /class="btn-done" data-ac="merge"/.test(sw) && !/warn[^>]*data-ac="merge"/.test(sw), sw);
+}
+{
+  // záloha ve webové verzi: Uložit soubor jako hlavní, kopírování jako druhá možnost
+  const T = signedIn({ id: 'uAbc', email: 'a@b.cz', providers: ['email'] }).win.__T;
+  let h = '';
+  try { T.textSheet({ step: 'text', backup: true, title: 'Záloha dat', body: '{"v":3}' }); h = T.lastHtml(); } catch (e) { h = 'ERR ' + e.stack; }
+  ok('záloha na webu: tlačítko Uložit zálohu do souboru a Zkopírovat', /data-backupfile="web"[^>]*>Uložit zálohu do souboru/.test(h) && /class="btn-ghost" data-copytext="1"/.test(h), h.slice(0, 400));
 }
 
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');
