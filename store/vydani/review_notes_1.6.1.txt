@@ -3,7 +3,7 @@ Version 1.6.1 is a maintenance update of the optional account and a few small fi
 OPTIONAL ACCOUNT (UNCHANGED IN PRINCIPLE, AVAILABLE SINCE 13 DECEMBER 2026)
 - Menu tab, section "Account and sync": signing in is optional (e-mail code, and Sign in with Apple on iPhone and iPad). With an account the seller's menu, settings and sales are also stored in our deriverge cloud in the EU and appear on the seller's other devices. Without an account all data stays on the device.
 - The account can be deleted in the app (Menu, "Delete account"); data on the device stays.
-- Login details of a demo account with sample data are in the App Review Information fields (Sign-in information). They are intentionally not repeated here.
+- No demo account is needed: tap Sign in with Apple, or enter any e-mail address you can read and type the six-digit code we send to it.
 
 CHANGED IN 1.6.1
 - "Add an e-mail for signing in" (shown to accounts without an e-mail, for example Sign in with Apple with a hidden address): if the address the seller confirms already has its own account, our server merges that account into the one the seller is signed in to. The app then says so and downloads the merged data at once. If an address cannot be added, the app now says exactly that, and "try again later" when the service asks to wait.
@@ -17,7 +17,7 @@ CHANGED IN 1.6.1
 
 TRY IT IN TWO MINUTES (one device, English)
 1. Sell tab: tap an item, then Charge, Cash, Exact, Done. In the message at the bottom tap "Receipt", then "Close".
-2. Menu tab: scroll to "Account and sync". Sign in with the demo account from the App Review Information fields, or with Sign in with Apple. The status line shows when the data was last synced.
+2. Menu tab: scroll to "Account and sync". Sign in with Sign in with Apple, or with any e-mail address you can read (a six-digit code arrives by e-mail). The status line shows when the data was last synced.
 
 UNCHANGED FROM EARLIER VERSIONS
 - All receipts, customer on a receipt and PDF of a receipt (1.6.0), daily operation (1.5.0, now also synced with the account) and the raffle helper (1.4.0) work as before.
