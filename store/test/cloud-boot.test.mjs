@@ -14,7 +14,7 @@ code = code.slice(0, tail) +
   ' acoutSheet: acoutSheet, acswitchSheet: acswitchSheet, cloudAction: cloudAction, docBody: docBody, cloudBase: cloudBase,' +
   ' st: function () { return state; }, setSheet: function (s) { sheet = s; }, getSheet: function () { return sheet; }, ckHoldFor: ckHoldFor, ckApply: ckApply, cm: function () { return cm; },' +
   ' acctSheet: acctSheet, cloudMailAdded: cloudMailAdded, ckErrText: ckErrText, ckFail: ckFail,' +
-  ' ckMeLoad: ckMeLoad, ckMeDue: ckMeDue, ck: function () { return ck; }, toast: function () { return toast; } };\n' +
+  ' ckMeLoad: ckMeLoad, ckMeDue: ckMeDue, ck: function () { return ck; }, toast: function () { return toast; }, tourWanted: tourWanted };\n' +
   code.slice(tail);
 
 let fails = 0, oks = 0;
@@ -312,6 +312,24 @@ const okRes = (body, status) => Promise.resolve({ ok: (status || 200) < 300, sta
   ok('odhlášeno na webu: nápověda pro Apple z iPhonu', /přidejte e-mail/.test(web), web);
   const ios = boot(new Map(), LOC, { Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' } }).win.__T.acctBlock();
   ok('odhlášeno v aplikaci pro iPhone: bez nápovědy', !/přidejte e-mail/.test(ios));
+}
+
+{
+  // průvodce: sám jen pro toho, kdo ještě neprodával (1.6.1: vyskakoval po
+  // prázdném menu a prvních prodejích, i po přihlášení k účtu s tržbami)
+  const store = new Map();
+  store.set('kavakasa.v1', JSON.stringify({ v: 3, event: 'Trh', evId: 'e1', items: [{ id: 'i1', name: 'Káva', price: 50, color: 'cervena' }], sales: [], archives: [], parked: [],
+    setup: true, tourDone: false, lang: 'cs', currency: 'CZK', mode: 'kasa', savedAt: 1 }));
+  const T = boot(store, LOC).win.__T;
+  ok('průvodce: nový uživatel s položkami ano', T.tourWanted() === true);
+  T.st().sales.push({ id: 's1', no: 1, ts: Date.now(), method: 'cash', total: 50, status: 'served', lines: [] });
+  ok('průvodce: po prvním prodeji v témže spuštění už ne', T.tourWanted() === false);
+  T.st().sales.length = 0;
+  T.st().archives.push({ id: 'Z1', closedAt: Date.now(), total: 50, items: [] });
+  ok('průvodce: s uzavřeným dnem nebo akcí (třeba z účtu) ne', T.tourWanted() === false);
+  T.st().archives.length = 0;
+  T.st().items.length = 0;
+  ok('průvodce: s prázdným menu ne', T.tourWanted() === false);
 }
 
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');
