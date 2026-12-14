@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Webová verze Fixbillu na https://www.deriverge.com/fixbill/app/ (base href dává flutter build --base-href). -->
+  <base href="/fixbill/app/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fixbill</title>
+  <meta name="description" content="Fixbill on the web: quotes and invoices for tradespeople. Sign in with your Fixbill account to work with the same data as on your phone.">
+  <!-- Marketingová stránka je /fixbill/, aplikace se do vyhledávačů nedává. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1F5EFF">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fixbill">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <script>
+    // pdf.js pro náhled PDF (balíček printing) je přibalený u aplikace, nic se nestahuje z CDN.
+    window.dartPdfJsBaseUrl = new URL('pdfjs/', document.baseURI).href;
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #F4F5F8; }
+    @media (prefers-color-scheme: dark) { html, body { background: #090C12; } }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+    #loading img { width: 72px; height: 72px; border-radius: 18px; }
+    #loading .bar { width: 120px; height: 4px; border-radius: 2px; background: rgba(31, 94, 255, 0.15); overflow: hidden; }
+    #loading .bar::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 2px; background: #1F5EFF; animation: slide 1.1s ease-in-out infinite; }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { #loading .bar::after { animation: none; width: 100%; } }
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-label="Loading Fixbill">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="bar"></div>
+  </div>
+  <noscript>Fixbill needs JavaScript.</noscript>
+  <script src="flutter_bootstrap.js?v=9f4d6baffeac" async></script>
+</body>
+</html>
