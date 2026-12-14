@@ -37,10 +37,10 @@ from texts_delivery_receipt import DOC_PAGES  # noqa: E402
 from texts_faktura_cz import CS_ONLINE  # noqa: E402
 from texts_faktura_sk_de import DE_ONLINE, SK_ONLINE  # noqa: E402
 
-# The web version of Fixbill (/fixbill/app/) is not released yet. While this is False the landing pages speak about
-# sync between devices only: no link to the web app, heading without the browser. The matching passages of
-# privacy.html and terms.html wait in _build/web_version_legal.html.
-WEB_APP_LIVE = False
+# The web version of Fixbill (/fixbill/app/). False = the landing pages speak about sync between devices only: no link
+# to the web app, heading without the browser, and the matching passages of privacy.html and terms.html (kept in
+# _build/web_version_legal.html) must be taken out again.
+WEB_APP_LIVE = True
 
 PAGES = [EN, EN_INVOICE, GB, GB_QUOTE, CS, CS_ONLINE, CS_NABIDKA, SK_FAKTURA, SK_ONLINE, SK_PONUKA, DE, DE_RECHNUNG,
          DE_ONLINE, FR, FR_FACTURE, ES, IT, PL, PT_ORCAMENTO] + REPORT_PAGES + HANDOVER_PAGES + EINVOICE_PAGES + XRECHNUNG_PAGES + DOC_PAGES
