@@ -3,10 +3,13 @@
 // deriverge-cloud/src/sync.ts (novější u vyhrává, seq, stránky, reset).
 // Spuštění: node store/test/cloud-sync.test.mjs tapkasa/index.html
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 const src = fs.readFileSync(process.argv[2] || 'tapkasa/index.html', 'utf8');
+if (src.indexOf('  // CLOUD:CORE:START') < 0) { console.log('FAIL blok CLOUD:CORE nenalezen'); process.exit(1); }
+
+function makeCore(src) {
 const a = src.indexOf('  // CLOUD:CORE:START');
 const b = src.indexOf('  // CLOUD:CORE:END');
-if (a < 0 || b < 0) { console.log('FAIL blok CLOUD:CORE nenalezen'); process.exit(1); }
 const core = src.slice(a, b);
 
 // funkce aplikace, na kterých jádro stojí, přímo z index.html
@@ -23,13 +26,18 @@ const names = ['ckCanon', 'ckHash', 'ckLocal', 'ckSaleVal', 'ckSaleHash', 'ckArc
   'ckDedupe', 'ckSalesStats', 'ckRetotal', 'ckItemIn', 'ckArchIn', 'ckEmpty', 'ckHoldFor', 'ckPollEvery', 'ckWaiting', 'ckGoneMerge', 'ckBlank'];
 const make = new Function('COLORS', 'CURRENCIES', 'SELLER_FIELDS', 'isLang', 'parsePrice',
   deps + '\n' + core + '\nreturn {' + names.join(',') + '};');
-const C = make(
+return make(
   [{ k: 'cervena' }, { k: 'modra' }, { k: 'zelena' }],
   [{ c: 'CZK' }, { c: 'EUR' }, { c: 'USD' }],
   ['name', 'regNo', 'vatId', 'street', 'city', 'zip', 'country', 'email', 'phone', 'note'],
   (k) => ['cs', 'sk', 'en', 'de', 'fr', 'es', 'it', 'pl', 'pt'].includes(k),
   (x) => parseFloat(String(x).replace(',', '.'))
 );
+}
+const C = makeCore(src);
+// Vydaná 1.6.0 (jazyk v cfg, denní provoz nesynchronizuje) přímo z gitu, kvůli souběhu verzí na jednom účtu.
+let C160 = null;
+try { C160 = makeCore(execFileSync('git', ['show', 'df68c1f:tapkasa/index.html'], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { C160 = null; }
 
 let fails = 0, oks = 0;
 const eq = (name, got, want) => {
@@ -92,11 +100,11 @@ function freshState(over = {}) {
 const menu = () => [{ id: nid('i'), name: 'Káva', price: 50, color: 'cervena' }, { id: nid('i'), name: 'Čaj', price: 40, color: 'modra' }];
 
 class Device {
-  constructor(name, server, S) { this.name = name; this.srv = server; this.S = S || freshState(); this.M = C.ckNewMeta(); this.pend = {}; this.log = []; this.off = 0; }
+  constructor(name, server, S, core) { this.C = core || C; this.name = name; this.srv = server; this.S = S || freshState(); this.M = this.C.ckNewMeta(); this.pend = {}; this.log = []; this.off = 0; }
   // čas serveru, jak ho zařízení zná (ckNow); off = posun vlastních hodin
   now() { return clock; }
   raw() { return clock + this.off; }
-  signIn() { this.M = C.ckNewMeta(); this.M.first = true; this.pend = {}; }
+  signIn() { this.M = this.C.ckNewMeta(); this.M.first = true; this.pend = {}; }
   sell(price = 50, qty = 1) {
     const now = tick(10);
     const s = { id: nid('s'), no: this.S.nextNo++, ts: now, updatedAt: now, method: 'cash', total: price * qty, status: 'open', ev: this.S.evId,
@@ -105,7 +113,7 @@ class Device {
     return s;
   }
   // jako touchSale v aplikaci: čas serveru, starší čas změny nejvýš 9 minut napřed
-  touch(s) { const b = this.now(); s.updatedAt = Math.max(b, Math.min(s.updatedAt || 0, b + C.CK_AHEAD) + 1); }
+  touch(s) { const b = this.now(); s.updatedAt = Math.max(b, Math.min(s.updatedAt || 0, b + this.C.CK_AHEAD) + 1); }
   serve(id) { const s = this.find(id); s.status = 'served'; s.servedAt = tick(10); this.touch(s); s.lines.forEach((l) => { l.ready = l.qty; }); }
   find(id) { for (const ev of [{ sales: this.S.sales }, ...this.S.parked]) { const x = ev.sales.find((s) => s.id === id); if (x) { return x; } } return null; }
   del(id) { this.S.sales = this.S.sales.filter((s) => s.id !== id); this.S.gone.push(id); tick(10); }
@@ -138,30 +146,30 @@ class Device {
       if (!res.more || ++n > 500) { return { recs, seq: s }; }
     }
   }
-  apply(recs) { const R = C.ckApply(this.S, this.M, recs, this.pend, this.now()); this.last = R; return R; }
+  apply(recs) { const R = this.C.ckApply(this.S, this.M, recs, this.pend, this.now()); this.last = R; return R; }
   sync(opt = {}) {
     try {
       if (this.M.first) {
         const r = this.pullAll(0);
-        const fresh = !C.ckHasData(this.S, opt.demo || {}, []);
+        const fresh = !this.C.ckHasData(this.S, opt.demo || {}, []);
         const own = this.S.evId;
-        const nEv = C.ckFirst(this.S, this.M, r.recs, fresh, this.now(), !!opt.localWins);
+        const nEv = this.C.ckFirst(this.S, this.M, r.recs, fresh, this.now(), !!opt.localWins);
         this.apply(r.recs);
-        this.adopted = fresh && nEv > 0 && C.ckAdopt(this.S, own);
+        this.adopted = fresh && nEv > 0 && this.C.ckAdopt(this.S, own);
         this.M.first = false; this.M.since = r.seq;
       } else {
         const r = this.pullAll(opt.full ? 0 : this.M.since);
         if (r.reset) { this.M.since = 0; this.M.ack = {}; this.M.dt = {}; return this.sync(opt); }
         this.apply(r.recs); this.M.since = r.seq;
       }
-      const d = C.ckDiff(this.S, this.M, this.now(), []);
+      const d = this.C.ckDiff(this.S, this.M, this.now(), []);
       this.odd = d.odd;
       this.sent = d.push;
       this.pushed = d.push.length;
-      for (const b of C.ckBatches(d.push)) {
+      for (const b of this.C.ckBatches(d.push)) {
         if (opt.failAfter !== undefined && opt.failAfter-- <= 0) { throw { code: 'offline' }; }
         const res = this.post(this.M.since, b);
-        C.ckAck(this.M, b);
+        this.C.ckAck(this.M, b);
         let recs = res.pull, seq = res.seq;
         if (res.more) { const t = this.pullAll(seq); recs = recs.concat(t.recs); seq = t.seq; }
         this.apply(recs); this.M.since = seq;
@@ -184,13 +192,13 @@ const dupFree = (d) => { const ids = d.allSaleIds(); return new Set(ids).size ==
     lines: [{ name: 'Káva', price: 50, qty: 1, color: 'cervena', vat: '', ready: 0 }] };
   S.sales.push(s);
   const L = C.ckLocal(S);
-  eq('záznamy: kolekce a klíče', Object.keys(L).sort(), ['cfg:main', 'ev:' + S.evId, 'pass:main', 'qr:main', 's:abc', 'seller:main'].sort());
+  eq('záznamy: kolekce a klíče', Object.keys(L).sort(), ['cfg:main', 'day:main', 'ev:' + S.evId, 'pass:main', 'qr:main', 's:abc', 'seller:main'].sort());
   eq('záznamy: účtenka bez EET a názvu akce výdeje', [L['s:abc'].v.eet, L['s:abc'].v.en, L['s:abc'].v.total], [undefined, undefined, 50]);
   const h1 = L['s:abc'].h; s.updatedAt = 99; s.ev = 'jina';
   eq('záznamy: otisk účtenky nezávisí na akci a čase změny', C.ckLocal(S)['s:abc'].h, h1);
   s.status = 'served';
   ok('záznamy: vydání otisk změní', C.ckLocal(S)['s:abc'].h !== h1);
-  eq('záznamy: cfg nese jen nastavení', Object.keys(L['cfg:main'].v).sort(), ['cashRound', 'currency', 'customVat', 'lang', 'noQueue', 'taxAdd', 'taxRate', 'thanks', 'tips', 'vat', 'voice']);
+  eq('záznamy: cfg nese jen nastavení', Object.keys(L['cfg:main'].v).sort(), ['cashRound', 'currency', 'customVat', 'noQueue', 'taxAdd', 'taxRate', 'thanks', 'tips', 'vat', 'voice']);
   eq('záznamy: kanonický JSON nezávisí na pořadí klíčů', C.ckCanon({ b: 1, a: [2, { d: 1, c: 2 }] }), C.ckCanon({ a: [2, { c: 2, d: 1 }], b: 1 }));
 }
 
@@ -267,7 +275,7 @@ const dupFree = (d) => { const ids = d.allSaleIds(); return new Set(ids).size ==
   const B = new Device('B', srv, freshState({ items: [{ id: 'd1', name: 'Espresso', price: 50, color: 'cervena' }], event: 'Moje akce' }));
   B.signIn(); ok('B: čerstvé zařízení se přihlásí', B.sync({ demo }));
   ok('B: převzal akci účtu', B.adopted && B.S.evId === A.S.evId && B.S.event === 'Farmářský trh');
-  eq('B: menu, měna, jazyk a prodejce z účtu', [B.S.items.map((i) => i.name), B.S.currency, B.S.lang, B.S.seller.name], [['Káva', 'Čaj'], 'EUR', 'de', 'Stánek U lípy']);
+  eq('B: menu, měna a prodejce z účtu, jazyk vlastní (1.6.1)', [B.S.items.map((i) => i.name), B.S.currency, B.S.lang, B.S.seller.name], [['Káva', 'Čaj'], 'EUR', 'cs', 'Stánek U lípy']);
   eq('B: otevřené účtenky', B.openIds(), [s3.id, s4.id].sort());
   eq('B: uzavřená akce', B.archIds(), [a1.id + ':2']);
   eq('B: vlastní prázdná akce zmizela', B.S.parked.length, 0);
@@ -607,7 +615,7 @@ function pair2() {
   B.signIn(); B.sync(); A.sync(); B.sync();
   eq('účet vyhrává: A má své menu, měnu, jazyk, QR a prodejce', [A.S.items.map((i) => i.name), A.S.currency, A.S.lang, A.S.qr.acc, A.S.seller.name],
     [['Káva', 'Čaj', 'Pivo'], 'EUR', 'en', 'CZ6508000000192000145399', 'Spolek']);
-  eq('účet vyhrává: B převzal nastavení, QR a prodejce účtu', [B.S.currency, B.S.lang, B.S.qr.acc, B.S.seller.name], ['EUR', 'en', 'CZ6508000000192000145399', 'Spolek']);
+  eq('účet vyhrává: B převzal nastavení, QR a prodejce účtu, jazyk si nechal', [B.S.currency, B.S.lang, B.S.qr.acc, B.S.seller.name], ['EUR', 'cs', 'CZ6508000000192000145399', 'Spolek']);
   eq('nejisté akce zůstanou obě: A má i akci B s jejím menu', A.S.parked.map((p) => [p.items.map((i) => i.name), p.sales.map((x) => x.id)]), [[['Párek'], [b1.id]]]);
   eq('nejisté akce zůstanou obě: B má svou i akci účtu', [B.S.items.map((i) => i.name), B.S.parked.map((p) => p.items.map((i) => i.name))], [['Párek'], [['Káva', 'Čaj', 'Pivo']]]);
   eq('účtenky obou stran zůstaly', [A.allSaleIds(), B.allSaleIds()], [[a1.id, b1.id].sort(), [a1.id, b1.id].sort()]);
@@ -836,6 +844,55 @@ function pair2() {
   // jiný účet bez dat: prázdná mapa
   const F = C.ckBlank(E.S, freshState({ lang: 'cs' }));
   eq('odběratel: jiný účet začíná bez odběratelů', F.buyers, {});
+}
+
+// ---------- 1.6.1: jazyk patří zařízení, denní provoz se synchronizuje ----------
+{
+  const srv = new Server();
+  const A = new Device('A', srv, freshState({ items: menu(), event: 'Trh', lang: 'de', daily: true }));
+  A.signIn(); A.sync();
+  tick(60e3);
+  const B = new Device('B', srv, freshState({ lang: 'cs' }));
+  B.signIn(); B.sync(); A.sync(); B.sync();
+  eq('1.6.1: nové zařízení si nechá svůj jazyk, denní provoz převezme z účtu', [B.S.lang, B.S.daily, A.S.lang], ['cs', true, 'de']);
+  ok('1.6.1: jazyk na serveru vůbec není', srv.get('cfg', 'main') && srv.get('cfg', 'main').v.lang === undefined);
+  A.S.lang = 'fr'; tick(1000); A.sync(); B.sync();
+  eq('1.6.1: změna jazyka na A se nikam neposílá a B nemění', [A.pushed, B.S.lang], [0, 'cs']);
+  // vypnutí na B (v aplikaci ckDayTouched zapíše čas přepnutí)
+  tick(1000); B.S.daily = false; B.M.dt['day:main'] = clock; B.sync(); A.sync();
+  eq('1.6.1: vypnutí denního provozu na B dorazí na A', [A.S.daily, srv.get('day', 'main').v.on], [false, false]);
+  // zapnutí na A, pak zařízení, které denní provoz nikdy neodeslalo (přechod z 1.6.0)
+  tick(1000); A.S.daily = true; A.M.dt['day:main'] = clock; A.sync();
+  tick(1000); B.S.daily = false; delete B.M.ack['day:main']; delete B.M.dt['day:main']; B.sync(); A.sync();
+  eq('1.6.1: zařízení po aktualizaci denní provoz účtu nevypne, převezme ho', [B.S.daily, A.S.daily, srv.get('day', 'main').v.on], [true, true, true]);
+  A.sync(); B.sync(); A.sync(); B.sync();
+  eq('1.6.1: v klidu se nic neposílá', [A.pushed, B.pushed], [0, 0]);
+}
+if (C160) {
+  const srv = new Server();
+  const N = new Device('N', srv, freshState({ items: menu(), event: 'Kavárna', lang: 'cs', daily: true }));
+  N.signIn(); N.sync();
+  tick(60e3);
+  const O = new Device('O', srv, freshState({ lang: 'de' }), C160);
+  O.signIn(); O.sync(); N.sync(); O.sync(); N.sync();
+  eq('1.6.0 + 1.6.1: každé si nechá jazyk', [N.S.lang, O.S.lang], ['cs', 'de']);
+  ok('1.6.0 + 1.6.1: 1.6.0 převzala menu účtu', O.S.items.length === 2);
+  O.S.lang = 'en'; tick(1000); O.sync(); N.sync();
+  eq('1.6.0 pošle cfg se svým jazykem, 1.6.1 ho nevezme a nic zpátky neposílá', [O.pushed, N.S.lang, N.pushed], [1, 'cs', 0]);
+  O.sync(); N.sync(); O.sync();
+  eq('1.6.0 + 1.6.1: žádné přetahování', [O.pushed, N.pushed], [0, 0]);
+  tick(1000); N.S.currency = 'EUR'; N.sync(); O.sync();
+  eq('1.6.1 změní měnu: 1.6.0 ji převezme a jazyk si nechá', [O.S.currency, O.S.lang], ['EUR', 'en']);
+  O.sync(); N.sync();
+  eq('1.6.0 + 1.6.1: po změně měny zase klid', [O.pushed, N.pushed], [0, 0]);
+  tick(1000); O.S.taxAdd = true; O.sync(); N.sync();
+  ok('1.6.0 přepíše cfg svými poli, denní provoz na účtu zůstane', srv.get('day', 'main').v.on === true && N.S.daily === true && N.S.taxAdd === true);
+  const P = new Device('P', srv, freshState({ lang: 'pl' }));
+  P.signIn(); P.sync();
+  eq('další 1.6.1 po zásahu 1.6.0: denní provoz z účtu, vlastní jazyk', [P.S.daily, P.S.lang], [true, 'pl']);
+  ok('1.6.0: záznam day nezná, stav bez chyby a bez denního provozu', !O.err && O.S.daily === undefined);
+} else {
+  console.log('SKIP 1.6.0 z gitu (df68c1f) není dostupná');
 }
 
 console.log((fails ? 'FAIL ' : 'OK ') + oks + ' ok, ' + fails + ' chyb');
