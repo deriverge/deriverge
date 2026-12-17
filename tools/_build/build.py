@@ -324,6 +324,7 @@ TOOL_LINKS = [
     ('/tools/companies-using-ats/', 'Which ATS do companies use?', '14 systems compared'),
     ('/tools/job-postings-data/', 'Job postings data by country', 'open jobs, employers and free samples'),
     ('/tools/job-board-api/', 'Job board APIs', 'Greenhouse, Lever, Ashby and more'),
+    ('/tools/job-board-api/compare/', 'Career site job APIs compared', 'price per 1,000 jobs on Apify'),
 ]
 
 
@@ -2577,6 +2578,9 @@ def main():
     import api_pages
     api_pages.build(types.SimpleNamespace(layout=layout, section=section, faq_block=faq_block, faq_ld=faq_ld, fmt_date=fmt_date,
                                           ATS=ATS, cta=cta, actor=actor, SITE=SITE), by, stats, date, cn)
+    import api_market
+    api_market.build(types.SimpleNamespace(layout=layout, section=section, faq_block=faq_block, faq_ld=faq_ld, fmt_date=fmt_date,
+                                           cta=cta, SITE=SITE), actor_href('career-site-jobs-search', 'job-api-compare'))
     page_job_feed()
     page_data_privacy()
     page_terms()
@@ -2601,5 +2605,26 @@ def main():
         print(f'{len(t):3d}  {p}  {t}')
 
 
+def only_compare():
+    """Builds just /tools/job-board-api/compare/ without the job index (scale from the public meta.json, footer links
+    from an existing page) and adds the page to sitemap.xml if it is missing. The weekly rebuild builds it too."""
+    import types
+    import api_market
+    m = _curl_json('https://api.apify.com/v2/key-value-stores/jletghbJMlxiI0vnm/records/meta.json') or {}
+    if m.get('jobs'):
+        SCALE.update(jobs=m['jobs'], companies=m['companies'])
+    ref = open(os.path.join(TOOLS, 'companies-using-greenhouse', 'index.html'), encoding='utf-8').read()
+    links = re.search(r'(  <p>Job postings data:.*?</p>\n  <p>For job boards:.*?</p>\n)', ref, re.S)
+    globals()['foot_links'] = lambda: links.group(1) if links else ''
+    path = api_market.build(types.SimpleNamespace(layout=layout, section=section, faq_block=faq_block, faq_ld=faq_ld, fmt_date=fmt_date,
+                                                  cta=cta, SITE=SITE), actor_href('career-site-jobs-search', 'job-api-compare'))
+    sm = os.path.join(os.path.dirname(TOOLS), 'sitemap.xml')
+    xml = open(sm, encoding='utf-8').read()
+    if path and f'{SITE}{path}<' not in xml:
+        xml = xml.replace('</urlset>', f'  <url><loc>{SITE}{path}</loc><lastmod>{dt.date.today().isoformat()}</lastmod><priority>0.8</priority></url>\n</urlset>')
+        open(sm, 'w', encoding='utf-8').write(xml)
+    print(PAGES)
+
+
 if __name__ == '__main__':
-    main()
+    only_compare() if '--only-compare' in sys.argv else main()

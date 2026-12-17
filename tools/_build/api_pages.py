@@ -173,7 +173,7 @@ def page_hub(h, guides, stats, nice, date):
                               'Schedules with new jobs only, API and CSV, Excel or JSON export'])
     body = '\n'.join([
         h.section('// compared', f'Public job APIs of {len(ATS)} applicant tracking systems', table, hid='table'),
-        h.section('// guides', 'Guides with endpoints, fields and examples', f'      <ul class="linklist">{guide_list}</ul>', hid='guides'),
+        h.section('// guides', 'Guides with endpoints, fields and examples', f'      <ul class="linklist">{guide_list}<li><a href="/tools/job-board-api/compare/">Career site job APIs on Apify, compared</a><span>price per 1,000 jobs, coverage, refresh</span></li></ul>', hid='guides'),
         h.section('// before you start', 'How these APIs work', why, hid='how'),
         scale,
         h.section('// questions', 'Frequently asked questions', h.faq_block(faq), hid='faq'),
