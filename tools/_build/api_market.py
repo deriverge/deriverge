@@ -19,7 +19,7 @@ OURS = 'deriverge~career-site-jobs-search'
 # Actors that search jobs from company career sites (applicant tracking systems), not job boards such as LinkedIn.
 # Coverage and refresh in the publisher's own words, shortened. Keep the list to actors with public pricing.
 COVERAGE = {
-    'deriverge~career-site-jobs-search': ('2,000,000+ jobs from 76,000+ career sites on 21 systems', 'daily index'),
+    'deriverge~career-site-jobs-search': ('1,400,000+ jobs from 72,000+ career sites on 20 systems', 'daily index'),
     'fantastic-jobs~career-site-job-listing-api': ('275,000+ career sites on 58 systems, AI fields, LinkedIn company data', 'hourly'),
     'fantastic-jobs~career-site-job-listing-feed': ('the same sources as the API above, as a feed of all active jobs', 'hourly'),
     'jobo.world~ats-jobs-api': ('7,000,000+ jobs on 200+ systems', 'live'),

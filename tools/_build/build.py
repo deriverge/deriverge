@@ -1004,12 +1004,17 @@ def ats_cta(a, camp):
     if main == flag:
         jobs = f"{SCALE['jobs'] // 100_000 / 10:.1f} million" if SCALE else 'two million'
         sites = f"{floor_round(SCALE['companies']):,}+" if SCALE else '75,000+'
-        points = [f'Search {jobs} open jobs from {sites} company career sites on {len(ATS)} systems, {esc(name)} included',
+        blocked = a in UNREADABLE_ATS
+        points = [f'Search {jobs} open jobs from {sites} company career sites on {len(ATS)} systems'
+                  + ('' if blocked else f', {esc(name)} included'),
                   'Filter by title, country, company, seniority, remote, salary, skills and visa sponsorship',
                   'Each job comes with company, locations, pay when published, the full description and the apply link',
                   'Schedules with new jobs only, API and CSV, Excel or JSON export']
         lead = (f'Need the jobs behind these companies? <strong>{esc(short)}</strong> searches every {esc(name)} board in this list '
                 f'and {len(ATS) - 1} other systems in one call.')
+        if blocked:
+            lead = (f'{esc(name)} career sites answer automated readers with a bot check, and we do not get around such checks, so our '
+                    f'index has almost no {esc(name)} jobs now. <strong>{esc(short)}</strong> searches the other {len(ATS) - 1} systems in one call.')
     else:
         points = [f'Every open job from any {esc(name)} board, read live: title, department, locations, pay range when published, full description',
                   f'Give it board links, tokens or company domains, or leave it empty to search all {esc(name)} jobs in our daily index',
@@ -1023,6 +1028,9 @@ def ats_cta(a, camp):
 def ats_links(current):
     return ''.join(f'<li><a href="/tools/companies-using-{a}/">{esc(ATS[a]["name"])}</a></li>' for a in ORDER if a != current)
 
+
+# Systems whose boards refuse our reader (bot check); their pages say so instead of promising their jobs (21 December 2026).
+UNREADABLE_ATS = {'workday'}
 
 ORDER = []
 from api_guides_data import GUIDES as API_GUIDES  # noqa: E402

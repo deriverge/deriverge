@@ -1,5 +1,5 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-21",
  "pages": [
   [
    "/tools/bulk-dns-lookup/",
@@ -23,55 +23,51 @@
   ],
   [
    "/tools/companies-using-hireology/",
-   "Companies Using Hireology: List of 9,242 Employers"
+   "Companies Using Hireology: List of 9,229 Employers"
   ],
   [
    "/tools/companies-using-jazzhr/",
-   "Companies Using JazzHR: List of 7,465 Employers"
+   "Companies Using JazzHR: List of 7,428 Employers"
   ],
   [
    "/tools/companies-using-paylocity/",
-   "Companies Using Paylocity: List of 6,996 Employers"
+   "Companies Using Paylocity: List of 6,845 Employers"
   ],
   [
    "/tools/companies-using-bamboohr/",
-   "Companies Using BambooHR: List of 6,612 Employers"
+   "Companies Using BambooHR: List of 6,621 Employers"
   ],
   [
    "/tools/companies-using-greenhouse/",
-   "Companies Using Greenhouse: List of 5,554 Employers"
+   "Companies Using Greenhouse: List of 5,538 Employers"
   ],
   [
    "/tools/companies-using-workable/",
-   "Companies Using Workable: List of 5,371 Employers"
+   "Companies Using Workable: List of 5,367 Employers"
   ],
   [
    "/tools/companies-using-ashby/",
-   "Companies Using Ashby: List of 3,472 Employers"
+   "Companies Using Ashby: List of 3,455 Employers"
   ],
   [
    "/tools/companies-using-smartrecruiters/",
    "Companies Using SmartRecruiters: List of 3,191 Employers"
   ],
   [
-   "/tools/companies-using-workday/",
-   "Companies Using Workday: List of 2,351 Employers"
-  ],
-  [
    "/tools/companies-using-personio/",
-   "Companies Using Personio: List of 2,265 Employers"
+   "Companies Using Personio: List of 2,248 Employers"
   ],
   [
    "/tools/companies-using-applicantpro/",
-   "Companies Using ApplicantPro: List of 2,205 Employers"
+   "Companies Using ApplicantPro: List of 2,202 Employers"
   ],
   [
    "/tools/companies-using-breezy/",
-   "Companies Using Breezy HR: List of 2,106 Employers"
+   "Companies Using Breezy HR: List of 2,105 Employers"
   ],
   [
    "/tools/companies-using-icims/",
-   "Companies Using iCIMS: List of 1,973 Employers"
+   "Companies Using iCIMS: List of 1,970 Employers"
   ],
   [
    "/tools/companies-using-lever/",
@@ -79,27 +75,31 @@
   ],
   [
    "/tools/companies-using-rippling/",
-   "Companies Using Rippling: List of 1,428 Employers"
+   "Companies Using Rippling: List of 1,431 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/",
-   "Companies Using Teamtailor: List of 1,360 Employers"
+   "Companies Using Teamtailor: List of 1,356 Employers"
   ],
   [
    "/tools/companies-using-softgarden/",
-   "Companies Using Softgarden: List of 1,358 Employers"
+   "Companies Using Softgarden: List of 1,356 Employers"
   ],
   [
    "/tools/companies-using-recruitee/",
-   "Companies Using Recruitee: List of 1,177 Employers"
+   "Companies Using Recruitee: List of 1,169 Employers"
   ],
   [
    "/tools/companies-using-oracle/",
-   "Companies Using Oracle Recruiting Cloud: List of 916 Employers"
+   "Companies Using Oracle Recruiting Cloud: List of 914 Employers"
   ],
   [
    "/tools/companies-using-gem/",
-   "Companies Using Gem: List of 605 Employers"
+   "Companies Using Gem: List of 603 Employers"
+  ],
+  [
+   "/tools/companies-using-workday/",
+   "Companies Using Workday: List of 105 Employers"
   ],
   [
    "/tools/companies-using-eightfold/",
@@ -107,7 +107,7 @@
   ],
   [
    "/tools/companies-using-ats/",
-   "Which Companies Use Which ATS: 67,372 Employers, 14 Systems"
+   "Which Companies Use Which ATS: 64,858 Employers, 14 Systems"
   ],
   [
    "/tools/job-board-api/greenhouse/",
@@ -144,6 +144,10 @@
   [
    "/tools/job-board-api/",
    "Job Posting APIs of 21 ATS: Greenhouse, Lever, Ashby and More"
+  ],
+  [
+   "/tools/job-board-api/compare/",
+   "Career Site Job APIs Compared: Price per 1,000 Jobs"
   ],
   [
    "/tools/job-data-feed/",
@@ -203,259 +207,247 @@
   ],
   [
    "/tools/job-postings-data/",
-   "Job Postings Data: 2,030,729 Open Jobs by Country"
+   "Job Postings Data: 1,481,159 Open Jobs by Country"
   ],
   [
    "/tools/job-postings-data/remote/",
-   "Remote Job Postings Data: 139,443 Remote Jobs, Updated Daily"
+   "Remote Job Postings Data: 121,784 Remote Jobs, Updated Daily"
   ],
   [
    "/tools/job-postings-data/united-states/",
-   "Job Postings Data for the United States: 1,058,041 Open Jobs"
+   "Job Postings Data for the United States: 796,222 Open Jobs"
   ],
   [
    "/tools/job-postings-data/germany/",
-   "Job Postings Data for Germany: 95,262 Open Jobs"
+   "Job Postings Data for Germany: 85,603 Open Jobs"
   ],
   [
    "/tools/job-postings-data/india/",
-   "Job Postings Data for India: 86,988 Open Jobs"
+   "Job Postings Data for India: 68,624 Open Jobs"
   ],
   [
    "/tools/job-postings-data/united-kingdom/",
-   "Job Postings Data for the United Kingdom: 69,392 Open Jobs"
+   "Job Postings Data for the United Kingdom: 56,210 Open Jobs"
   ],
   [
    "/tools/job-postings-data/canada/",
-   "Job Postings Data for Canada: 62,684 Open Jobs"
+   "Job Postings Data for Canada: 45,519 Open Jobs"
   ],
   [
    "/tools/job-postings-data/france/",
-   "Job Postings Data for France: 45,927 Open Jobs"
+   "Job Postings Data for France: 36,854 Open Jobs"
   ],
   [
    "/tools/job-postings-data/netherlands/",
-   "Job Postings Data for the Netherlands: 19,828 Open Jobs"
+   "Job Postings Data for the Netherlands: 16,659 Open Jobs"
   ],
   [
    "/tools/job-postings-data/australia/",
-   "Job Postings Data for Australia: 18,221 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/singapore/",
-   "Job Postings Data for Singapore: 15,167 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/mexico/",
-   "Job Postings Data for Mexico: 14,069 Open Jobs"
+   "Job Postings Data for Australia: 13,313 Open Jobs"
   ],
   [
    "/tools/job-postings-data/spain/",
-   "Job Postings Data for Spain: 13,662 Open Jobs"
+   "Job Postings Data for Spain: 9,433 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/china/",
-   "Job Postings Data for China: 13,071 Open Jobs"
+   "/tools/job-postings-data/mexico/",
+   "Job Postings Data for Mexico: 9,233 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/philippines/",
-   "Job Postings Data for the Philippines: 12,269 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/malaysia/",
-   "Job Postings Data for Malaysia: 11,095 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/brazil/",
-   "Job Postings Data for Brazil: 10,449 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/poland/",
-   "Job Postings Data for Poland: 9,967 Open Jobs"
+   "/tools/job-postings-data/singapore/",
+   "Job Postings Data for Singapore: 9,175 Open Jobs"
   ],
   [
    "/tools/job-postings-data/united-arab-emirates/",
-   "United Arab Emirates Job Postings Data: 9,715 Open Jobs"
+   "United Arab Emirates Job Postings Data: 8,940 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/italy/",
-   "Job Postings Data for Italy: 9,000 Open Jobs"
+   "/tools/job-postings-data/philippines/",
+   "Job Postings Data for the Philippines: 8,937 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/japan/",
-   "Job Postings Data for Japan: 8,645 Open Jobs"
+   "/tools/job-postings-data/brazil/",
+   "Job Postings Data for Brazil: 7,916 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/malaysia/",
+   "Job Postings Data for Malaysia: 7,325 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/poland/",
+   "Job Postings Data for Poland: 6,938 Open Jobs"
   ],
   [
    "/tools/job-postings-data/sweden/",
-   "Job Postings Data for Sweden: 7,686 Open Jobs"
+   "Job Postings Data for Sweden: 6,729 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/indonesia/",
-   "Job Postings Data for Indonesia: 7,305 Open Jobs"
+   "/tools/job-postings-data/italy/",
+   "Job Postings Data for Italy: 6,377 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/ireland/",
-   "Job Postings Data for Ireland: 6,973 Open Jobs"
+   "/tools/job-postings-data/china/",
+   "Job Postings Data for China: 5,945 Open Jobs"
   ],
   [
    "/tools/job-postings-data/greece/",
-   "Job Postings Data for Greece: 6,241 Open Jobs"
+   "Job Postings Data for Greece: 5,877 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/indonesia/",
+   "Job Postings Data for Indonesia: 5,330 Open Jobs"
   ],
   [
    "/tools/job-postings-data/portugal/",
-   "Job Postings Data for Portugal: 5,964 Open Jobs"
+   "Job Postings Data for Portugal: 5,126 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/austria/",
-   "Job Postings Data for Austria: 5,777 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/switzerland/",
-   "Job Postings Data for Switzerland: 5,654 Open Jobs"
+   "/tools/job-postings-data/ireland/",
+   "Job Postings Data for Ireland: 5,103 Open Jobs"
   ],
   [
    "/tools/job-postings-data/saudi-arabia/",
-   "Job Postings Data for Saudi Arabia: 5,494 Open Jobs"
+   "Job Postings Data for Saudi Arabia: 5,096 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/belgium/",
-   "Job Postings Data for Belgium: 5,353 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/colombia/",
-   "Job Postings Data for Colombia: 5,058 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/taiwan/",
-   "Job Postings Data for Taiwan: 4,965 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/south-africa/",
-   "Job Postings Data for South Africa: 4,875 Open Jobs"
+   "/tools/job-postings-data/japan/",
+   "Job Postings Data for Japan: 5,060 Open Jobs"
   ],
   [
    "/tools/job-postings-data/nigeria/",
-   "Job Postings Data for Nigeria: 4,551 Open Jobs"
+   "Job Postings Data for Nigeria: 4,512 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/hong-kong/",
-   "Job Postings Data for Hong Kong: 4,080 Open Jobs"
+   "/tools/job-postings-data/austria/",
+   "Job Postings Data for Austria: 4,419 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/thailand/",
-   "Job Postings Data for Thailand: 3,887 Open Jobs"
+   "/tools/job-postings-data/switzerland/",
+   "Job Postings Data for Switzerland: 4,304 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/belgium/",
+   "Job Postings Data for Belgium: 4,243 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/colombia/",
+   "Job Postings Data for Colombia: 4,190 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/south-africa/",
+   "Job Postings Data for South Africa: 4,071 Open Jobs"
   ],
   [
    "/tools/job-postings-data/romania/",
-   "Job Postings Data for Romania: 3,651 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/south-korea/",
-   "Job Postings Data for South Korea: 3,613 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/vietnam/",
-   "Job Postings Data for Vietnam: 3,372 Open Jobs"
+   "Job Postings Data for Romania: 2,921 Open Jobs"
   ],
   [
    "/tools/job-postings-data/argentina/",
-   "Job Postings Data for Argentina: 3,333 Open Jobs"
+   "Job Postings Data for Argentina: 2,871 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/thailand/",
+   "Job Postings Data for Thailand: 2,834 Open Jobs"
   ],
   [
    "/tools/job-postings-data/egypt/",
-   "Job Postings Data for Egypt: 3,150 Open Jobs"
+   "Job Postings Data for Egypt: 2,679 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/peru/",
-   "Job Postings Data for Peru: 3,098 Open Jobs"
+   "/tools/job-postings-data/taiwan/",
+   "Job Postings Data for Taiwan: 2,575 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/hungary/",
-   "Job Postings Data for Hungary: 2,880 Open Jobs"
+   "/tools/job-postings-data/south-korea/",
+   "Job Postings Data for South Korea: 2,521 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/vietnam/",
+   "Job Postings Data for Vietnam: 2,297 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/hong-kong/",
+   "Job Postings Data for Hong Kong: 2,282 Open Jobs"
   ],
   [
    "/tools/job-postings-data/denmark/",
-   "Job Postings Data for Denmark: 2,649 Open Jobs"
+   "Job Postings Data for Denmark: 2,148 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/hungary/",
+   "Job Postings Data for Hungary: 2,133 Open Jobs"
   ],
   [
    "/tools/job-postings-data/new-zealand/",
-   "Job Postings Data for New Zealand: 2,596 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/israel/",
-   "Job Postings Data for Israel: 2,527 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/czech-republic/",
-   "Job Postings Data for the Czech Republic: 2,502 Open Jobs"
+   "Job Postings Data for New Zealand: 2,105 Open Jobs"
   ],
   [
    "/tools/job-postings-data/norway/",
-   "Job Postings Data for Norway: 2,320 Open Jobs"
+   "Job Postings Data for Norway: 2,088 Open Jobs"
   ],
   [
-   "/tools/job-postings-data/ukraine/",
-   "Job Postings Data for Ukraine: 2,266 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/chile/",
-   "Job Postings Data for Chile: 2,213 Open Jobs"
+   "/tools/job-postings-data/peru/",
+   "Job Postings Data for Peru: 2,033 Open Jobs"
   ],
   [
    "/tools/job-postings-data/bulgaria/",
-   "Job Postings Data for Bulgaria: 2,149 Open Jobs"
+   "Job Postings Data for Bulgaria: 1,831 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/czech-republic/",
+   "Job Postings Data for the Czech Republic: 1,802 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/chile/",
+   "Job Postings Data for Chile: 1,647 Open Jobs"
   ],
   [
    "/tools/job-postings-data/finland/",
-   "Job Postings Data for Finland: 1,799 Open Jobs"
+   "Job Postings Data for Finland: 1,631 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/ukraine/",
+   "Job Postings Data for Ukraine: 1,605 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/israel/",
+   "Job Postings Data for Israel: 1,533 Open Jobs"
   ],
   [
    "/tools/job-postings-data/pakistan/",
-   "Job Postings Data for Pakistan: 1,651 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/turkey/",
-   "Job Postings Data for Turkey: 1,595 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/morocco/",
-   "Job Postings Data for Morocco: 1,540 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/costa-rica/",
-   "Job Postings Data for Costa Rica: 1,416 Open Jobs"
+   "Job Postings Data for Pakistan: 1,524 Open Jobs"
   ],
   [
    "/tools/job-postings-data/qatar/",
-   "Job Postings Data for Qatar: 1,333 Open Jobs"
+   "Job Postings Data for Qatar: 1,256 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/turkey/",
+   "Job Postings Data for Turkey: 1,185 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/morocco/",
+   "Job Postings Data for Morocco: 1,139 Open Jobs"
+  ],
+  [
+   "/tools/job-postings-data/costa-rica/",
+   "Job Postings Data for Costa Rica: 1,087 Open Jobs"
   ],
   [
    "/tools/job-postings-data/lithuania/",
-   "Job Postings Data for Lithuania: 1,330 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/puerto-rico/",
-   "Job Postings Data for Puerto Rico: 1,200 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/serbia/",
-   "Job Postings Data for Serbia: 1,184 Open Jobs"
+   "Job Postings Data for Lithuania: 1,058 Open Jobs"
   ],
   [
    "/tools/job-postings-data/lebanon/",
-   "Job Postings Data for Lebanon: 1,130 Open Jobs"
+   "Job Postings Data for Lebanon: 1,019 Open Jobs"
   ],
   [
    "/tools/job-postings-data/cyprus/",
-   "Job Postings Data for Cyprus: 1,057 Open Jobs"
-  ],
-  [
-   "/tools/job-postings-data/slovakia/",
-   "Job Postings Data for Slovakia: 1,056 Open Jobs"
+   "Job Postings Data for Cyprus: 1,007 Open Jobs"
   ],
   [
    "/tools/companies-using-hireology/united-states/",
-   "Companies Using Hireology in the United States (5,732)"
+   "Companies Using Hireology in the United States (5,670)"
   ],
   [
    "/tools/companies-using-hireology/canada/",
@@ -463,47 +455,47 @@
   ],
   [
    "/tools/companies-using-jazzhr/united-states/",
-   "Companies Using JazzHR in the United States: 6,290 Employers"
+   "Companies Using JazzHR in the United States: 6,184 Employers"
   ],
   [
    "/tools/companies-using-jazzhr/canada/",
-   "Companies Using JazzHR in Canada: 324 Employers"
-  ],
-  [
-   "/tools/companies-using-jazzhr/philippines/",
-   "Companies Using JazzHR in the Philippines: 53 Employers"
+   "Companies Using JazzHR in Canada: 329 Employers"
   ],
   [
    "/tools/companies-using-jazzhr/india/",
    "Companies Using JazzHR in India: 51 Employers"
   ],
   [
+   "/tools/companies-using-jazzhr/philippines/",
+   "Companies Using JazzHR in the Philippines: 50 Employers"
+  ],
+  [
    "/tools/companies-using-jazzhr/united-kingdom/",
-   "Companies Using JazzHR in the United Kingdom: 45 Employers"
+   "Companies Using JazzHR in the United Kingdom: 46 Employers"
   ],
   [
    "/tools/companies-using-paylocity/united-states/",
-   "Companies Using Paylocity in the United States (5,549)"
+   "Companies Using Paylocity in the United States (5,377)"
   ],
   [
    "/tools/companies-using-bamboohr/united-states/",
-   "Companies Using BambooHR in the United States: 3,342 Employers"
+   "Companies Using BambooHR in the United States: 3,294 Employers"
   ],
   [
    "/tools/companies-using-bamboohr/canada/",
-   "Companies Using BambooHR in Canada: 814 Employers"
+   "Companies Using BambooHR in Canada: 827 Employers"
   ],
   [
    "/tools/companies-using-bamboohr/united-kingdom/",
-   "Companies Using BambooHR in the United Kingdom: 281 Employers"
-  ],
-  [
-   "/tools/companies-using-bamboohr/australia/",
-   "Companies Using BambooHR in Australia: 60 Employers"
+   "Companies Using BambooHR in the United Kingdom: 271 Employers"
   ],
   [
    "/tools/companies-using-bamboohr/new-zealand/",
    "Companies Using BambooHR in New Zealand: 60 Employers"
+  ],
+  [
+   "/tools/companies-using-bamboohr/australia/",
+   "Companies Using BambooHR in Australia: 57 Employers"
   ],
   [
    "/tools/companies-using-bamboohr/india/",
@@ -511,31 +503,31 @@
   ],
   [
    "/tools/companies-using-bamboohr/south-africa/",
-   "Companies Using BambooHR in South Africa: 51 Employers"
-  ],
-  [
-   "/tools/companies-using-bamboohr/ireland/",
-   "Companies Using BambooHR in Ireland: 45 Employers"
+   "Companies Using BambooHR in South Africa: 49 Employers"
   ],
   [
    "/tools/companies-using-bamboohr/germany/",
-   "Companies Using BambooHR in Germany: 42 Employers"
+   "Companies Using BambooHR in Germany: 46 Employers"
+  ],
+  [
+   "/tools/companies-using-bamboohr/ireland/",
+   "Companies Using BambooHR in Ireland: 43 Employers"
   ],
   [
    "/tools/companies-using-bamboohr/philippines/",
-   "Companies Using BambooHR in the Philippines: 35 Employers"
+   "Companies Using BambooHR in the Philippines: 38 Employers"
   ],
   [
    "/tools/companies-using-greenhouse/united-states/",
-   "Companies Using Greenhouse in the United States (3,647)"
+   "Companies Using Greenhouse in the United States (3,617)"
   ],
   [
    "/tools/companies-using-greenhouse/united-kingdom/",
-   "Companies Using Greenhouse in the United Kingdom (242)"
+   "Companies Using Greenhouse in the United Kingdom (231)"
   ],
   [
    "/tools/companies-using-greenhouse/canada/",
-   "Companies Using Greenhouse in Canada: 175 Employers"
+   "Companies Using Greenhouse in Canada: 170 Employers"
   ],
   [
    "/tools/companies-using-greenhouse/india/",
@@ -547,47 +539,47 @@
   ],
   [
    "/tools/companies-using-greenhouse/brazil/",
-   "Companies Using Greenhouse in Brazil: 51 Employers"
-  ],
-  [
-   "/tools/companies-using-greenhouse/netherlands/",
-   "Companies Using Greenhouse in the Netherlands: 34 Employers"
-  ],
-  [
-   "/tools/companies-using-greenhouse/australia/",
-   "Companies Using Greenhouse in Australia: 33 Employers"
+   "Companies Using Greenhouse in Brazil: 47 Employers"
   ],
   [
    "/tools/companies-using-greenhouse/spain/",
-   "Companies Using Greenhouse in Spain: 32 Employers"
+   "Companies Using Greenhouse in Spain: 33 Employers"
   ],
   [
-   "/tools/companies-using-greenhouse/israel/",
-   "Companies Using Greenhouse in Israel: 31 Employers"
+   "/tools/companies-using-greenhouse/singapore/",
+   "Companies Using Greenhouse in Singapore: 33 Employers"
+  ],
+  [
+   "/tools/companies-using-greenhouse/netherlands/",
+   "Companies Using Greenhouse in the Netherlands: 33 Employers"
+  ],
+  [
+   "/tools/companies-using-greenhouse/australia/",
+   "Companies Using Greenhouse in Australia: 31 Employers"
   ],
   [
    "/tools/companies-using-workable/united-states/",
-   "Companies Using Workable in the United States: 1,160 Employers"
+   "Companies Using Workable in the United States: 1,154 Employers"
   ],
   [
    "/tools/companies-using-workable/united-kingdom/",
-   "Companies Using Workable in the United Kingdom: 344 Employers"
+   "Companies Using Workable in the United Kingdom: 340 Employers"
   ],
   [
    "/tools/companies-using-workable/greece/",
-   "Companies Using Workable in Greece: 131 Employers"
+   "Companies Using Workable in Greece: 127 Employers"
   ],
   [
    "/tools/companies-using-workable/canada/",
-   "Companies Using Workable in Canada: 106 Employers"
+   "Companies Using Workable in Canada: 105 Employers"
   ],
   [
    "/tools/companies-using-workable/australia/",
-   "Companies Using Workable in Australia: 80 Employers"
+   "Companies Using Workable in Australia: 79 Employers"
   ],
   [
    "/tools/companies-using-workable/india/",
-   "Companies Using Workable in India: 64 Employers"
+   "Companies Using Workable in India: 60 Employers"
   ],
   [
    "/tools/companies-using-workable/philippines/",
@@ -595,55 +587,47 @@
   ],
   [
    "/tools/companies-using-workable/germany/",
-   "Companies Using Workable in Germany: 42 Employers"
+   "Companies Using Workable in Germany: 41 Employers"
   ],
   [
    "/tools/companies-using-workable/saudi-arabia/",
-   "Companies Using Workable in Saudi Arabia: 34 Employers"
+   "Companies Using Workable in Saudi Arabia: 36 Employers"
   ],
   [
    "/tools/companies-using-workable/united-arab-emirates/",
-   "Companies Using Workable in the United Arab Emirates (33)"
-  ],
-  [
-   "/tools/companies-using-workable/mexico/",
-   "Companies Using Workable in Mexico: 31 Employers"
-  ],
-  [
-   "/tools/companies-using-workable/france/",
-   "Companies Using Workable in France: 30 Employers"
+   "Companies Using Workable in the United Arab Emirates (34)"
   ],
   [
    "/tools/companies-using-ashby/united-states/",
-   "Companies Using Ashby in the United States: 2,127 Employers"
+   "Companies Using Ashby in the United States: 2,106 Employers"
   ],
   [
    "/tools/companies-using-ashby/united-kingdom/",
-   "Companies Using Ashby in the United Kingdom: 250 Employers"
+   "Companies Using Ashby in the United Kingdom: 248 Employers"
   ],
   [
    "/tools/companies-using-ashby/germany/",
-   "Companies Using Ashby in Germany: 147 Employers"
+   "Companies Using Ashby in Germany: 145 Employers"
   ],
   [
    "/tools/companies-using-ashby/canada/",
-   "Companies Using Ashby in Canada: 98 Employers"
+   "Companies Using Ashby in Canada: 100 Employers"
   ],
   [
    "/tools/companies-using-ashby/france/",
-   "Companies Using Ashby in France: 56 Employers"
+   "Companies Using Ashby in France: 55 Employers"
   ],
   [
    "/tools/companies-using-ashby/india/",
-   "Companies Using Ashby in India: 49 Employers"
+   "Companies Using Ashby in India: 48 Employers"
   ],
   [
    "/tools/companies-using-ashby/netherlands/",
-   "Companies Using Ashby in the Netherlands: 35 Employers"
+   "Companies Using Ashby in the Netherlands: 37 Employers"
   ],
   [
    "/tools/companies-using-smartrecruiters/united-states/",
-   "Companies Using SmartRecruiters in the United States (1,553)"
+   "Companies Using SmartRecruiters in the United States (1,549)"
   ],
   [
    "/tools/companies-using-smartrecruiters/india/",
@@ -651,15 +635,15 @@
   ],
   [
    "/tools/companies-using-smartrecruiters/france/",
-   "Companies Using SmartRecruiters in France: 152 Employers"
+   "Companies Using SmartRecruiters in France: 150 Employers"
   ],
   [
    "/tools/companies-using-smartrecruiters/germany/",
-   "Companies Using SmartRecruiters in Germany: 144 Employers"
+   "Companies Using SmartRecruiters in Germany: 145 Employers"
   ],
   [
    "/tools/companies-using-smartrecruiters/united-kingdom/",
-   "Companies Using SmartRecruiters in the United Kingdom (134)"
+   "Companies Using SmartRecruiters in the United Kingdom (133)"
   ],
   [
    "/tools/companies-using-smartrecruiters/canada/",
@@ -671,7 +655,7 @@
   ],
   [
    "/tools/companies-using-smartrecruiters/netherlands/",
-   "Companies Using SmartRecruiters in the Netherlands (58)"
+   "Companies Using SmartRecruiters in the Netherlands (56)"
   ],
   [
    "/tools/companies-using-smartrecruiters/nigeria/",
@@ -682,56 +666,24 @@
    "Companies Using SmartRecruiters in Poland: 32 Employers"
   ],
   [
-   "/tools/companies-using-workday/united-states/",
-   "Companies Using Workday in the United States: 1,610 Employers"
-  ],
-  [
-   "/tools/companies-using-workday/canada/",
-   "Companies Using Workday in Canada: 91 Employers"
-  ],
-  [
-   "/tools/companies-using-workday/india/",
-   "Companies Using Workday in India: 88 Employers"
-  ],
-  [
-   "/tools/companies-using-workday/united-kingdom/",
-   "Companies Using Workday in the United Kingdom: 84 Employers"
-  ],
-  [
-   "/tools/companies-using-workday/germany/",
-   "Companies Using Workday in Germany: 45 Employers"
-  ],
-  [
-   "/tools/companies-using-workday/france/",
-   "Companies Using Workday in France: 35 Employers"
-  ],
-  [
-   "/tools/companies-using-workday/australia/",
-   "Companies Using Workday in Australia: 35 Employers"
-  ],
-  [
    "/tools/companies-using-personio/germany/",
-   "Companies Using Personio in Germany: 1,625 Employers"
+   "Companies Using Personio in Germany: 1,608 Employers"
   ],
   [
    "/tools/companies-using-personio/austria/",
-   "Companies Using Personio in Austria: 35 Employers"
-  ],
-  [
-   "/tools/companies-using-personio/united-states/",
-   "Companies Using Personio in the United States: 30 Employers"
+   "Companies Using Personio in Austria: 34 Employers"
   ],
   [
    "/tools/companies-using-applicantpro/united-states/",
-   "Companies Using ApplicantPro in the United States (1,587)"
+   "Companies Using ApplicantPro in the United States (1,570)"
   ],
   [
    "/tools/companies-using-breezy/united-states/",
-   "Companies Using Breezy HR in the United States (1,162)"
+   "Companies Using Breezy HR in the United States (1,155)"
   ],
   [
    "/tools/companies-using-breezy/canada/",
-   "Companies Using Breezy HR in Canada: 114 Employers"
+   "Companies Using Breezy HR in Canada: 108 Employers"
   ],
   [
    "/tools/companies-using-breezy/united-kingdom/",
@@ -739,27 +691,27 @@
   ],
   [
    "/tools/companies-using-breezy/south-africa/",
-   "Companies Using Breezy HR in South Africa: 47 Employers"
+   "Companies Using Breezy HR in South Africa: 46 Employers"
   ],
   [
    "/tools/companies-using-icims/united-states/",
-   "Companies Using iCIMS in the United States: 158 Employers"
+   "Companies Using iCIMS in the United States: 156 Employers"
   ],
   [
    "/tools/companies-using-lever/united-states/",
-   "Companies Using Lever in the United States: 955 Employers"
+   "Companies Using Lever in the United States: 951 Employers"
   ],
   [
    "/tools/companies-using-lever/canada/",
-   "Companies Using Lever in Canada: 90 Employers"
+   "Companies Using Lever in Canada: 87 Employers"
   ],
   [
    "/tools/companies-using-lever/india/",
-   "Companies Using Lever in India: 59 Employers"
+   "Companies Using Lever in India: 57 Employers"
   ],
   [
    "/tools/companies-using-lever/united-kingdom/",
-   "Companies Using Lever in the United Kingdom: 50 Employers"
+   "Companies Using Lever in the United Kingdom: 53 Employers"
   ],
   [
    "/tools/companies-using-lever/france/",
@@ -767,15 +719,15 @@
   ],
   [
    "/tools/companies-using-rippling/united-states/",
-   "Companies Using Rippling in the United States: 1,083 Employers"
+   "Companies Using Rippling in the United States: 1,079 Employers"
   ],
   [
    "/tools/companies-using-rippling/canada/",
-   "Companies Using Rippling in Canada: 71 Employers"
+   "Companies Using Rippling in Canada: 69 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/sweden/",
-   "Companies Using Teamtailor in Sweden: 277 Employers"
+   "Companies Using Teamtailor in Sweden: 276 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/france/",
@@ -783,35 +735,35 @@
   ],
   [
    "/tools/companies-using-teamtailor/united-kingdom/",
-   "Companies Using Teamtailor in the United Kingdom (127)"
+   "Companies Using Teamtailor in the United Kingdom (125)"
   ],
   [
    "/tools/companies-using-teamtailor/norway/",
-   "Companies Using Teamtailor in Norway: 85 Employers"
+   "Companies Using Teamtailor in Norway: 83 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/finland/",
-   "Companies Using Teamtailor in Finland: 51 Employers"
+   "Companies Using Teamtailor in Finland: 46 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/germany/",
-   "Companies Using Teamtailor in Germany: 44 Employers"
+   "Companies Using Teamtailor in Germany: 43 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/united-states/",
-   "Companies Using Teamtailor in the United States: 43 Employers"
+   "Companies Using Teamtailor in the United States: 42 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/spain/",
-   "Companies Using Teamtailor in Spain: 40 Employers"
+   "Companies Using Teamtailor in Spain: 39 Employers"
   ],
   [
    "/tools/companies-using-teamtailor/denmark/",
-   "Companies Using Teamtailor in Denmark: 40 Employers"
+   "Companies Using Teamtailor in Denmark: 35 Employers"
   ],
   [
    "/tools/companies-using-softgarden/germany/",
-   "Companies Using Softgarden in Germany: 1,149 Employers"
+   "Companies Using Softgarden in Germany: 1,143 Employers"
   ],
   [
    "/tools/companies-using-softgarden/austria/",
@@ -819,11 +771,11 @@
   ],
   [
    "/tools/companies-using-recruitee/netherlands/",
-   "Companies Using Recruitee in the Netherlands: 338 Employers"
+   "Companies Using Recruitee in the Netherlands: 334 Employers"
   ],
   [
    "/tools/companies-using-recruitee/germany/",
-   "Companies Using Recruitee in Germany: 226 Employers"
+   "Companies Using Recruitee in Germany: 222 Employers"
   ],
   [
    "/tools/companies-using-recruitee/united-states/",
@@ -831,43 +783,39 @@
   ],
   [
    "/tools/companies-using-recruitee/france/",
-   "Companies Using Recruitee in France: 66 Employers"
+   "Companies Using Recruitee in France: 65 Employers"
   ],
   [
    "/tools/companies-using-recruitee/belgium/",
    "Companies Using Recruitee in Belgium: 63 Employers"
   ],
   [
-   "/tools/companies-using-recruitee/united-kingdom/",
-   "Companies Using Recruitee in the United Kingdom: 31 Employers"
+   "/tools/companies-using-recruitee/austria/",
+   "Companies Using Recruitee in Austria: 30 Employers"
   ],
   [
    "/tools/companies-using-oracle/united-states/",
-   "Oracle Recruiting Cloud Companies in the United States (442)"
+   "Oracle Recruiting Cloud Companies in the United States (443)"
   ],
   [
    "/tools/companies-using-oracle/united-kingdom/",
-   "Oracle Recruiting Cloud Companies in the United Kingdom (66)"
+   "Oracle Recruiting Cloud Companies in the United Kingdom (69)"
   ],
   [
    "/tools/companies-using-oracle/united-arab-emirates/",
-   "Oracle Recruiting Cloud Companies in the United Arab Emirates (52)"
-  ],
-  [
-   "/tools/companies-using-oracle/canada/",
-   "Companies Using Oracle Recruiting Cloud in Canada (47)"
+   "Oracle Recruiting Cloud Companies in the United Arab Emirates (53)"
   ],
   [
    "/tools/companies-using-oracle/india/",
-   "Companies Using Oracle Recruiting Cloud in India: 44 Employers"
+   "Companies Using Oracle Recruiting Cloud in India: 45 Employers"
   ],
   [
-   "/tools/companies-using-oracle/australia/",
-   "Companies Using Oracle Recruiting Cloud in Australia (31)"
+   "/tools/companies-using-oracle/canada/",
+   "Companies Using Oracle Recruiting Cloud in Canada (45)"
   ],
   [
    "/tools/companies-using-gem/united-states/",
-   "Companies Using Gem in the United States: 461 Employers"
+   "Companies Using Gem in the United States: 459 Employers"
   ],
   [
    "/tools/",
