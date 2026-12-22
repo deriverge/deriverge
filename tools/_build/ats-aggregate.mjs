@@ -65,7 +65,7 @@ const atsRemote = {}; // ATS -> remote jobs
 function rec(a, key) {
   const id = `${a}|${key}`;
   let r = companies.get(id);
-  if (!r) { r = { a, k: key, names: new Map(), jobs: 0, countries: new Map(), sites: new Map(), remote: 0 }; companies.set(id, r); }
+  if (!r) { r = { a, k: key, names: new Map(), jobs: 0, countries: new Map(), sites: new Map(), remote: 0, n7: 0, n30: 0, cat: {}, sen: {}, last: '', titles: [] }; companies.set(id, r); }
   return r;
 }
 
@@ -75,6 +75,7 @@ function rec(a, key) {
 const meta = JSON.parse(readFileSync(join(dir, 'meta.json'), 'utf8'));
 const genDay = meta.generatedAt.slice(0, 10);
 const since7 = new Date(Date.parse(genDay) - 6 * 86_400_000).toISOString().slice(0, 10); // the last 7 days, today included
+const since30 = new Date(Date.parse(genDay) - 29 * 86_400_000).toISOString().slice(0, 10);
 const LATEST = 300;
 // Systems the feed leaves out because their jobs cannot be re-checked right now (UNVERIFIED_ATS in the feed actor,
 // datova_slevarna/actors/job-feed/src/shape.ts). feedJobs and catFeed count what a feed of the country really holds.
@@ -130,6 +131,13 @@ for await (const line of rl) {
   if (wa === 'remote') glob.remote++;
   if (isNew) glob.new7++;
   const job = { k: r.k, t: r.t, c: r.c, a: r.a, b: key, l: r.l, f: r.f, p: r.p, u: r.u, wa, cat, sen };
+  // Hiring signals per company for the paid company list (hiring.json).
+  if (isNew) c.n7++;
+  if ((r.f ?? '') >= since30) c.n30++;
+  inc(c.cat, cat); inc(c.sen, sen);
+  const day = r.f ?? r.p ?? '';
+  if (day > c.last) c.last = day;
+  if (r.t) { c.titles.push([day, r.t]); if (c.titles.length > 24) { c.titles.sort((x, y) => y[0].localeCompare(x[0])); c.titles.length = 8; } }
   for (const cc of wa === 'remote' ? [...ccs, 'REMOTE'] : ccs) {
     const s = cs(cc);
     s.jobs++;
@@ -178,6 +186,18 @@ for (const [id, c] of companies) {
 const names = new Intl.DisplayNames(['en'], { type: 'region' });
 const countryNames = {};
 for (const per of Object.values(countryJobs)) for (const cc of Object.keys(per)) { try { countryNames[cc] = names.of(cc); } catch { countryNames[cc] = cc; } }
+{
+  const hiring = {};
+  const topk = (o, n) => Object.entries(o).sort((x, y) => y[1] - x[1]).slice(0, n);
+  for (const [id, c] of companies) {
+    if (!c.jobs) continue;
+    c.titles.sort((x, y) => y[0].localeCompare(x[0]));
+    const seenT = new Set(), titles = [];
+    for (const [, t] of c.titles) { const low = t.toLowerCase(); if (!seenT.has(low)) { seenT.add(low); titles.push(t); } if (titles.length === 3) break; }
+    hiring[id] = { n7: c.n7, n30: c.n30, cat: topk(c.cat, 3), sen: topk(c.sen, 3), last: c.last, titles };
+  }
+  writeFileSync(join(dir, 'hiring.json'), JSON.stringify({ generatedAt: meta.generatedAt, since7, since30, hiring }));
+}
 writeFileSync(join(dir, 'ats-agg.json'), JSON.stringify({ generatedAt: meta.generatedAt, rows, companies: result, countryJobs, atsRemote, countryNames }));
 console.log(`rows ${rows}, companies ${result.length}`);
 

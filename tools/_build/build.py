@@ -1032,6 +1032,119 @@ def ats_links(current):
 # Systems whose boards refuse our reader (bot check); their pages say so instead of promising their jobs (21 December 2026).
 UNREADABLE_ATS = {'workday'}
 
+# ── Paid company hiring list (hiring_list.py builds the file, datova_slevarna/tools/hiring-list.py sells it) ──────
+OFFER = json.load(open(os.path.join(HERE, 'hiring_offer.json'), encoding='utf-8'))
+HIRING = {}  # filled in main() from hiring.json and hiring-list-stats.json of the work folder: per ATS and in total
+
+
+def load_hiring(work):
+    hp, sp = os.path.join(work, 'hiring.json'), os.path.join(work, 'hiring-list-stats.json')
+    if not (os.path.exists(hp) and os.path.exists(sp)):
+        return
+    per = {}
+    for key, v in json.load(open(hp, encoding='utf-8'))['hiring'].items():
+        a = key.split('|')[0]
+        x = per.setdefault(a, {'n7': 0, 'n30': 0, 'new30': 0})
+        x['n7'] += bool(v['n7'])
+        x['n30'] += bool(v['n30'])
+        x['new30'] += v['n30']
+    HIRING.update(per=per, stats=json.load(open(sp, encoding='utf-8')))
+
+
+def hiring_block(a=None, camp='hiring-list'):
+    """The offer of the paid list on the free pages; empty until the list has been built."""
+    if not HIRING:
+        return ''
+    st = HIRING['stats']
+    if a and a in HIRING['per'] and HIRING['per'][a]['n30']:
+        x = HIRING['per'][a]
+        name = esc(ATS[a]['name'])
+        lead = (f'The free list shows who uses {name}. The <strong>company hiring list</strong> shows who is hiring right now: '
+                f'{x["n30"]:,} {name} companies posted {x["new30"]:,} new jobs in the last 30 days, {x["n7"]:,} of them in the last week. '
+                f'It covers all {st["systems"]} systems in one file, so you can filter by <code>ats</code> or use them all.')
+    else:
+        lead = (f'The <strong>company hiring list</strong> shows who is hiring right now: {st["companies"]:,} companies with open jobs on '
+                f'{st["systems"]} applicant tracking systems, {st["with_new_30d"]:,} of them posted new jobs in the last 30 days.')
+    pts = ['New jobs in the last 7 and 30 days per company, the day of the newest job and open jobs in total',
+           'What they hire for: top job categories, seniority mix and the three newest job titles',
+           'Where: main country and jobs per country, remote jobs, career site and website where the site names it',
+           'One CSV for Excel or your CRM, built from our index of ' + esc(fmt_date(st['date'])) + '. Company data only, no personal data']
+    return f"""    <aside class="block cta" aria-label="Company hiring list">
+      <p class="cmt">{esc(kick("// who is hiring now"))}</p>
+      <h2>Company hiring list</h2>
+      <p>{lead}</p>
+      <ul>{''.join(f'<li>{p}</li>' for p in pts)}</ul>
+      <p class="price"><b>${OFFER['price']}</b> one-off for {st['companies']:,} companies, download right after payment. No subscription.</p>
+      <div class="cta-row"><a class="btn" href="{OFFER['url']}" rel="nofollow noopener">Buy the list for ${OFFER['price']} &rarr;</a>
+        <a class="btn btn--ghost" href="{OFFER['sample']}" download>Free sample, 50 rows</a></div>
+      <p class="more"><a href="{OFFER['page']}">What is in the list</a> · <a href="/tools/job-data-feed/terms/#hiring-list">Terms</a></p>
+    </aside>"""
+
+
+def page_hiring_list():
+    if not HIRING:
+        return
+    st = HIRING['stats']
+    path, camp = OFFER['page'], 'hiring-list'
+    nice = fmt_date(st['date'])
+    title = f'Company Hiring List: {floor_round(st["companies"]):,}+ Companies Hiring Now (CSV)'
+    desc = (f'Download {st["companies"]:,} companies with open jobs on {st["systems"]} applicant tracking systems, with new jobs in 7 and 30 days, '
+            f'job categories, countries and recent job titles. ${OFFER["price"]} one-off, free 50-row sample.')
+    rows = list(csv.DictReader(open(os.path.join(TOOLS, 'data', 'hiring-list-sample.csv'), encoding='utf-8-sig')))[:12]
+    sample = ''.join(f'<tr><td>{esc(r["company"])}</td><td>{esc(r["ats"])}</td><td>{esc(r["main_country"])}</td><td class="num">{int(r["open_jobs"]):,}</td>'
+                     f'<td class="num">{int(r["new_jobs_7d"]):,}</td><td class="num">{int(r["new_jobs_30d"]):,}</td><td>{esc(r["top_job_categories"])}</td></tr>' for r in rows)
+    stats_html = f"""      <ul class="stats">
+        <li class="stat"><b>{st["companies"]:,}</b><span>companies with open jobs</span></li>
+        <li class="stat"><b>{st["with_new_30d"]:,}</b><span>posted new jobs in 30 days</span></li>
+        <li class="stat"><b>{st["with_new_7d"]:,}</b><span>posted new jobs in 7 days</span></li>
+        <li class="stat"><b>{st["jobs"]:,}</b><span>open jobs behind the list</span></li>
+        <li class="stat"><b>{st["systems"]}</b><span>applicant tracking systems</span></li>
+      </ul>"""
+    cols = [('company', 'Company name as its career site shows it'), ('ats', 'Applicant tracking system of the career site'),
+            ('careers_url', 'Public career site'), ('website', f'Company website, where the career site names it ({st["with_website"]:,} companies)'),
+            ('main_country, countries', 'Where the open jobs are: ISO country codes with jobs per country'),
+            ('open_jobs, remote_jobs', 'Open jobs now, and how many of them are remote'),
+            ('new_jobs_7d, new_jobs_30d', 'Jobs that first appeared in the last 7 and 30 days'),
+            ('last_new_job', 'Day the newest job appeared'),
+            ('top_job_categories', 'Share of jobs in the main categories, such as software engineering, sales or healthcare'),
+            ('seniority_mix', 'Share of intern, entry, mid, senior, lead, manager and director roles'),
+            ('recent_job_titles', 'The three newest job titles')]
+    col_html = '      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody>' + ''.join(
+        f'<tr><td><code>{esc(c)}</code></td><td>{esc(d)}</td></tr>' for c, d in cols) + '</tbody></table></div>'
+    uses = """      <div class="prose"><ul>
+        <li><strong>Sales and outbound teams</strong> find companies that are growing right now and what they hire for: a company opening 30 sales jobs a month needs sales tools, one hiring nurses needs healthcare staffing.</li>
+        <li><strong>Recruiting and staffing agencies</strong> see which employers post the most new roles in their field and country this month.</li>
+        <li><strong>HR tech vendors</strong> list the companies on a given applicant tracking system, with their size by open jobs, for switching campaigns and integrations.</li>
+        <li><strong>Analysts and investors</strong> track hiring by company, category and country as a signal of growth.</li>
+      </ul></div>"""
+    buy = hiring_block(None, camp)
+    faq = [
+        ('How fresh is the list?', f'<p>The list is built from our job index of {esc(nice)}, which reads every career site in it every day. We publish a new list every week; buy again whenever you need fresh numbers.</p>'),
+        ('Does the list contain personal data?', '<p>No. It holds company names, career sites, websites named by those sites, job counts and job titles. No names, emails or phone numbers of people.</p>'),
+        ('What do I get after paying?', '<p>Right after payment you are taken to your download page with the list as a CSV file for Excel and as a compressed CSV. The page stays available for at least two weeks. You also receive a receipt and an invoice by email.</p>'),
+        ('Can I get only one ATS or one country?', '<p>The file has an <code>ats</code> and a <code>main_country</code> column, so you can filter it in Excel in a few seconds. It is one price for the whole list.</p>'),
+        ('Can I get jobs, not just companies?', '<p>Yes. The <a href="/tools/job-data-feed/">job data feed</a> delivers the open jobs themselves every day, and the <a href="/tools/job-board-api/compare/">ATS jobs API</a> searches them on demand.</p>'),
+        ('How may I use it?', '<p>For your own business, including sales, marketing and research. You may not resell the list itself. The <a href="/tools/job-data-feed/terms/#hiring-list">terms</a> have the details.</p>'),
+        ('Is there VAT?', '<p>Business customers outside the Czech Republic pay no Czech VAT: EU businesses with a VAT number under the reverse charge, customers outside the EU without VAT. The price for Czech customers includes 21% VAT.</p>'),
+    ]
+    body = '\n'.join([
+        section('// at a glance', 'The list in numbers', stats_html, hid='numbers'),
+        buy,
+        section('// sample', 'A look at the rows', '      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Company</th><th>ATS</th><th>Country</th><th class="num">Open jobs</th><th class="num">New 7 days</th><th class="num">New 30 days</th><th>Top categories</th></tr></thead><tbody>'
+                + sample + f'</tbody></table></div>\n      <div class="actions"><a class="btn btn--ghost" href="{OFFER["sample"]}" download>Download the free sample, 50 rows</a></div>', hid='sample'),
+        section('// columns', 'What is in each row', col_html, hid='columns'),
+        section('// who it is for', 'Who uses a hiring list', uses, hid='uses'),
+        section('// questions', 'Frequently asked questions', faq_block(faq), hid='faq'),
+        section('// free data', 'Free lists by system', f'      <ul class="linklist">{ats_links(None)}<li><a href="/tools/companies-using-ats/">Compare all systems</a></li></ul>', hid='free'),
+    ])
+    product = {'@context': 'https://schema.org', '@type': 'Product', 'name': 'Company hiring list', 'description': desc, 'url': SITE + path,
+               'brand': {'@type': 'Organization', 'name': 'deriverge'},
+               'offers': {'@type': 'Offer', 'price': str(OFFER['price']), 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': SITE + path}}
+    layout(path=path, title=title, desc=desc, tab='hiring-list.csv', kicker=f'// data · updated {nice}',
+           h1='Company hiring list', lede=f'Every company with open jobs on {st["systems"]} applicant tracking systems, with how many new jobs it posted in the last 7 and 30 days, what it hires for and where. One CSV, ${OFFER["price"]}.',
+           body=body, campaign=camp, ld=[product, faq_ld(faq)],
+           trail=[('deriverge', '/'), ('Tools', '/tools/'), ('ATS', '/tools/companies-using-ats/'), ('Company hiring list', path)])
+
 ORDER = []
 from api_guides_data import GUIDES as API_GUIDES  # noqa: E402
 
@@ -1112,6 +1225,8 @@ def page_ats(a, rows, st, date, cn):
         (f'Can I download the list of companies using {name}?',
          '<p>Yes. <strong>Download CSV</strong> above the table saves the rows that match your search and filters: company, careers page, website where known, main country and open jobs. '
          'You may reuse the list under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution 4.0</a> licence with a link to this page.</p>'),
+        *([(f'Which {name} companies are hiring right now?',
+            f'<p>The <a href="{OFFER["page"]}">company hiring list</a> has every {esc(name)} company with open jobs and how many new jobs each posted in the last 7 and 30 days, with job categories, countries and recent titles. It costs ${OFFER["price"]} once; a free 50-row sample shows the format.</p>')] if HIRING else []),
         (f'How do I get all open jobs from {name} companies?',
          f'<p>Run a job scraper on Apify: it reads every job from the boards you choose, or searches all {esc(name)} jobs in our daily index, with titles, locations, descriptions and apply links.</p>'),
         ('How fresh is this data?',
@@ -1132,6 +1247,7 @@ def page_ats(a, rows, st, date, cn):
     body = [
         section('// at a glance', f'{name} in numbers', stats_html, hid='numbers'),
         section('// biggest employers', f'Biggest {name} employers by open jobs', top_block, hid='top'),
+        hiring_block(a),
         f'''    <section class="block" aria-label="Countries">
       <div class="two">
         <div><p class="cmt">// where they hire</p><h2 class="h2">Top countries by companies</h2>{cc_block}</div>
@@ -1402,6 +1518,7 @@ def page_compare(by, stats, date, cn):
       </div>
     </section>''',
         section('// by country', 'Most used ATS by country', cc_table, hid='countries'),
+        hiring_block(None),
         cta(campaign=camp, slug='career-site-jobs-search', name=actor('career-site-jobs-search')['title'] or 'Career Site Jobs Search', unit='jobs', kicker='// get the jobs',
             lead='Every company on these pages feeds one daily job index. <strong>ATS Jobs API</strong> lets you query it, and the <a href="/tools/job-data-feed/">job data feed</a> delivers all of it daily.',
             points=['More than a million open jobs from 40,000+ career sites on all 14 systems',
@@ -1950,6 +2067,10 @@ def page_terms():
             'The jobs are published by employers, and job descriptions are the employers\' own text. You are responsible for using the data lawfully and in line with the employers\' terms. Keep the link to each job on the employer\'s site, so candidates apply with the employer directly, and remove a job or employer when we or the employer ask. Do not send the jobs on to aggregators that do not accept jobs collected from other sites, such as Indeed.'), hid='use'),
         section('7', 'Delivery and quality', p(
             'We update your feed every day and fix failed deliveries as soon as we notice them, usually the same day. The data comes from third-party career sites and is provided as is: jobs can be incomplete, outdated or closed before we see it, and fields such as country, category, level and salary are read automatically and can be wrong. Our liability for any claim is limited to the fees you paid in the three months before it, except where the law does not allow such a limit.'), hid='quality'),
+        section('9', 'Company hiring list', p(
+            'The <a href="/tools/company-hiring-list/">company hiring list</a> is a one-off purchase of one snapshot of company data, for businesses. The price is in US dollars and shown on the page; it is paid once by card through Stripe and is not a subscription. Czech customers: the price includes Czech VAT of 21%. EU business customers with a VAT number are invoiced under the reverse charge, customers outside the EU without VAT. Every payment comes with an invoice by email.',
+            'After payment you are taken to a private download page, which stays available for at least two weeks. Because the file is delivered at once, the payment is not refunded, unless the file cannot be downloaded or is substantially different from its description; then write to info@deriverge.com within 14 days and we fix it or refund you.',
+            'You may use the list inside your business, including for sales, marketing, recruiting and research, and combine it with your own data. You may not resell or publish the list itself, or substantial parts of it. The list holds company data only, no personal data; section 7 on data quality applies to it as well.'), hid='hiring-list'),
         section('8', 'Privacy, law and contact', p(
             'How the data is collected and how we handle personal data is described on <a href="/tools/job-data-feed/data-and-privacy/">data sources and privacy</a>. These terms are governed by Czech law. Questions, cancellations and complaints: <a href="mailto:info@deriverge.com">info@deriverge.com</a>. We reply within two working days.',
             'These terms apply from 9 November 2026. We announce changes by email at least 30 days before they apply to your subscription.'), hid='law'),
@@ -2571,6 +2692,7 @@ def main():
     ORDER.extend(sorted(ATS, key=lambda a: -stats[a]['companies']))
     sizes = write_ats_json(by, date)
     load_jobs(agg)  # before the first page: the footer and the cross links need the countries
+    load_hiring(os.path.dirname(agg))
     page_dns()
     page_whois()
     page_availability()
@@ -2589,6 +2711,7 @@ def main():
     import api_market
     api_market.build(types.SimpleNamespace(layout=layout, section=section, faq_block=faq_block, faq_ld=faq_ld, fmt_date=fmt_date,
                                            cta=cta, SITE=SITE), actor_href('career-site-jobs-search', 'job-api-compare'))
+    page_hiring_list()
     page_job_feed()
     page_data_privacy()
     page_terms()
