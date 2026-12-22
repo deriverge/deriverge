@@ -29,8 +29,10 @@
  "name": "Company hiring list",
  "description": "Download 53,330 companies with open jobs on 21 applicant tracking systems, with new jobs in 7 and 30 days, job categories, countries and recent job titles. $49 one-off, free 50-row sample.",
  "url": "https://deriverge.com/tools/company-hiring-list/",
+ "image": "https://deriverge.com/pictures/og-deriverge.jpg",
+ "sku": "hiring-list-csv",
  "brand": {
-  "@type": "Organization",
+  "@type": "Brand",
   "name": "deriverge"
  },
  "offers": {
@@ -38,7 +40,39 @@
   "price": "49",
   "priceCurrency": "USD",
   "availability": "https://schema.org/InStock",
-  "url": "https://deriverge.com/tools/company-hiring-list/"
+  "url": "https://deriverge.com/tools/company-hiring-list/",
+  "shippingDetails": {
+   "@type": "OfferShippingDetails",
+   "shippingRate": {
+    "@type": "MonetaryAmount",
+    "value": "0",
+    "currency": "USD"
+   },
+   "shippingDestination": {
+    "@type": "DefinedRegion",
+    "addressCountry": "US"
+   },
+   "deliveryTime": {
+    "@type": "ShippingDeliveryTime",
+    "handlingTime": {
+     "@type": "QuantitativeValue",
+     "minValue": 0,
+     "maxValue": 0,
+     "unitCode": "DAY"
+    },
+    "transitTime": {
+     "@type": "QuantitativeValue",
+     "minValue": 0,
+     "maxValue": 0,
+     "unitCode": "DAY"
+    }
+   }
+  },
+  "hasMerchantReturnPolicy": {
+   "@type": "MerchantReturnPolicy",
+   "applicableCountry": "US",
+   "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+  }
  }
 }
 </script>

@@ -1138,8 +1138,17 @@ def page_hiring_list():
         section('// free data', 'Free lists by system', f'      <ul class="linklist">{ats_links(None)}<li><a href="/tools/companies-using-ats/">Compare all systems</a></li></ul>', hid='free'),
     ])
     product = {'@context': 'https://schema.org', '@type': 'Product', 'name': 'Company hiring list', 'description': desc, 'url': SITE + path,
-               'brand': {'@type': 'Organization', 'name': 'deriverge'},
-               'offers': {'@type': 'Offer', 'price': str(OFFER['price']), 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': SITE + path}}
+               'image': SITE + '/pictures/og-deriverge.jpg', 'sku': 'hiring-list-csv',
+               'brand': {'@type': 'Brand', 'name': 'deriverge'},
+               # Stažený soubor: doručení zdarma a okamžitě, vracení podle podmínek (bod 9) není (Search Console 22. 12.).
+               'offers': {'@type': 'Offer', 'price': str(OFFER['price']), 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': SITE + path,
+                          'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0', 'currency': 'USD'},
+                                              'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'US'},
+                                              'deliveryTime': {'@type': 'ShippingDeliveryTime',
+                                                               'handlingTime': {'@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY'},
+                                                               'transitTime': {'@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY'}}},
+                          'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'US',
+                                                      'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted'}}}
     layout(path=path, title=title, desc=desc, tab='hiring-list.csv', kicker=f'// data · updated {nice}',
            h1='Company hiring list', lede=f'Every company with open jobs on {st["systems"]} applicant tracking systems, with how many new jobs it posted in the last 7 and 30 days, what it hires for and where. One CSV, ${OFFER["price"]}.',
            body=body, campaign=camp, ld=[product, faq_ld(faq)],
@@ -1613,7 +1622,7 @@ def page_job_feed():
     desc = (f'A daily feed of more than {j} open jobs from the career sites of more than {c} companies on 14 applicant '
             'tracking systems, or a niche feed for your audience. Free sample, two-week trial, plans from $29 a month.')
     rows = ''.join(f'<tr><td class="k">{esc(ATS[a]["name"])}</td><td>more than {floor_round(n):,}</td></tr>'
-                   for a, n in sorted(totals.items(), key=lambda x: -x[1]))
+                   for a, n in sorted(totals.items(), key=lambda x: -x[1]) if floor_round(n) > 0)  # Workday 0 od 21. 12.
     fields = [
         ('title, company, companyWebsite, companyLogo', 'The job title as the employer wrote it, the employer, its website and its logo, read from the employer\'s career site.'),
         ('companyIndustries, companyEmployees, companyHeadquarters, companyLinkedinUrl', 'Facts about larger employers from Wikidata, open data anyone may reuse: industries, number of employees, headquarters and LinkedIn page. Empty when a company is not matched.'),
