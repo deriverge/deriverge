@@ -180,7 +180,8 @@ def foot_links():
     return (f'  <p>Job postings data: {top}, <a href="/tools/job-postings-data/remote/">remote jobs</a>, '
             f'<a href="/tools/job-postings-data/">all {len(JOBS["pages"])} countries</a>.</p>\n'
             '  <p>For job boards: <a href="/tools/job-data-feed/">daily job data feed</a>, <a href="/tools/job-data-feed/job-board-software/">XML feed for job board software</a>, '
-            '<a href="/tools/job-board-api/">job board APIs</a>, <a href="/tools/companies-using-ats/">companies by applicant tracking system</a>.</p>\n')
+            '<a href="/tools/job-board-api/">job board APIs</a>, <a href="/tools/companies-using-ats/">companies by applicant tracking system</a>, '
+            '<a href="/tools/companies-hiring/">companies hiring right now</a>.</p>\n')
 
 
 def kick(k):
@@ -1033,6 +1034,7 @@ def ats_links(current):
 UNREADABLE_ATS = {'workday'}
 
 # ── Paid company hiring list (hiring_list.py builds the file, datova_slevarna/tools/hiring-list.py sells it) ──────
+HIRING_PAGES = {}  # countries and categories of /tools/companies-hiring/ (hiring_pages.py)
 OFFER = json.load(open(os.path.join(HERE, 'hiring_offer.json'), encoding='utf-8'))
 HIRING = {}  # filled in main() from hiring.json and hiring-list-stats.json of the work folder: per ATS and in total
 
@@ -1077,7 +1079,7 @@ def hiring_block(a=None, camp='hiring-list'):
       <p class="price"><b>${OFFER['price']}</b> one-off for {st['companies']:,} companies, download right after payment. No subscription.</p>
       <div class="cta-row"><a class="btn" href="{OFFER['url']}" rel="nofollow noopener">Buy the list for ${OFFER['price']} &rarr;</a>
         <a class="btn btn--ghost" href="{OFFER['sample']}" download>Free sample, 50 rows</a></div>
-      <p class="more"><a href="{OFFER['page']}">What is in the list</a> · <a href="/tools/job-data-feed/terms/#hiring-list">Terms</a></p>
+      <p class="more"><a href="{OFFER['page']}">What is in the list</a> · <a href="/tools/companies-hiring/">Companies hiring by country and field</a> · <a href="/tools/job-data-feed/terms/#hiring-list">Terms</a></p>
     </aside>"""
 
 
@@ -2721,6 +2723,11 @@ def main():
     api_market.build(types.SimpleNamespace(layout=layout, section=section, faq_block=faq_block, faq_ld=faq_ld, fmt_date=fmt_date,
                                            cta=cta, SITE=SITE), actor_href('career-site-jobs-search', 'job-api-compare'))
     page_hiring_list()
+    import hiring_pages
+    HIRING_PAGES.update(hiring_pages.build(types.SimpleNamespace(
+        layout=layout, section=section, faq_block=faq_block, faq_ld=faq_ld, fmt_date=fmt_date, hiring_block=hiring_block,
+        share_bars=share_bars, cname=cname, in_country=in_country, cslug=cslug, CAT_LABEL=CAT_LABEL, JOBS=JOBS, HIRING=HIRING,
+        OFFER=OFFER, SITE=SITE), os.path.dirname(agg)) or {})
     page_job_feed()
     page_data_privacy()
     page_terms()
