@@ -15,6 +15,7 @@ only to public actors, so re-running the build after a publication adds the new 
 """
 import csv
 import datetime as dt
+import glob
 import html
 import json
 import os
@@ -2691,6 +2692,30 @@ def update_sitemap(date):
         f.write(xml)
 
 
+def retire_stale_country_pages(built):
+    """Country pages of a system that fell under the threshold stay on disk with old numbers and links to pages
+    that no longer exist (Google found 404s through them on 24 December 2026). This turns each of them into a redirect
+    to the system page, so visitors and Google land on current data."""
+    done = []
+    for d in sorted(glob.glob(os.path.join(TOOLS, 'companies-using-*', '*', 'index.html'))):
+        sysdir = os.path.dirname(os.path.dirname(d))
+        path = '/tools/' + os.path.relpath(os.path.dirname(d), TOOLS) + '/'
+        if path in built or os.path.basename(sysdir) == 'companies-using-ats':
+            continue
+        if '<meta http-equiv="refresh"' in open(d, encoding='utf-8').read(600):
+            continue
+        to = '/tools/' + os.path.basename(sysdir) + '/'
+        with open(d, 'w', encoding='utf-8') as f:
+            f.write(f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+                    f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{to}">'
+                    f'<meta http-equiv="refresh" content="0; url={to}"></head>'
+                    f'<body><p>This page moved to <a href="{to}">{to}</a>.</p></body></html>\n')
+        done.append(path)
+    if done:
+        print('Retired stale country pages:', ', '.join(done))
+    return done
+
+
 def main():
     agg = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get('TMPDIR', '/tmp'), 'ats-agg.json')
     by, stats, date, cn = load_ats(agg)
@@ -2744,6 +2769,7 @@ def main():
         for cc, emps in sorted(AC[a].items(), key=lambda x: -len(x[1])):
             page_ats_country(a, cc, emps, stats[a], date, cn)
     page_index(stats, total_c, total_j, date)
+    retire_stale_country_pages({p for p, _ in PAGES})
     print('JSON sizes (KB):', {a: round(s / 1024) for a, s in sizes.items()}, 'total', round(sum(sizes.values()) / 1024), 'KB')
     update_sitemap(dt.date.today().isoformat())
     with open(os.path.join(HERE, 'pages.json'), 'w') as f:
